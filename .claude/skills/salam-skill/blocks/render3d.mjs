@@ -5,6 +5,7 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : d; };
 const scene = a[0], out = a[1], W = +opt('w', 540), H = +opt('h', 960), fps = +opt('fps', 30);
 fs.mkdirSync(path.join(here, 'dist'), { recursive: true });
+fs.cpSync(path.join(here, '..', 'engine', 'fonts'), path.join(here, 'dist', 'fonts'), { recursive: true });   // خطوط محلية للمشاهد التي فيها نص
 execFileSync(path.join(here, 'node_modules/.bin/esbuild'), [path.join(here, 'src', scene + '.js'), '--bundle', '--format=iife', '--log-level=warning', '--outfile=' + path.join(here, 'dist', scene + '.js')]);
 fs.writeFileSync(path.join(here, 'dist', scene + '.html'), `<!doctype html><html><body style="margin:0;background:#000;overflow:hidden"><script src="${scene}.js"></script></body></html>`);
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

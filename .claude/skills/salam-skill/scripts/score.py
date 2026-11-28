@@ -231,6 +231,21 @@ def section(buf, s, bpm, key):
             if k % 2 == 0: add(buf, kickdrum(0.6), t, g)
             else: add(buf, hp(noise(0.08), 0.6) * np.exp(-tt(0.08) * 40) * 0.35, t, g)
             add(buf, hat(0.6), t + beat / 2, g)
+    if st == 'tech':   # إلكتروني تقني: بيس دوّار بموجة منشارية مفلترة + كيك رباعي + هاي هات 1/16 + أرپيجيو رقمي
+        def saw(f, d):
+            tq = tt(d); ph = (f * tq) % 1
+            return lp((2 * ph - 1) * np.exp(-tq * 5), 0.12)
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 0, 5, 3][(k // 8) % 4]
+            add(buf, kickdrum(0.85), t, g)
+            for j in range(4): add(buf, hat(0.5 if j % 2 else 0.25), t + j * beat / 4, g)
+            add(buf, saw(hz(sc[deg] - 24), beat * 0.45) * 0.55, t + beat / 2, g)
+            if k % 2 == 1: add(buf, clap(0.45), t, g)
+            if s.get('melody', True):
+                for j in range(2):
+                    dd = [0, 4, 7, 4][(k * 2 + j) % 4]; f = hz(sc[(deg + dd) % 7] + 12 + (12 if deg + dd >= 7 else 0))
+                    tq = tt(beat / 2 * 0.9); add(buf, np.sin(2 * np.pi * f * tq) * np.exp(-tq * 9) * 0.16 + np.sin(4 * np.pi * f * tq) * np.exp(-tq * 14) * 0.05, t + j * beat / 2, g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:
