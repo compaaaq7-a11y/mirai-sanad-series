@@ -1,0 +1,44 @@
+{
+ "duration": 7.1,
+ "bpm": 120,
+ "key": "E",
+ "music_gain": 0.6,
+ "sections": [
+  {
+   "from": 0.3,
+   "to": 1.8,
+   "style": "tension",
+   "gain": 0.8
+  },
+  {
+   "from": 1.8,
+   "to": 7.1,
+   "style": "bouncy",
+   "gain": 0.5
+  }
+ ],
+ "events": [
+  [
+   "rise",
+   0.3,
+   1.5
+  ],
+  [
+   "pop",
+   1.8
+  ],
+  [
+   "ding",
+   1.85
+  ],
+  [
+   "sample",
+   1.8,
+   "../sfx-library/mixkit-1936.mp3",
+   0.6,
+   0,
+   2.6,
+   0.4
+  ]
+ ]
+}

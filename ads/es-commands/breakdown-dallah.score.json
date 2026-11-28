@@ -1,0 +1,54 @@
+{
+ "duration": 7.2,
+ "bpm": 84,
+ "key": "D",
+ "music_gain": 0.6,
+ "sections": [
+  {
+   "from": 0,
+   "to": 7.2,
+   "style": "dreampad",
+   "gain": 0.5
+  }
+ ],
+ "events": [
+  [
+   "whoosh",
+   0.36,
+   0.55
+  ],
+  [
+   "pop",
+   1.02
+  ],
+  [
+   "pop",
+   1.22
+  ],
+  [
+   "pop",
+   1.42
+  ],
+  [
+   "pop",
+   1.62
+  ],
+  [
+   "pop",
+   1.82
+  ],
+  [
+   "ding",
+   1.95
+  ],
+  [
+   "sample",
+   1.4,
+   "../sfx-library/mixkit-2350.mp3",
+   0.35,
+   0,
+   2.5,
+   0.8
+  ]
+ ]
+}
