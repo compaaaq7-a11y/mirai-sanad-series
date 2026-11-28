@@ -62,35 +62,35 @@ function edges(mesh, col = ACC) { const l = new THREE.LineSegments(new THREE.Edg
 const L = [];
 function layer(name, mesh, base, exp) { const g = new THREE.Group(); g.add(mesh); phone.add(g); const o = { name, g, mesh, base, exp, line: edges(mesh) }; L.push(o); return o; }
 // 1) الزجاج الأمامي
-const glass = layer('glass', new THREE.Mesh(new RoundedBoxGeometry(PW, 0.05, PL, 4, 0.025), new THREE.MeshStandardMaterial({ color: '#bfe9ff', transparent: true, opacity: 0.22, roughness: 0.03, metalness: 0.2 })), 0.56, 3.3);
+const glass = layer('glass', new THREE.Mesh(new RoundedBoxGeometry(PW - 0.02, 0.05, PL - 0.02, 4, 0.025), new THREE.MeshStandardMaterial({ color: '#bfe9ff', transparent: true, opacity: 0.22, roughness: 0.03, metalness: 0.2 })), 0.465, 5.2);
 // 2) الشاشة (خلفية ملونة مضيئة)
 const scrT = tex((g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#1b3cff'); gr.addColorStop(.45, '#7a2cff'); gr.addColorStop(.75, '#ff3fa4'); gr.addColorStop(1, '#ffb13b'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(255,255,255,${0.05 + i * 0.02})`; g.beginPath(); g.ellipse(w * 0.5, h * (0.2 + i * 0.13), w * 0.7, 60, 0.4, 0, 7); g.fill(); }
   g.fillStyle = '#000'; g.beginPath(); g.arc(w / 2, 40, 14, 0, 7); g.fill(); });
-const display = layer('display', new THREE.Mesh(new RoundedBoxGeometry(PW - 0.08, 0.06, PL - 0.08, 4, 0.03), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: scrT, emissive: '#ffffff', emissiveMap: scrT, emissiveIntensity: 0.55, roughness: 0.25 } : { color: '#111', roughness: 0.4 }))), 0.46, 2.0);
+const display = layer('display', new THREE.Mesh(new RoundedBoxGeometry(PW - 0.3, 0.06, PL - 0.3, 4, 0.03), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: scrT, emissive: '#ffffff', emissiveMap: scrT, emissiveIntensity: 0.55, roughness: 0.25 } : { color: '#111', roughness: 0.4 }))), 0.4, 4.2);
 // 3) الإطار الألمنيوم (حلقة بحواف مستديرة)
 const fs = new THREE.Shape(); const rr = (s, x, y, w, h, q) => { s.moveTo(x + q, y); s.lineTo(x + w - q, y); s.quadraticCurveTo(x + w, y, x + w, y + q); s.lineTo(x + w, y + h - q); s.quadraticCurveTo(x + w, y + h, x + w - q, y + h); s.lineTo(x + q, y + h); s.quadraticCurveTo(x, y + h, x, y + h - q); s.lineTo(x, y + q); s.quadraticCurveTo(x, y, x + q, y); };
 rr(fs, -PW / 2, -PL / 2, PW, PL, 0.42); const hole = new THREE.Path(); rr(hole, -PW / 2 + 0.12, -PL / 2 + 0.12, PW - 0.24, PL - 0.24, 0.34); fs.holes.push(hole);
 const fg = new THREE.ExtrudeGeometry(fs, { depth: 0.38, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }); fg.rotateX(-Math.PI / 2); fg.translate(0, -0.19, 0);
-const frame = layer('frame', new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: '#c7ced6', metalness: 0.95, roughness: 0.28 })), 0.22, 0.75);
+const frame = layer('frame', new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: '#c7ced6', metalness: 0.95, roughness: 0.28 })), 0.225, 3.2);
 // 4) اللوحة الأم + المعالج
 const pcbT = tex((g, w, h) => { g.fillStyle = '#0d3b2e'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2bd38f'; g.globalAlpha = 0.55; g.lineWidth = 3;
   let s = 3; const R = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
   for (let i = 0; i < 90; i++) { let x = R() * w, y = R() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { R() < 0.5 ? (x += (R() - 0.5) * 160) : (y += (R() - 0.5) * 160); g.lineTo(x, y); } g.stroke(); }
   g.globalAlpha = 1; g.fillStyle = '#c9a14a'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(R() * w, R() * h, 4, 0, 7); g.fill(); } }, 512, 512);
-const board = new THREE.Mesh(new RoundedBoxGeometry(PW - 0.5, 0.08, 3.0, 3, 0.03), new THREE.MeshStandardMaterial({ map: pcbT, roughness: 0.5, metalness: 0.2 }));
-board.position.z = -1.7; const bo = layer('board', board, 0.3, -0.5);
+const board = new THREE.Mesh(new RoundedBoxGeometry(PW - 0.42, 0.06, PL - 0.6, 3, 0.03), new THREE.MeshStandardMaterial({ map: pcbT, roughness: 0.5, metalness: 0.2 }));
+const bo = layer('board', board, 0.28, 2.2);
 const chipT = tex((g, w, h) => { g.fillStyle = '#1a1d22'; g.fillRect(0, 0, w, h); g.strokeStyle = '#38E1FF'; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = '#E8F7FF'; g.font = '600 64px Num, sans-serif'; g.textAlign = 'center'; g.fillText('8 ELITE', w / 2, h / 2 + 4); g.font = '600 30px Num, sans-serif'; g.fillStyle = '#38E1FF'; g.fillText('SNAPDRAGON', w / 2, h / 2 + 56); }, 256, 256);
-const chip = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.12, 1.1, 2, 0.03), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: chipT, emissive: '#38E1FF', emissiveMap: chipT, emissiveIntensity: 0.2 } : { color: '#2a2e35', metalness: 0.6, roughness: 0.3 })));
-chip.position.set(0.2, 0.1, -1.6); bo.g.add(chip);
-[[-0.9, -2.6, 0.6, 0.5], [-0.9, -0.9, 0.5, 0.7], [1.05, -0.4, 0.4, 0.4]].forEach(([x, z, w, d]) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, 0.1, d, 2, 0.02), new THREE.MeshStandardMaterial({ color: '#9aa3ad', metalness: 0.9, roughness: 0.25 })); m.position.set(x, 0.09, z); bo.g.add(m); });
+const chip = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.05, 1.1, 2, 0.02), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: chipT, emissive: '#38E1FF', emissiveMap: chipT, emissiveIntensity: 0.2 } : { color: '#2a2e35', metalness: 0.6, roughness: 0.3 })));
+chip.position.set(0.3, 0.045, -1.9); bo.g.add(chip);
+[[-0.95, -2.5, 0.6, 0.5], [-0.95, -1.2, 0.5, 0.7], [1.0, 2.6, 0.5, 0.4], [-0.9, 2.7, 0.6, 0.35]].forEach(([x, z, w, d]) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, 0.05, d, 2, 0.015), new THREE.MeshStandardMaterial({ color: '#9aa3ad', metalness: 0.9, roughness: 0.25 })); m.position.set(x, 0.045, z); bo.g.add(m); });
 // 5) البطارية
 const batT = tex((g, w, h) => { g.fillStyle = '#22262c'; g.fillRect(0, 0, w, h); g.fillStyle = '#38E1FF'; g.fillRect(0, h * 0.42, w, 6); g.fillStyle = '#E8F7FF'; g.font = '600 92px Num, sans-serif'; g.textAlign = 'center'; g.fillText('4000', w / 2, h * 0.36); g.font = '600 52px Num, sans-serif'; g.fillText('mAh', w / 2, h * 0.36 + 70); g.globalAlpha = 0.4; g.font = '600 30px Num'; g.fillText('Li-ion  3.89V', w / 2, h * 0.62); }, 512, 640);
-const battery = new THREE.Mesh(new RoundedBoxGeometry(PW - 0.55, 0.26, 3.4, 3, 0.06), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: batT, roughness: 0.5 } : { color: '#2b3038', roughness: 0.5, metalness: 0.3 })));
-battery.position.z = 1.55; const ba = layer('battery', battery, 0.2, -1.75);
+const battery = new THREE.Mesh(new RoundedBoxGeometry(PW - 0.7, 0.2, 3.8, 3, 0.06), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial(i === 2 ? { map: batT, roughness: 0.5 } : { color: '#2b3038', roughness: 0.5, metalness: 0.3 })));
+battery.position.z = 0.6; const ba = layer('battery', battery, 0.14, 1.2);
 // 6) الغطاء الخلفي + ثلاث كاميرات (تظهر حين ينقلب)
 const backM = new THREE.Mesh(new RoundedBoxGeometry(PW, 0.07, PL, 4, 0.035), new THREE.MeshStandardMaterial({ color: '#8fb3c6', metalness: 0.55, roughness: 0.18 }));
-const bk = layer('back', backM, 0.0, -3.0);
+const bk = layer('back', backM, 0.0, 0.0);
 for (let i = 0; i < 3; i++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.09, 16, 40), new THREE.MeshStandardMaterial({ color: '#d8dde2', metalness: 1, roughness: 0.2 })); ring.rotation.x = Math.PI / 2; ring.position.set(-1.0, -0.08, -2.6 + i * 1.05); bk.g.add(ring);
   const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 32), new THREE.MeshStandardMaterial({ color: '#05070a', metalness: 0.8, roughness: 0.05, emissive: '#1a3cff', emissiveIntensity: 0.25 })); lens.position.set(-1.0, -0.09, -2.6 + i * 1.05); bk.g.add(lens); }
 
@@ -112,25 +112,28 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 function proj(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1920]; }
 const $ = id => document.getElementById(id);
 function update(t) {
-  const explode = expo(seg(t, 2.9 + OFF, 6.4 + OFF)) * (1 - sm(seg(t, 28.0 + OFF, 28.9 + OFF)));
   const active = SPEC.findIndex((s, i) => t >= s.t && t < END[i + 1]);
-  phone.rotation.y = -0.55 + Math.sin(t * 0.35) * 0.18 + (t < 3 + OFF ? (1 - p3(seg(t, 0, 3))) * -0.9 : 0) + sm(seg(t, 28 + OFF, 29.5 + OFF)) * 0.4;
-  phone.rotation.x = 0;
-  L.forEach((l, k) => {
-    const st = 2.9 + OFF + (L.length - 1 - k) * 0.12, e = expo(seg(t, st, st + 1.6)) * (1 - sm(seg(t, 28.0 + OFF, 28.9 + OFF)));
-    const isA = active >= 0 && SPEC[active].L === l, lift = isA ? sm(seg(t, SPEC[active].t, SPEC[active].t + 0.35)) * 0.35 : 0;
-    l.g.position.y = l.base + (l.exp - l.base) * e + lift;
-    l.line.material.opacity = active < 0 ? 0.45 : (isA ? 0.95 : 0.12);
-    l.line.material.color.set(isA ? '#ffffff' : ACC);
+  phone.rotation.y = -0.5 + Math.sin(t * 0.3) * 0.12 + (t < 3 + OFF ? (1 - p3(seg(t, 0, 3))) * -0.9 : 0) + sm(seg(t, 28.6 + OFF, 30 + OFF)) * 0.3;
+  const REL = { glass: SPEC[0].t, display: SPEC[1].t, frame: SPEC[2].t, board: SPEC[3].t, battery: SPEC[4].t };
+  const ORD = ['battery', 'board', 'frame', 'display', 'glass'];   // ترتيب العودة: من الداخل للخارج
+  let top = 0;
+  L.forEach(l => {
+    const rel = REL[l.name], up = rel == null ? 0 : expo(seg(t, rel, rel + 0.9));
+    const k = ORD.indexOf(l.name), dn = k < 0 ? 0 : p3(seg(t, 28.0 + OFF + k * 0.14, 28.55 + OFF + k * 0.14));
+    const e = up * (1 - dn), isA = active >= 0 && SPEC[active].L === l;
+    const jig = t > 2.8 + OFF && t < 5.2 + OFF ? Math.sin(seg(t, 2.8 + OFF, 5.2 + OFF) * Math.PI) * 0.06 * (L.indexOf(l) + 1) : 0;   // اهتزاز «لنُفكّك»
+    l.g.position.y = l.base + (l.exp - l.base) * e + jig + (isA ? sm(seg(t, SPEC[active].t + 0.5, SPEC[active].t + 0.9)) * 0.15 : 0);
+    top = Math.max(top, l.g.position.y);
+    l.line.material.opacity = active < 0 ? 0.4 : (isA ? 0.95 : 0.12); l.line.material.color.set(isA ? '#ffffff' : ACC);
   });
   // الغطاء الخلفي ينقلب ليُظهر الكاميرات
-  const flip = sm(seg(t, 24.3 + OFF, 25.0 + OFF)) * (1 - sm(seg(t, 27.6 + OFF, 28.2 + OFF))); bk.g.rotation.x = flip * Math.PI; bk.g.position.z = 0;
+  const flip = sm(seg(t, 24.3 + OFF, 25.0 + OFF)) * (1 - sm(seg(t, 27.4 + OFF, 27.95 + OFF))); bk.g.rotation.x = flip * Math.PI; bk.g.position.z = 0;
   display.mesh.material[2].emissiveIntensity = 0.35 + (active === 1 ? 0.45 + 0.15 * Math.sin(t * 6) : 0);
   chip.material[2].emissiveIntensity = active === 3 ? 0.8 + 0.3 * Math.sin(t * 8) : 0.15;
   // الكاميرا: تقترب في البداية، ثم تبتعد لتسع الطبقات، ثم تتقدم للنهاية
-  const far = sm(seg(t, 2.8 + OFF, 5.5 + OFF)) * (1 - sm(seg(t, 28 + OFF, 29.2 + OFF)));
-  const endZ = sm(seg(t, 28.9 + OFF, 30.5 + OFF)); const dist = 13.5 + far * 8.5 + endZ * 2.5, ang = 0.78 - far * 0.2;
-  cam.position.set(Math.sin(t * 0.2) * 0.6, Math.sin(ang) * dist + 0.3 * far, Math.cos(ang) * dist); cam.lookAt(0, -0.2 + far * 1.1 - endZ * 1.6, 0);
+  const endZ = sm(seg(t, 28.6 + OFF, 30.2 + OFF)), lvl = top * (1 - endZ);
+  const dist = 11.5 + lvl * 1.55 + endZ * 3.5, ang = 0.72 - lvl * 0.025;
+  cam.position.set(Math.sin(t * 0.2) * 0.5, Math.sin(ang) * dist, Math.cos(ang) * dist); cam.lookAt(0, lvl * 0.5 - endZ * 0.7, 0);
   cam.updateMatrixWorld(); phone.updateMatrixWorld(true);
   // واجهة HTML
   $('hook').style.opacity = p3(seg(t, 0.1, 0.6)) * (1 - seg(t, 2.6 + OFF, 3.0 + OFF)); $('tag').style.opacity = $('hook').style.opacity;
@@ -138,7 +141,7 @@ function update(t) {
   let svg = '';
   SPEC.forEach((s, i) => {
     const on = t >= s.t && t < 28.0 + OFF, cur = i === active;
-    const a = s.L.g.localToWorld(V(s.side * PW * 0.48, 0, s.name === 'board' ? -1.6 : (s.name === 'battery' ? 1.5 : 0)));
+    const a = s.L.g.localToWorld(V(s.side * (s.name === 'battery' ? (PW - 0.7) : PW) * 0.5, 0, s.name === 'battery' ? 0.6 : 0));
     const [ax, ay] = proj(a), lx = s.side > 0 ? 990 - 360 : 90, ly = Math.max(420, Math.min(1500, ay - 50));
     const k = p3(seg(t, s.t, s.t + 0.4)); s.el.style.left = lx + 'px'; s.el.style.top = ly + 'px';
     s.el.style.opacity = cur ? k * (1 - seg(t, END[i + 1] - 0.25, END[i + 1])) : 0; s.el.className = 'lab' + (cur ? ' on' : ''); s.el.style.transform = `translateX(${(1 - k) * 40 * s.side}px)`;
