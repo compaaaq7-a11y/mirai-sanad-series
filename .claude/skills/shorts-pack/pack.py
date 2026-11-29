@@ -62,6 +62,12 @@ def main():
     for k, sh in enumerate(shots_of(words, a.per_shot)):
         t0 = words[sh[0]]['start']; ev.append(['pop', t0, 0.5])
         if k: ev.append(['whoosh', t0 - 0.55, 0.45, 0.5])
+    # مؤثرات خاصة بحركة بعض المجسّمات (طقّة الكبس، إدخال الكوابل…)
+    PROP_SFX = {'crimper': [(0.85, 'kick', 0.55)], 'switchbox': [(0.35 + i * 0.28, 'tap', 0.7) for i in range(5)], 'receiver': [(0.35, 'ding', 0.25)], 'router': [(0.3, 'tap', 0.5)]}
+    if a.props:
+        kinds = a.props.split(',')
+        for k, sh in enumerate(shots_of(words, a.per_shot)):
+            for dt, nm, g in PROP_SFX.get(kinds[k % len(kinds)], []): ev.append([nm, words[sh[0]]['start'] - 0.04 + dt, g])
     if a.brand: ev += [['whoosh', words[-1]['end'] + 0.1, 0.4, 0.4], ['ding', words[-1]['end'] + 0.5, 0.6]]
     sc = {'duration': dur, 'bpm': 100, 'key': 'C', 'music_gain': 0.5, 'sections': [], 'events': ev}
     if a.score:

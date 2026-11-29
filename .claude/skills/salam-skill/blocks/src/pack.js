@@ -152,6 +152,40 @@ const BUILD = {
     const sc = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.36), new THREE.MeshBasicMaterial({ map: ch('sport') })); sc.position.z = 0.056; g.add(sc);
     const stand = rbox(0.8, 0.06, 0.4, '#0b0d12', { r: 0.03 }); stand.position.set(0, -0.85, 0); g.add(stand); const neck = rbox(0.1, 0.2, 0.06, '#0b0d12', { r: 0.02 }); neck.position.set(0, -0.76, -0.02); g.add(neck);
     BUILD._tvN = (BUILD._tvN || 0) + 1; const T2 = [ch('sport'), ch('family')]; if (BUILD._tvN % 2 === 0) T2.reverse(); sc.material.map = T2[0]; g.userData.tv = { sc, tex: T2 }; g.userData.spin = 0.25; return g; },
+  rj45: () => { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.36), new THREE.MeshPhysicalMaterial({ color: '#dbeafe', transparent: true, opacity: 0.55, roughness: 0.1 })); g.add(body);
+    for (let i = 0; i < 8; i++) { const pin = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.03, 0.12), new THREE.MeshStandardMaterial({ color: '#fbbf24', metalness: 1, roughness: 0.2 })); pin.position.set(-0.08 + i * 0.023, 0.05, 0.1); g.add(pin); }
+    const clip = rbox(0.1, 0.03, 0.2, '#e0f2fe', { r: 0.01 }); clip.position.set(0, -0.09, 0.02); clip.rotation.x = 0.25; g.add(clip); return g; },
+  spool: () => { const g = new THREE.Group(), drum = new THREE.Group(); g.add(drum);
+    const fl = new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.7, roughness: 0.3 });
+    [-0.42, 0.42].forEach(z => { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.06, 48), fl); d.rotation.x = PI / 2; d.position.z = z; drum.add(d); });
+    const cab = new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.35 });
+    for (let k = 0; k < 7; k++) for (let r = 0; r < 3; r++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.38 + r * 0.12, 0.055, 10, 40), cab); t.position.z = -0.33 + k * 0.11; drum.add(t); }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.9, 20), new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.9, roughness: 0.2 })); hub.rotation.x = PI / 2; drum.add(hub);
+    const pts = [V(0.6, 0.35, 0.1), V(1.0, 0.1, 0.4), V(1.1, -0.4, 0.8), V(0.7, -0.75, 1.05)];
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.055, 10), cab));
+    const plug = BUILD.rj45(); plug.position.copy(pts[3]).add(V(-0.1, -0.05, 0.12)); plug.rotation.set(0.3, -0.6, 0); g.add(plug);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), glowMat('#93c5fd', 2.5)); tip.position.copy(plug.position).add(V(-0.12, 0.05, 0.2)); g.add(tip);
+    g.userData.drum = drum; g.rotation.set(0.15, -1.15, 0); return g; },
+  crimper: () => { const g = new THREE.Group(); const head = new THREE.Group(); g.add(head);
+    const steel = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 1, roughness: 0.18 });
+    const jawA = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 0.2), steel), jawB = jawA.clone(); jawA.position.set(0.15, 0.13, 0); jawB.position.set(0.15, -0.13, 0); head.add(jawA, jawB);
+    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 20), new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.9 })); pivot.rotation.x = PI / 2; pivot.position.x = -0.35; head.add(pivot);
+    const hA = new THREE.Group(), hB = new THREE.Group(); hA.position.x = -0.35; hB.position.x = -0.35; g.add(hA, hB);
+    const grip = (col) => { const m = rbox(1.5, 0.2, 0.22, col, { r: 0.09, rough: 0.5 }); m.position.x = -0.78; return m; };
+    hA.add(grip('#ef4444')); hB.add(grip('#111827'));
+    const plug = BUILD.rj45(); plug.rotation.y = PI / 2; head.add(plug);
+    const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.2, 12), new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.35 })); cable.rotation.z = PI / 2; head.add(cable);
+    const flash = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), glowMat('#bfdbfe', 2.5)); flash.material.transparent = true; flash.position.x = 0.15; head.add(flash);
+    g.userData.crimp = { hA, hB, plug, cable, flash }; g.rotation.set(0.05, -0.15, 0.35); g.position.x = 0.4; g.userData.base = 1.3; return g; },
+  switchbox: () => { const g = new THREE.Group(); g.add(rbox(2.3, 0.32, 1.0, '#0f172a', { r: 0.06, metal: 0.6, rough: 0.25 }));
+    const cols = ['#3b82f6', '#facc15', '#22c55e', '#ef4444', '#a855f7'], ports = [], leds = [], cables = [];
+    for (let i = 0; i < 5; i++) { const x = -0.8 + i * 0.4;
+      const hole = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.02), new THREE.MeshBasicMaterial({ color: '#020617' })); hole.position.set(x, -0.02, 0.505); g.add(hole);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.02), glowMat('#34d399', 2.4)); led.position.set(x, 0.11, 0.505); g.add(led); leds.push(led);
+      const c = new THREE.Group(); const pl = rbox(0.22, 0.15, 0.3, cols[i], { r: 0.03 }); pl.position.z = 0.15; c.add(pl);
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.4, 10), new THREE.MeshStandardMaterial({ color: cols[i], roughness: 0.4 })); wire.rotation.x = PI / 2; wire.position.z = 1.0; c.add(wire);
+      c.position.set(x, -0.02, 0.5); g.add(c); cables.push(c); }
+    g.userData.plugs = { leds, cables }; g.rotation.x = 0.35; g.rotation.y = -0.25; g.userData.base = 1.0; return g; },
   logo: () => { const g = new THREE.Group(); const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.18, 64), new THREE.MeshStandardMaterial({ color: isDark ? '#0f1b36' : '#ffffff', metalness: isDark ? 0.7 : 0.05, roughness: isDark ? 0.2 : 0.35 })); disc.rotation.x = PI / 2; g.add(disc);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.04, 12, 80), glowMat(S.hi, 1.8)); g.add(ring);
     const t = wordMesh(SPEC.logo || BRAND || 'شعارك', 0.42); if (!isDark) t.userData.front.material.color.set(SPEC.style === 'marsh' ? '#ffffff' : S.face); t.scale.setScalar(Math.min(1, 1.15 / t.userData.width)); t.position.z = 0.1; g.add(t); g.userData.spin = 0.5; g.userData.pop = 1; return g; },
@@ -234,13 +268,18 @@ function update(t) {
       else { const sq = SPEC.style === 'marsh' ? Math.sin(clamp(a / 0.45) * PI) * 0.18 * (1 - clamp(a / 0.45)) : 0; m.scale.set(Math.max(0.001, pop * (1 + sq)), Math.max(0.001, pop * (1 - sq)), 1); m.position.set(o.home.x, o.home.y + (active ? 0.05 : 0), o.home.z + (1 - clamp(a / 0.22)) * 0.8); }
       if (SPEC.style === 'sana') m.rotation.y = (1 - sm(clamp(a / 0.3))) * -0.6; });
     if (s.prop) { const p = s.prop, a = t - s.t0, ap = eob(clamp(a / 0.5)); p.scale.setScalar((p.userData.base || (s.kind === 'phone' || s.kind === 'layers' ? 0.85 : 1.15)) * Math.max(0.001, ap));
-      p.rotation.y = (p.userData.spin || 0) * Math.sin(a * 0.9) * 0.7 + (p.userData.spin ? a * 0.25 * p.userData.spin : 0);
+      if (p.userData.spin) p.rotation.y = (p.userData.ry0 ?? (p.userData.ry0 = p.rotation.y)) + p.userData.spin * Math.sin(a * 0.9) * 0.7 + a * 0.25 * p.userData.spin;
       if (p.userData.tumble) p.rotation.x = a * 0.6;
       if (p.userData.float) p.position.y = 0.1 + Math.sin(a * 1.8) * 0.12;
       if (p.userData.flutter) p.rotation.z = Math.sin(a * 2.2) * 0.12 * p.userData.flutter;
       p.traverse(o => { if (o.userData.glare) o.userData.glare.offset.set(((a * 0.35) % 1.6) - 0.8, 0); });
       if (p.userData.leds) p.userData.leds.forEach((l, i) => { l.visible = Math.sin(a * (7 + i * 1.7) + i * 2.1) > -0.3; });
       if (p.userData.arcs) p.userData.arcs.forEach((r, i) => { const ph = ((a * 1.2 - i * 0.25) % 1 + 1) % 1; r.material.opacity = 0.25 + 0.75 * Math.sin(ph * PI); });
+      if (p.userData.drum) p.userData.drum.rotation.z = -a * 1.6;
+      if (p.userData.crimp) { const C = p.userData.crimp, push = sm(seg(a, 0.15, 0.7)), clk = sm(seg(a, 0.75, 0.9)) * (1 - sm(seg(a, 1.15, 1.5)));
+        C.plug.position.x = lerp(1.1, 0.15, push); C.cable.position.x = C.plug.position.x + 0.75; C.hA.rotation.z = 0.42 - clk * 0.36; C.hB.rotation.z = -0.42 + clk * 0.36;
+        C.flash.material.opacity = Math.max(0, 1 - Math.abs(a - 0.85) / 0.18) * 0.9; C.flash.visible = C.flash.material.opacity > 0.01; }
+      if (p.userData.plugs) p.userData.plugs.cables.forEach((c, i) => { const ti = 0.35 + i * 0.28, q = sm(seg(a, ti - 0.25, ti)); c.position.z = 0.5 + (1 - q) * 1.2; p.userData.plugs.leds[i].visible = a > ti && Math.sin(a * (9 + i * 2) + i) > -0.5; });
       if (p.userData.tv) { const k = Math.floor(Math.max(0, a) / 1.3) % 2; p.userData.tv.sc.material.map = p.userData.tv.tex[k]; }
       if (p.userData.hands) { p.userData.hands[0].rotation.z = -a * 1.2; p.userData.hands[1].rotation.z = -a * 7; }
       if (p.userData.press) p.userData.press.position.y = 0.38 - Math.max(0, Math.sin(a * 5)) * 0.14;
