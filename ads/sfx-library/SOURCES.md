@@ -17,3 +17,4 @@
 | mixkit-1060 / 1063 تكتكة ساعة · 1003 منبّه الصباح · 1911 شخير خفيف · 2182 طرقة خشب · 3141 سقوط خشب · 395 صفير سقوط كرتوني · 1016 صرير كرسي | Mixkit SFX Free | Mixkit | https://mixkit.co/free-sound-effects/ |
 | mixkit-1918 / 1915 / 1916 حفر بالمجرفة · 833 ضربة معدن · 1163 صرير فتح · 837 وضع خشب | Mixkit SFX Free | Mixkit | https://mixkit.co/free-sound-effects/ |
 | mixkit-2066 كنز لعبة · 1936 / 1992 فوز بعملة · 1993 عملات · 1989 كيس نقود · 2350 / 2352 بريق سحري · 3190 فتح صندوق مفاجأة · 2261 أطفال يلعبون ويضحكون | Mixkit SFX Free | Mixkit | https://mixkit.co/free-sound-effects/coins/ |
+| mixkit-747 عطسة كرتونية لطيفة · 2213 عطسة كرتونية · 1736 اندفاع نار · 1343 نفخة نار ناعمة · 1345 طقطقة نار مخيم · 2432 رفرفة أجنحة · 2208 بكاء مخلوق حزين · 2244 مضغ | Mixkit SFX Free | Mixkit | https://mixkit.co/free-sound-effects/ |

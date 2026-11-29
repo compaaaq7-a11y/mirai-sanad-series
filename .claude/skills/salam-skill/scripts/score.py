@@ -246,6 +246,33 @@ def section(buf, s, bpm, key):
                 for j in range(2):
                     dd = [0, 4, 7, 4][(k * 2 + j) % 4]; f = hz(sc[(deg + dd) % 7] + 12 + (12 if deg + dd >= 7 else 0))
                     tq = tt(beat / 2 * 0.9); add(buf, np.sin(2 * np.pi * f * tq) * np.exp(-tq * 9) * 0.16 + np.sin(4 * np.pi * f * tq) * np.exp(-tq * 14) * 0.05, t + j * beat / 2, g)
+    if st == 'marimba':   # مغامرة مرحة: ماريمبا خشبية بنمط متقاطع + باص متقافز + شيكر خفيف + لحن صفارة
+        def mar(f, d):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.25 * np.sin(2 * np.pi * f * 4 * tq) * np.exp(-tq * 30)) * np.exp(-tq * 9) * 0.2
+        mel = [4, None, 5, 4, 2, None, 0, 2, 4, 4, 7, None, 5, 4, 2, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 4, 5, 3][(k // 4) % 4]
+            for j, dd in enumerate((0, 4, 2) if k % 2 == 0 else (4, 7, 4)):   # ثلاث نقرات لكل نبضة (ثلاثيات)
+                add(buf, mar(hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0)), 0.35), t + j * beat / 3, 0.5 * g)
+            if k % 2 == 0: add(buf, bass(hz(sc[deg] - 24), beat * 0.6), t, 0.45 * g)
+            else: add(buf, bass(hz(sc[deg] - 12), beat * 0.3), t + beat / 2, 0.3 * g)
+            for j in range(2): add(buf, hp(noise(0.05), 0.7) * np.exp(-tt(0.05) * 60) * 0.12, t + j * beat / 2 + beat / 4, g)
+            if s.get('melody', True):
+                m = mel[k % 16]
+                if m is not None: add(buf, flute(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.9), t, 0.75 * g)
+    if st == 'lament':   # حزن رقيق: وسادة صغرى (vi) + ناي ينزل ببطء + نقرات قيثارة متباعدة
+        mel = [5, 4, 2, None, 4, 2, 1, None, 2, 1, 0, None, 1, 2, 5, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [5, 3, 4, 5][(k // 4) % 4]
+            if k % 4 == 0:
+                for dd in (0, 2, 4):
+                    tp = tt(beat * 4); f = hz(sc[(deg + dd) % 7] - 12 + (12 if deg + dd >= 7 else 0))
+                    add(buf, np.sin(2 * np.pi * f * tp) * np.minimum(1, tp / 0.8) * np.minimum(1, (beat * 4 - tp) / 0.8) * 0.08, t, g)
+            if k % 2 == 0: add(buf, pluck(hz(sc[(deg + [0, 2, 4, 2][(k // 2) % 4]) % 7]), 1.0), t, 0.25 * g)
+            m = mel[k % 16]
+            if m is not None: add(buf, flute(hz(sc[m % 7] + 12), beat * 1.3), t, 0.7 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

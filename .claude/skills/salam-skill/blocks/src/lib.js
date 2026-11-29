@@ -65,9 +65,13 @@ export function faceTex(kind, skin) {
   else if (kind === 'shock') { eye(85, 108, 28); eye(171, 108, 28); g.fillStyle = '#8a1c2c'; g.beginPath(); g.ellipse(128, 190, 20, 26, 0, 0, 7); g.fill(); }
   else if (kind === 'laugh') { mouth(() => { g.moveTo(60, 115); g.quadraticCurveTo(85, 90, 110, 115); g.moveTo(146, 115); g.quadraticCurveTo(171, 90, 196, 115); }); g.fillStyle = '#8a1c2c'; g.beginPath(); g.moveTo(80, 160); g.quadraticCurveTo(128, 240, 176, 160); g.closePath(); g.fill(); }
   else if (kind === 'think') { eye(85, 115, 20); eye(171, 112, 20); mouth(() => { g.moveTo(150, 70); g.lineTo(196, 60); g.moveTo(100, 185); g.lineTo(150, 178); }); }
+  else if (kind === 'sad' || kind === 'cry') { eye(85, 118, 20); eye(171, 118, 20); mouth(() => { g.moveTo(60, 80); g.lineTo(108, 92); g.moveTo(196, 80); g.lineTo(148, 92); g.moveTo(92, 200); g.quadraticCurveTo(128, 168, 164, 200); });
+    if (kind === 'cry') { g.fillStyle = '#4dabf7'; [[78, 150], [178, 150], [70, 185], [186, 185]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 9, 14, 0, 0, 7); g.fill(); }); } }
+  else if (kind === 'burnt') { g.fillStyle = '#555555'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fff'; g.beginPath(); g.arc(85, 112, 20, 0, 7); g.arc(171, 112, 20, 0, 7); g.fill();
+    g.fillStyle = '#111'; g.beginPath(); g.arc(85, 114, 7, 0, 7); g.arc(171, 114, 7, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.moveTo(100, 185); g.lineTo(156, 185); g.stroke(); }
   else if (kind === 'wink') { eye(85, 112); mouth(() => { g.moveTo(146, 115); g.quadraticCurveTo(171, 95, 196, 115); g.moveTo(85, 170); g.quadraticCurveTo(128, 210, 171, 170); }); }
   else { eye(85, 112); eye(171, 112); mouth(() => { g.moveTo(85, 170); g.quadraticCurveTo(128, 210, 171, 170); }); }   // happy
-  if (kind !== 'shock') { g.fillStyle = 'rgba(255,120,140,.35)'; g.beginPath(); g.arc(55, 165, 18, 0, 7); g.arc(201, 165, 18, 0, 7); g.fill(); }
+  if (kind !== 'shock' && kind !== 'burnt') { g.fillStyle = 'rgba(255,120,140,.35)'; g.beginPath(); g.arc(55, 165, 18, 0, 7); g.arc(201, 165, 18, 0, 7); g.fill(); }
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; FACE[key] = tx; return tx;
 }
 
