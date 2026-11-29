@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""باقة الشورتس: نص عربي فصيح ← تعليق صوتي ← مونتاج ثلاثي الأبعاد بأحد الأساليب الأربعة.
+
+  python pack.py script.txt out.mp4 --style sana|marsh|ufuq|wajiha [--brand "اسم"] [--list "أ,ب,ج"]
+        [--props phone,orb,clock] [--per-shot 3] [--w 1080 --h 1920] [--score extra.json]
+
+- الصوت: ar-SA-HamedNeural (فصحى) عبر salam-skill/scripts/tts.py مع توقيت كل كلمة.
+- المؤثرات: نقرة خفيفة مع كل كلمة، «بوب» مع كل لقطة، «ووش» مع طيران الكاميرا (score.py).
+- الموسيقى: اختيارية عبر --score (ملف sections بأسلوب جديد كل مرة، وسجّلها في ads/music-log.md).
+"""
+import argparse, json, os, re, subprocess, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SALAM = HERE.parent / 'salam-skill'
+BLOCKS = SALAM / 'blocks'
+
+
+def shots_of(words, per):
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i); nx = words[i + 1] if i + 1 < len(words) else None
+        if len(cur) >= per or re.search(r'[،,.!؟?:]$', w['w']) or (nx and nx['start'] - w['end'] > 0.35) or not nx:
+            out.append(cur); cur = []
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('script'); ap.add_argument('out')
+    ap.add_argument('--style', default='sana', choices=['sana', 'marsh', 'ufuq', 'wajiha'])
+    ap.add_argument('--brand'); ap.add_argument('--list'); ap.add_argument('--props'); ap.add_argument('--per-shot', type=int, default=3)
+    ap.add_argument('--voice', default='ar-SA-HamedNeural'); ap.add_argument('--rate', default='+4%')
+    ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920); ap.add_argument('--score')
+    a = ap.parse_args()
+    out = Path(a.out).resolve(); work = out.with_suffix(''); work.mkdir(parents=True, exist_ok=True)
+    voice, wj = work / 'voice.mp3', work / 'words.json'
+    subprocess.run([sys.executable, str(SALAM / 'scripts/tts.py'), a.script, '-o', str(voice), '--words', str(wj), '--voice', a.voice, '--rate', a.rate], check=True)
+    words = json.load(open(wj, encoding='utf-8'))
+    dur = round(words[-1]['end'] + 1.3, 2)
+    spec = {'style': a.style, 'words': words, 'duration': dur, 'perShot': a.per_shot, 'seed': 11}
+    if a.brand: spec['brand'] = a.brand
+    if a.list: spec['list'] = [x.strip() for x in a.list.split(',')]
+    if a.props: spec['props'] = a.props.split(',')
+    (BLOCKS / 'src/pack_spec.json').write_text(json.dumps(spec, ensure_ascii=False), encoding='utf-8')
+    # مؤثرات مرتبطة بالحركة
+    ev = [['tap', w['start'], 0.25] for w in words]
+    for k, sh in enumerate(shots_of(words, a.per_shot)):
+        t0 = words[sh[0]]['start']; ev.append(['pop', t0, 0.5])
+        if k: ev.append(['whoosh', t0 - 0.55, 0.45, 0.5])
+    sc = {'duration': dur, 'bpm': 100, 'key': 'C', 'music_gain': 0.5, 'sections': [], 'events': ev}
+    if a.score:
+        extra = json.load(open(a.score, encoding='utf-8')); sc.update({k: v for k, v in extra.items() if k != 'events'}); sc['events'] += extra.get('events', [])
+    sj, sw = work / 'sfx.json', work / 'sfx.wav'
+    sj.write_text(json.dumps(sc, ensure_ascii=False), encoding='utf-8')
+    subprocess.run([sys.executable, str(SALAM / 'scripts/score.py'), str(sj), '-o', str(sw)], check=True)
+    mix = work / 'mix.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice), '-i', str(sw), '-filter_complex',
+                    '[0:a]volume=1.0[v];[1:a]volume=0.35[s];[v][s]amix=inputs=2:duration=longest:normalize=0', str(mix)], check=True)
+    subprocess.run(['node', str(BLOCKS / 'render3d.mjs'), 'pack', str(out), '--w', str(a.w), '--h', str(a.h), '--audio', str(mix)], check=True)
+
+
+if __name__ == '__main__':
+    main()
