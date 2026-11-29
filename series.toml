@@ -24,14 +24,28 @@ voice_rate = 1.0
 bgm_type = "random"                   # موسيقى خلفية عشوائية من مكتبة الأداة، أو "none"
 bgm_volume = 0.15
 subtitle_enabled = true
-subtitle_position = "bottom"
-font_name = "Cairo-Regular.ttf"        # خط عربي يُثبَّت تلقائياً
-font_size = 60
+
+# --- شكل الترجمة: مستوحى من أفكار UI Movement وUI Interactions ---
+# ترجمة حركية: تظهر كلمة بكلمة مع ارتداد صغير عند ظهورها، مثل التفاعلات
+# الدقيقة في التطبيقات الحديثة. هذا يشد العين ويُبقي المشاهد مع النص.
+subtitle_display_mode = "word_by_word"   # sentence (جملة كاملة) أو word_by_word (كلمة بكلمة)
+subtitle_animation = "pop_spring"        # none أو pop_spring (ارتداد عند ظهور الكلمة)
+# بطاقة نصف شفافة بزوايا دائرية خلف النص بلون السلسلة، فيُقرأ فوق أي لقطة.
+text_background_color = "#0B3D5C"
+rounded_subtitle_background = true
+# منطقة آمنة: أسفل الشاشة تغطيه أزرار شورتس وريلز والعنوان، فنرفع النص قليلاً.
+subtitle_position = "custom"             # top, bottom, center, two_thirds_bottom, custom
+custom_position = 70                     # نسبة من أعلى الشاشة (0 أعلى، 100 أسفل)
+font_name = "Cairo-Regular.ttf"          # خط عربي يُثبَّت تلقائياً
+font_size = 72                           # كلمة واحدة في كل مرة تسمح بخط أكبر
 text_fore_color = "#FFFFFF"
 stroke_color = "#000000"
-stroke_width = 1.5
-video_clip_duration = 4
-video_transition_mode = "FadeIn"       # None, FadeIn, FadeOut, SlideIn, SlideOut, ZoomIn, ZoomOut, Shuffle
+stroke_width = 0                         # البطاقة تكفي لوضوح النص، فلا داعي لحدّ أسود
+
+# --- إيقاع اللقطات ---
+video_clip_duration = 3                  # لقطات أقصر تناسب إيقاع الفيديوهات القصيرة
+video_transition_mode = "FadeIn"         # None, FadeIn, FadeOut, SlideIn, SlideOut, ZoomIn, ZoomOut, Shuffle
+image_motion = "zoom"                    # تكبير بطيء على الصور الثابتة (static لإيقافه)
 
 # -----------------------------------------------------------------------------
 # الحلقات
