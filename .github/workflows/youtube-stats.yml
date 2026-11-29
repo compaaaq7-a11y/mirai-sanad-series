@@ -1,0 +1,28 @@
+name: إحصاءات القناة على يوتيوب (قراءة فقط)
+
+# قراءة فقط: لا ينشر ولا يعدّل شيئاً في القناة. النتيجة في سجل التشغيل وملخصه.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/scripts/youtube_stats.py
+      - .github/workflows/youtube-stats.yml
+      - publish/stats-request.txt
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: قراءة الإحصاءات
+        run: python .github/scripts/youtube_stats.py youtube-stats.json && cat youtube-stats.json
