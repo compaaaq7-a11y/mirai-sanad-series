@@ -45,6 +45,8 @@ def main():
         if k < len(toks):
             if re.search(r'[،,.!؟?:؛]$', toks[k]): w['p'] = True
             k += 1
+    # التشكيل في النص يضبط نطق الصوت فقط؛ الكتابة على الشاشة بلا تشكيل (أنظف)
+    for w in words: w['w'] = re.sub(r'[\u064B-\u0652\u0670]', '', w['w'])
     json.dump(words, open(wj, 'w', encoding='utf-8'), ensure_ascii=False)
     dur = round(words[-1]['end'] + (2.6 if a.brand else 1.3), 2)
     spec = {'style': a.style, 'words': words, 'duration': dur, 'perShot': a.per_shot, 'seed': 11}
