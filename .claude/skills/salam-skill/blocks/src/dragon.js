@@ -7,7 +7,7 @@ const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------------- العالم: مرج زاهٍ، جبل بكهف، أشجار، أزهار، غيوم ---------------- */
 const R = rnd(21);
-for (let x = -10; x <= 10; x++) for (let z = -10; z <= 5; z++) {
+for (let x = -15; x <= 15; x++) for (let z = -14; z <= 13; z++) {
   const m = rbox(1, 1, 1, ['#6ee05a', '#5fd64e', '#7ae866', '#58cc49'][Math.floor(R() * 4)], { r: 0.06, rough: 0.4 }); m.position.set(x, -0.5, z); scene.add(m); }
 // الجبل والكهف (مكعبات حجرية بنفسجية فاتحة)
 const mount = new THREE.Group(); mount.position.set(6.2, 0, -2.2); scene.add(mount);
@@ -106,6 +106,7 @@ function emitFire(t, t0, dur, power, target, base, startIdx, count) {
     m.scale.setScalar((1 - k) * (0.8 + power * 0.7)); m.material.opacity = 1 - k * 0.6; m.rotation.set(k * 5 + i, k * 3, 0); } }
 
 /* ---------------- الكاميرا ---------------- */
+const CAM_FAR = 1.35;   // إبعاد الكاميرا عن المشهد (بلا زوم) — تفضيل ثابت للمستخدم
 const CAM = [ // [t, pos, look]
   [0, [-10, 3.4, 7.5], [3, 1.8, -2]], [3.8, [-6.5, 3.0, 7.5], [2.5, 1.6, -1.5]],
   [4.6, [0.3, 2.8, 9.5], [0.6, 1.5, -0.2]], [8.4, [0.2, 2.6, 8.2], [0.3, 1.6, 0]],
@@ -114,13 +115,19 @@ const CAM = [ // [t, pos, look]
   [13.4, [1.2, 2.4, 5.4], [1.8, 1.8, -0.2]],
   [13.5, [-2.5, 2.9, 9.5], [-2.2, 1.5, 0]], [16.8, [0.0, 2.8, 8.6], [0.2, 1.5, 0.2]],
   [20.0, [0.4, 2.7, 8.0], [0.3, 1.4, 0.6]],
-  [24.0, [0.8, 3.0, 9.0], [0.3, 1.4, 0.6]], [29, [0.6, 4.6, 12.5], [0.6, 3.6, -0.5]], [33, [0.4, 5.4, 14.5], [0.6, 4.4, -0.8]],
+  [24.0, [0.8, 3.0, 9.0], [0.3, 1.4, 0.6]], [25.2, [0.6, 2.6, 9.6], [0.0, 2.4, 0]], [27.2, [-1.6, 1.7, 12.5], [-0.6, 4.3, -0.6]], [29.6, [-1.8, 1.8, 12.5], [-0.4, 4.6, -0.8]], [33, [-2.6, 2.2, 10.5], [3.5, 6.5, -14]],
 ];
 function camAt(t) { let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++; const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-  const cut = b[0] - a[0] < 0.25, q = b === a || cut ? 0 : sm((t - a[0]) / (b[0] - a[0])); return { pos: a[1].map((x, k) => lerp(x, b[1][k], q)), look: a[2].map((x, k) => lerp(x, b[2][k], q)) }; }
+  const cut = b[0] - a[0] < 0.25, q = b === a || cut ? 0 : sm((t - a[0]) / (b[0] - a[0])); const look = a[2].map((x, k) => lerp(x, b[2][k], q)); return { pos: a[1].map((x, k) => look[k] + (lerp(x, b[1][k], q) - look[k]) * CAM_FAR), look }; }
 
 /* ---------------- الزمن ---------------- */
 const SNEEZE = 8.55;
+// مسار الطيران: صعود عالٍ فوق سند ← دورة كاملة فوق رأسه ← ابتعاد واضح نحو الجبال البعيدة
+function flyPath(t) {
+  if (t < 27.0) { const k = sm(seg(t, 25.0, 27.0)); return V(lerp(1.6, 0.4, k), k * 6.5 + Math.sin(t * 3) * 0.15, lerp(-0.4, -0.2, k)); }
+  if (t < 29.6) { const a = seg(t, 27.0, 29.6) * PI * 2; return V(-1.1 + Math.cos(a) * 1.5, 6.5 + Math.sin(t * 3) * 0.25, -0.2 - Math.sin(a) * 1.0 - 1.0 * (1 - Math.cos(a)) * 0); }
+  const k = seg(t, 29.6, 33); const e = k * k * (3 - 2 * k) * 0.5 + k * 0.5;
+  return V(lerp(0.4, 14, e), lerp(6.5, 13, e) + Math.sin(t * 3) * 0.2, lerp(-0.2, -38, e)); }
 function holdAt(obj, ch, off) { ch.root.updateMatrixWorld(true); obj.position.copy(ch.aR.localToWorld(V(...off))); }
 function update(t) {
   clouds.forEach((c, i) => c.position.x = -14 + i * 7 + t * 0.25);
@@ -152,7 +159,7 @@ function update(t) {
   if (t >= 18.6) { df = t > 19.2 ? 'laugh' : 'happy'; ds = t > 18.7 && t < 19.6 ? 'open' : 'smile'; }
   if (t >= 20.4 && t < 21.8) { ds = 'open'; df = 'happy'; }
   // الطيران
-  if (t > 25.0) { const q = seg(t, 25.0, 33); dy = sm(seg(t, 25.0, 27.0)) * 3.2 + Math.sin(t * 3) * 0.2; const a = q * PI * 1.6; dx = 1.6 + Math.sin(a) * 1.6; dz = -0.4 - (1 - Math.cos(a)) * 1.4; dry = -PI / 2 + 0.55 + a; df = 'laugh'; }
+  if (t > 25.0) { const P0 = flyPath(t), P1 = flyPath(t + 0.05); dx = P0.x; dy = P0.y; dz = P0.z; dry = Math.atan2(P1.x - P0.x, P1.z - P0.z); df = 'laugh'; }
   dragon.root.position.set(dx, dy, dz); dragon.root.rotation.y = dry;
   const walking = (t > 4.6 && t < 6.2); dragon.legs.forEach((l, i) => l.rotation.x = walking ? Math.sin(t * 10 + (i % 2) * PI) * 0.5 : 0);
   dragon.body.position.y = walking ? Math.abs(Math.sin(t * 10)) * 0.06 : 0;
