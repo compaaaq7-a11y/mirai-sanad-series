@@ -5,7 +5,7 @@
 الملف يحوي قائمة videos: [{"id": "...", "title": "..."}]. لا يُحذف فيديو إلا إذا
 كان في القناة نفسها وعنوانه الحالي يطابق العنوان المكتوب تماماً (حماية من حذف خاطئ).
 """
-import json, sys, urllib.parse
+import json, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from youtube_publish import http, token  # noqa: E402
@@ -30,8 +30,15 @@ def main():
             lines.append(f"- {v['title']} ({v['id']}): غير موجود (محذوف سابقاً)"); continue
         if s["channelId"] != mine or s["title"] != v["title"]:
             lines.append(f"- {v['id']}: لم يُحذف — العنوان/القناة لا يطابق ({s['title']})"); continue
-        http(f"{API}/videos?id={urllib.parse.quote(v['id'])}", headers=auth, method="DELETE").close()
-        lines.append(f"- {v['title']} ({v['id']}): حُذف نهائياً ✅")
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"{API}/videos?id={urllib.parse.quote(v['id'])}", headers=auth, method="DELETE"), timeout=60).close()
+            lines.append(f"- {v['title']} ({v['id']}): حُذف نهائياً ✅")
+        except urllib.error.HTTPError as e:
+            lines.append(f"- {v['title']} ({v['id']}): رد يوتيوب {e.code} — {e.read().decode('utf-8', 'replace')[:160]}")
+    # تحقق نهائي: ما الذي بقي من هذه الفيديوهات؟
+    with http(f"{API}/videos?part=snippet,status&id={urllib.parse.quote(ids)}", headers=auth) as r:
+        left = json.load(r).get("items", [])
+    lines += ["", f"المتبقي بعد الحذف: {len(left)}"] + [f"- {i['id']} {i['snippet']['title']} ({i['status'].get('uploadStatus')})" for i in left]
     print("\n".join(lines))
     import os
     if os.environ.get("GITHUB_STEP_SUMMARY"):
