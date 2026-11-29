@@ -1,0 +1,2 @@
+{"bpm": 112, "key": "F#", "music_gain": 0.55,
+ "sections": [{"from": 0, "to": 3.0, "style": "pulse", "gain": 0.45, "melody": false}, {"from": 3.0, "to": 60, "style": "pulse", "gain": 0.6}]}

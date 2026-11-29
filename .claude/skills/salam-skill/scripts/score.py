@@ -273,6 +273,24 @@ def section(buf, s, bpm, key):
             if k % 2 == 0: add(buf, pluck(hz(sc[(deg + [0, 2, 4, 2][(k // 2) % 4]) % 7]), 1.0), t, 0.25 * g)
             m = mel[k % 16]
             if m is not None: add(buf, flute(hz(sc[m % 7] + 12), beat * 1.3), t, 0.7 * g)
+    if st == 'pulse':   # إلكتروني سينمائي فاخر: باص نابض عميق + وسادة هوائية + نقرات رقمية متلألئة + ضربة ناعمة كل مازورة
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 3, 4][(k // 4) % 4]
+            for j in range(2):   # باص ثُمني ناعم
+                tq = tt(beat / 2 * 0.95); f = hz(sc[deg] - 24)
+                add(buf, lp(np.sin(2 * np.pi * f * tq) + 0.35 * np.sign(np.sin(2 * np.pi * f * tq)), 0.15) * np.exp(-tq * 5) * 0.32, t + j * beat / 2, g)
+            if k % 4 == 0:
+                add(buf, kickdrum(0.7), t, g)
+                for dd in (0, 2, 4, 6):   # وسادة واسعة بتآلف سابع
+                    tp = tt(beat * 4); f = hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0))
+                    add(buf, (np.sin(2 * np.pi * f * tp) + 0.2 * np.sin(2 * np.pi * f * 1.004 * tp)) * np.minimum(1, tp / 0.9) * np.minimum(1, (beat * 4 - tp) / 0.6) * 0.045, t, g)
+            if k % 4 == 2: add(buf, clap(0.35), t, g)
+            add(buf, hat(0.35), t + beat / 2, g)
+            if s.get('melody', True):   # نقرات رقمية متلألئة (أرپيجيو جرسي سريع)
+                for j in range(4):
+                    if (k + j) % 3 == 0: continue
+                    dd = [0, 4, 7, 9][j]; add(buf, bell(hz(sc[(deg + dd) % 7] + 24 + (12 if deg + dd >= 7 else 0)), 0.35), t + j * beat / 4, 0.09 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

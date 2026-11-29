@@ -21,6 +21,7 @@ const S = STYLES[SPEC.style] || STYLES.sana;
 const { scene, cam, comp, bloom, r: renderer, sun } = setup(W, H, S.sky);
 bloom.strength = S.bloom[0]; bloom.radius = S.bloom[1]; bloom.threshold = S.bloom[2]; renderer.toneMappingExposure = S.expo;
 const R = rnd(SPEC.seed || 7);
+const BRAND = SPEC.brand ? SPEC.brand.replace(/\s*\|\s*/g, ' و') : null;
 const isDark = SPEC.style === 'sana' || SPEC.style === 'wajiha';
 if (isDark) { scene.environmentIntensity = 0.6; sun.intensity = 0.6; }
 cam.fov = 40; cam.updateProjectionMatrix();
@@ -46,10 +47,10 @@ function wordMesh(str, h) {
 const words = SPEC.words.map(w => ({ ...w })), shots = [];
 if (SPEC.brand && SPEC.endcard !== false && words.length) {   // بطاقة ختام تلقائية: اسم المتجر/الحساب
   const last = words[words.length - 1]; last.p = true; let t = last.end + 0.45;
-  SPEC.brand.split(/\s+/).forEach(b => { words.push({ w: b, start: t, end: t + 0.5, end_card: true }); t += 0.18; }); }
+  SPEC.brand.split('|').forEach((part, pi, arr) => { part.trim().split(/\s+/).forEach((b, bi, ws) => { words.push({ w: b, start: t, end: t + 0.5, end_card: true, p: bi === ws.length - 1 }); t += 0.2; }); t += 0.55; }); }
 { let cur = [];
-  words.forEach((w, i) => { cur.push(i); const nx = words[i + 1]; const punct = w.p || /[،,.!؟?:]$/.test(w.w) || (nx && nx.end_card && !w.end_card); const gap = nx ? nx.start - w.end : 9;
-    if (cur.length >= (SPEC.perShot || 3) || punct || gap > 0.35 || !nx) { shots.push(cur); cur = []; } }); }
+  words.forEach((w, i) => { cur.push(i); const nx = words[i + 1]; const punct = (w.p && !(w.end_card && nx && nx.end_card)) || (!w.end_card && /[،,.!؟?:]$/.test(w.w)) || (nx && nx.end_card && !w.end_card); const gap = nx ? nx.start - w.end : 9;
+    if ((cur.length >= (SPEC.perShot || 3) && !(w.end_card && nx && nx.end_card)) || punct || gap > 0.35 || !nx) { shots.push(cur); cur = []; } }); }
 const DUR = Math.max(SPEC.duration || 0, words.length ? words[words.length - 1].end + 1.4 : 5);
 
 /* ---------------- المجسّمات ---------------- */
@@ -62,7 +63,7 @@ function uiCanvas(kind, wpx = 512, hpx = 1024) {
     g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(30, hpx - 120, wpx - 60, 70, 35); g.fill(); }
   else if (kind === 'profile') { grd.addColorStop(0, '#0d0f16'); grd.addColorStop(1, '#161b2b'); g.fillStyle = grd; g.fillRect(0, 0, wpx, hpx);
     g.fillStyle = '#4da3ff'; g.beginPath(); g.arc(wpx / 2, 170, 80, 0, 7); g.fill();
-    g.fillStyle = '#fff'; g.font = `800 46px "${S.font}"`; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(SPEC.brand || 'متجري', wpx / 2, 310);
+    g.fillStyle = '#fff'; const bn = BRAND || 'متجري', bs = Math.min(46, Math.floor(46 * 14 / Math.max(14, bn.length))); g.font = `800 ${bs}px "${S.font}"`; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(bn, wpx / 2, 310);
     g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(140, 340, wpx - 280, 14);
     const cols = ['#ff7a59', '#ffd166', '#06d6a0', '#4da3ff', '#c77dff', '#ef476f'];
     for (let i = 0; i < 9; i++) { g.fillStyle = cols[i % 6]; g.fillRect(20 + (i % 3) * 160, 400 + Math.floor(i / 3) * 190, 150, 180); } }
@@ -72,7 +73,7 @@ function uiCanvas(kind, wpx = 512, hpx = 1024) {
     [0.52, 0.6, 0.68].forEach((y, i) => { g.fillStyle = i ? '#c9d6f2' : '#4b6cb7'; g.beginPath(); g.roundRect(40, hpx * y, (wpx - 80) * (i ? 0.75 : 0.5), 26, 13); g.fill(); }); }
   else if (kind === 'note') { g.fillStyle = '#ffd6e8'; g.fillRect(0, 0, wpx, hpx); g.strokeStyle = '#ff4f9a'; g.lineWidth = 12; g.lineCap = 'round';
     g.beginPath(); for (let x = 60; x < wpx - 60; x += 8) g.lineTo(x, hpx * 0.6 + Math.sin(x / 25) * 30); g.stroke();
-    g.fillStyle = '#8b5cf6'; g.font = `800 90px "${S.font}"`; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(SPEC.brand || 'حلو!', wpx / 2, hpx * 0.35); }
+    g.fillStyle = '#8b5cf6'; g.font = `800 90px "${S.font}"`; g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(BRAND || 'حلو!', wpx / 2, hpx * 0.35); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function phone(screen) { const g = new THREE.Group();
@@ -115,9 +116,45 @@ const BUILD = {
     ['card', 'chat', 'note'].forEach((k, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.9 * (0.3 + i * 0.12)), new THREE.MeshBasicMaterial({ map: uiCanvas(k === 'note' ? 'profile' : k, 512, 512), transparent: true, opacity: 0.85 }));
       p.position.set(0, 0.7 - i * 0.7, 0.09); g.add(p); g.userData.layers.push(p); });
     g.scale.setScalar(0.62); g.userData.spin = 0.5; return g; },
+  router: () => { const g = new THREE.Group(); g.add(rbox(1.9, 0.34, 1.15, '#10141d', { r: 0.12, metal: 0.55, rough: 0.25 }));
+    const top = rbox(1.7, 0.04, 0.95, '#1b2233', { r: 0.02, metal: 0.8, rough: 0.2 }); top.position.y = 0.18; g.add(top);
+    [-0.7, 0, 0.7].forEach((x, i) => { const a = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 1.0, 16), new THREE.MeshStandardMaterial({ color: '#0d1018', metalness: 0.5, roughness: 0.3 })); a.position.set(x, 0.65, -0.5); a.rotation.z = (i - 1) * 0.25; g.add(a); });
+    g.userData.leds = []; for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.05, 0.02), glowMat(i < 4 ? '#34d399' : '#60a5fa', 2.4)); l.position.set(-0.55 + i * 0.22, 0.02, 0.585); g.add(l); g.userData.leds.push(l); }
+    g.rotation.x = 0.35; return g; },
+  receiver: () => { const g = new THREE.Group(); g.add(rbox(2.1, 0.36, 1.25, '#0b0e15', { r: 0.1, metal: 0.6, rough: 0.22 }));
+    const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#02060f'; x.fillRect(0, 0, 512, 96);
+    x.fillStyle = '#5fb0ff'; x.font = '700 64px "Oswald", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('4K  HD  ● LIVE', 256, 50);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const d = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.2), new THREE.MeshBasicMaterial({ map: t })); d.material.color.setScalar(1.6); d.position.set(0.2, 0, 0.63); g.add(d);
+    const pw = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), glowMat('#ef4444', 2.5)); pw.position.set(-0.8, 0, 0.63); g.add(pw); g.userData.leds = [pw];
+    const remote = rbox(0.28, 0.06, 0.9, '#151a26', { r: 0.03 }); remote.position.set(0.7, -0.15, 1.1); remote.rotation.y = -0.4; g.add(remote);
+    g.rotation.x = 0.3; return g; },
+  dish: () => { const g = new THREE.Group(); const pts = []; for (let i = 0; i <= 20; i++) { const r = i / 20 * 1.0; pts.push(new THREE.Vector2(r, r * r * 0.35)); }
+    const d = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), new THREE.MeshStandardMaterial({ color: '#e8edf5', metalness: 0.5, roughness: 0.25, side: THREE.DoubleSide })); d.rotation.x = PI / 2 + 0.35; g.add(d);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 10), new THREE.MeshStandardMaterial({ color: '#9aa6b8', metalness: 0.8 })); arm.position.set(0, -0.1, 0.45); arm.rotation.x = PI / 2 - 0.35; g.add(arm);
+    const lnb = rbox(0.12, 0.12, 0.2, '#1f2937', { r: 0.03 }); lnb.position.set(0, -0.25, 0.85); g.add(lnb);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 12), new THREE.MeshStandardMaterial({ color: '#6b7280', metalness: 0.8 })); pole.position.set(0, -0.8, -0.2); g.add(pole);
+    g.userData.arcs = []; for (let i = 0; i < 3; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.35 + i * 0.28, 0.018, 8, 48, PI * 0.7), glowMat('#60a5fa', 2.2)); a.material.transparent = true; a.position.set(0, 0.55, 0.3); a.rotation.z = PI * 0.15; g.add(a); g.userData.arcs.push(a); }
+    g.userData.base = 0.85; g.userData.spin = 0.35; return g; },
+  wifi: () => { const g = new THREE.Group(); const dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), glowMat('#93c5fd', 2.4)); dot.position.y = -0.55; g.add(dot);
+    g.userData.arcs = []; for (let i = 0; i < 3; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.35 + i * 0.3, 0.06, 12, 48, PI / 2), glowMat('#60a5fa', 2.2)); a.material.transparent = true; a.rotation.z = PI / 4; a.position.y = -0.55; g.add(a); g.userData.arcs.push(a); } return g; },
+  tv: () => { const g = new THREE.Group(); g.add(rbox(2.5, 1.5, 0.1, '#07090e', { r: 0.05, metal: 0.6, rough: 0.2 }));
+    const ch = (kind) => { const c = document.createElement('canvas'); c.width = 640; c.height = 360; const x = c.getContext('2d');
+      if (kind === 'sport') { const gr = x.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, '#0f7a3a'); gr.addColorStop(1, '#14a34d'); x.fillStyle = gr; x.fillRect(0, 0, 640, 360);
+        for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.05)'; x.fillRect(i * 80, 0, 80, 360); }
+        x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 5; x.strokeRect(30, 30, 580, 300); x.beginPath(); x.moveTo(320, 30); x.lineTo(320, 330); x.stroke(); x.beginPath(); x.arc(320, 180, 55, 0, 7); x.stroke();
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(400, 200, 12, 0, 7); x.fill();
+        x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(20, 20, 190, 46); x.fillStyle = '#fff'; x.font = '700 30px "Oswald"'; x.fillText('2 - 1   LIVE', 36, 54); x.fillStyle = '#ef4444'; x.beginPath(); x.arc(196, 43, 7, 0, 7); x.fill(); }
+      else { const gr = x.createLinearGradient(0, 0, 640, 360); gr.addColorStop(0, '#f59e0b'); gr.addColorStop(1, '#ea580c'); x.fillStyle = gr; x.fillRect(0, 0, 640, 360);
+        x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(520, 90, 50, 0, 7); x.fill();
+        x.fillStyle = '#7c2d12'; x.beginPath(); x.roundRect(120, 230, 400, 90, 20); x.fill();
+        [[220, 175, 42], [320, 160, 50], [420, 180, 38], [270, 215, 26]].forEach(([cx, cy, r]) => { x.fillStyle = '#3b1408'; x.beginPath(); x.arc(cx, cy, r * 0.55, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx, cy + r * 1.1, r * 0.8, r * 0.8, 0, PI, 0); x.fill(); }); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.36), new THREE.MeshBasicMaterial({ map: ch('sport') })); sc.position.z = 0.056; g.add(sc);
+    const stand = rbox(0.8, 0.06, 0.4, '#0b0d12', { r: 0.03 }); stand.position.set(0, -0.85, 0); g.add(stand); const neck = rbox(0.1, 0.2, 0.06, '#0b0d12', { r: 0.02 }); neck.position.set(0, -0.76, -0.02); g.add(neck);
+    BUILD._tvN = (BUILD._tvN || 0) + 1; const T2 = [ch('sport'), ch('family')]; if (BUILD._tvN % 2 === 0) T2.reverse(); sc.material.map = T2[0]; g.userData.tv = { sc, tex: T2 }; g.userData.spin = 0.25; return g; },
   logo: () => { const g = new THREE.Group(); const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.18, 64), new THREE.MeshStandardMaterial({ color: isDark ? '#0f1b36' : '#ffffff', metalness: isDark ? 0.7 : 0.05, roughness: isDark ? 0.2 : 0.35 })); disc.rotation.x = PI / 2; g.add(disc);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.04, 12, 80), glowMat(S.hi, 1.8)); g.add(ring);
-    const t = wordMesh(SPEC.brand || 'شعارك', 0.42); if (!isDark) t.userData.front.material.color.set(SPEC.style === 'marsh' ? '#ffffff' : S.face); t.scale.setScalar(Math.min(1, 1.15 / t.userData.width)); t.position.z = 0.1; g.add(t); g.userData.spin = 0.5; g.userData.pop = 1; return g; },
+    const t = wordMesh(SPEC.logo || BRAND || 'شعارك', 0.42); if (!isDark) t.userData.front.material.color.set(SPEC.style === 'marsh' ? '#ffffff' : S.face); t.scale.setScalar(Math.min(1, 1.15 / t.userData.width)); t.position.z = 0.1; g.add(t); g.userData.spin = 0.5; g.userData.pop = 1; return g; },
 };
 
 /* ---------------- العالم الخلفي لكل أسلوب ---------------- */
@@ -136,6 +173,11 @@ if (SPEC.style === 'sana') { for (let i = 0; i < 6 + shots.length * 1.5; i++) { 
 function softShadow() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   rg.addColorStop(0, isDark ? 'rgba(0,0,0,.55)' : 'rgba(90,60,140,.28)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; return m; }
+if (SPEC.bug) { const B = document.createElement('div'); const fs = Math.round(H * 0.017);
+  B.style.cssText = `position:fixed;top:${Math.round(H * 0.075)}px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:5`;
+  B.innerHTML = `<div dir="rtl" style="display:flex;align-items:center;gap:${fs * 0.6}px;padding:${fs * 0.45}px ${fs * 1.1}px;border-radius:${fs * 2}px;background:rgba(255,255,255,${isDark ? 0.08 : 0.55});border:1px solid rgba(255,255,255,${isDark ? 0.22 : 0.8});backdrop-filter:blur(6px);font:${S.weight} ${fs}px '${S.font}';color:${isDark ? '#e6f0ff' : S.face};letter-spacing:.2px">
+    <span style="display:inline-block;width:${fs * 0.55}px;height:${fs * 0.55}px;border-radius:50%;background:${S.hi};box-shadow:0 0 ${fs * 0.6}px ${S.hi}"></span>${SPEC.bug}</div>`;
+  document.body.appendChild(B); window._bug = B; }
 const FX = document.createElement('div'); FX.style.cssText = `position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,${isDark ? 0.55 : 0.12}) 100%)`; document.body.appendChild(FX);
 const GR = document.createElement('canvas'); GR.width = 270; GR.height = 480; GR.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:' + (isDark ? 0.07 : 0.04); document.body.appendChild(GR);
 function grain(t) { const g = GR.getContext('2d'), im = g.createImageData(270, 480), r = rnd(Math.floor(t * 30) + 1); for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
@@ -161,7 +203,7 @@ function buildShots() { SH = shots.map((idx, si) => {
   ws.forEach(o => { const w = o.m.userData.width; if (lw + w > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(o); lw += w + gapW; });
   const lh = 0.82; lines.forEach((L, li) => { const tot = L.reduce((a, o) => a + o.m.userData.width, 0) + gapW * (L.length - 1); let x = tot / 2;   // من اليمين لليسار
     L.forEach(o => { const w = o.m.userData.width; o.home = V(x - w / 2, 2.15 + (lines.length - 1) * lh / 2 - li * lh, 0); x -= w + gapW; o.m.position.copy(o.home); grp.add(o.m); }); });
-  const kinds = SPEC.props || S.props, isEnd = words[idx[0]].end_card, kind = isEnd ? 'logo' : kinds[si % kinds.length]; let prop = null;
+  const kinds = SPEC.props || S.props, isEnd = words[idx[0]].end_card, kind = isEnd ? (SPEC.endProp || 'logo') : kinds[si % kinds.length]; let prop = null;
   if (kind && kind !== 'none' && BUILD[kind]) { prop = BUILD[kind](); prop.position.set(0, 0.1, -0.6); grp.add(prop); if (S.floor) { const sh = softShadow(); sh.position.set(0, -1.58, -0.6); grp.add(sh); } }
   const t0 = words[idx[0]].start - 0.04, t1 = si + 1 < shots.length ? words[shots[si + 1][0]].start - 0.04 : DUR;
   return { grp, ws, prop, kind, t0, t1, anchor };
@@ -191,22 +233,25 @@ function update(t) {
       if (SPEC.style === 'ufuq') { m.position.set(o.home.x, o.home.y - (1 - pop) * 0.35, o.home.z); m.children.forEach(c => c.material.opacity = pop); }
       else { const sq = SPEC.style === 'marsh' ? Math.sin(clamp(a / 0.45) * PI) * 0.18 * (1 - clamp(a / 0.45)) : 0; m.scale.set(Math.max(0.001, pop * (1 + sq)), Math.max(0.001, pop * (1 - sq)), 1); m.position.set(o.home.x, o.home.y + (active ? 0.05 : 0), o.home.z + (1 - clamp(a / 0.22)) * 0.8); }
       if (SPEC.style === 'sana') m.rotation.y = (1 - sm(clamp(a / 0.3))) * -0.6; });
-    if (s.prop) { const p = s.prop, a = t - s.t0, ap = eob(clamp(a / 0.5)); p.scale.setScalar((s.kind === 'phone' || s.kind === 'layers' ? 0.85 : 1.15) * Math.max(0.001, ap));
+    if (s.prop) { const p = s.prop, a = t - s.t0, ap = eob(clamp(a / 0.5)); p.scale.setScalar((p.userData.base || (s.kind === 'phone' || s.kind === 'layers' ? 0.85 : 1.15)) * Math.max(0.001, ap));
       p.rotation.y = (p.userData.spin || 0) * Math.sin(a * 0.9) * 0.7 + (p.userData.spin ? a * 0.25 * p.userData.spin : 0);
       if (p.userData.tumble) p.rotation.x = a * 0.6;
       if (p.userData.float) p.position.y = 0.1 + Math.sin(a * 1.8) * 0.12;
       if (p.userData.flutter) p.rotation.z = Math.sin(a * 2.2) * 0.12 * p.userData.flutter;
       p.traverse(o => { if (o.userData.glare) o.userData.glare.offset.set(((a * 0.35) % 1.6) - 0.8, 0); });
+      if (p.userData.leds) p.userData.leds.forEach((l, i) => { l.visible = Math.sin(a * (7 + i * 1.7) + i * 2.1) > -0.3; });
+      if (p.userData.arcs) p.userData.arcs.forEach((r, i) => { const ph = ((a * 1.2 - i * 0.25) % 1 + 1) % 1; r.material.opacity = 0.25 + 0.75 * Math.sin(ph * PI); });
+      if (p.userData.tv) { const k = Math.floor(Math.max(0, a) / 1.3) % 2; p.userData.tv.sc.material.map = p.userData.tv.tex[k]; }
       if (p.userData.hands) { p.userData.hands[0].rotation.z = -a * 1.2; p.userData.hands[1].rotation.z = -a * 7; }
       if (p.userData.press) p.userData.press.position.y = 0.38 - Math.max(0, Math.sin(a * 5)) * 0.14;
       if (p.userData.layers) p.userData.layers.forEach((l, i) => { l.position.z = 0.09 + sm(seg(a, 0.6, 1.6)) * (0.5 + i * 0.45); l.position.x = sm(seg(a, 0.6, 1.6)) * (i - 1) * 0.35; });
       if (p.userData.rows) p.userData.rows.forEach(rw => { const q = eob(clamp((a - 0.2 - rw.userData.i * 0.25) / 0.35)); rw.scale.setScalar(Math.max(0.001, q)); });
       if (p.userData.pop) p.position.z = -0.6 + sm(seg(a, 0, 0.8)) * 0.9; }
   });
-  grain(t); if (window._sun) window._sun.position.x = cam.position.x;
+  grain(t); if (window._bug) window._bug.style.opacity = String(sm(clamp((t - 0.4) / 0.5)) * (1 - sm(clamp((t - (DUR - 2.6)) / 0.4)))); if (window._sun) window._sun.position.x = cam.position.x;
   if (window._spot) { window._spot.position.set(cam.position.x, 10, 6); window._spot.target.position.set(cam.position.x, 0, 0); }
   comp.render();
 }
 window.seek = t => { update(t); return true; };
 window.DURATION = DUR;
-window.engineReady = (async () => { try { const ff = new FontFace(S.font, `url(fonts/${S.file}-arabic.woff2)`, { weight: String(S.weight) }); await ff.load(); document.fonts.add(ff); } catch (e) { console.error('font', e.message); } buildShots(); return true; })();
+window.engineReady = (async () => { try { const ff = new FontFace(S.font, `url(fonts/${S.file}-arabic.woff2)`, { weight: String(S.weight) }); await ff.load(); document.fonts.add(ff); const os = new FontFace('Oswald', 'url(fonts/Oswald-600-latin.woff2)', { weight: '700' }); await os.load(); document.fonts.add(os); } catch (e) { console.error('font', e.message); } buildShots(); return true; })();

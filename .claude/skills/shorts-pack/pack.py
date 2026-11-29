@@ -29,7 +29,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('script'); ap.add_argument('out')
     ap.add_argument('--style', default='sana', choices=['sana', 'marsh', 'ufuq', 'wajiha'])
-    ap.add_argument('--brand'); ap.add_argument('--list'); ap.add_argument('--props'); ap.add_argument('--per-shot', type=int, default=3)
+    ap.add_argument('--brand', help='اسم العلامة؛ | يفصل الأسطر (مثل "مصطفى محمد|عبدالعظيم ناظم")'); ap.add_argument('--logo', help='نص قرص الشعار'); ap.add_argument('--bug', help='توقيع صغير دائم أعلى الإطار'); ap.add_argument('--end-prop', help='مجسّم بطاقة الختام (logo افتراضياً)'); ap.add_argument('--list'); ap.add_argument('--props'); ap.add_argument('--per-shot', type=int, default=3)
     ap.add_argument('--voice', default='ar-SA-HamedNeural'); ap.add_argument('--rate', default='+4%')
     ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920); ap.add_argument('--score')
     a = ap.parse_args()
@@ -48,9 +48,12 @@ def main():
     # التشكيل في النص يضبط نطق الصوت فقط؛ الكتابة على الشاشة بلا تشكيل (أنظف)
     for w in words: w['w'] = re.sub(r'[\u064B-\u0652\u0670]', '', w['w'])
     json.dump(words, open(wj, 'w', encoding='utf-8'), ensure_ascii=False)
-    dur = round(words[-1]['end'] + (2.6 if a.brand else 1.3), 2)
+    dur = round(words[-1]['end'] + ((2.2 + 0.25 * len(a.brand.split())) if a.brand else 1.3), 2)
     spec = {'style': a.style, 'words': words, 'duration': dur, 'perShot': a.per_shot, 'seed': 11}
     if a.brand: spec['brand'] = a.brand
+    if a.logo: spec['logo'] = a.logo
+    if a.bug: spec['bug'] = a.bug
+    if a.end_prop: spec['endProp'] = a.end_prop
     if a.list: spec['list'] = [x.strip() for x in a.list.split(',')]
     if a.props: spec['props'] = a.props.split(',')
     (BLOCKS / 'src/pack_spec.json').write_text(json.dumps(spec, ensure_ascii=False), encoding='utf-8')
