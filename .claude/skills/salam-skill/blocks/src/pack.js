@@ -9,7 +9,7 @@ const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 const STYLES = {
   sana: { sky: ['#01040f', '#0a1f52'], font: 'Tajawal', file: 'Tajawal-800', weight: 800, face: '#ffffff', depth: '#1d4ed8', hi: '#9fd3ff',
-    glow: 1.6, hiGlow: 2.6, bloom: [0.85, 0.55, 0.18], expo: 1.0, floor: '#050b1f', props: ['phone', 'orb', 'clock', 'cube'], sway: 0.35 },
+    glow: 1.12, hiGlow: 1.7, bloom: [0.55, 0.4, 0.35], expo: 1.0, floor: '#050b1f', props: ['phone', 'orb', 'clock', 'cube'], sway: 0.35 },
   marsh: { sky: ['#f6edff', '#dccbff'], font: 'Baloo Bhaijaan 2', file: 'BalooBhaijaan2-800', weight: 800, face: '#ff4f9a', depth: '#b8326c', hi: '#8b5cf6',
     glow: 1.0, hiGlow: 1.15, bloom: [0.06, 0.3, 0.99], expo: 0.95, floor: '#e9dcff', props: ['button', 'note', 'candy', 'ribbon'], sway: 0.2 },
   ufuq: { sky: ['#5aa8ff', '#eef6ff'], font: 'IBM Plex Sans Arabic', file: 'IBMPlexSansArabic-700', weight: 700, face: '#17307a', depth: '#a9c1f0', hi: '#2563eb',
@@ -28,28 +28,29 @@ scene.fog = new THREE.Fog(S.sky[1], 16, 48);
 
 /* ---------------- النص: كل كلمة لوح بطبقات عمق (مظهر مجسّم) ---------------- */
 function wordMesh(str, h) {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), px = 200;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), px = 260;
   const F = `${S.weight} ${px}px "${S.font}"`; g.font = F; const w = Math.ceil(g.measureText(str).width) + 60; c.width = w; c.height = Math.round(px * 1.6);
-  const draw = (col) => { g.clearRect(0, 0, c.width, c.height); g.font = F; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-    if (SPEC.style === 'marsh') { g.lineJoin = 'round'; g.lineWidth = 26; g.strokeStyle = col; g.strokeText(str, c.width / 2, c.height * 0.55); }
-    g.fillStyle = col; g.fillText(str, c.width / 2, c.height * 0.55); };
-  const tex = (col) => { draw(col); const cc = document.createElement('canvas'); cc.width = c.width; cc.height = c.height; cc.getContext('2d').drawImage(c, 0, 0); const t = new THREE.CanvasTexture(cc); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const draw = (col, front) => { g.clearRect(0, 0, c.width, c.height); g.font = F; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.lineJoin = 'round';
+    if (SPEC.style === 'marsh') { g.lineWidth = front ? 14 : 16; g.strokeStyle = front ? '#ffffff' : col; g.strokeText(str, c.width / 2, c.height * 0.55); }   // حدّ أبيض رفيع يفصل الحروف
+    g.fillStyle = front && SPEC.style === 'marsh' ? '#ff4f9a' : col; g.fillText(str, c.width / 2, c.height * 0.55); };
+  const tex = (col, front) => { draw(col, front); const cc = document.createElement('canvas'); cc.width = c.width; cc.height = c.height; cc.getContext('2d').drawImage(c, 0, 0); const t = new THREE.CanvasTexture(cc); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const ww = h * c.width / c.height, grp = new THREE.Group(), geo = new THREE.PlaneGeometry(ww, h);
-  const K = SPEC.style === 'ufuq' ? 3 : 9, dt = tex(S.depth);
-  for (let k = K; k >= 1; k--) { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: dt, transparent: true, depthWrite: false })); m.position.set(0, -k * 0.004, -k * 0.012); m.material.color.setScalar(1 - k / (K * 2.2)); grp.add(m); }
-  const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex('#ffffff'), transparent: true, depthWrite: false }));
-  if (SPEC.style === 'marsh') { // لمعة علوية للحروف المنفوخة
-    const hl = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex('#ffffff'), transparent: true, opacity: 0.35, depthWrite: false })); hl.position.set(-0.01, 0.025, 0.002); hl.scale.set(0.97, 0.9, 1); grp.userData.hl = hl; }
-  grp.add(front); if (grp.userData.hl) grp.add(grp.userData.hl);
+  const K = SPEC.style === 'ufuq' ? 4 : 14, dt = tex(S.depth);
+  for (let k = K; k >= 1; k--) { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: dt, transparent: true, depthWrite: false })); m.position.set(0, -k * 0.0028, -k * 0.008); m.material.color.setScalar(1 - k / (K * 2.2)); grp.add(m); }
+  const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex('#ffffff', true), transparent: true, depthWrite: false }));
+  grp.add(front);
   grp.userData = { ...grp.userData, front, width: ww }; return grp;
 }
 
 /* ---------------- تقطيع الكلام إلى لقطات ---------------- */
-const words = SPEC.words, shots = [];
+const words = SPEC.words.map(w => ({ ...w })), shots = [];
+if (SPEC.brand && SPEC.endcard !== false && words.length) {   // بطاقة ختام تلقائية: اسم المتجر/الحساب
+  const last = words[words.length - 1]; last.p = true; let t = last.end + 0.45;
+  SPEC.brand.split(/\s+/).forEach(b => { words.push({ w: b, start: t, end: t + 0.5, end_card: true }); t += 0.18; }); }
 { let cur = [];
-  words.forEach((w, i) => { cur.push(i); const nx = words[i + 1]; const punct = /[،,.!؟?:]$/.test(w.w); const gap = nx ? nx.start - w.end : 9;
+  words.forEach((w, i) => { cur.push(i); const nx = words[i + 1]; const punct = w.p || /[،,.!؟?:]$/.test(w.w) || (nx && nx.end_card && !w.end_card); const gap = nx ? nx.start - w.end : 9;
     if (cur.length >= (SPEC.perShot || 3) || punct || gap > 0.35 || !nx) { shots.push(cur); cur = []; } }); }
-const DUR = SPEC.duration || (words.length ? words[words.length - 1].end + 1.2 : 5);
+const DUR = Math.max(SPEC.duration || 0, words.length ? words[words.length - 1].end + 1.4 : 5);
 
 /* ---------------- المجسّمات ---------------- */
 function uiCanvas(kind, wpx = 512, hpx = 1024) {
@@ -78,7 +79,11 @@ function phone(screen) { const g = new THREE.Group();
   g.add(rbox(1.5, 3.05, 0.16, '#0a0c12', { r: 0.2, metal: 0.7, rough: 0.22 }));
   const sc = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.9), new THREE.MeshBasicMaterial({ map: uiCanvas(screen) })); sc.position.z = 0.082; g.add(sc);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 24), new THREE.MeshBasicMaterial({ color: '#222' })); rim.position.set(0, 1.35, 0.083); g.add(rim);
-  g.userData.screen = sc; return g; }
+  const gc = document.createElement('canvas'); gc.width = 256; gc.height = 512; const gg = gc.getContext('2d'), lg = gg.createLinearGradient(0, 0, 256, 512);
+  lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.42, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.28)'); lg.addColorStop(0.58, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+  gg.fillStyle = lg; gg.fillRect(0, 0, 256, 512); const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping;
+  const glare = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.9), new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glare.position.z = 0.086; g.add(glare);
+  g.userData.screen = sc; g.userData.glare = gt; return g; }
 function glowMat(col, k = 2) { const m = new THREE.MeshBasicMaterial({ color: col }); m.color.multiplyScalar(k); return m; }
 const BUILD = {
   phone: () => { const g = phone(SPEC.style === 'wajiha' ? 'profile' : 'chat'); g.scale.setScalar(0.62); g.userData.spin = 1; return g; },
@@ -110,9 +115,9 @@ const BUILD = {
     ['card', 'chat', 'note'].forEach((k, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.9 * (0.3 + i * 0.12)), new THREE.MeshBasicMaterial({ map: uiCanvas(k === 'note' ? 'profile' : k, 512, 512), transparent: true, opacity: 0.85 }));
       p.position.set(0, 0.7 - i * 0.7, 0.09); g.add(p); g.userData.layers.push(p); });
     g.scale.setScalar(0.62); g.userData.spin = 0.5; return g; },
-  logo: () => { const g = new THREE.Group(); const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.18, 64), new THREE.MeshStandardMaterial({ color: '#0f1b36', metalness: 0.7, roughness: 0.2 })); disc.rotation.x = PI / 2; g.add(disc);
+  logo: () => { const g = new THREE.Group(); const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.18, 64), new THREE.MeshStandardMaterial({ color: isDark ? '#0f1b36' : '#ffffff', metalness: isDark ? 0.7 : 0.05, roughness: isDark ? 0.2 : 0.35 })); disc.rotation.x = PI / 2; g.add(disc);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.04, 12, 80), glowMat(S.hi, 1.8)); g.add(ring);
-    const t = wordMesh(SPEC.brand || 'شعارك', 0.42); t.position.z = 0.1; g.add(t); g.userData.spin = 0.5; g.userData.pop = 1; return g; },
+    const t = wordMesh(SPEC.brand || 'شعارك', 0.42); if (!isDark) t.userData.front.material.color.set(SPEC.style === 'marsh' ? '#ffffff' : S.face); t.scale.setScalar(Math.min(1, 1.15 / t.userData.width)); t.position.z = 0.1; g.add(t); g.userData.spin = 0.5; g.userData.pop = 1; return g; },
 };
 
 /* ---------------- العالم الخلفي لكل أسلوب ---------------- */
@@ -126,13 +131,24 @@ if (isDark) { // نجوم وغبار مضيء
   rg.addColorStop(0, 'rgba(59,130,246,0.28)'); rg.addColorStop(0.5, 'rgba(37,99,235,0.08)'); rg.addColorStop(1, 'rgba(30,64,175,0)'); hg.fillStyle = rg; hg.fillRect(0, 0, 256, 256);
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, depthWrite: false, fog: false }));
   for (let i = 0; i < shots.length; i++) { const h = halo.clone(); h.scale.setScalar(6); h.position.set(i * SPACING, 0.6, -12); scene.add(h); } }
+if (SPEC.style === 'sana') { for (let i = 0; i < 6 + shots.length * 1.5; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(2 + R() * 4, 0.008, 0.008), glowMat(R() > 0.5 ? '#60a5fa' : '#c4b5fd', 1.3));
+  l.position.set(-8 + R() * (shots.length * SPACING + 16), -1 + R() * 7, -18 + R() * 8); scene.add(l); } }
+function softShadow() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, isDark ? 'rgba(0,0,0,.55)' : 'rgba(90,60,140,.28)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; return m; }
+const FX = document.createElement('div'); FX.style.cssText = `position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,${isDark ? 0.55 : 0.12}) 100%)`; document.body.appendChild(FX);
+const GR = document.createElement('canvas'); GR.width = 270; GR.height = 480; GR.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:' + (isDark ? 0.07 : 0.04); document.body.appendChild(GR);
+function grain(t) { const g = GR.getContext('2d'), im = g.createImageData(270, 480), r = rnd(Math.floor(t * 30) + 1); for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+if (SPEC.style === 'ufuq') { const sc = document.createElement('canvas'); sc.width = sc.height = 256; const sg = sc.getContext('2d'), srg = sg.createRadialGradient(128, 128, 0, 128, 128, 128);
+  srg.addColorStop(0, 'rgba(255,250,230,.95)'); srg.addColorStop(0.25, 'rgba(255,245,210,.45)'); srg.addColorStop(1, 'rgba(255,240,200,0)'); sg.fillStyle = srg; sg.fillRect(0, 0, 256, 256);
+  const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, fog: false })); sun.scale.setScalar(14); sun.position.set(0, 9, -40); scene.add(sun); window._sun = sun; }
 if (SPEC.style === 'ufuq') { // غيوم كثيرة على أعماق مختلفة
   const cm = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, emissive: '#dfeaff', emissiveIntensity: 0.35 });
-  for (let i = 0; i < 26 + shots.length * 6; i++) { const c = new THREE.Group(); for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.7 + R() * 0.8, 20, 14), cm); s.position.set((k - 2.5) * 0.8, R() * 0.6, R() * 0.6); s.scale.y = 0.75; c.add(s); }
+  for (let i = 0; i < 14 + shots.length * 4; i++) { const c = new THREE.Group(); for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.7 + R() * 0.8, 20, 14), cm); s.position.set((k - 2.5) * 0.8, R() * 0.6, R() * 0.6); s.scale.y = 0.75; c.add(s); }
     c.position.set(-12 + R() * (shots.length * SPACING + 24), -5 + R() * 12, -32 + R() * 24); c.scale.setScalar(0.8 + R() * 1.4); if (Math.abs(c.position.y - 1.5) < 2.2 && c.position.z > -14) c.position.z -= 10; scene.add(c); } }
 if (SPEC.style === 'marsh') { const C = ['#ffb3d9', '#cdb4ff', '#ffe08a', '#a7f3d0'];
   for (let i = 0; i < 40 + shots.length * 6; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.12 + R() * 0.3, 20, 14), new THREE.MeshStandardMaterial({ color: C[i % 4], roughness: 0.25 })); s.position.set(-10 + R() * (shots.length * SPACING + 20), -1.2 + R() * 8, -16 + R() * 14); scene.add(s); }
-  const pts = []; for (let i = 0; i <= shots.length * 4 + 4; i++) pts.push(V(-6 + i * SPACING / 4, -0.8 + Math.sin(i * 1.7) * 1.6, -4 + Math.cos(i * 1.1) * 2.5));
+  const pts = []; for (let i = 0; i <= shots.length * 4 + 4; i++) pts.push(V(-6 + i * SPACING / 4, -0.9 + Math.sin(i * 1.7) * 1.4, -6.5 + Math.cos(i * 1.1) * 2));
   scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), shots.length * 120 + 100, 0.11, 14), new THREE.MeshStandardMaterial({ color: '#ff8fc0', roughness: 0.25 }))); }
 if (SPEC.style === 'wajiha') { const spot = new THREE.SpotLight('#9cc8ff', 40, 40, 0.5, 0.6); spot.position.set(0, 10, 6); scene.add(spot); scene.add(spot.target); window._spot = spot; }
 
@@ -140,14 +156,14 @@ if (SPEC.style === 'wajiha') { const spot = new THREE.SpotLight('#9cc8ff', 40, 4
 let SH = [];
 function buildShots() { SH = shots.map((idx, si) => {
   const anchor = V(si * SPACING, 0, (si % 2 ? -2.2 : 0)), grp = new THREE.Group(); grp.position.copy(anchor); scene.add(grp);
-  const ws = idx.map(i => ({ i, m: wordMesh(words[i].w, SPEC.style === 'sana' ? 0.78 : 0.68) }));
+  const ws = idx.map(i => ({ i, m: wordMesh(words[i].w, SPEC.style === 'sana' ? 0.78 : SPEC.style === 'marsh' ? 0.82 : 0.68) }));
   const maxW = 3.2, gapW = 0.16, lines = [[]]; let lw = 0;
   ws.forEach(o => { const w = o.m.userData.width; if (lw + w > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(o); lw += w + gapW; });
   const lh = 0.82; lines.forEach((L, li) => { const tot = L.reduce((a, o) => a + o.m.userData.width, 0) + gapW * (L.length - 1); let x = tot / 2;   // من اليمين لليسار
     L.forEach(o => { const w = o.m.userData.width; o.home = V(x - w / 2, 2.15 + (lines.length - 1) * lh / 2 - li * lh, 0); x -= w + gapW; o.m.position.copy(o.home); grp.add(o.m); }); });
-  const kinds = SPEC.props || S.props, kind = kinds[si % kinds.length]; let prop = null;
-  if (kind && kind !== 'none' && BUILD[kind]) { prop = BUILD[kind](); prop.position.set(0, 0.1, -0.6); grp.add(prop); }
-  const t0 = words[idx[0]].start - 0.18, t1 = si + 1 < shots.length ? words[shots[si + 1][0]].start - 0.18 : DUR;
+  const kinds = SPEC.props || S.props, isEnd = words[idx[0]].end_card, kind = isEnd ? 'logo' : kinds[si % kinds.length]; let prop = null;
+  if (kind && kind !== 'none' && BUILD[kind]) { prop = BUILD[kind](); prop.position.set(0, 0.1, -0.6); grp.add(prop); if (S.floor) { const sh = softShadow(); sh.position.set(0, -1.58, -0.6); grp.add(sh); } }
+  const t0 = words[idx[0]].start - 0.04, t1 = si + 1 < shots.length ? words[shots[si + 1][0]].start - 0.04 : DUR;
   return { grp, ws, prop, kind, t0, t1, anchor };
 }); }
 
@@ -162,27 +178,32 @@ function update(t) {
     C = { pos: C.pos.clone().lerp(D.pos, q).add(V(0, Math.sin(q * PI) * 0.4, Math.sin(q * PI) * 0.8)), look: C.look.clone().lerp(D.look, q) }; }
   if (t < 0.6) C.pos.z += (1 - sm(t / 0.6)) * 3;   // دخول افتتاحي
   cam.position.copy(C.pos); cam.lookAt(C.look);
+  let punch = 0; for (const w of words) { const d = t - w.start; if (d >= 0 && d < 0.35) punch = Math.max(punch, Math.sin(d / 0.35 * PI)); }
+  cam.fov = 40 - punch * (SPEC.style === 'ufuq' ? 0.4 : 1.1); cam.updateProjectionMatrix();
+  cam.rotateZ(Math.sin(t * 0.7) * 0.018 * (SPEC.style === 'ufuq' ? 0.4 : 1));
   SH.forEach((s, k) => {
     const near = Math.abs(k - si) <= 1; s.grp.visible = near; if (!near) return;
     s.ws.forEach(o => { const w = words[o.i], a = t - w.start, m = o.m, on = a > -0.05;
       const pop = SPEC.style === 'marsh' ? eob(clamp(a / 0.32)) : SPEC.style === 'ufuq' ? sm(clamp(a / 0.35)) : eob(clamp(a / 0.22));
       m.visible = on; if (!on) return;
       const active = t >= w.start && t <= w.end + 0.12, glow = active ? S.hiGlow : S.glow;
-      m.userData.front.material.color.set(active ? S.hi : S.face).multiplyScalar(glow);
+      if (SPEC.style === 'marsh') m.userData.front.material.color.set(active ? '#ffe3f1' : '#ffffff'); else m.userData.front.material.color.set(active ? S.hi : S.face).multiplyScalar(glow);
       if (SPEC.style === 'ufuq') { m.position.set(o.home.x, o.home.y - (1 - pop) * 0.35, o.home.z); m.children.forEach(c => c.material.opacity = pop); }
-      else { m.scale.setScalar(Math.max(0.001, pop)); m.position.set(o.home.x, o.home.y + (active ? 0.05 : 0), o.home.z + (1 - clamp(a / 0.22)) * 0.8); }
+      else { const sq = SPEC.style === 'marsh' ? Math.sin(clamp(a / 0.45) * PI) * 0.18 * (1 - clamp(a / 0.45)) : 0; m.scale.set(Math.max(0.001, pop * (1 + sq)), Math.max(0.001, pop * (1 - sq)), 1); m.position.set(o.home.x, o.home.y + (active ? 0.05 : 0), o.home.z + (1 - clamp(a / 0.22)) * 0.8); }
       if (SPEC.style === 'sana') m.rotation.y = (1 - sm(clamp(a / 0.3))) * -0.6; });
     if (s.prop) { const p = s.prop, a = t - s.t0, ap = eob(clamp(a / 0.5)); p.scale.setScalar((s.kind === 'phone' || s.kind === 'layers' ? 0.85 : 1.15) * Math.max(0.001, ap));
       p.rotation.y = (p.userData.spin || 0) * Math.sin(a * 0.9) * 0.7 + (p.userData.spin ? a * 0.25 * p.userData.spin : 0);
       if (p.userData.tumble) p.rotation.x = a * 0.6;
       if (p.userData.float) p.position.y = 0.1 + Math.sin(a * 1.8) * 0.12;
       if (p.userData.flutter) p.rotation.z = Math.sin(a * 2.2) * 0.12 * p.userData.flutter;
+      p.traverse(o => { if (o.userData.glare) o.userData.glare.offset.set(((a * 0.35) % 1.6) - 0.8, 0); });
       if (p.userData.hands) { p.userData.hands[0].rotation.z = -a * 1.2; p.userData.hands[1].rotation.z = -a * 7; }
       if (p.userData.press) p.userData.press.position.y = 0.38 - Math.max(0, Math.sin(a * 5)) * 0.14;
       if (p.userData.layers) p.userData.layers.forEach((l, i) => { l.position.z = 0.09 + sm(seg(a, 0.6, 1.6)) * (0.5 + i * 0.45); l.position.x = sm(seg(a, 0.6, 1.6)) * (i - 1) * 0.35; });
       if (p.userData.rows) p.userData.rows.forEach(rw => { const q = eob(clamp((a - 0.2 - rw.userData.i * 0.25) / 0.35)); rw.scale.setScalar(Math.max(0.001, q)); });
       if (p.userData.pop) p.position.z = -0.6 + sm(seg(a, 0, 0.8)) * 0.9; }
   });
+  grain(t); if (window._sun) window._sun.position.x = cam.position.x;
   if (window._spot) { window._spot.position.set(cam.position.x, 10, 6); window._spot.target.position.set(cam.position.x, 0, 0); }
   comp.render();
 }

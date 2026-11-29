@@ -20,7 +20,7 @@ def shots_of(words, per):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append(i); nx = words[i + 1] if i + 1 < len(words) else None
-        if len(cur) >= per or re.search(r'[،,.!؟?:]$', w['w']) or (nx and nx['start'] - w['end'] > 0.35) or not nx:
+        if len(cur) >= per or w.get('p') or re.search(r'[،,.!؟?:]$', w['w']) or (nx and nx['start'] - w['end'] > 0.35) or not nx:
             out.append(cur); cur = []
     return out
 
@@ -37,7 +37,16 @@ def main():
     voice, wj = work / 'voice.mp3', work / 'words.json'
     subprocess.run([sys.executable, str(SALAM / 'scripts/tts.py'), a.script, '-o', str(voice), '--words', str(wj), '--voice', a.voice, '--rate', a.rate], check=True)
     words = json.load(open(wj, encoding='utf-8'))
-    dur = round(words[-1]['end'] + 1.3, 2)
+    # الصوت يحذف علامات الترقيم: نعيدها من النص الأصلي لتقطيع اللقطات عند الفواصل
+    toks = open(a.script, encoding='utf-8').read().split(); k = 0
+    strip = lambda x: re.sub(r'[^\w]', '', x)
+    for w in words:
+        while k < len(toks) and strip(toks[k]) != strip(w['w']) and strip(w['w']) not in strip(toks[k]): k += 1
+        if k < len(toks):
+            if re.search(r'[،,.!؟?:؛]$', toks[k]): w['p'] = True
+            k += 1
+    json.dump(words, open(wj, 'w', encoding='utf-8'), ensure_ascii=False)
+    dur = round(words[-1]['end'] + (2.6 if a.brand else 1.3), 2)
     spec = {'style': a.style, 'words': words, 'duration': dur, 'perShot': a.per_shot, 'seed': 11}
     if a.brand: spec['brand'] = a.brand
     if a.list: spec['list'] = [x.strip() for x in a.list.split(',')]
@@ -48,6 +57,7 @@ def main():
     for k, sh in enumerate(shots_of(words, a.per_shot)):
         t0 = words[sh[0]]['start']; ev.append(['pop', t0, 0.5])
         if k: ev.append(['whoosh', t0 - 0.55, 0.45, 0.5])
+    if a.brand: ev += [['whoosh', words[-1]['end'] + 0.1, 0.4, 0.4], ['ding', words[-1]['end'] + 0.5, 0.6]]
     sc = {'duration': dur, 'bpm': 100, 'key': 'C', 'music_gain': 0.5, 'sections': [], 'events': ev}
     if a.score:
         extra = json.load(open(a.score, encoding='utf-8')); sc.update({k: v for k, v in extra.items() if k != 'events'}); sc['events'] += extra.get('events', [])
