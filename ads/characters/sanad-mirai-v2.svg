@@ -5,7 +5,10 @@
     <radialGradient id="cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f9a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8f9a" stop-opacity="0"/></radialGradient>
     <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eebc92"/><stop offset="1" stop-color="#dfa679"/></linearGradient>
     <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde5d6"/><stop offset="1" stop-color="#f6d0bd"/></linearGradient>
-    <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#22150c"/></linearGradient>
+    <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5233"/><stop offset="1" stop-color="#4e3220"/></linearGradient>
+    <linearGradient id="knitB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2cda8"/><stop offset="1" stop-color="#c9ae84"/></linearGradient>
+    <pattern id="cord" width="12" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#6b4528"/><path d="M3 0 V20" stroke="#56361e" stroke-width="3"/><path d="M8 0 V20" stroke="#7d5432" stroke-width="2"/></pattern>
+    <pattern id="ribB" width="14" height="20" patternUnits="userSpaceOnUse"><path d="M7 0 V20" stroke="#b99c70" stroke-width="4"/></pattern>
     <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#6e4628"/></linearGradient>
     <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f0e2"/><stop offset="1" stop-color="#e6dac4"/></linearGradient>
     <pattern id="plaid" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#fbf8f2"/><path d="M0 1 H26 M1 0 V26" stroke="#6b5a4c" stroke-width="2.5"/><path d="M0 13 H26 M13 0 V26" stroke="#b9ab9c" stroke-width="1.2"/></pattern>
@@ -25,14 +28,17 @@
     <path d="M262 1690 Q 260 1655 300 1652 L340 1652 Q 352 1690 340 1712 L275 1712 Q 258 1708 262 1690 Z" fill="#fff"/>
     <path d="M402 1652 L446 1652 Q 488 1656 486 1690 Q 488 1710 470 1712 L410 1712 Q 396 1690 402 1652 Z" fill="#fff"/>
     <path d="M268 1702 H340 M408 1702 H480" stroke="#8a6a50" stroke-width="6"/>
-    <path d="M285 1380 H455 L458 1662 H392 L372 1470 L350 1662 H282 Z" fill="#8a6a50"/>
+    <path d="M285 1380 H455 L458 1662 H392 L372 1470 L350 1662 H282 Z" fill="url(#cord)"/>
+    <path d="M284 1640 H352 M390 1640 H458" stroke="#4a2e18" stroke-width="6"/>
     <!-- ذراعان بأكمام القميص المربّع -->
     <g id="SaL"><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="#3a2416" stroke-width="64"/><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="url(#plaid)" stroke-width="52"/><circle cx="258" cy="1400" r="30" fill="url(#skinS)"/></g>
     <!-- القميص المربّع تحت الصدرية -->
     <path d="M268 1170 Q 370 1135 472 1170 L478 1395 Q 370 1415 262 1395 Z" fill="url(#plaid)"/>
     <!-- صدرية صوف كريمية -->
-    <path d="M292 1180 Q 370 1250 448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#knit)"/>
-    <path d="M292 1180 Q 370 1250 448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#rib)" stroke="none" opacity=".6"/>
+    <path d="M292 1180 L370 1268 L448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#knitB)"/>
+    <path d="M292 1180 L370 1268 L448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#ribB)" stroke="none" opacity=".35"/>
+    <path d="M272 1378 Q 370 1398 468 1378" fill="none" stroke="#b99c70" stroke-width="10"/>
+    <path d="M300 1190 L370 1268 L440 1190" fill="none" stroke="#b99c70" stroke-width="8"/>
     <!-- ياقة القميص -->
     <path d="M318 1160 Q 342 1205 370 1212 Q 350 1185 340 1158 Z M422 1160 Q 398 1205 370 1212 Q 390 1185 400 1158 Z" fill="url(#plaid)" stroke-width="5"/>
     <!-- الدبدوب على الصدرية -->
@@ -49,11 +55,10 @@
     <g id="SH"><g transform="translate(0 78)">
       <circle cx="232" cy="905" r="40" fill="url(#skinS)"/><circle cx="508" cy="905" r="40" fill="url(#skinS)"/>
       <ellipse cx="370" cy="895" rx="160" ry="172" fill="url(#skinS)"/>
-      <!-- شعر قصير بالجانبين ومموّج فوق مع خصلة ملتفّة على الجبين -->
-      <path d="M212 870 Q 196 735 300 700 Q 360 662 430 682 Q 528 712 530 860 Q 520 810 498 790 Q 470 760 430 762 Q 395 752 365 770 Q 330 760 300 778 Q 262 798 246 840 Z" fill="url(#hairS)"/>
-      <path d="M240 830 Q 232 800 250 790 M496 820 Q 506 800 494 788" fill="none" stroke="#22150c" stroke-width="10"/>
-      <path d="M300 770 Q 262 790 272 828 Q 282 850 302 838 Q 316 826 300 812 Q 290 802 296 790" fill="url(#hairS)" stroke-width="6"/>
-      <path d="M340 735 Q 380 712 420 730 M370 708 Q 410 690 450 712" fill="none" stroke="#5a3e2a" stroke-width="5" opacity=".7"/>
+      <!-- شعر بني مموّج ممتلئ (من المجسّمات) -->
+      <path d="M210 880 Q 192 770 248 722 Q 256 684 302 690 Q 322 650 366 664 Q 400 634 438 662 Q 482 654 494 700 Q 540 728 532 868 Q 518 816 498 798 Q 476 776 448 782 Q 428 796 404 782 Q 378 798 352 784 Q 326 800 300 790 Q 268 806 250 846 Z" fill="url(#hairS)"/>
+      <path d="M262 740 q 22 -22 46 -8 M318 700 q 26 -20 52 -2 M384 684 q 28 -18 54 4 M446 712 q 24 -6 38 18 M290 770 q 20 -14 40 0 M360 750 q 22 -16 44 0 M428 760 q 20 -10 36 6" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
+      <path d="M300 790 Q 268 806 272 838 Q 280 858 300 846 Q 314 832 300 818" fill="url(#hairS)" stroke-width="6"/>
       <!-- الحواجب والعيون البنية الكبيرة -->
       <path d="M282 846 Q 312 830 342 842 M398 842 Q 428 830 458 846" fill="none" stroke-width="9"/>
       <g stroke="none">
