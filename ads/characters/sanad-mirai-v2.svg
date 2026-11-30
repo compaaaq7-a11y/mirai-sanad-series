@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ee"/><stop offset="1" stop-color="#f6ecd8"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0a6"/><stop offset="1" stop-color="#79b487"/></linearGradient>
+    <radialGradient id="cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f9a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8f9a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eebc92"/><stop offset="1" stop-color="#dfa679"/></linearGradient>
+    <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde5d6"/><stop offset="1" stop-color="#f6d0bd"/></linearGradient>
+    <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#22150c"/></linearGradient>
+    <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#6e4628"/></linearGradient>
+    <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f0e2"/><stop offset="1" stop-color="#e6dac4"/></linearGradient>
+    <pattern id="plaid" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#fbf8f2"/><path d="M0 1 H26 M1 0 V26" stroke="#6b5a4c" stroke-width="2.5"/><path d="M0 13 H26 M13 0 V26" stroke="#b9ab9c" stroke-width="1.2"/></pattern>
+    <pattern id="rib" width="14" height="20" patternUnits="userSpaceOnUse"><rect width="14" height="20" fill="none"/><path d="M7 0 V20" stroke="#d9ccb3" stroke-width="4"/></pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="860" cy="300" r="110" fill="#ffd25a"/>
+  <path d="M-50 1200 Q 300 1080 620 1170 T 1130 1130 V1920 H-50 Z" fill="url(#hill)"/>
+  <path d="M-50 1330 Q 300 1270 700 1310 T 1130 1290 V1920 H-50 Z" fill="#f2c77a"/>
+  <ellipse cx="370" cy="1745" rx="170" ry="34" fill="#7a5a20" opacity=".3" filter="url(#soft)"/>
+  <ellipse cx="720" cy="1745" rx="160" ry="32" fill="#7a5a20" opacity=".3" filter="url(#soft)"/>
+
+  <!-- ================= سند (من صورته) ================= -->
+  <g id="S" stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- حذاء وبنطال بني -->
+    <path d="M262 1690 Q 260 1655 300 1652 L340 1652 Q 352 1690 340 1712 L275 1712 Q 258 1708 262 1690 Z" fill="#fff"/>
+    <path d="M402 1652 L446 1652 Q 488 1656 486 1690 Q 488 1710 470 1712 L410 1712 Q 396 1690 402 1652 Z" fill="#fff"/>
+    <path d="M268 1702 H340 M408 1702 H480" stroke="#8a6a50" stroke-width="6"/>
+    <path d="M285 1380 H455 L458 1662 H392 L372 1470 L350 1662 H282 Z" fill="#8a6a50"/>
+    <!-- ذراعان بأكمام القميص المربّع -->
+    <g id="SaL"><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="#3a2416" stroke-width="64"/><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="url(#plaid)" stroke-width="52"/><circle cx="258" cy="1400" r="30" fill="url(#skinS)"/></g>
+    <!-- القميص المربّع تحت الصدرية -->
+    <path d="M268 1170 Q 370 1135 472 1170 L478 1395 Q 370 1415 262 1395 Z" fill="url(#plaid)"/>
+    <!-- صدرية صوف كريمية -->
+    <path d="M292 1180 Q 370 1250 448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#knit)"/>
+    <path d="M292 1180 Q 370 1250 448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#rib)" stroke="none" opacity=".6"/>
+    <!-- ياقة القميص -->
+    <path d="M318 1160 Q 342 1205 370 1212 Q 350 1185 340 1158 Z M422 1160 Q 398 1205 370 1212 Q 390 1185 400 1158 Z" fill="url(#plaid)" stroke-width="5"/>
+    <!-- الدبدوب على الصدرية -->
+    <g transform="translate(410 1335)" stroke-width="4">
+      <circle cx="-30" cy="-34" r="16" fill="#a8743f"/><circle cx="30" cy="-34" r="16" fill="#a8743f"/>
+      <circle cx="-30" cy="-34" r="7" fill="#d9a16a" stroke="none"/><circle cx="30" cy="-34" r="7" fill="#d9a16a" stroke="none"/>
+      <ellipse cx="0" cy="0" rx="44" ry="40" fill="#b07c45"/>
+      <ellipse cx="0" cy="14" rx="20" ry="15" fill="#f3e2c6"/><circle cx="0" cy="8" r="6" fill="#2a1a10" stroke="none"/>
+      <circle cx="-15" cy="-8" r="5" fill="#2a1a10" stroke="none"/><circle cx="15" cy="-8" r="5" fill="#2a1a10" stroke="none"/>
+    </g>
+    <g id="SaR"><path d="M462 1205 Q 494 1290 486 1385" fill="none" stroke="#3a2416" stroke-width="64"/><path d="M462 1205 Q 494 1290 486 1385" fill="none" stroke="url(#plaid)" stroke-width="52"/><circle cx="488" cy="1400" r="30" fill="url(#skinS)"/></g>
+    <rect x="340" y="1110" width="60" height="60" rx="20" fill="url(#skinS)"/>
+    <!-- الرأس -->
+    <g id="SH"><g transform="translate(0 78)">
+      <circle cx="232" cy="905" r="40" fill="url(#skinS)"/><circle cx="508" cy="905" r="40" fill="url(#skinS)"/>
+      <ellipse cx="370" cy="895" rx="160" ry="172" fill="url(#skinS)"/>
+      <!-- شعر قصير بالجانبين ومموّج فوق مع خصلة ملتفّة على الجبين -->
+      <path d="M212 870 Q 196 735 300 700 Q 360 662 430 682 Q 528 712 530 860 Q 520 810 498 790 Q 470 760 430 762 Q 395 752 365 770 Q 330 760 300 778 Q 262 798 246 840 Z" fill="url(#hairS)"/>
+      <path d="M240 830 Q 232 800 250 790 M496 820 Q 506 800 494 788" fill="none" stroke="#22150c" stroke-width="10"/>
+      <path d="M300 770 Q 262 790 272 828 Q 282 850 302 838 Q 316 826 300 812 Q 290 802 296 790" fill="url(#hairS)" stroke-width="6"/>
+      <path d="M340 735 Q 380 712 420 730 M370 708 Q 410 690 450 712" fill="none" stroke="#5a3e2a" stroke-width="5" opacity=".7"/>
+      <!-- الحواجب والعيون البنية الكبيرة -->
+      <path d="M282 846 Q 312 830 342 842 M398 842 Q 428 830 458 846" fill="none" stroke-width="9"/>
+      <g stroke="none">
+        <ellipse cx="315" cy="905" rx="40" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="425" cy="905" rx="40" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+        <circle cx="320" cy="912" r="28" fill="#5a3418"/><circle cx="430" cy="912" r="28" fill="#5a3418"/>
+        <circle cx="322" cy="914" r="15" fill="#140a04"/><circle cx="432" cy="914" r="15" fill="#140a04"/>
+        <circle cx="332" cy="898" r="9" fill="#fff"/><circle cx="442" cy="898" r="9" fill="#fff"/><circle cx="314" cy="926" r="4" fill="#fff"/><circle cx="424" cy="926" r="4" fill="#fff"/>
+      </g>
+      <path d="M366 952 Q 376 970 360 976" fill="none" stroke-width="6"/>
+      <ellipse cx="280" cy="990" rx="36" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="460" cy="990" rx="36" ry="22" fill="url(#cheek)" stroke="none"/>
+      <!-- ابتسامة بأسنان صغيرة -->
+      <path d="M318 1000 Q 370 1062 424 1000 Q 370 1018 318 1000 Z" fill="#8a2a2a"/>
+      <path d="M336 1008 Q 370 1018 408 1008 L 406 1020 Q 370 1030 338 1020 Z" fill="#fff" stroke="none"/>
+      <path d="M362 1012 V1024 M380 1012 V1024" stroke="#e8d9cc" stroke-width="3"/>
+    </g></g>
+  </g>
+
+  <!-- ================= ميراي (من صورتها) ================= -->
+  <g id="M" stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ساقان بجوارب بيج وحذاء أبيض -->
+    <path d="M680 1500 L676 1675 M760 1500 L766 1675" stroke="#3a2416" stroke-width="54" fill="none"/>
+    <path d="M680 1500 L676 1675 M760 1500 L766 1675" stroke="#efe2d0" stroke-width="40" fill="none"/>
+    <path d="M628 1690 Q 628 1660 660 1658 L700 1660 Q 706 1690 698 1712 L640 1712 Q 626 1708 628 1690 Z" fill="#fff"/>
+    <path d="M744 1660 L784 1658 Q 818 1662 816 1690 Q 816 1710 802 1712 L750 1712 Q 740 1690 744 1660 Z" fill="#fff"/>
+    <path d="M634 1700 H700 M748 1700 H812" stroke="#ff8fb0" stroke-width="6"/>
+    <!-- الذراعان بكمّي السترة الصوفية -->
+    <g id="MaL"><path d="M642 1212 Q 606 1290 614 1370" fill="none" stroke="#3a2416" stroke-width="58"/><path d="M642 1212 Q 606 1290 614 1370" fill="none" stroke="url(#knit)" stroke-width="46"/><circle cx="614" cy="1385" r="26" fill="url(#skinM)"/></g>
+    <!-- سترة صوف كريمية طويلة بأضلاع -->
+    <path d="M640 1165 Q 720 1135 800 1165 L 830 1490 Q 720 1525 610 1490 Z" fill="url(#knit)"/>
+    <path d="M640 1165 Q 720 1135 800 1165 L 830 1490 Q 720 1525 610 1490 Z" fill="url(#rib)" stroke="none" opacity=".7"/>
+    <path d="M720 1200 V1500" stroke-width="5"/>
+    <circle cx="732" cy="1250" r="10" fill="#7a5236" stroke-width="3"/><circle cx="732" cy="1320" r="10" fill="#7a5236" stroke-width="3"/><circle cx="732" cy="1390" r="10" fill="#7a5236" stroke-width="3"/>
+    <!-- ياقة/قبعة السترة -->
+    <path d="M650 1150 Q 640 1210 690 1225 Q 720 1235 750 1225 Q 800 1210 790 1150 Q 760 1190 720 1192 Q 680 1190 650 1150 Z" fill="url(#knit)"/>
+    <g id="MaR"><path d="M798 1212 Q 834 1290 826 1370" fill="none" stroke="#3a2416" stroke-width="58"/><path d="M798 1212 Q 834 1290 826 1370" fill="none" stroke="url(#knit)" stroke-width="46"/><circle cx="826" cy="1385" r="26" fill="url(#skinM)"/></g>
+    <rect x="694" y="1110" width="52" height="60" rx="18" fill="url(#skinM)"/>
+    <g id="MH"><g transform="translate(0 78)">
+      <!-- ضفيرتان عاليتان ممتلئتان بتجاعيد ملتفّة -->
+      <g fill="url(#hairM)">
+        <path d="M600 800 Q 540 770 500 812 Q 470 850 488 900 Q 462 940 486 985 Q 470 1030 506 1058 Q 520 1020 540 1012 Q 532 1050 562 1070 Q 570 1030 586 1012 Q 600 960 590 900 Q 610 850 600 800 Z"/>
+        <path d="M840 800 Q 900 770 940 812 Q 970 850 952 900 Q 978 940 954 985 Q 970 1030 934 1058 Q 920 1020 900 1012 Q 908 1050 878 1070 Q 870 1030 854 1012 Q 840 960 850 900 Q 830 850 840 800 Z"/>
+      </g>
+      <path d="M500 900 q -18 16 -4 36 M490 980 q -16 20 2 38 M940 900 q 18 16 4 36 M950 980 q 16 20 -2 38 M530 840 q -12 14 0 30 M910 840 q 12 14 0 30" fill="none" stroke="#5a3820" stroke-width="6"/>
+      <circle cx="590" cy="915" r="38" fill="url(#skinM)"/><circle cx="850" cy="915" r="38" fill="url(#skinM)"/>
+      <circle cx="584" cy="948" r="8" fill="#f2c24a" stroke-width="3"/><circle cx="856" cy="948" r="8" fill="#f2c24a" stroke-width="3"/>
+      <ellipse cx="720" cy="912" rx="156" ry="160" fill="url(#skinM)"/>
+      <!-- شعر بني فاتح بمفرق وخصلات مجعّدة -->
+      <path d="M568 880 Q 562 742 720 728 Q 878 742 872 880 Q 850 810 790 798 Q 750 790 722 772 Q 692 790 650 798 Q 590 810 568 880 Z" fill="url(#hairM)"/>
+      <path d="M722 772 Q 720 745 724 728" fill="none" stroke="#5a3820" stroke-width="5"/>
+      <g fill="#ffd23f" stroke-width="5"><ellipse cx="598" cy="812" rx="18" ry="14"/><ellipse cx="842" cy="812" rx="18" ry="14"/><path d="M586 806 q 12 -10 24 0 M830 806 q 12 -10 24 0" fill="none" stroke="#e0a800" stroke-width="3"/></g>
+      <path d="M600 840 q -14 14 -4 30 M840 840 q 14 14 4 30 M650 800 q -10 10 -4 22" fill="none" stroke="#6e4628" stroke-width="6"/>
+      <!-- عيون بنية واسعة برموش -->
+      <path d="M632 852 Q 660 840 688 852 M752 852 Q 780 840 808 852" fill="none" stroke="#6e4628" stroke-width="7"/>
+      <g stroke="none">
+        <ellipse cx="664" cy="918" rx="42" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="776" cy="918" rx="42" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+        <circle cx="668" cy="926" r="29" fill="#5a3418"/><circle cx="780" cy="926" r="29" fill="#5a3418"/>
+        <circle cx="670" cy="928" r="16" fill="#140a04"/><circle cx="782" cy="928" r="16" fill="#140a04"/>
+        <circle cx="681" cy="911" r="9" fill="#fff"/><circle cx="793" cy="911" r="9" fill="#fff"/><circle cx="660" cy="940" r="4" fill="#fff"/><circle cx="772" cy="940" r="4" fill="#fff"/>
+      </g>
+      <path d="M624 888 l-16 -12 M628 876 l-12 -16 M816 888 l16 -12 M812 876 l12 -16" stroke-width="6"/>
+      <path d="M716 968 Q 724 980 712 984" fill="none" stroke-width="6"/>
+      <ellipse cx="625" cy="1000" rx="40" ry="26" fill="url(#cheek)" stroke="none"/><ellipse cx="815" cy="1000" rx="40" ry="26" fill="url(#cheek)" stroke="none"/>
+      <!-- فم صغير مبتسم -->
+      <path d="M688 1012 Q 720 1046 752 1012 Q 720 1024 688 1012 Z" fill="#b03a4a"/>
+    </g></g>
+  </g>
+</svg>
