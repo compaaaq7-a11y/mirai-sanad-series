@@ -306,6 +306,22 @@ def section(buf, s, bpm, key):
             if s.get('melody', True):
                 m = mel[k % 16]
                 if m is not None: add(buf, brass(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.42), t, 0.32 * g)
+    if st == 'kidspop':   # بوب أطفال راقص: كيك ناعم على كل نبضة + تصفيق 2/4 + باص أوكتاف قافز + لحن «بلوب» جرسي مرح + أرپيجيو لامع
+        def blip(f, d):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.35 * np.sin(2 * np.pi * f * 3 * tq) * np.exp(-tq * 18)) * np.exp(-tq * 7) * 0.22
+        mel = [0, 2, 4, 4, 5, 4, 2, None, 4, 5, 7, 7, 5, 4, 2, None, 0, 2, 4, 2, 0, None, 4, None, 5, 4, 2, 4, 0, None, None, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 3, 4][(k // 4) % 4]
+            add(buf, kickdrum(0.55), t, g)
+            if k % 2 == 1: add(buf, clap(0.6), t, g)
+            add(buf, hat(0.45), t + beat / 2, g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.4), t, 0.5 * g); add(buf, bass(hz(sc[deg] - 12), beat * 0.35), t + beat / 2, 0.38 * g)
+            for j in range(2): add(buf, bell(hz(sc[(deg + [2, 4][j]) % 7] + 24), 0.3), t + beat / 4 + j * beat / 2, 0.06 * g)
+            if s.get('melody', True):
+                m = mel[(k * 2) % 32]; m2 = mel[(k * 2 + 1) % 32]
+                if m is not None: add(buf, blip(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.45), t, g)
+                if m2 is not None: add(buf, blip(hz(sc[m2 % 7] + 12 + (12 if m2 >= 7 else 0)), beat * 0.45), t + beat / 2, 0.8 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

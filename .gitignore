@@ -20,3 +20,4 @@ ads/song-01/*.wav
 .claude/skills/effects/**/__pycache__/
 .claude/skills/effects/profile.json
 .claude/skills/effects/**/*.sfx.wav
+ads/dance-01/*.wav
