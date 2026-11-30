@@ -23,7 +23,10 @@ FONT = {k: os.path.join(ROOT, 'fonts', v) for k, v in {
     'anton': 'Anton-Regular.ttf', 'mont': 'Montserrat.ttf', 'monts': 'Montserrat.ttf', 'montb': 'Montserrat.ttf',
     'didone': 'PlayfairDisplay.ttf', 'didoneb': 'PlayfairDisplay.ttf', 'didonei': 'PlayfairDisplay-Italic.ttf',
     'didoneib': 'PlayfairDisplay-Italic.ttf', 'pop': 'Poppins-Black.ttf', 'popx': 'Poppins-ExtraBold.ttf', 'popb': 'Poppins-Bold.ttf'}.items()}
-WGHT = {'ui': (24, 640), 'uim': (24, 540), 'uib': (32, 860), 'ui7': (32, 700), 'mont': (700,), 'monts': (600,), 'montb': (800,), 'didone': (500,), 'didoneb': (800,), 'didonei': (500,), 'didoneib': (800,)}  # Inter variable: (optical size, weight)
+# وضع عربي (إضافتنا): FX_ARABIC=1 يحوّل كل الخطوط إلى خطوط عربية (Tajawal للعريض، Scheherazade New للزخرفي) — التشكيل عبر raqm
+if os.environ.get('FX_ARABIC'):
+    FONT = {k: os.path.join(ROOT, 'fonts', 'ScheherazadeNew-700-arabic.woff2' if k in ('serif', 'didonei', 'didoneib', 'hand') else 'Tajawal-800-arabic.woff2') for k in FONT}
+WGHT = {} if os.environ.get('FX_ARABIC') else {'ui': (24, 640), 'uim': (24, 540), 'uib': (32, 860), 'ui7': (32, 700), 'mont': (700,), 'monts': (600,), 'montb': (800,), 'didone': (500,), 'didoneb': (800,), 'didonei': (500,), 'didoneib': (800,)}  # Inter variable: (optical size, weight)
 
 # Your name and handle, used by the effects that show a profile card. Saved once with --profile.
 PROFILE_PATH = os.path.join(ROOT, 'profile.json')
@@ -1178,6 +1181,10 @@ def fx_dot_reveal(c, e):
 
 def tracked(s, size, kind, fill, spacing, colors=None):
     """Letter-spaced text. colors: optional per-character fill list."""
+    if re.search('[\u0600-\u06FF]', s):   # عربي (إضافتنا): يُرسم متصلاً دفعة واحدة من اليمين لليسار، بلا تباعد حروف
+        s = s.translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')); f = font(kind, size); bb = f.getbbox(s, direction='rtl')
+        im = Image.new('RGBA', (int(bb[2] - bb[0]) + 8, int(bb[3] - bb[1] + size * 0.4)), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((4 - bb[0], -bb[1] + size * 0.2), s, font=f, fill=tuple(fill) + (255,), direction='rtl'); return im
     f = font(kind, size); w = sum(f.getlength(ch) for ch in s) + spacing * max(0, len(s) - 1)
     bb = f.getbbox('Ag'); im = Image.new('RGBA', (int(w) + 8, int(bb[3] - bb[1] + size * 0.4)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 4
     for i, ch in enumerate(s):

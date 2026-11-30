@@ -145,3 +145,12 @@ Real logos: `logo-link` draws 109 bundled brand logos (Claude, Anthropic, Gemini
 - Charts, counters and headlines use the user's real numbers. Ask if you don't know them.
 - Sound effects are made in code (no sample files). Background music isn't added: suggest CapCut for that.
 - These are drafts. If the user compares them to a reel they saw, be honest that hand-tuned timing and sound design can go further.
+
+
+## إضافات مشروعنا (العربية والحاوية السحابية)
+- **العربية:** شغّل كل أوامر `fx.py` بـ `FX_ARABIC=1` ← كل الخطوط تصبح عربية (`Tajawal` للعريض، `Scheherazade New` للزخرفي) والتشكيل عبر raqm. `tracked()` يرسم العربي متصلاً من اليمين لليسار، والأرقام تتحوّل إلى ٠١٢٣ (الخط العربي بلا أرقام لاتينية).
+- **التوقيت بالكلمات:** `words.py` يستخرج كل كلمة بوقتها؛ اطلب من المستخدم الصيغة: `/effects pop-word «النص» عند كلمة «...»` ← ابحث عن الكلمة في `<video>.words.json` وضع `start` قبلها بـ ~0.1 ث.
+- **في الحاوية:** تنزيل نموذج Whisper يحتاج `HF_HUB_DISABLE_XET=1` (المضيفات المسموحة: huggingface.co و us.aws.cdn.hf.co). MediaPipe يحتاج `apt-get install -y libegl1 libgles2 libgl1`.
+- **الخيارات** في ملف الخطة تُكتب في المستوى الأعلى للمؤثر (`"color": "#..."`) لا داخل `opt`.
+- **لهجة عراقية:** نموذج `small` يخطئ في بعض الكلمات العامية؛ صحّح `words.json` قبل الترجمة (captions)، أو اكتفِ بمؤثرات على كلمات واضحة.
+- **الاحترام:** في الفيديوهات الشخصية أو الدينية اختر مؤثرات هادئة (كلمة خلف الرأس، إضاءة)، لا أختاماً ولا أصواتاً صاخبة.
