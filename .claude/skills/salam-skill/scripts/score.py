@@ -291,6 +291,21 @@ def section(buf, s, bpm, key):
                 for j in range(4):
                     if (k + j) % 3 == 0: continue
                     dd = [0, 4, 7, 9][j]; add(buf, bell(hz(sc[(deg + dd) % 7] + 24 + (12 if deg + dd >= 7 else 0)), 0.35), t + j * beat / 4, 0.09 * g)
+    if st == 'drumparty':   # أغنية أطفال حماسية: طبول توم منخفضة (دُم) + تصفيق على 2 و4 + باص قافز + لحن «بوق» مشرق قصير
+        def tom(f0, d=0.35, g2=1.0):
+            tq = tt(d); f = f0 * (1 + 0.6 * np.exp(-tq * 30)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tq * 9) * 0.55 * g2
+        mel = [4, 4, 5, 4, 2, None, 0, None, 4, 4, 5, 7, 5, None, 4, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 3, 4, 0][(k // 4) % 4]
+            add(buf, tom(110 if k % 2 == 0 else 82), t, g)
+            if k % 4 == 3: add(buf, tom(146, 0.25, 0.7), t + beat / 2, g)
+            if k % 2 == 1: add(buf, clap(0.7), t, g)
+            add(buf, hat(0.5), t + beat / 2, g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.45), t, 0.55 * g); add(buf, bass(hz(sc[deg] - 12), beat * 0.3), t + beat / 2, 0.35 * g)
+            if s.get('melody', True):
+                m = mel[k % 16]
+                if m is not None: add(buf, brass(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.42), t, 0.32 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

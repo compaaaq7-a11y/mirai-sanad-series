@@ -14,3 +14,5 @@ ads/**/score.wav
 ads/shorts-pack-demo/*/
 .claude/skills/salam-skill/blocks/src/pack_spec.json
 ads/net-shop/*/
+ads/song-01/work/
+ads/song-01/*.wav

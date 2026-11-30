@@ -1,0 +1,208 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#7cc8ff;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head>
+<body>
+<svg id="v" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="0.6" stop-color="#cdeeff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee06a"/><stop offset="1" stop-color="#4fbf45"/></linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ec8c"/><stop offset="1" stop-color="#7fd46a"/></linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.6" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffc42e"/></radialGradient>
+    <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".75"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79f"/><stop offset="1" stop-color="#eab286"/></linearGradient>
+    <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcdcc3"/><stop offset="1" stop-color="#f3c6a5"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset="1" stop-color="#f26a0a"/></linearGradient>
+    <linearGradient id="jeans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5fd0"/><stop offset="1" stop-color="#2a45a8"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fae"/><stop offset="1" stop-color="#f0448f"/></linearGradient>
+    <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3620"/><stop offset="1" stop-color="#3e2414"/></linearGradient>
+    <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f2d5c"/><stop offset="1" stop-color="#2a1d40"/></linearGradient>
+    <linearGradient id="drumG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c81e3a"/><stop offset="0.5" stop-color="#ff4d5e"/><stop offset="1" stop-color="#c81e3a"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+    <g id="flower"><circle cx="0" cy="-14" r="11"/><circle cx="13" cy="-4" r="11"/><circle cx="8" cy="12" r="11"/><circle cx="-8" cy="12" r="11"/><circle cx="-13" cy="-4" r="11"/></g>
+  </defs>
+  <g id="cam">
+    <rect x="-200" y="-200" width="1480" height="2320" fill="url(#sky)"/>
+    <g id="sunG" transform="translate(860 300)"><g id="rays" fill="#ffe680" opacity=".55"></g><circle r="120" fill="url(#sun)"/>
+      <circle cx="-38" cy="-12" r="10" fill="#7a4a10"/><circle cx="38" cy="-12" r="10" fill="#7a4a10"/><path d="M-40 26 Q 0 62 40 26" fill="none" stroke="#7a4a10" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="-62" cy="22" rx="18" ry="11" fill="#ff8a6a" opacity=".6"/><ellipse cx="62" cy="22" rx="18" ry="11" fill="#ff8a6a" opacity=".6"/></g>
+    <g id="clouds" fill="#fff" opacity=".95"></g>
+    <path d="M-200 1150 Q 270 1020 560 1110 T 1280 1080 V2120 H-200 Z" fill="url(#hill2)"/>
+    <path d="M-200 1300 Q 300 1180 620 1280 T 1280 1240 V2120 H-200 Z" fill="url(#hill)"/>
+    <g id="trees">
+      <g transform="translate(106 1060)"><rect x="-11" y="20" width="22" height="110" rx="8" fill="#8a5a33"/><circle r="70" fill="#3fbf6a"/><circle cx="-36" cy="30" r="45" fill="#35ad5e"/></g>
+      <g transform="translate(966 1030)"><rect x="-11" y="20" width="22" height="120" rx="8" fill="#8a5a33"/><circle r="72" fill="#ff8fb8"/><circle cx="39" cy="35" r="45" fill="#ff7aa8"/></g>
+    </g>
+    <g id="flowers"></g>
+    <ellipse id="shS" cx="370" cy="1745" rx="170" ry="34" fill="#2f7d2f" opacity=".28" filter="url(#soft)"/>
+    <ellipse id="shM" cx="720" cy="1745" rx="160" ry="32" fill="#2f7d2f" opacity=".28" filter="url(#soft)"/>
+
+    <!-- ================= سند ================= -->
+    <g id="S"><g id="Sb" stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M262 1690 Q 260 1655 300 1652 L340 1652 Q 352 1690 340 1712 L275 1712 Q 258 1708 262 1690 Z" fill="#fff"/>
+      <path d="M402 1652 L446 1652 Q 488 1656 486 1690 Q 488 1710 470 1712 L410 1712 Q 396 1690 402 1652 Z" fill="#fff"/>
+      <path d="M268 1702 H340 M408 1702 H480" stroke="#e05a2a" stroke-width="6"/>
+      <path d="M285 1350 H455 L458 1662 H392 L372 1450 L350 1662 H282 Z" fill="url(#jeans)"/>
+      <g id="SaL"><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="url(#shirt)" stroke-width="56"/><circle cx="258" cy="1400" r="30" fill="url(#skinS)"/>
+        <g class="stick"><path d="M258 1400 L306 1440" stroke="#c98a4a" stroke-width="12"/><circle cx="310" cy="1444" r="14" fill="#ffd23f"/></g></g>
+      <path d="M270 1170 Q 370 1135 470 1170 L478 1370 Q 370 1392 262 1370 Z" fill="url(#shirt)"/>
+      <path d="M268 1268 Q 370 1288 474 1268 L475 1300 Q 370 1320 266 1300 Z" fill="#fff" stroke-width="5"/>
+      <g id="SaR"><path d="M462 1205 Q 494 1290 486 1385" fill="none" stroke="url(#shirt)" stroke-width="56"/><circle cx="488" cy="1400" r="30" fill="url(#skinS)"/>
+        <g class="stick"><path d="M488 1400 L440 1440" stroke="#c98a4a" stroke-width="12"/><circle cx="436" cy="1444" r="14" fill="#ffd23f"/></g></g>
+      <rect x="340" y="1110" width="60" height="70" rx="20" fill="url(#skinS)"/>
+      <g id="SH"><g transform="translate(0 78)">
+        <circle cx="246" cy="900" r="40" fill="url(#skinS)"/><circle cx="494" cy="900" r="40" fill="url(#skinS)"/>
+        <ellipse cx="370" cy="900" rx="152" ry="168" fill="url(#skinS)"/>
+        <path d="M222 860 Q 210 720 330 700 Q 360 660 420 690 Q 520 700 522 850 Q 500 790 440 780 Q 470 820 450 840 Q 420 780 360 790 Q 380 820 350 836 Q 330 790 280 800 Q 250 830 222 860 Z" fill="url(#hairS)"/>
+        <path id="SBr" d="M290 840 Q 318 822 346 838 M396 838 Q 424 822 452 840" fill="none" stroke-width="9"/>
+        <g id="SE" stroke="none">
+          <ellipse cx="318" cy="900" rx="38" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="424" cy="900" rx="38" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+          <g id="SP"><circle cx="324" cy="908" r="26" fill="#6b3d1f"/><circle cx="430" cy="908" r="26" fill="#6b3d1f"/><circle cx="326" cy="910" r="14" fill="#1c0f07"/><circle cx="432" cy="910" r="14" fill="#1c0f07"/>
+          <circle cx="334" cy="896" r="8" fill="#fff"/><circle cx="440" cy="896" r="8" fill="#fff"/></g>
+        </g>
+        <path d="M366 950 Q 374 966 362 972" fill="none" stroke-width="6"/>
+        <ellipse cx="285" cy="985" rx="34" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="455" cy="985" rx="34" ry="22" fill="url(#cheek)" stroke="none"/>
+        <path id="SM" d="" fill="#7a1f1f"/><path id="ST" d="" fill="#ff7c8c" stroke="none"/>
+      </g></g>
+    </g></g>
+    <g id="drumW" transform="translate(0 -60)"><g id="drum" stroke="#3a2416" stroke-width="7" stroke-linejoin="round">
+      <path d="M290 1470 L290 1610 Q 370 1650 450 1610 L450 1470" fill="url(#drumG)"/>
+      <path d="M290 1500 L330 1600 L370 1500 L410 1600 L450 1500" fill="none" stroke="#ffd23f" stroke-width="8"/>
+      <ellipse cx="370" cy="1470" rx="80" ry="24" fill="#fff6e6"/>
+    </g></g>
+
+    <!-- ================= ميراي ================= -->
+    <g id="M"><g stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M680 1500 L676 1675 M760 1500 L766 1675" stroke="url(#skinM)" stroke-width="40" fill="none"/>
+      <path d="M628 1690 Q 628 1660 660 1658 L700 1660 Q 706 1690 698 1712 L640 1712 Q 626 1708 628 1690 Z" fill="#8b6cff"/>
+      <path d="M744 1660 L784 1658 Q 818 1662 816 1690 Q 816 1710 802 1712 L750 1712 Q 740 1690 744 1660 Z" fill="#8b6cff"/>
+      <g id="MaL"><path d="M642 1212 Q 606 1290 614 1370" fill="none" stroke="url(#skinM)" stroke-width="42"/><circle cx="614" cy="1385" r="26" fill="url(#skinM)"/></g>
+      <path d="M650 1170 Q 720 1140 790 1170 L800 1290 Q 870 1420 880 1520 Q 720 1560 560 1520 Q 570 1420 640 1290 Z" fill="url(#dress)"/>
+      <path d="M568 1505 Q 720 1545 872 1505" fill="none" stroke="#fff" stroke-width="10" opacity=".8"/>
+      <path d="M640 1290 Q 720 1310 800 1290" fill="none" stroke-width="6"/>
+      <path d="M676 1162 Q 720 1210 764 1162 Q 744 1150 720 1172 Q 696 1150 676 1162 Z" fill="#fff" stroke-width="6"/>
+      <g id="MaR"><path d="M798 1212 Q 834 1290 826 1370" fill="none" stroke="url(#skinM)" stroke-width="42"/><circle cx="826" cy="1385" r="26" fill="url(#skinM)"/></g>
+      <ellipse cx="642" cy="1200" rx="44" ry="38" fill="url(#dress)"/><ellipse cx="798" cy="1200" rx="44" ry="38" fill="url(#dress)"/>
+      <rect x="694" y="1110" width="52" height="70" rx="18" fill="url(#skinM)"/>
+      <g id="MH"><g transform="translate(0 78)">
+        <g fill="url(#hairM)" id="MPig"><path d="M582 900 Q 520 980 548 1090 Q 560 1130 590 1120 Q 600 1060 618 990 Z"/><path d="M858 900 Q 920 980 892 1090 Q 880 1130 850 1120 Q 840 1060 822 990 Z"/></g>
+        <g fill="#ff5fa2" stroke-width="6"><path d="M590 905 l-34 -22 l6 42 z M590 905 l-8 -40 l-26 30 z"/><path d="M850 905 l34 -22 l-6 42 z M850 905 l8 -40 l26 30 z"/></g>
+        <circle cx="600" cy="905" r="38" fill="url(#skinM)"/><circle cx="840" cy="905" r="38" fill="url(#skinM)"/>
+        <ellipse cx="720" cy="905" rx="148" ry="162" fill="url(#skinM)"/>
+        <path d="M574 890 Q 566 735 720 720 Q 874 735 866 890 Q 840 810 770 800 Q 780 830 756 846 Q 740 800 700 798 Q 650 805 630 850 Q 618 820 640 800 Q 594 820 574 890 Z" fill="url(#hairM)"/>
+        <path d="M630 850 Q 656 836 684 848 M756 848 Q 784 836 810 850" fill="none" stroke-width="7"/>
+        <g id="ME" stroke="none">
+          <ellipse cx="664" cy="910" rx="40" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="776" cy="910" rx="40" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+          <g id="MP"><circle cx="668" cy="918" r="28" fill="#7a4a2a"/><circle cx="780" cy="918" r="28" fill="#7a4a2a"/><circle cx="670" cy="920" r="15" fill="#1c0f07"/><circle cx="782" cy="920" r="15" fill="#1c0f07"/>
+          <circle cx="680" cy="904" r="9" fill="#fff"/><circle cx="792" cy="904" r="9" fill="#fff"/></g>
+          <path d="M626 880 l-16 -12 M630 868 l-12 -16 M814 880 l16 -12 M810 868 l12 -16" stroke="#3a2416" stroke-width="6"/>
+        </g>
+        <path d="M716 960 Q 724 972 712 976" fill="none" stroke-width="6"/>
+        <ellipse cx="630" cy="990" rx="34" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="810" cy="990" rx="34" ry="22" fill="url(#cheek)" stroke="none"/>
+        <path id="MM" d="" fill="#8a2030"/><path id="MT" d="" fill="#ff8596" stroke="none"/>
+      </g></g>
+    </g></g>
+    <g id="confetti"></g>
+  </g>
+  <rect id="ice" x="0" y="0" width="1080" height="1920" fill="#a8dcff" opacity="0"/>
+  <g id="sparks" fill="#fff"></g>
+</svg>
+<script src="timeline.js"></script>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = p => { p = clamp(p); return p * p * (3 - 2 * p); }, lerp = (a, b, p) => a + (b - a) * p;
+const seg = (t, a, b) => clamp((t - a) / (b - a)), eob = p => { p = clamp(p); const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+function rnd(s) { s >>>= 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const R = rnd(5), BEAT = 0.5, DUR = 43;
+// خلفية: أشعة الشمس، غيوم، أزهار، قصاصات
+for (let i = 0; i < 12; i++) { const r = document.createElementNS(NS, 'path'); r.setAttribute('d', 'M-14 -150 L14 -150 L0 -210 Z'); r.setAttribute('transform', `rotate(${i * 30})`); $('rays').appendChild(r); }
+const CL = [[140, 260, 1], [560, 460, .7], [-120, 600, .8], [900, 640, .6]];
+CL.forEach(([x, y, s]) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = '<ellipse cx="0" cy="30" rx="110" ry="42"/><circle cx="-40" cy="10" r="48"/><circle cx="30" cy="0" r="60"/><circle cx="80" cy="25" r="40"/>'; g.dataset.x = x; g.dataset.y = y; g.dataset.s = s; $('clouds').appendChild(g); });
+const FC = ['#ff5a6e', '#ffd23f', '#9b7bff', '#ff7aa8', '#4ec3ff'], FL = [];
+for (let i = 0; i < 16; i++) { const x = 40 + R() * 1000, y = 1380 + R() * 500; if (x > 230 && x < 900 && y < 1760) continue;
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('fill', FC[i % 5]); g.innerHTML = `<use href="#flower"/><circle r="7" fill="#fff"/>`; $('flowers').appendChild(g); FL.push([g, x, y, R() * 6]); }
+const CF = []; for (let i = 0; i < 90; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('width', 16 + R() * 10); r.setAttribute('height', 26 + R() * 12); r.setAttribute('rx', 4);
+  r.setAttribute('fill', ['#ff3b6b', '#ffd23f', '#33d1ff', '#7cff6b', '#c77dff', '#ff8c42'][i % 6]); $('confetti').appendChild(r); CF.push([r, R(), R(), R(), R()]); }
+const SPK = []; for (let i = 0; i < 26; i++) { const c = document.createElementNS(NS, 'path'); c.setAttribute('d', 'M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z'); $('sparks').appendChild(c); SPK.push([c, R() * 1080, R() * 1920, R() * 6]); }
+
+const singing = (who, t) => (window.SING || []).some(s => s.who === who && t >= s.a && t <= s.b);
+const bounce = t => Math.abs(Math.sin(t * Math.PI / BEAT)) * 14;
+const hit = (t, times, d = 0.16) => times.reduce((m, h) => Math.max(m, 1 - clamp(Math.abs(t - h) / d)), 0);
+// وضعيات الذراعين (درجات): موجب = يدور مع عقارب الساعة. للذراع اليسرى +150 رفع، وللذراع اليمنى −150 رفع.
+const UP = 150, CLAP = 42, OUT = 80;
+function chorus(t, b, who) {   // b = بداية اللازمة
+  const p = { x: 0, j: bounce(t), aL: 10, aR: -10, sp: 0, tilt: 0 };
+  const l = t - b;
+  if (l < 2) { const sw = Math.sin(l * Math.PI * 2); p.aL = 60 + sw * 40; p.aR = -60 + sw * 40; p.tilt = sw * 6; }
+  else if (l < 3.4) { const c = hit(t, [b + 2.8, b + 3.2], 0.2); p.aL = lerp(OUT * 0.6, -CLAP, c); p.aR = lerp(-OUT * 0.6, CLAP, c); }
+  else if (l < 4) { const k = eob(seg(l, 3.4, 3.7)); p.aL = lerp(-CLAP, UP, k); p.aR = lerp(CLAP, -UP, k); p.j = 30 * Math.sin(seg(l, 3.4, 3.9) * Math.PI); }
+  else if (l < 6) { const r = sm(seg(l, 4.3, 4.6)) - sm(seg(l, 5.3, 5.6)) * 2 + sm(seg(l, 5.75, 5.95)); p.x = r * 70; p.aL = 30 + r * 20; p.aR = -30 + r * 20; p.tilt = r * -5; }
+  else if (l < 7.2) { p.sp = sm(seg(l, 6.0, 6.9)) * Math.PI * 2; p.aL = OUT; p.aR = -OUT; }
+  else { const k = seg(l, 7.3, 7.9); p.j = 120 * Math.sin(k * Math.PI); p.aL = UP; p.aR = -UP; }
+  return p;
+}
+function pose(who, t) {
+  let p = { x: 0, j: bounce(t) * 0.6, aL: 10, aR: -10, sp: 0, tilt: 0, sq: 0, look: 0, drum: 0 };
+  const me = who === 'S' ? 1.0 : 3.0;
+  if (t < 4) { p.j = bounce(t) * 0.4; const k = seg(t, me - 0.05, me + 0.6); if (k > 0 && k < 1) { p.j = 150 * Math.sin(k * Math.PI); p.aL = UP; p.aR = -UP; }
+    if (t > me + 0.6) { p.aL = 25; p.aR = -25; } }
+  else if (t < 8) { p.j = bounce(t); const c = [5.0, 5.5, 6.0];
+    if (who === 'S') p.aR = -10 - hit(t, c, 0.25) * 140; else p.aL = 10 + hit(t, c, 0.25) * 140;
+    const k = seg(t, 7.0, 7.6); if (k > 0) { p.j = 110 * Math.sin(k * Math.PI); p.aL = UP * eob(k * 2); p.aR = -UP * eob(k * 2); } }
+  else if (t < 16) p = { ...p, ...chorus(t, 8) };
+  else if (t < 24) {
+    if (who === 'S') { p.drum = 1; const h = hit(t, [18.0, 18.45, 18.9, 22.0, 22.45, 22.9], 0.14) ; const lh = hit(t, [18.0, 18.9, 22.45], 0.14), rh = hit(t, [18.45, 22.0, 22.9], 0.14);
+      p.aL = -35 + 25 * (1 - lh) * Math.abs(Math.sin(t * 6)); p.aR = 35 - 25 * (1 - rh) * Math.abs(Math.sin(t * 6 + 1)); p.aL -= lh * 0; p.j = bounce(t) * 0.4 + h * 6; }
+    else { const c = hit(t, [22.0, 22.45, 22.9], 0.18); p.aL = lerp(50, -CLAP, c); p.aR = lerp(-50, CLAP, c); p.tilt = Math.sin(t * Math.PI) * 6; if (t < 20) { p.aL = 40 + Math.sin(t * 6) * 20; p.aR = -40 - Math.sin(t * 6) * 20; } } }
+  else if (t < 28.6) { if (t < 26) { const k1 = seg(t, 24.4, 24.9), k2 = seg(t, 25.4, 25.9); p.j = 110 * (Math.sin(k1 * Math.PI) + Math.sin(k2 * Math.PI)); p.aL = 70; p.aR = -70; }
+    else if (t < 27) { if (who === 'S') p.aR = -10 - sm(seg(t, 26.0, 26.2)) * 150; else p.aL = 10 + sm(seg(t, 26.5, 26.7)) * 150; if (who === 'M') p.aR = -10; }
+    else { const k = sm(seg(t, 27.0, 27.3)); p.aL = OUT * k; p.aR = -OUT * k; p.look = Math.sin((t - 27) * 6); p.tilt = 8 * k * (who === 'S' ? 1 : -1); } }
+  else if (t < 31.4) { // تجمّد
+    const k = sm(seg(t, 28.6, 28.9)); p.j = 0;
+    if (who === 'S') { p.aL = UP * k; p.aR = -40 * k; p.tilt = -8 * k; } else { p.aL = 60 * k; p.aR = -UP * k; p.tilt = 8 * k; }
+    p.look = t > 29.2 ? Math.sin((t - 29.2) * 5) : 0; p.shake = t > 29 ? Math.sin(t * 70) * 1.6 : 0; }
+  else if (t < 33) { const ant = sm(seg(t, 31.5, 32.3)), k = seg(t, 32.35, 33.0); p.sq = ant * 0.12 * (1 - seg(t, 32.35, 32.45)); p.aL = lerp(30, UP, eob(k * 2)); p.aR = -lerp(30, UP, eob(k * 2)); p.j = 260 * Math.sin(k * Math.PI); }
+  else if (t < 41) p = { ...p, ...chorus(t, 33) };
+  else { const w = Math.sin(t * 10); if (who === 'S') { p.aL = 145 + w * 18; p.aR = -15; } else { p.aR = -145 - w * 18; p.aL = 15; } p.j = bounce(t) * 0.3; }
+  return p;
+}
+const CX = { S: 370, M: 720 }, FOOT = 1712, NECK = { S: [370, 1150], M: [720, 1150] };
+const SH = { S: { L: [282, 1205], R: [462, 1205] }, M: { L: [642, 1212], R: [798, 1212] } };
+function mouth(who, open) {
+  const [x0, x1, y] = who === 'S' ? [318, 424, 995] : [676, 764, 1002], cx = (x0 + x1) / 2, w = (x1 - x0) / 2, lo = y + 28 + open * 55;
+  $(who + 'M').setAttribute('d', `M${x0} ${y} Q ${cx} ${lo + 10} ${x1} ${y} Q ${cx} ${y + 14 - open * 6} ${x0} ${y} Z`);
+  $(who + 'T').setAttribute('d', open > 0.15 ? `M${cx - w * 0.5} ${lo - 8} Q ${cx} ${lo - 22 - open * 8} ${cx + w * 0.5} ${lo - 8} Q ${cx} ${lo + 2} ${cx - w * 0.5} ${lo - 8} Z` : '');
+}
+function seek(t) {
+  // كاميرا: نبضة خفيفة مع كل نبضة إيقاع (إلا في التجمّد)
+  const frozen = t > 28.9 && t < 31.4, beatP = frozen ? 0 : Math.pow(1 - ((t % BEAT) / BEAT), 6) * (t > 8 ? 1 : 0.5);
+  const z = 1 + beatP * 0.012 + (t > 41 ? -sm(seg(t, 41, 43)) * 0.04 : 0);
+  $('cam').setAttribute('transform', `translate(540 1100) scale(${z}) translate(-540 -1100)`);
+  $('rays').setAttribute('transform', `rotate(${frozen ? 29 * 12 : t * 12})`);
+  [...$('clouds').children].forEach(g => { const x = ((+g.dataset.x + (frozen ? 29 : t) * 18 + 260) % 1500) - 260; g.setAttribute('transform', `translate(${x} ${g.dataset.y}) scale(${g.dataset.s})`); });
+  FL.forEach(([g, x, y, ph]) => g.setAttribute('transform', `translate(${x} ${y}) rotate(${frozen ? 0 : Math.sin(t * 6.28 + ph) * 10}) scale(${1 + beatP * 0.15})`));
+  for (const who of ['S', 'M']) {
+    const p = pose(who, t), cx = CX[who], c = Math.cos(p.sp), sx = (Math.abs(c) < 0.08 ? 0.08 * Math.sign(c || 1) : c) * (1 + (p.sq || 0) * 0.6), sy = 1 - (p.sq || 0);
+    $(who).setAttribute('transform', `translate(${p.x + (p.shake || 0)} ${-p.j}) translate(${cx} ${FOOT}) scale(${sx} ${sy}) translate(${-cx} ${-FOOT})`);
+    $('sh' + who).setAttribute('rx', (who === 'S' ? 170 : 160) * (1 - Math.min(0.5, p.j / 400))); $('sh' + who).setAttribute('cx', cx + p.x);
+    $(who + 'aL').setAttribute('transform', `rotate(${p.aL} ${SH[who].L[0]} ${SH[who].L[1]})`);
+    $(who + 'aR').setAttribute('transform', `rotate(${p.aR} ${SH[who].R[0]} ${SH[who].R[1]})`);
+    $(who + 'H').setAttribute('transform', `rotate(${p.tilt + (frozen ? 0 : Math.sin(t * Math.PI * 2) * 2)} ${NECK[who][0]} ${NECK[who][1]})`);
+    const bl = ((t + (who === 'S' ? 0 : 1.3)) % 3.2) < 0.12 && !frozen ? 0.1 : 1, ey = who === 'S' ? 900 : 910;
+    $(who + 'E').setAttribute('transform', `translate(0 ${ey}) scale(1 ${bl}) translate(0 ${-ey})`);
+    $(who + 'P').setAttribute('transform', `translate(${p.look * 12} 0)`);
+    const s = singing(who, t); mouth(who, s ? 0.35 + 0.65 * Math.abs(Math.sin(t * 17 + (who === 'S' ? 0 : 1))) : (frozen ? 0 : 0.12));
+    if (who === 'S') { const d = t > 16.1 && t < 24.2 ? eob(seg(t, 16.15, 16.5)) * (1 - sm(seg(t, 23.8, 24.2))) : 0; const hitD = hit(t, [18.0, 18.45, 18.9, 22.0, 22.45, 22.9], 0.1);
+      $('drum').setAttribute('transform', `translate(${p.x} ${-p.j * 0.2}) translate(370 1610) scale(${Math.max(0.001, d) * (1 + hitD * 0.05)} ${Math.max(0.001, d) * (1 - hitD * 0.06)}) translate(-370 -1610)`); $('drum').style.display = d > 0.01 ? '' : 'none';
+      document.querySelectorAll('.stick').forEach(e => e.style.display = d > 0.3 ? '' : 'none'); }
+  }
+  // تجمّد: صبغة جليد + بريق
+  const ice = t > 28.7 && t < 32.4 ? sm(seg(t, 28.7, 29.0)) * (1 - sm(seg(t, 32.2, 32.4))) : 0;
+  $('ice').setAttribute('opacity', ice * 0.28);
+  SPK.forEach(([c, x, y, ph]) => { const tw = Math.max(0, Math.sin(t * 4 + ph)); c.setAttribute('transform', `translate(${x} ${y}) scale(${ice * tw * 1.3}) rotate(${t * 40})`); c.setAttribute('opacity', ice); });
+  // قصاصات
+  CF.forEach(([r, a, b, c2, d]) => { const st = 32.4 + a * 0.3, k = (t - st) / 3.6; if (k < 0 || k > 1 || t > 41) { r.setAttribute('opacity', 0); return; }
+    const x = 540 + (b - 0.5) * 1300 * Math.min(1, k * 3), y = 900 - Math.sin(Math.min(1, k * 3) * Math.PI / 2) * (400 + c2 * 300) + k * k * 1500;
+    r.setAttribute('opacity', 1 - Math.max(0, k - 0.8) * 5); r.setAttribute('transform', `translate(${x} ${y}) rotate(${k * 720 * (d - 0.5)}) scale(${Math.cos(k * 20 + d * 6)} 1)`); });
+  return true;
+}
+window.seek = seek; window.DURATION = DUR; window.engineReady = Promise.resolve(true); seek(0);
+</script></body></html>
