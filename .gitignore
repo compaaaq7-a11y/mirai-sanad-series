@@ -18,3 +18,5 @@ ads/song-01/work/
 ads/song-01/*.wav
 .claude/skills/effects/.venv/
 .claude/skills/effects/**/__pycache__/
+.claude/skills/effects/profile.json
+.claude/skills/effects/**/*.sfx.wav
