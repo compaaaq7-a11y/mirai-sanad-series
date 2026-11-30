@@ -101,7 +101,7 @@ cp .claude/skills/stickman-comedy/engine/{stick.js,render.js,sfx.py} .
 ## 5. المحرّك `engine/stick.js`
 - `stick({...P.<pose>(t), x, y, s, dir, lean, head, aL, aR, lL, lR, face:{eyes, mouth}, acc:{...}, hidden:{legs}})`.
 - الوضعيات: `stand walk(t) run(t) sit sitFloor armsUp(t) shrug point facepalm think shock headGrab phone(t) lie slump`؛ امزج بـ `mixPose(a, b, k)`.
-- العيون: `open wide closed happy tired angry side dead` · الفم: `smile grin flat frown wavy open O scream` · الإكسسوار: `cap glasses mustache hair beard tie hijab` + `drool sweat tear lids blush`.
+- العيون: `open wide closed happy tired angry side dead` · الفم: `smile grin flat frown wavy open O scream` · الإكسسوار: `cap glasses mustache hair beard tie hijab` + `drool sweat tear lids blush` + لرجل الكهف: `wildHair` (لون الشعر المنفوش بخصلة) و`tunic` (لون ثوب جلد الحيوان مع حزام ليف وتميمة عظم).
 - اليد إلى هدف: `{to:[x,y]}` أو `{to:'face'|'chin'|'head'|'mouth'}`. بعد النداء: `stick.last.handL/handR/head/mouth/footL/footR` لتعليق الأدوات وتوجيه الضوء.
 - الكاميرا: `cam({x,y,z,r,sx,sy}, inner)`، `camLerp`، `shake(t, t0, amt, dur)`. الضوء: `light(lx, ly, r, color, dark, glow, id)` (id فريد لكل ضوء). اللمسة النهائية: `paintTex()` و`finish()`. علامات: `shakeLines popMark speedLines thought zzz`.
 
