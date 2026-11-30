@@ -123,6 +123,7 @@ def configured_source() -> str:
 # ---------------------------------------------------------------- series
 def load_series() -> dict:
     data = tomllib.loads(SERIES_FILE.read_text(encoding="utf-8"))
+    data.setdefault("episodes", [])
     ids = [ep["id"] for ep in data.get("episodes", [])]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
@@ -311,6 +312,8 @@ def upload_video(token: str, video: Path, meta: dict) -> str:
 
 
 def publish(args) -> int:
+    log("النشر من mirai.py ملغى نهائياً بطلب صاحب القناة (2026-11-29). لا يُرفع أي فيديو إلى القناة من هنا.")
+    return 1
     series = load_series()
     episodes = [ep for ep in series["episodes"] if not args.episodes or ep["id"] in args.episodes]
     token = youtube_token()
