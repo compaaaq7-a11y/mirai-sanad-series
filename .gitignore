@@ -16,3 +16,5 @@ ads/shorts-pack-demo/*/
 ads/net-shop/*/
 ads/song-01/work/
 ads/song-01/*.wav
+.claude/skills/effects/.venv/
+.claude/skills/effects/**/__pycache__/
