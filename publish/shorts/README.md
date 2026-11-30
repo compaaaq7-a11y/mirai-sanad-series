@@ -11,4 +11,5 @@
 | #8 النوم داخل الصف | https://youtu.be/mBFVueu9toU |
 | مكعبات #1 كنز تحت الشجرة (إنجليزي) | https://youtu.be/xC64wsYbhD4 |
 | رقصة سند وميراي على الشاطئ | https://youtu.be/fqMMObXlCO8 |
+| رقصة «ورقٌ ونور» تحت النجوم | https://youtu.be/lizbB_Hg5dg |
 - اللغة: `"lang": "en", "audioLang": "en"` للعناوين الإنجليزية (يوتيوب يرفض `zxx`).
