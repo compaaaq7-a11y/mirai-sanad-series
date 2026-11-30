@@ -10,4 +10,5 @@
 | #7 سند يصيد السمك | https://youtu.be/bFzqHVo_-P0 |
 | #8 النوم داخل الصف | https://youtu.be/mBFVueu9toU |
 | مكعبات #1 كنز تحت الشجرة (إنجليزي) | https://youtu.be/xC64wsYbhD4 |
+| رقصة سند وميراي على الشاطئ | https://youtu.be/fqMMObXlCO8 |
 - اللغة: `"lang": "en", "audioLang": "en"` للعناوين الإنجليزية (يوتيوب يرفض `zxx`).
