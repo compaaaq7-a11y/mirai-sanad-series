@@ -1,0 +1,13 @@
+{
+ "whoosh": ["../sfx-library/freesound-789840.mp3", 0.55],
+ "pop": ["../sfx-library/freesound-878246.mp3", 0.4],
+ "end": ["../sfx-library/freesound-627794.mp3", 0.7, 0, 1.6, 0.6],
+ "props": {
+  "crimper": [[0.82, "../sfx-library/freesound-538528.mp3", 0.9, 1.52, 0.5, 0.2]],
+  "switchbox": [[0.33, "../sfx-library/freesound-538528.mp3", 0.6, 1.52, 0.4, 0.15], [0.61, "../sfx-library/freesound-538528.mp3", 0.6, 1.52, 0.4, 0.15], [0.89, "../sfx-library/freesound-538528.mp3", 0.6, 1.52, 0.4, 0.15], [1.17, "../sfx-library/freesound-538528.mp3", 0.6, 1.52, 0.4, 0.15], [1.45, "../sfx-library/freesound-538528.mp3", 0.6, 1.52, 0.4, 0.15]],
+  "router": [[0.3, "../sfx-library/freesound-39013.mp3", 0.35]],
+  "dish": [[0.2, "../sfx-library/freesound-657936.mp3", 0.4, 0, 1.4, 0.4]],
+  "tv": [[0.05, "../sfx-library/freesound-279004.mp3", 0.6], [1.3, "../sfx-library/freesound-279004.mp3", 0.5]],
+  "receiver": [[0.3, "../sfx-library/freesound-878246.mp3", 0.5]]
+ }
+}

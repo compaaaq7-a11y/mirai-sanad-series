@@ -31,7 +31,7 @@ def main():
     ap.add_argument('--style', default='sana', choices=['sana', 'marsh', 'ufuq', 'wajiha'])
     ap.add_argument('--brand', help='اسم العلامة؛ | يفصل الأسطر (مثل "مصطفى محمد|عبدالعظيم ناظم")'); ap.add_argument('--logo', help='نص قرص الشعار'); ap.add_argument('--bug', help='توقيع صغير دائم أعلى الإطار'); ap.add_argument('--end-prop', help='مجسّم بطاقة الختام (logo افتراضياً)'); ap.add_argument('--list'); ap.add_argument('--props'); ap.add_argument('--per-shot', type=int, default=3)
     ap.add_argument('--voice', default='ar-SA-HamedNeural'); ap.add_argument('--rate', default='+4%')
-    ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920); ap.add_argument('--score')
+    ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920); ap.add_argument('--score'); ap.add_argument('--sfx', help='ملف JSON لمؤثرات حقيقية (Freesound/Mixkit): whoosh/pop/tap/end/props')
     a = ap.parse_args()
     out = Path(a.out).resolve(); work = out.with_suffix(''); work.mkdir(parents=True, exist_ok=True)
     voice, wj = work / 'voice.mp3', work / 'words.json'
@@ -58,17 +58,27 @@ def main():
     if a.props: spec['props'] = a.props.split(',')
     (BLOCKS / 'src/pack_spec.json').write_text(json.dumps(spec, ensure_ascii=False), encoding='utf-8')
     # مؤثرات مرتبطة بالحركة
-    ev = [['tap', w['start'], 0.25] for w in words]
+    X = json.load(open(a.sfx, encoding='utf-8')) if a.sfx else {}
+    base = Path(a.sfx).resolve().parent if a.sfx else Path('.')
+    def S(kind, t, g_def, syn):   # مؤثر حقيقي إن وُجد في --sfx، وإلا المولَّد
+        if kind in X:
+            f, g, *rest = X[kind]; return ['sample', t, str((base / f).resolve()), g] + rest
+        return [syn, t, g_def]
+    ev = [S('tap', w['start'], 0.25, 'tap') for w in words]
     for k, sh in enumerate(shots_of(words, a.per_shot)):
-        t0 = words[sh[0]]['start']; ev.append(['pop', t0, 0.5])
-        if k: ev.append(['whoosh', t0 - 0.55, 0.45, 0.5])
+        t0 = words[sh[0]]['start']; ev.append(S('pop', t0, 0.5, 'pop'))
+        if k: ev.append(S('whoosh', t0 - 0.45, 0.45, 'whoosh') if 'whoosh' in X else ['whoosh', t0 - 0.55, 0.45, 0.5])
     # مؤثرات خاصة بحركة بعض المجسّمات (طقّة الكبس، إدخال الكوابل…)
     PROP_SFX = {'crimper': [(0.85, 'kick', 0.55)], 'switchbox': [(0.35 + i * 0.28, 'tap', 0.7) for i in range(5)], 'receiver': [(0.35, 'ding', 0.25)], 'router': [(0.3, 'tap', 0.5)]}
     if a.props:
         kinds = a.props.split(',')
         for k, sh in enumerate(shots_of(words, a.per_shot)):
-            for dt, nm, g in PROP_SFX.get(kinds[k % len(kinds)], []): ev.append([nm, words[sh[0]]['start'] - 0.04 + dt, g])
-    if a.brand: ev += [['whoosh', words[-1]['end'] + 0.1, 0.4, 0.4], ['ding', words[-1]['end'] + 0.5, 0.6]]
+            kd = kinds[k % len(kinds)]; t0 = words[sh[0]]['start'] - 0.04
+            if kd in X.get('props', {}):
+                for dt, f, g, *rest in X['props'][kd]: ev.append(['sample', t0 + dt, str((base / f).resolve()), g] + rest)
+            else:
+                for dt, nm, g in PROP_SFX.get(kd, []): ev.append([nm, t0 + dt, g])
+    if a.brand: ev += [S('whoosh', words[-1]['end'] + 0.15, 0.4, 'whoosh') if 'whoosh' in X else ['whoosh', words[-1]['end'] + 0.1, 0.4, 0.4], S('end', words[-1]['end'] + 0.5, 0.6, 'ding')]
     sc = {'duration': dur, 'bpm': 100, 'key': 'C', 'music_gain': 0.5, 'sections': [], 'events': ev}
     if a.score:
         extra = json.load(open(a.score, encoding='utf-8')); sc.update({k: v for k, v in extra.items() if k != 'events'}); sc['events'] += extra.get('events', [])
