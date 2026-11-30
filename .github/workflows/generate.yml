@@ -25,10 +25,6 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -83,9 +79,5 @@ jobs:
           git commit -q -m "Videos from run $RUN_ID"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" videos
 
-      # نشر تلقائي على قناة يوتيوب @sanad-meme (يعمل متى وُجدت أسرار YT_*؛ لا يكرر حلقة منشورة)
-      - name: النشر على يوتيوب
-        if: success() && env.YT_REFRESH_TOKEN != ''
-        env:
-          EPISODES: ${{ github.event.inputs.episodes }}
-        run: python mirai.py publish $EPISODES
+      # النشر التلقائي على يوتيوب أُلغي نهائياً بطلب صاحب القناة (2026-11-29).
+      # هذا الملف لا يرفع أي فيديو إلى القناة.

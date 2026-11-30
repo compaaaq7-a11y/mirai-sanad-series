@@ -311,6 +311,8 @@ def upload_video(token: str, video: Path, meta: dict) -> str:
 
 
 def publish(args) -> int:
+    log("النشر من mirai.py ملغى نهائياً بطلب صاحب القناة (2026-11-29). لا يُرفع أي فيديو إلى القناة من هنا.")
+    return 1
     series = load_series()
     episodes = [ep for ep in series["episodes"] if not args.episodes or ep["id"] in args.episodes]
     token = youtube_token()
