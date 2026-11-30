@@ -118,6 +118,8 @@ function stick(o) {
   if (acc.hijab) hd = `<path d="M${hcx - R - 18} ${hcy + 40} Q${hcx - R - 26} ${hcy - R - 30} ${hcx} ${hcy - R - 22} Q${hcx + R + 26} ${hcy - R - 30} ${hcx + R + 18} ${hcy + 40} Q${hcx + R + 30} ${hcy + R + 40} ${hcx} ${hcy + R + 34} Q${hcx - R - 30} ${hcy + R + 40} ${hcx - R - 18} ${hcy + 40}Z" fill="${acc.hijab}" stroke="${INK}" stroke-width="7"/><ellipse cx="${hcx + fx * .5}" cy="${hcy + 4}" rx="${R - 18}" ry="${R - 8}" fill="url(#headG)" stroke="${INK}" stroke-width="5"/>`;
   if (acc.hair) hd += [-1, 1].map(sd => `<path d="M${hcx + sd * 64} ${hcy - 60} q${sd * 26} -6 ${sd * 30} 18 q${sd * 14} 2 ${sd * 6} 22 q${sd * -14} -4 ${sd * -22} -12z" fill="${acc.hair}" stroke="${INK}" stroke-width="4"/>`).join('');
   if (acc.beard) hd += `<path d="M${hcx - R + 14} ${hcy + 20} Q${hcx - R + 20} ${hcy + R + 26} ${hcx + fx} ${hcy + R + 22} Q${hcx + R - 20} ${hcy + R + 26} ${hcx + R - 14} ${hcy + 20} Q${hcx} ${hcy + 60} ${hcx - R + 14} ${hcy + 20}Z" fill="${acc.beard}" stroke="${INK}" stroke-width="5"/>`;
+  if (acc.wildHair) { const c = acc.wildHair; hd += `<path d="M${hcx - R + 4} ${hcy - 28} Q${hcx - R - 18} ${hcy - R + 4} ${hcx - 50} ${hcy - R - 6} L${hcx - 40} ${hcy - R - 34} L${hcx - 14} ${hcy - R - 4} L${hcx + 2} ${hcy - R - 40} L${hcx + 22} ${hcy - R - 6} L${hcx + 52} ${hcy - R - 26} L${hcx + 50} ${hcy - R + 2} Q${hcx + R + 18} ${hcy - R + 6} ${hcx + R - 4} ${hcy - 28} Q${hcx} ${hcy - R + 34} ${hcx - R + 4} ${hcy - 28}Z" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M${hcx + 2} ${hcy - R - 38} q24 -34 4 -54 q-6 20 -16 22" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M${hcx + 2} ${hcy - R - 38} q24 -34 4 -54" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".6"/>`; }
   hd += eye(ex1) + eye(ex2);
   if (acc.lids) hd += [ex1, ex2].map(cx => `<rect x="${cx - 22}" y="${ey - 24}" width="44" height="${24 * acc.lids}" fill="#e9e8e4"/><path d="M${cx - 20} ${ey - 24 + 24 * acc.lids} h40" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join('');
   if (acc.glasses) hd += `<g fill="none" stroke="#3a3632" stroke-width="4"><circle cx="${ex1}" cy="${ey}" r="23"/><circle cx="${ex2}" cy="${ey}" r="23"/><path d="M${ex1 + 23} ${ey} h${ex2 - ex1 - 46}"/></g>`;
@@ -138,6 +140,11 @@ function stick(o) {
   if (!hidden.legs) g += line(backS[1].p) + shoe(backS[1]);
   if (!hidden.arms && !backArmTo) g += line(backS[0].p) + hand(backS[0]);
   g += line(`M0 0 L${nx} ${ny}`) + tie;
+  if (acc.tunic) { const c = acc.tunic, sx = shx, sy = shy;
+    g += `<path d="M${sx - 26 * d} ${sy - 4} L${sx + 30 * d} ${sy + 8} L${46 * d} ${18} L${30 * d} ${30} L${10 * d} ${16} L${-12 * d} ${34} L${-34 * d} ${18} L${-44 * d} ${26} L${-36 * d} ${-10} Z" fill="${c}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M${-30 * d} ${-20} l10 6 M${-14 * d} ${-60} l10 6 M${4 * d} ${-100} l10 6" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${-40 * d} ${-6} Q0 ${4} ${40 * d} ${-4}" fill="none" stroke="#6b8f3a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M${10 * d} ${0} l${4 * d} 20" stroke="#6b8f3a" stroke-width="3"/><rect x="${10 * d - 8}" y="20" width="16" height="8" rx="4" fill="#f2ead8" stroke="${INK}" stroke-width="3"/>`; }
   if (!hidden.legs) g += line(frontS[1].p) + shoe(frontS[1]);
   g += hd;
   if (!hidden.arms && backArmTo) g += line(backS[0].p) + hand(backS[0]);

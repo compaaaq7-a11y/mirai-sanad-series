@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Tajawal;font-weight:800;src:url(../../salam-skill/engine/fonts/Tajawal-800-arabic.woff2)}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0d12}
+#svg{position:absolute;inset:0}
+#label{position:absolute;top:150px;left:50%;transform:translateX(-50%);direction:rtl;font-family:Tajawal;font-weight:800;font-size:54px;line-height:1;color:#fff;background:#0d0d0d;padding:22px 36px 26px;border-radius:24px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#label:empty{display:none}
+</style></head><body>
+<div id="stage"><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="label"></div></div>
+<script src="../../stickman-comedy/engine/stick.js"></script>
+<script>
+const NOUR = { wildHair: '#5a3620', tunic: '#a8784a' };
+function fire(x, y, t, k = 1) { let s = `<g transform="translate(${x} ${y}) scale(${k})">`;
+  s += `<path d="M-70 10 L70 -10 M-60 -12 L66 14" stroke="#5b3a1e" stroke-width="22" stroke-linecap="round"/>`;
+  [[0, 1, '#ff7a1a'], [0, .75, '#ffb02e'], [0, .45, '#fff0a0']].forEach(([dx, sc, c], i) => { const f = 1 + wob(t, 3 + i, .08); s += `<path d="M${-46 * sc} 0 Q${-40 * sc} ${-90 * sc * f} ${wob(t, 2.2 + i, 8)} ${-170 * sc * f} Q${40 * sc} ${-90 * sc * f} ${46 * sc} 0 Z" fill="${c}"/>`; });
+  for (let i = 0; i < 6; i++) { const k2 = ((t * .7 + i / 6) % 1); s += `<circle cx="${Math.sin(i * 7 + t) * 40}" cy="${-100 - k2 * 260}" r="${5 * (1 - k2)}" fill="#ffcf6a" opacity="${1 - k2}"/>`; }
+  return s + '</g>'; }
+function cave(o = {}) { const t = o.t || 0;
+  let s = `<rect x="-600" y="-600" width="2280" height="3200" fill="#2a2018"/>`;
+  s += `<path d="M-600 -600 H1680 V420 Q1300 300 1100 520 Q900 380 700 560 Q420 360 200 520 Q0 380 -600 460 Z" fill="#3a2c20" stroke="#151312" stroke-width="8"/>`;
+  for (let i = 0; i < 14; i++) s += `<path d="M${-300 + i * 140} ${600 + (i % 3) * 120} q40 -30 90 0" stroke="#4a3828" stroke-width="7" fill="none"/>`;
+  // فتحة الكهف (ليل + قمر)
+  s += `<path d="M720 1250 Q720 760 920 720 Q1120 760 1120 1250 Z" fill="#0d1630" stroke="#151312" stroke-width="10"/><circle cx="960" cy="860" r="40" fill="#e8eefc" opacity=".9"/>`;
+  for (let i = 0; i < 8; i++) s += `<circle cx="${760 + (i * 53) % 330}" cy="${780 + (i * 97) % 300}" r="3" fill="#fff" opacity=".8"/>`;
+  if (o.eyes) { const bl = (t % 2.2) < .12 ? .1 : 1; s += [-1, 1].map(sd => `<ellipse cx="${920 + sd * 26}" cy="1120" rx="12" ry="${9 * bl}" fill="#ffe14a"/><ellipse cx="${920 + sd * 26}" cy="1120" rx="24" ry="${16 * bl}" fill="#ffe14a" opacity=".25"/>`).join(''); }
+  s += `<rect x="-600" y="1250" width="2280" height="1400" fill="#4a3624"/><path d="M-600 1250 H1680" stroke="#151312" stroke-width="8"/>`;
+  for (let i = 0; i < 16; i++) s += `<ellipse cx="${-200 + i * 120}" cy="${1300 + (i % 4) * 90}" rx="26" ry="9" fill="#3a2a1c"/>`;
+  // رسومات جدار الكهف
+  s += `<g stroke="#c9774a" stroke-width="6" fill="none" opacity=".6"><path d="M120 820 l40 -40 l40 40 M160 780 v70 M140 850 l20 -20 l20 20"/><path d="M260 900 q30 -40 70 -10 q20 -20 40 0 l-10 30 h-80 z"/></g>`;
+  return s; }
+function wolf(x, y, k = 1, dir = -1) { return `<g transform="translate(${x} ${y}) scale(${k * dir} ${k})"><path d="M-120 0 Q-110 -70 -40 -80 L20 -84 L40 -130 L56 -92 L70 -128 L84 -86 Q130 -70 128 -40 L160 -30 Q150 -8 120 -12 L110 0 L90 60 L76 60 L80 6 L-60 6 L-70 60 L-84 60 L-80 0 Q-130 10 -160 -20 Q-140 -10 -120 0 Z" fill="#141a2a" stroke="#05070d" stroke-width="5"/><ellipse cx="96" cy="-62" rx="8" ry="6" fill="#ffe14a"/></g>`; }
+function bedroom(o = {}) { let s = `<rect x="-600" y="-600" width="2280" height="3200" fill="#262c3d"/>`;
+  s += `<rect x="640" y="420" width="300" height="380" rx="8" fill="#13203f" stroke="#151312" stroke-width="8"/><path d="M790 420 V800 M640 610 H940" stroke="#151312" stroke-width="8"/><circle cx="880" cy="500" r="26" fill="#e8eefc" opacity=".8"/>`;
+  s += `<rect x="-600" y="1300" width="2280" height="1400" fill="#3a3530"/>`;
+  s += `<rect x="150" y="1100" width="800" height="260" rx="30" fill="#26375e" stroke="#151312" stroke-width="8"/><rect x="130" y="960" width="60" height="400" rx="20" fill="#5a4636" stroke="#151312" stroke-width="8"/>`;
+  s += `<rect x="190" y="1040" width="180" height="90" rx="40" fill="#e9e6df" stroke="#151312" stroke-width="7"/>`;
+  return s; }
+function blanket() { return `<path d="M330 1150 Q600 1110 950 1140 L950 1360 L330 1360 Z" fill="#2f4a7c" stroke="#151312" stroke-width="8"/><path d="M420 1180 q80 30 160 0 M620 1170 q80 30 160 0" stroke="#22375e" stroke-width="6" fill="none"/>`; }
+function torch(x, y, t) { return `<path d="M${x} ${y} L${x - 8} ${y + 120}" stroke="#6b4423" stroke-width="16" stroke-linecap="round"/>` + fire(x, y + 4, t, .45); }
+const SHOTS = [
+  // المقطع 1: الذروة أولاً
+  [0, 3.0, 'لماذا تستيقظُ ليلاً؟', (lt, t) => { const c = camLerp({ x: 400, y: 1150, z: 1.9 }, { x: 410, y: 1160, z: 2.15 }, span(lt, 0, 3, lin));
+    const w = lt > .9; const g = stick({ ...P.lie(), x: 470, y: 1215, s: 1, dir: 1, face: { eyes: w ? 'wide' : 'closed', mouth: w ? 'O' : 'flat' }, acc: { ...NOUR } });
+    return { world: cave({ t }) + fire(760, 1300, t, .6) + g + (w ? popMark(470, 980, span(lt, .9, 1.2, lin), '!', 110) : ''), light: light(760, 1220, 900, '#ff9a3c', .78, .5, 'a'), cam: { ...c, ...shake(lt, .9, 10) } }; }],
+  [3.0, 5.6, '', (lt, t) => ({ world: cave({ t, eyes: 1 }), light: light(920, 1120, 700, '#3a5aa8', .85, .25, 'b'), cam: camLerp({ x: 920, y: 1060, z: 2.6 }, { x: 920, y: 1100, z: 3.4 }, span(lt, 0, 2.6, lin)) })],
+  [5.6, 8.0, '', (lt, t) => { const g = stick({ ...P.sitFloor(), x: 470, y: 1240, s: 1, dir: 1, lean: -14, aL: [60, 40], aR: [-30, -20], face: { eyes: 'wide', mouth: 'wavy' }, acc: { ...NOUR, sweat: clamp(lt) } });
+    return { world: cave({ t, eyes: 1 }) + fire(760, 1300, t, .6) + g + shakeLines(470, 940, .7), light: light(760, 1220, 900, '#ff9a3c', .7, .5, 'c'), cam: camLerp({ x: 560, y: 1080, z: 1.9 }, { x: 560, y: 1080, z: 2.1 }, span(lt, 0, 2.4, lin)) }; }],
+  // المقطع 2: الحارس
+  [8.0, 12.0, 'قبلَ آلافِ السّنين', (lt, t) => { let s = cave({ t }) + fire(560, 1330, t, .8);
+    [[260, 1330, 1], [840, 1330, -1], [420, 1420, 1]].forEach(([x, y, d]) => { s += stick({ ...P.lie(), x, y, s: .85, dir: d, rot: d * -90, face: { eyes: 'closed', mouth: 'flat' }, acc: { wildHair: '#3e2414', tunic: '#8a6a4a' } }); });
+    s += zzz(300, 1180, t) + stick({ ...P.sitFloor(), x: 700, y: 1290, s: .95, dir: -1, head: -6 + wob(lt, .4, 4), face: { eyes: 'open', mouth: 'flat' }, acc: NOUR });
+    return { world: s, light: light(560, 1250, 1100, '#ff9a3c', .72, .5, 'd'), cam: camLerp({ x: 560, y: 1150, z: 1.25 }, { x: 560, y: 1150, z: 1.4 }, span(lt, 0, 4, lin)) }; }],
+  [12.0, 16.0, 'قبلَ آلافِ السّنين', (lt, t) => { const look = Math.sin(lt * 1.6); const g = stick({ ...P.sitFloor(), x: 560, y: 1290, s: 1, dir: look > 0 ? 1 : -1, head: -4, face: { eyes: 'side', mouth: 'flat' }, acc: NOUR });
+    return { world: cave({ t }) + fire(820, 1330, t, .6) + g, light: light(820, 1250, 900, '#ff9a3c', .7, .5, 'e'), cam: camLerp({ x: 560, y: 1080, z: 2.0 }, { x: 560, y: 1070, z: 2.3 }, span(lt, 0, 4, lin)) }; }],
+  // المقطع 3: الذئب والشعلة
+  [16.0, 19.0, '', (lt, t) => ({ world: cave({ t }) + wolf(lerp(1060, 960, span(lt, 0, 3)), 1240, .9, -1), light: light(960, 1120, 700, '#3a5aa8', .85, .2, 'f'), cam: camLerp({ x: 920, y: 1080, z: 2.2 }, { x: 920, y: 1100, z: 2.6 }, span(lt, 0, 3, lin)) })],
+  [19.0, 24.0, '', (lt, t) => { const up = span(lt, .2, .8, back); const g = stick({ ...P.stand(), x: 700, y: 1170, s: 1.05, dir: 1, lean: -6, aR: [lerp(40, 170, up), 10], face: { eyes: up > .5 ? 'angry' : 'wide', mouth: up > .5 ? 'open' : 'O' }, acc: NOUR });
+    const h = stick.last.handR, run = span(lt, 1.2, 3.0); const w = wolf(lerp(980, 1500, run), 1240, .9, run > 0 ? 1 : -1);
+    return { world: cave({ t }) + w + g + torch(h[0], h[1] - 120, t), light: light(h[0], h[1] - 150, 1000, '#ffb35c', .65, .6, 'g'), cam: { ...camLerp({ x: 780, y: 1050, z: 1.6 }, { x: 800, y: 1050, z: 1.75 }, span(lt, 0, 5, lin)), ...shake(lt, .8, 12) } }; }],
+  // المقطع 4: الربط باليوم
+  [24.0, 32.5, 'لماذا تستيقظُ ليلاً؟', (lt, t) => { const up = span(lt, .3, 1.2); const g = stick({ ...P.sit(), x: 470, y: 1170, s: 1, dir: 1, lean: lerp(-40, -8, up), face: { eyes: 'tired', mouth: 'flat' }, acc: { wildHair: '#5a3620' }, hidden: { legs: 1 } });
+    const ghost = span(lt, 3.0, 5.0); const anc = `<g opacity="${.55 * ghost}">` + stick({ ...P.stand(), x: 760, y: 1120, s: 1.15, dir: -1, face: { eyes: 'open', mouth: 'smile' }, acc: NOUR }) + torch(...stick.last.handL.map((v, i) => v - (i ? 120 : 0)), t) + `</g>`;
+    const phone = `<rect x="880" y="1050" width="70" height="120" rx="12" fill="#0b0f1a" stroke="#151312" stroke-width="6"/><rect x="888" y="1060" width="54" height="96" rx="6" fill="#6fb6ff"/>`;
+    return { world: bedroom() + anc + g + blanket() + phone, light: light(915, 1110, 900, '#4aa3ff', .72, .45, 'h') + (ghost > 0 ? light(760, 900, 700, '#ffb35c', 0, .35 * ghost, 'i') : ''), cam: camLerp({ x: 600, y: 1060, z: 1.3 }, { x: 610, y: 1050, z: 1.45 }, span(lt, 0, 8.5, lin)) }; }],
+];
+const DUR = 32.5;
+function render(t) { const sh = SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1]; const lt = t - sh[0], r = sh[3](lt, t);
+  document.getElementById('svg').innerHTML = defs(Math.floor(t * 30) % 97) + cam(r.cam, r.world + paintTex() + (r.light || '')) + finish();
+  document.getElementById('label').textContent = sh[2] || ''; }
+window.DUR = DUR; render(0);
+</script></body></html>
