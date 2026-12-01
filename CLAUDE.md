@@ -38,6 +38,7 @@
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
 | إعلانات خمسات وريلز | `shorts-pack`، `salam-skill`، `effects` (فيديو متكلم)، `pixel-art`، `logo-design` |
 | عنوان ووصف ووسوم | `yt-package` + `yt-seo` (انظر قائمة الرفع) |
+| بناء موقع أو تطبيق (لك أو لعميل خمسات) مستوحى من تطبيق موجود | مهارات `replica-*` الإحدى عشرة بالترتيب: recon ← architect ← design ← build ← backend ← test ← diff ← entrepreneur ← brand ← launch ← deploy (شرح: `docs/replica/README.md`). **بعلامة وأصول خاصة بنا، لا نسخ لعلامة أحد**؛ لا دخول لحسابات غير حساب المستخدم ولا كشط |
 | بعد النشر | `yt-comment` للردود، و`.github/scripts/youtube_stats.py` للأداء، و`yt-retention` لتحسين المقطع التالي |
 
 ## قائمة الرفع ليوتيوب (للانتشار) — طبّقها على كل رفع بلا سؤال
