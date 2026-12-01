@@ -13,4 +13,5 @@
 | رقصة سند وميراي على الشاطئ | https://youtu.be/fqMMObXlCO8 |
 | رقصة «ورقٌ ونور» تحت النجوم | https://youtu.be/lizbB_Hg5dg |
 | رقصة «نَطّة الأرنب» في حديقة اللبّاد | https://youtu.be/wK8cOcFqM0w |
+| وجع الأسنان — سند وميراي عند الدكتور | https://youtu.be/OfHrl_-Tq9A |
 - اللغة: `"lang": "en", "audioLang": "en"` للعناوين الإنجليزية (يوتيوب يرفض `zxx`).
