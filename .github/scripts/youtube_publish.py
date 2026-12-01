@@ -67,7 +67,11 @@ def main():
         # محتوى موجّه للأطفال: يلزم التصريح بذلك (قانون COPPA وسياسة يوتيوب)
         "status": {"privacyStatus": meta.get("privacy", "public"),
                    "selfDeclaredMadeForKids": meta.get("madeForKids", True)},
-    }, ensure_ascii=False).encode()
+    }, ensure_ascii=False)
+    if meta.get("publishAt"):   # جدولة: يُرفع خاصاً ويصبح عاماً تلقائياً في الموعد (ISO 8601 بتوقيت UTC)
+        b = json.loads(body); b["status"]["privacyStatus"] = "private"; b["status"]["publishAt"] = meta["publishAt"]
+        body = json.dumps(b, ensure_ascii=False)
+    body = body.encode()
     size = video.stat().st_size
     with http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
               body, {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -75,7 +79,7 @@ def main():
         location = r.headers["Location"]
     with video.open("rb") as f, http(location, f.read(), {"Content-Type": "video/mp4"}, "PUT") as r:
         vid = json.load(r)["id"]
-    print(f"✓ نُشرت: https://youtu.be/{vid}")
+    print(f"✓ نُشرت: https://youtu.be/{vid}" + (f" (مجدولة: {meta['publishAt']})" if meta.get("publishAt") else ""))
     gh = os.environ.get("GITHUB_STEP_SUMMARY")
     if gh:
         Path(gh).write_text(f"نُشرت: https://youtu.be/{vid}\n", encoding="utf-8")
