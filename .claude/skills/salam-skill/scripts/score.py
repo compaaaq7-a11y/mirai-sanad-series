@@ -12,7 +12,7 @@ score.json:
               ["swish",21.7], ["crowd",21.8,4], ["whistle",22.0], ["wah",5.2], ["rise",7.1,1.5], ["steps",8.6,1.3,0.16] ] }
 
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
-party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
+party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء)، papercraft (ورشة دافئة: غيتار نقر + باص يمشي + فرقعة أصابع).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
 """
 import argparse, json, wave
@@ -261,6 +261,20 @@ def section(buf, s, bpm, key):
             if s.get('melody', True):
                 m = mel[k % 16]
                 if m is not None: add(buf, flute(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.9), t, 0.75 * g)
+    if st == 'papercraft':   # ورشة دافئة: غيتار نايلون (نقر) بأرپيجيو متقاطع + باص خشبي يمشي + فرقعة أصابع على 2 و4 + جرس لامع كل مازورتين
+        prog = [0, 5, 3, 4]   # I – vi – IV – V
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = prog[(k // 4) % 4]
+            for j, dd in enumerate((0, 2, 4, 2)):   # أربع نقرات لكل نبضة (1/16 مرِن)
+                add(buf, pluck(hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0)), 0.45), t + j * beat / 4 + (0.012 if j % 2 else 0), 0.32 * g)
+            walk = [0, 2, 4, 5][k % 4]
+            add(buf, bass(hz(sc[(deg + walk) % 7] - 24), beat * 0.85), t, 0.42 * g)
+            if k % 4 in (1, 3):   # فرقعة أصابع
+                sn = hp(noise(0.06), 0.85) * np.exp(-tt(0.06) * 70) * 0.5
+                add(buf, sn, t, g)
+            if k % 8 == 0 and s.get('melody', True):
+                for j, dd in enumerate((4, 7, 9)): add(buf, bell(hz(sc[(deg + dd) % 7] + 24), 1.4), t + j * beat / 3, 0.18 * g)
     if st == 'lament':   # حزن رقيق: وسادة صغرى (vi) + ناي ينزل ببطء + نقرات قيثارة متباعدة
         mel = [5, 4, 2, None, 4, 2, 1, None, 2, 1, 0, None, 1, 2, 5, None]
         n = int((b - a) / beat)

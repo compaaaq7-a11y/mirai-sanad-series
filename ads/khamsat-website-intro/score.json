@@ -1,0 +1,4 @@
+{"duration": 28.5, "bpm": 104, "key": "G", "music_gain": 0.42,
+ "sections": [{"from": 0, "to": 2.9, "style": "papercraft", "gain": 0.6, "melody": false}, {"from": 2.9, "to": 28.5, "style": "papercraft", "gain": 0.8}],
+ "events": [["pop", 1.05], ["whoosh", 2.95], ["pop", 4.85], ["pop", 5.62], ["pop", 6.7], ["whoosh_up", 8.95], ["tap", 11.25],
+            ["pop", 14.82], ["pop", 15.68], ["pop", 16.6], ["pop", 17.27], ["pop", 19.08], ["ding", 19.75], ["kick", 22.35], ["ding", 24.88]]}
