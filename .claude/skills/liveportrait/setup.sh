@@ -7,7 +7,10 @@ W=${1:?مجلد العمل}; HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$W"
 [ -d "$W/lp/.git" ] || git clone -q --depth 1 https://github.com/KlingTeam/LivePortrait.git "$W/lp"
 python3 -c "import torch" 2>/dev/null || pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install -q tyro rich pykalman imageio-ffmpeg ffmpeg-python opencv-python-headless onnxruntime scikit-image pyyaml scipy imageio huggingface_hub
+pip install -q tyro rich pykalman imageio-ffmpeg ffmpeg-python scikit-image pyyaml scipy imageio huggingface_hub
+# OpenCV و onnxruntime: لا تثبّت نسخة ثانية فوق الموجودة (نسختان من OpenCV تُفسدان cv2)
+python3 -c "import cv2; cv2.CascadeClassifier" 2>/dev/null || pip install -q opencv-contrib-python-headless
+python3 -c "import onnxruntime" 2>/dev/null || pip install -q onnxruntime
 # الرقعة: كاشف حرّ (نقاط يدوية للكرتون، أو Haar من OpenCV) بدل InsightFace
 cp "$HERE/patch/face_analysis_free.py" "$W/lp/src/utils/"
 python3 - "$W/lp/src/utils/cropper.py" <<'EOF'

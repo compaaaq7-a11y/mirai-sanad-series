@@ -9,9 +9,11 @@ description: تحريك صورة وجه ثابتة (ابتسامة، رمش، ا
 > **بدّلنا كشف الوجه:** نماذج InsightFace للاستعمال غير التجاري فقط ← `patch/face_analysis_free.py`
 > (نقاط يدوية خمس للكرتون عبر `LP_PTS5`، وإلا كاشف Haar من OpenCV)، ثم نموذج المعالم الخاص بـ LivePortrait يصقلها.
 
-## التثبيت (البيئة مؤقتة: أعده في كل جلسة جديدة، ~3 دقائق)
+## التثبيت (تلقائي ودائم)
+سكربت إعداد البيئة (Setup script في إعدادات البيئة السحابية) يثبّتها في **`/opt/lpw/lp`** عند بدء كل جلسة جديدة،
+مع الأوزان والكاشف الحرّ وقوالبنا. يدوياً عند الحاجة:
 ```bash
-bash .claude/skills/liveportrait/setup.sh /tmp/.../scratchpad/lpw
+bash .claude/skills/liveportrait/setup.sh /opt/lpw
 ```
 
 ## التشغيل
