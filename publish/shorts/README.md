@@ -14,5 +14,6 @@
 | رقصة «ورقٌ ونور» تحت النجوم | https://youtu.be/lizbB_Hg5dg |
 | رقصة «نَطّة الأرنب» في حديقة اللبّاد | https://youtu.be/wK8cOcFqM0w |
 | وجع الأسنان — سند وميراي عند الدكتور | https://youtu.be/ShnHi12HUF4 |
+| مكعبات #2 «سند والتنين» (إنجليزي) | https://youtu.be/pvxSMurfHAA |
 | «يا تفاحة يا حمرا» بزيّ البستان (مجدولة: 2 ديسمبر 6 مساءً بغداد) | https://youtu.be/IArWYUGgkdg |
 - اللغة: `"lang": "en", "audioLang": "en"` للعناوين الإنجليزية (يوتيوب يرفض `zxx`).
