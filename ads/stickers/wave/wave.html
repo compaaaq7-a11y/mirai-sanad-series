@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<!-- ملصق متحرك: سند وميراي يلوّحان (حلقة 3 ث). يُلتقط بـ capture_frames.mjs بخلفية شفافة. -->
+<svg id="root" xmlns="http://www.w3.org/2000/svg" viewBox="-125 640 1350 1140" width="100%" height="100%">
+<defs>
+  <!-- إطار الملصق الأبيض («ورقٌ ونور») + ظلّ ناعم -->
+  <filter id="stk" x="-20%" y="-20%" width="140%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="d"/>
+    <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
+    <feGaussianBlur in="d" stdDeviation="8" result="b"/><feOffset in="b" dy="8" result="bo"/>
+    <feFlood flood-color="#3a2416" flood-opacity=".28"/><feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#stk)">
+<!--INCLUDE:../../characters/chars-v2.part.svg-->
+</g>
+</svg>
+<script>
+const $ = id => document.getElementById(id), T = 3, TAU = Math.PI * 2;
+const sm = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a));
+const SHO = { S: { L: [282, 1205], R: [462, 1205] }, M: { L: [642, 1212], R: [798, 1212] } }, NECK = { S: [370, 1150], M: [720, 1150] }, FOOT = 1712, CX = { S: 370, M: 720 }, GAP = { S: -55, M: 55 }, HAND = { S: [486, 1385], M: [614, 1370] };   // مسافة بينهما ليظهر كلٌّ كاملاً
+function mouth(who, open) {
+  const [x0, x1, y] = who === 'S' ? [318, 424, 995] : [676, 764, 1002], cx = (x0 + x1) / 2, w = (x1 - x0) / 2, lo = y + 28 + open * 50;
+  $(who + 'M').setAttribute('d', `M${x0} ${y} Q ${cx} ${lo + 10} ${x1} ${y} Q ${cx} ${y + 14 - open * 6} ${x0} ${y} Z`);
+  $(who + 'T').setAttribute('d', open > 0.2 ? `M${cx - w * 0.5} ${lo - 8} Q ${cx} ${lo - 22 - open * 8} ${cx + w * 0.5} ${lo - 8} Q ${cx} ${lo + 2} ${cx - w * 0.5} ${lo - 8} Z` : '');
+}
+// تلويح بقواعد السلاسة: تمهيد (نزول بسيط) ← رفع بقوس مع تجاوز ← 3 هزّات ← نزول وتجاوز صغير ← راحة
+function wave(k) {   // k ∈ [0,1) ← زاوية الرفع (0 = راحة)، ودرجة الحماس
+  if (k < .08) return [-10 * Math.sin(k / .08 * Math.PI), 0];                    // تمهيد
+  if (k < .28) { const u = seg(k, .08, .28); return [100 * sm(u) + 14 * Math.sin(u * Math.PI), sm(u)]; }   // رفع مع تجاوز
+  if (k < .72) { const u = seg(k, .28, .72); return [100 + 15 * Math.sin(u * TAU * 3), 1]; }              // هزّ اليد
+  if (k < .9) { const u = seg(k, .72, .9); return [100 * (1 - sm(u)) - 8 * Math.sin(u * Math.PI), 1 - sm(u)]; }
+  return [0, 0];
+}
+function seek(t) {
+  for (const who of ['S', 'M']) {
+    const k = ((t / T) + (who === 'M' ? .12 : 0)) % 1, [ang, ex] = wave(k), sgn = who === 'S' ? 1 : -1;   // ميراي تتأخر قليلاً (تداخل)
+    const bob = Math.abs(Math.sin(t / T * TAU * 3)) * 7, cx = CX[who];   // نطّ متزامن (الأيدي متشابكة)
+    $(who).setAttribute('transform', `translate(${GAP[who]} ${(-bob).toFixed(1)}) translate(${cx} ${FOOT}) scale(1 ${(1 - .012 * Math.cos(t / T * TAU * 2)).toFixed(4)}) translate(${-cx} ${-FOOT})`);
+    const out = who === 'S' ? 'L' : 'R', inn = who === 'S' ? 'R' : 'L', rest = { L: 12, R: -12 };
+    $(who + 'a' + out).setAttribute('transform', `rotate(${(rest[out] + sgn * ang).toFixed(1)} ${SHO[who][out][0]} ${SHO[who][out][1]})`);
+    // تشابك الأيدي: اليد الداخلية تتّجه إلى نقطة التقاء مشتركة في المنتصف تتأرجح بهدوء
+    const sw = Math.sin(t / T * TAU), Px = (SHO.S.R[0] + GAP.S + SHO.M.L[0] + GAP.M) / 2 + 6 * sw, Py = 1300 + 8 * Math.sin(t / T * TAU * 2);
+    const [sx, sy] = SHO[who][inn], [hx, hy] = HAND[who], lx = Px - GAP[who], ly = Py + bob;   // إلى إحداثيات الشخصية
+    const th = (Math.atan2(ly - sy, lx - sx) - Math.atan2(hy - sy, hx - sx)) * 180 / Math.PI;
+    $(who + 'a' + inn).setAttribute('transform', `rotate(${th.toFixed(1)} ${sx} ${sy})`);
+    $(who + 'H').setAttribute('transform', `rotate(${(-sgn * 7 * ex + 2 * Math.sin(t / T * TAU * 2)).toFixed(1)} ${NECK[who][0]} ${NECK[who][1]})`);
+    // رمشة واحدة لكلٍّ في الدورة: نصف ← مغلقة (تُثبَّت) ← نصف، الإغلاق أسرع من الفتح
+    const bt = (t / T + (who === 'S' ? .05 : .55)) % 1, bl = bt < .02 ? 1 - bt / .02 * .5 : bt < .045 ? .08 : bt < .075 ? .08 + (bt - .045) / .03 * .92 : 1;
+    const ey = who === 'S' ? 900 : 910; $(who + 'E').setAttribute('transform', `translate(0 ${ey}) scale(1 ${bl.toFixed(3)}) translate(0 ${-ey})`);
+    $(who + 'P').setAttribute('transform', `translate(${(-sgn * 6 * ex).toFixed(1)} 0)`);
+    mouth(who, .3 + .45 * ex);
+  }
+  return true;
+}
+window.seek = seek; window.DURATION = T; window.engineReady = Promise.resolve(true); seek(0);
+</script></body></html>

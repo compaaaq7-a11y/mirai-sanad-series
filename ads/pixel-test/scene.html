@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="../../.claude/skills/pixel-art/engine/pixel.js"></script>
+<script>
+const W = 180, H = 320, { g } = makePixel(W, H, 6), P_ = PAL, R = (s => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296))(7);
+const MAP = { i: P_.ink, h: P_.plum, k: P_.yellow, o: P_.orange, w: P_.white, b: P_.blue, r: P_.red, p: P_.red, d: P_.g0 };
+const HEAD = ['...iiiiii...', '..ihhhhhhi..', '.ihhhhhhhhi.', '.ihkkkkkkhi.', '.ikkikkikki.', '.ikkkkkkkki.', '..ikkrrkki..', '...iiiiii...',
+  '..iooooooi..', '.iooooooooi.', '.iowwwwwwoi.', '.kooooooook.', '..ibbbbbbi..', '..ibbiibbi..'];
+const LEGS = [['..ibi..ibi..', '..ibi..ibi..', '..iwwi.iwwi.'], ['.ibi....ibi.', '.ibi....ibi.', '.iwwi...iwwi'], ['..ibi..ibi..', '..ibi..ibi..', '..iwwi.iwwi.'], ['...ibiibi...', '...ibiibi...', '...iwwiiwwi.']];
+const COIN = [['.iyyi.', 'iyyyyi', 'iywyyi', 'iyyyyi', '.iyyi.'], ['..ii..', '.iyyi.', '.iwyi.', '.iyyi.', '..ii..']];
+const FLOW = ['.r.r.', 'rryrr', '.r.r.', '..g..', '..g..'];
+const DUR = 9.0;
+function sanadX(t) { return t < 5.2 ? 20 + t * 16 : 20 + 5.2 * 16; }
+function render(t) {
+  const sx = sanadX(t), walking = t < 5.2, camX = snap(Math.max(0, sx - 70));   // كاميرا بالبكسل الكامل
+  // سماء الغروب: تدرّج بالتنقيط فقط
+  dither(g, 0, 0, W, 60, P_.plum, P_.red, 0, 1); dither(g, 0, 60, W, 60, P_.red, P_.orange, 0, 1); dither(g, 0, 120, W, 90, P_.orange, P_.yellow, 0, .9);
+  // شمس مع حلقة منقّطة
+  const sunY = 128 + snap(t * 1.2);
+  for (let r = 26; r >= 18; r--) { g.fillStyle = r > 21 ? P_.orange : P_.yellow; } 
+  for (let j = -22; j <= 22; j++) for (let i = -22; i <= 22; i++) { const d = Math.hypot(i, j); if (d < 15) { g.fillStyle = P_.yellow; g.fillRect(120 + i, sunY + j, 1, 1); } else if (d < 22 && (BAYER[(sunY + j) & 3][(120 + i) & 3] / 16) < (22 - d) / 7 * .5) { g.fillStyle = P_.yellow; g.fillRect(120 + i, sunY + j, 1, 1); } }
+  // تلال بعيدة (بطيئة) وقريبة (أسرع) — اختلاف المنظر
+  const hill = (base, amp, freq, par, c1, c2) => { for (let x = 0; x < W; x++) { const wx = x + snap(camX * par); const top = snap(base - amp * Math.sin(wx * freq) - amp * .5 * Math.sin(wx * freq * 2.3 + 1));
+    g.fillStyle = c1; g.fillRect(x, top, 1, H - top); } dither(g, 0, base - amp * 1.6, W, amp * 3, c1, c2, 0, 0); };
+  for (let x = 0; x < W; x++) { const wx = x + snap(camX * .25), top = snap(178 - 14 * Math.sin(wx * .03) - 6 * Math.sin(wx * .08 + 1)); g.fillStyle = P_.plum; g.fillRect(x, top, 1, H - top); }
+  for (let x = 0; x < W; x++) { const wx = x + snap(camX * .5), top = snap(200 - 10 * Math.sin(wx * .05 + 2)); g.fillStyle = P_.green; g.fillRect(x, top, 1, H - top); }
+  dither(g, 0, 196, W, 34, P_.green, P_.g0, .1, .45);
+  // الأرض: عشب بطبقات منقّطة
+  g.fillStyle = P_.green; g.fillRect(0, 230, W, H - 230); dither(g, 0, 230, W, 6, P_.lime, P_.green, .2, .9); dither(g, 0, 260, W, 60, P_.green, P_.g0, 0, .55);
+  for (let k = 0; k < 14; k++) { const wx = 12 + k * 37, x = wx - camX; if (x < -6 || x > W) continue; sprite(g, FLOW, { r: k % 2 ? P_.red : P_.blue, y: P_.yellow, g: P_.green }, x, 238 + (k * 7) % 18); }
+  // عملة تطفو وتدور (8 إطارات/ث)
+  const cx = 120 - camX, got = t > 5.0;
+  if (!got) sprite(g, COIN[frameAt(t, 8, 2)], { i: P_.ink, y: P_.yellow, w: P_.white }, cx, 196 + snap(Math.sin(t * 4) * 2), false, 2);
+  else if (t < 5.8) { const k = (t - 5.0) / .8; for (let s = 0; s < 6; s++) { const a = s / 6 * Math.PI * 2; g.fillStyle = s % 2 ? P_.yellow : P_.white; g.fillRect(snap(cx + 3 + Math.cos(a) * k * 14), snap(202 + Math.sin(a) * k * 14 - k * 6), 1, 1); } }
+  // سند: 10 إطارات/ث في المشي، وقفة تنفّس بعد الوقوف
+  const f = walking ? frameAt(t, 10, 4) : 0, bob = walking ? (f % 2) : (Math.floor(t * 2) % 2);
+  sprite(g, HEAD, MAP, snap(sx - camX), 196 + bob * 2, false, 2); sprite(g, LEGS[f], MAP, snap(sx - camX), 224 + bob * 2, false, 2);
+  if (got && t > 5.3) { const jump = t < 5.9 ? snap(Math.sin((t - 5.3) / .6 * Math.PI) * 8) : 0; /* فرحة */ }
+  dialog(g, W, H, 'مرحباً! أنا سند… وجدتُ عملةً ذهبيّة! هيّا نلعب معاً.', 5.6, t, { name: 'سند', cps: 13, y: 40 });
+}
+window.seek = t => { render(t); return true; }; window.DURATION = DUR;
+window.engineReady = loadFont('Tajawal', '../../.claude/skills/salam-skill/engine/fonts/Tajawal-800-arabic.woff2').then(() => { render(0); return true; });
+</script></body></html>

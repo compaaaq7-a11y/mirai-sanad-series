@@ -1,0 +1,424 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 29.9,
+ "audio": null,
+ "align": "pace 2.3 w/s (no audio)",
+ "scenes": [
+  {
+   "start": 0.0,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": -120.0,
+      "x1": 200.0,
+      "face": "happy",
+      "pose": "walk",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85
+     }
+    ],
+    "ball": {
+     "x": 420.0,
+     "r": 42.0
+    },
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 4.0
+  },
+  {
+   "start": 4.0,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 200.0,
+      "x1": 200.0,
+      "face": "happy>star",
+      "pose": "stand>point",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 6.4
+  },
+  {
+   "start": 6.4,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 200.0,
+      "x1": 270.0,
+      "face": "star",
+      "pose": "walk",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 8.0
+  },
+  {
+   "start": 8.0,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 270.0,
+      "face": "happy",
+      "pose": "think",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "think": [
+     "goaldoubt"
+    ],
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 11.6
+  },
+  {
+   "start": 11.6,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 270.0,
+      "face": "shock>happy",
+      "pose": "stand",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     },
+     {
+      "icon": "bulb",
+      "x": 270.0,
+      "y": 900.0,
+      "s": 0.9,
+      "delay": 0.25
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 13.6
+  },
+  {
+   "start": 13.6,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 270.0,
+      "face": "wink",
+      "pose": "point",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "think": [
+     "goalright"
+    ],
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 16.6
+  },
+  {
+   "start": 16.6,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 140.0,
+      "dir": 1.0,
+      "face": "angry",
+      "pose": "walk",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 18.4
+  },
+  {
+   "start": 18.4,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 140.0,
+      "x1": 270.0,
+      "face": "angry",
+      "pose": "run",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 19.5
+  },
+  {
+   "start": 19.5,
+   "bg": "chalk",
+   "lines": [],
+   "fx": [
+    "shake"
+   ],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 270.0,
+      "face": "angry",
+      "pose": "kick",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "ball": {
+     "kick": [
+      0.47,
+      1500.0,
+      -700.0
+     ]
+    },
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 21.3
+  },
+  {
+   "start": 21.3,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "draws": [
+     {
+      "icon": "goalfront",
+      "x": 540.0,
+      "y": 1450.0,
+      "s": 2.1,
+      "instant": true
+     }
+    ],
+    "ball": {
+     "shot": [
+      540.0,
+      2050.0,
+      895.0,
+      968.0,
+      170.0,
+      46.0,
+      0.08,
+      0.5
+     ],
+     "floor": 1402.0
+    },
+    "paper": "#24423a",
+    "ground": 1450.0,
+    "ink": "chalk"
+   },
+   "end": 23.7
+  },
+  {
+   "start": 23.7,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 270.0,
+      "x1": 380.0,
+      "face": "laugh",
+      "pose": "jump>dance",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85
+     },
+     {
+      "icon": "star",
+      "x": 230.0,
+      "y": 700.0,
+      "s": 0.8,
+      "delay": 0.4
+     },
+     {
+      "icon": "star",
+      "x": 760.0,
+      "y": 620.0,
+      "s": 0.8,
+      "delay": 0.8
+     }
+    ],
+    "ball": {
+     "set": [
+      945.0,
+      1618.0,
+      0.0,
+      0.0
+     ]
+    },
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 27.3
+  },
+  {
+   "start": 27.3,
+   "bg": "chalk",
+   "lines": [],
+   "doodle": {
+    "chars": [
+     {
+      "x0": 380.0,
+      "x1": 380.0,
+      "face": "wink",
+      "pose": "cheer",
+      "ink": "chalk",
+      "big": 1.5
+     }
+    ],
+    "draws": [
+     {
+      "icon": "goal",
+      "x": 850.0,
+      "y": 1660.0,
+      "s": 0.85,
+      "instant": true
+     }
+    ],
+    "paper": "#24423a",
+    "ground": 1660.0,
+    "ink": "chalk"
+   },
+   "end": 29.9
+  }
+ ],
+ "music": "soundtrack.wav",
+ "music_volume": 1.0,
+ "sfx": false
+}

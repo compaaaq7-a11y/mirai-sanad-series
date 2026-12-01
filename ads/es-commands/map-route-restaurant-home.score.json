@@ -1,0 +1,43 @@
+{
+ "duration": 7.2,
+ "bpm": 110,
+ "key": "G",
+ "music_gain": 0.6,
+ "sections": [
+  {
+   "from": 0,
+   "to": 7.2,
+   "style": "bouncy",
+   "gain": 0.45
+  }
+ ],
+ "events": [
+  [
+   "whoosh",
+   0.25,
+   0.5
+  ],
+  [
+   "reel",
+   0.3,
+   1.4
+  ],
+  [
+   "pop",
+   1.7
+  ],
+  [
+   "ding",
+   1.78
+  ],
+  [
+   "sample",
+   1.78,
+   "../sfx-library/mixkit-1992.mp3",
+   0.45,
+   0,
+   2.0,
+   0.4
+  ]
+ ]
+}

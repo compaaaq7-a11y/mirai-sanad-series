@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#bfe6f2;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- «نَطّة الأرنب» — سند وميراي في «حديقة اللبّاد». يُبنى بـ build.py (يضمّن الشخصيات الرسمية v2). بلا كلام ولا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!--DEFS-->
+  <linearGradient id="feltSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcef"/><stop offset=".75" stop-color="#d9f0f4"/><stop offset="1" stop-color="#f3f0dc"/></linearGradient>
+  <radialGradient id="shadowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2d4a1e" stop-opacity=".38"/><stop offset="1" stop-color="#2d4a1e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".46" r=".75"><stop offset=".6" stop-color="#1a2a10" stop-opacity="0"/><stop offset="1" stop-color="#1a2a10" stop-opacity=".32"/></radialGradient>
+  <radialGradient id="warm" cx=".78" cy=".12" r=".7"><stop offset="0" stop-color="#fff1b8" stop-opacity=".45"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient>
+  <clipPath id="holeClip"><path d="M-200 -200 H1280 V1700 H630 A90 24 0 0 1 450 1700 H-200 Z"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="url(#feltSky)"/>
+<g id="cam">
+  <g id="skyL"></g>
+  <g id="hills"></g>
+  <g id="flowersBack"></g>
+  <g id="mound"></g>
+  <g id="bunniesBack"></g>
+  <ellipse id="shS" cx="370" cy="1716" rx="170" ry="30" fill="url(#shadowG)"/>
+  <ellipse id="shM" cx="720" cy="1716" rx="160" ry="28" fill="url(#shadowG)"/>
+  <g id="chars">
+<!--CHARS-->
+  </g>
+  <ellipse id="shR" cx="540" cy="1800" rx="90" ry="18" fill="url(#shadowG)"/>
+  <g id="rabbitClip"><g id="R"></g></g>
+  <g id="bunniesFront"></g>
+  <g id="flowersFront"></g>
+  <g id="confetti"></g>
+</g>
+<rect width="1080" height="1920" fill="url(#warm)"/>
+<image id="tex" x="0" y="0" width="1080" height="1920" opacity=".13" style="mix-blend-mode:multiply" preserveAspectRatio="none"/>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+<script src="analysis.js"></script>
+<script src="dance3.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{"duration": 33.0, "bpm": 118, "key": "B", "music_gain": 0.75,
+ "sections": [
+  {"from": 0.0, "to": 4.07, "style": "kidspop", "gain": 0.6, "melody": false},
+  {"from": 4.07, "to": 20.34, "style": "kidspop", "gain": 0.9},
+  {"from": 20.34, "to": 22.37, "style": "roll", "gain": 0.7},
+  {"from": 22.37, "to": 32.5, "style": "kidspop", "gain": 1.0}],
+ "events": [
+  ["sample", 1.0, "../sfx-library/mixkit-2261.mp3", 0.5, 0.3, 1.2, 0.4],
+  ["sample", 13.2, "../sfx-library/freesound-561089.mp3", 0.8], ["sample", 13.7, "../sfx-library/freesound-561089.mp3", 0.8],
+  ["sample", 17.3, "../sfx-library/freesound-561089.mp3", 0.8], ["sample", 17.8, "../sfx-library/freesound-561089.mp3", 0.8],
+  ["sample", 22.37, "../sfx-library/freesound-170583.mp3", 0.7], ["sample", 22.4, "../sfx-library/mixkit-2261.mp3", 0.6, 0.3, 2.0, 0.8],
+  ["sample", 24.4, "../sfx-library/freesound-877983.mp3", 0.5, 0.2, 1.0, 0.3], ["sample", 28.5, "../sfx-library/freesound-877983.mp3", 0.5, 0.2, 1.0, 0.3],
+  ["boing", 26.4, 0.3], ["boing", 30.5, 0.35], ["ding", 31.5, 0.5]]}

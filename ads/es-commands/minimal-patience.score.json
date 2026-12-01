@@ -1,0 +1,51 @@
+{
+ "duration": 7.1,
+ "bpm": 72,
+ "key": "A",
+ "music_gain": 0.6,
+ "sections": [
+  {
+   "from": 0,
+   "to": 7.1,
+   "style": "musicbox",
+   "gain": 0.45
+  }
+ ],
+ "events": [
+  [
+   "whoosh",
+   0.3,
+   1.15
+  ],
+  [
+   "pop",
+   0.45
+  ],
+  [
+   "pop",
+   1.0
+  ],
+  [
+   "sample",
+   2.0,
+   "../sfx-library/mixkit-833.mp3",
+   0.35,
+   0,
+   0.77,
+   0.1
+  ],
+  [
+   "ding",
+   2.3
+  ],
+  [
+   "sample",
+   2.25,
+   "../sfx-library/mixkit-2066.mp3",
+   0.45,
+   0,
+   2.0,
+   0.3
+  ]
+ ]
+}

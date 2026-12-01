@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Tajawal;font-weight:800;src:url(../../salam-skill/engine/fonts/Tajawal-800-arabic.woff2)}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0d12}
+#svg{position:absolute;inset:0}
+#label{position:absolute;top:150px;left:50%;transform:translateX(-50%);direction:rtl;font-family:Tajawal;font-weight:800;font-size:54px;line-height:1;color:#fff;background:#0d0d0d;padding:22px 36px 26px;border-radius:24px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#label:empty{display:none}
+</style></head><body>
+<div id="stage"><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="label"></div></div>
+<script src="../engine/stick.js"></script>
+<script>
+// غرفة صيفية عراقية: جدار، أرضية بلاط، سقف بمروحة، مفتاح الكهرباء والمولّدة
+function room(o = {}) { const on = o.on ?? 1, fanA = o.fanA || 0;
+  let s = `<rect x="-400" y="-400" width="1880" height="1700" fill="#d9c7a3"/>`;
+  for (let i = 0; i < 9; i++) s += `<path d="M${-300 + i * 220} 200 q30 40 0 90" stroke="#b9a37c" stroke-width="5" fill="none" opacity=".5"/>`;
+  s += `<rect x="-400" y="1300" width="1880" height="900" fill="#a87d57"/>`;
+  for (let i = 0; i < 12; i++) s += `<path d="M${-400 + i * 170} 1300 L${-500 + i * 200} 2200" stroke="#7d5838" stroke-width="5"/>`;
+  s += `<path d="M-400 1300 H1480" stroke="#151312" stroke-width="8"/>`;
+  // شبّاك بشمس حارّة
+  s += `<rect x="640" y="380" width="300" height="360" rx="10" fill="#ffd86b" stroke="#151312" stroke-width="8"/><path d="M790 380 V740 M640 560 H940" stroke="#151312" stroke-width="8"/>`;
+  // مروحة سقفية
+  s += `<path d="M540 -100 V160" stroke="#151312" stroke-width="10"/><circle cx="540" cy="170" r="30" fill="#e9e6df" stroke="#151312" stroke-width="7"/>`;
+  for (let k = 0; k < 3; k++) { const a = fanA + k * 120; s += `<g transform="translate(540 170) rotate(${a}) scale(1 .32)"><path d="M0 0 L230 -30 Q260 0 230 30 Z" fill="#f3f0e8" stroke="#151312" stroke-width="7"/></g>`; }
+  // مفتاحان: وطنية / سحب
+  s += `<rect x="120" y="840" width="150" height="110" rx="12" fill="#f4f1ea" stroke="#151312" stroke-width="6"/>
+    <rect x="148" y="868" width="40" height="56" rx="6" fill="${on === 1 ? '#3cb371' : '#cfcac0'}" stroke="#151312" stroke-width="4"/>
+    <rect x="204" y="868" width="40" height="56" rx="6" fill="${on === 2 ? '#ff8c1a' : '#cfcac0'}" stroke="#151312" stroke-width="4"/>`;
+  // كنبة
+  s += `<rect x="300" y="1150" width="560" height="200" rx="40" fill="#3d6fb3" stroke="#151312" stroke-width="8"/><rect x="300" y="1060" width="560" height="140" rx="40" fill="#4a7fc4" stroke="#151312" stroke-width="8"/>
+    <path d="M360 1150 q60 -18 120 0 M560 1150 q60 -18 120 0" stroke="#2d558c" stroke-width="5" fill="none"/>`;
+  return s; }
+const ACC = { cap: '#c8231f' };
+const SHOTS = [
+  [0, 2.6, 'الساعة ٢ الظهر', (lt) => { const c = camLerp({ x: 560, y: 1000, z: 1.25 }, { x: 560, y: 1010, z: 1.38 }, span(lt, 0, 2.6, lin));
+    const g = stick({ ...P.sit(), x: 560, y: 1180, s: 1.1, dir: 0, lean: -12, head: -6 + wob(lt, .5, 3), aL: [100, 60], aR: [-100, -60], face: { eyes: 'happy', mouth: 'smile' }, acc: ACC });
+    return { world: room({ on: 1, fanA: lt * 900 }) + g, light: light(540, 600, 1300, '#fff2c8', .25, .35, 'a'), cam: c }; }],
+  [2.6, 4.2, 'انقطعت الوطنية', (lt) => { const c = { x: 195, y: 900, z: 3.0, ...shake(lt, 0.05, 16) };
+    return { world: room({ on: 0, fanA: 2.6 * 900 + easeOut(lt / 1.2) * 200 }), light: light(195, 900, 700, '#6a7aa0', .82, .15, 'b'), cam: c }; }],
+  [4.2, 6.8, 'انقطعت الوطنية', (lt) => { const c = camLerp({ x: 560, y: 960, z: 1.5 }, { x: 560, y: 940, z: 1.7 }, span(lt, 0, 2.6, lin));
+    const g = stick({ ...P.sit(), x: 560, y: 1180, s: 1.1, dir: 0, lean: 4, head: 10, aL: [12, 8], aR: [-12, -8], face: { eyes: 'tired', mouth: 'wavy' }, acc: { ...ACC, sweat: clamp(lt * 1.5) } });
+    return { world: room({ on: 0, fanA: 3000 }) + g + shakeLines(560, 900, .5 + .5 * wob(lt, 3)), light: light(790, 560, 1100, '#ffb35c', .55, .4, 'c'), cam: c }; }],
+  [6.8, 8.6, 'سحب المولّدة', (lt) => { const c = camLerp({ x: 300, y: 950, z: 2.0 }, { x: 330, y: 960, z: 2.2 }, span(lt, 0, 1.8, lin));
+    const flip = span(lt, .4, .55); const g = stick({ ...P.stand(), x: 300, y: 1120, s: 1.1, dir: -1, aL: { to: [224, 896] }, face: { eyes: 'angry', mouth: 'flat' }, acc: ACC });
+    return { world: room({ on: flip > .5 ? 2 : 0, fanA: 3000 + span(lt, .6, 1.8, easeOut) * 500 }) + g, light: light(224, 896, 900, flip > .5 ? '#ffd08a' : '#6a7aa0', flip > .5 ? .35 : .8, .35, 'd'), cam: c }; }],
+  [8.6, 11.0, 'بعد دقيقة…', (lt) => { const c = { ...camLerp({ x: 560, y: 1000, z: 1.3 }, { x: 560, y: 1000, z: 1.4 }, span(lt, 0, 2.4, lin)), ...shake(lt, .7, 14) };
+    const dead = lt > .7; const g = stick({ ...(dead ? P.slump() : P.sit()), x: 560, y: 1180, s: 1.1, dir: 0, lean: dead ? 26 : -12, head: dead ? 22 : -6, aL: dead ? [5, 0] : [100, 60], aR: dead ? [-5, 0] : [-100, -60], face: { eyes: dead ? 'dead' : 'happy', mouth: dead ? 'frown' : 'smile' }, acc: ACC });
+    return { world: room({ on: dead ? 0 : 2, fanA: dead ? 3600 : 3000 + lt * 900 }) + g + (dead ? popMark(560, 640, span(lt, .7, 1.0, lin), '!', 140) : ''), light: light(540, 600, 1300, dead ? '#6a7aa0' : '#fff2c8', dead ? .8 : .25, .3, 'e'), cam: c }; }],
+];
+const DUR = 11.0;
+function render(t) { const sh = SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1]; const lt = t - sh[0], r = sh[3](lt, t);
+  document.getElementById('svg').innerHTML = defs(Math.floor(t * 30) % 97) + cam(r.cam, r.world + paintTex() + (r.light || '')) + finish();
+  document.getElementById('label').textContent = sh[2] || ''; }
+window.DUR = DUR; render(0);
+</script></body></html>

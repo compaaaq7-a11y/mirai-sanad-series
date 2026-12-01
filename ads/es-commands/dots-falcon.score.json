@@ -1,0 +1,43 @@
+{
+ "duration": 7.1,
+ "bpm": 90,
+ "key": "C",
+ "music_gain": 0.6,
+ "sections": [
+  {
+   "from": 0,
+   "to": 7.1,
+   "style": "dreampad",
+   "gain": 0.45
+  }
+ ],
+ "events": [
+  [
+   "rise",
+   0.2,
+   1.5
+  ],
+  [
+   "sample",
+   0.2,
+   "../sfx-library/mixkit-2352.mp3",
+   0.45,
+   0,
+   3.0,
+   1.0
+  ],
+  [
+   "ding",
+   1.72
+  ],
+  [
+   "sample",
+   1.7,
+   "../sfx-library/mixkit-2350.mp3",
+   0.35,
+   0,
+   2.5,
+   0.8
+  ]
+ ]
+}

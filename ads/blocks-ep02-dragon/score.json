@@ -1,0 +1,251 @@
+{
+ "duration": 33,
+ "bpm": 104,
+ "key": "A#",
+ "music_gain": 0.7,
+ "sections": [
+  {
+   "from": 0,
+   "to": 4.6,
+   "style": "marimba",
+   "gain": 0.7
+  },
+  {
+   "from": 4.6,
+   "to": 8.3,
+   "style": "marimba",
+   "gain": 0.45,
+   "melody": false
+  },
+  {
+   "from": 11.2,
+   "to": 17.0,
+   "style": "lament",
+   "gain": 0.9
+  },
+  {
+   "from": 17.0,
+   "to": 20.4,
+   "style": "marimba",
+   "gain": 0.5,
+   "melody": false
+  },
+  {
+   "from": 21.4,
+   "to": 33,
+   "style": "marimba",
+   "gain": 0.85
+  }
+ ],
+ "events": [
+  [
+   "steps_real",
+   0.05,
+   4.0,
+   0.349,
+   0.175,
+   "../sfx-library/mixkit-1921.mp3",
+   0.5
+  ],
+  [
+   "sample",
+   0.0,
+   "../sfx-library/mixkit-1345.mp3",
+   0.15,
+   0,
+   3.2,
+   1.5
+  ],
+  [
+   "boing",
+   5.0,
+   0.6
+  ],
+  [
+   "steps_real",
+   4.65,
+   6.2,
+   0.314,
+   0.0,
+   "../sfx-library/mixkit-1920.mp3",
+   0.35
+  ],
+  [
+   "sample",
+   7.3,
+   "../sfx-library/mixkit-747.mp3",
+   0.9,
+   0,
+   1.25,
+   0.1
+  ],
+  [
+   "sample",
+   8.5,
+   "../sfx-library/mixkit-1736.mp3",
+   1.0,
+   0.0,
+   1.4,
+   0.6
+  ],
+  [
+   "sample",
+   8.45,
+   "../sfx-library/mixkit-747.mp3",
+   0.7,
+   1.25,
+   0.8,
+   0.2
+  ],
+  [
+   "wah",
+   9.6,
+   0.8
+  ],
+  [
+   "steps_real",
+   11.3,
+   13.2,
+   0.218,
+   0.0,
+   "../sfx-library/mixkit-1232.mp3",
+   0.55
+  ],
+  [
+   "whoosh",
+   11.4,
+   0.6,
+   0.6
+  ],
+  [
+   "sample",
+   12.0,
+   "../sfx-library/mixkit-2208.mp3",
+   0.6,
+   0,
+   1.46,
+   0.3
+  ],
+  [
+   "sample",
+   14.2,
+   "../sfx-library/mixkit-2208.mp3",
+   0.4,
+   0,
+   1.46,
+   0.3
+  ],
+  [
+   "steps_real",
+   14.0,
+   16.6,
+   0.349,
+   0.0,
+   "../sfx-library/mixkit-1921.mp3",
+   0.5
+  ],
+  [
+   "ding",
+   17.2,
+   0.6
+  ],
+  [
+   "pop",
+   18.85,
+   0.6
+  ],
+  [
+   "sample",
+   18.9,
+   "../sfx-library/mixkit-2244.mp3",
+   0.8,
+   0,
+   0.96,
+   0.2
+  ],
+  [
+   "sample",
+   19.25,
+   "../sfx-library/mixkit-2350.mp3",
+   0.45,
+   0,
+   1.8,
+   0.6
+  ],
+  [
+   "sample",
+   20.4,
+   "../sfx-library/mixkit-1343.mp3",
+   0.6,
+   0,
+   1.6,
+   0.5
+  ],
+  [
+   "sample",
+   21.2,
+   "../sfx-library/mixkit-1345.mp3",
+   0.4,
+   0,
+   3.2,
+   0.3
+  ],
+  [
+   "sample",
+   24.2,
+   "../sfx-library/mixkit-1345.mp3",
+   0.3,
+   0,
+   3.2,
+   1.0
+  ],
+  [
+   "sample",
+   25.0,
+   "../sfx-library/mixkit-2432.mp3",
+   0.7,
+   0,
+   3.7,
+   0.8
+  ],
+  [
+   "whoosh_up",
+   25.2,
+   1.2,
+   1.2
+  ],
+  [
+   "sample",
+   25.6,
+   "../sfx-library/mixkit-2261.mp3",
+   0.45,
+   0,
+   5.0,
+   1.5
+  ],
+  [
+   "sample",
+   28.6,
+   "../sfx-library/mixkit-2432.mp3",
+   0.5,
+   0,
+   3.7,
+   1.0
+  ],
+  [
+   "whoosh_up",
+   29.6,
+   1.4,
+   1.4
+  ],
+  [
+   "sample",
+   30.0,
+   "../sfx-library/mixkit-2432.mp3",
+   0.35,
+   0,
+   3.0,
+   1.5
+  ]
+ ]
+}
