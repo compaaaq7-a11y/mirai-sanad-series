@@ -35,7 +35,6 @@
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
 | ملصقات متحركة (منشورات المجتمع، نهايات الشورتس، واتساب) | `character-animation` (GIF/WebP/SVG شفافة) |
 | تحريك وجه صورة | `liveportrait` — **لعملاء خمسات فقط** (بموافقتهم). لسند وميراي: لا مجسّمات ثلاثية الأبعاد ولا صور حقيقية (قرار المستخدم)؛ نعمل بالشكل الرسمي v2 المرسوم |
-| توليد صور/فيديو بالذكاء الاصطناعي (Seedream، Seedance) | `dreamina-cli` — يحتاج أداة `dreamina` الرسمية وحساب Jimeng؛ `--dry-run` أولاً وراقب الرصيد؛ **لا صور حقيقية للطفلين** |
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
 | إعلانات خمسات وريلز | `shorts-pack`، `salam-skill`، `effects` (فيديو متكلم)، `pixel-art`، `logo-design` |
 | عنوان ووصف ووسوم | `yt-package` + `yt-seo` (انظر قائمة الرفع) |
