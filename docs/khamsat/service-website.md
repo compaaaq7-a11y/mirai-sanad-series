@@ -40,9 +40,10 @@
 | 3 | `replica-architect` | أبسط تقنية مجانية (صفحة ثابتة HTML/Tailwind غالباً) |
 | 4 | `replica-design` + `contrast.py` | ألوان العميل وخطّه مع فحص تباين WCAG |
 | 5 | `replica-build` | الموقع، عربي RTL، متجاوب |
-| 6 | `replica-backend` | فقط للباقة الاحترافية (العميل ينشئ الحسابات ويدخل مفاتيحه بنفسه) |
+| 6 | `replica-backend` + `docs/growth/site-security-checklist.md` | فقط للباقة الاحترافية (العميل ينشئ الحسابات ويدخل مفاتيحه بنفسه) + تقرير حماية من 27 بنداً |
 | 7 | `replica-test` | اختبار كل زر ونموذج (Playwright موجود في بيئتنا) |
 | 8 | `replica-diff` | نسبة التطابق + لقطات قبل/بعد |
+| 8.5 | `docs/growth/human-design-checklist.md` | إزالة «طابع الذكاء الاصطناعي»: 20 علامة |
 | 9 | `replica-brand` (`sweep.py`) | تأكيد خلوّ الكود من اسم/ألوان/نصوص الأصل |
 | 10 | `replica-launch` / `replica-deploy` | الرابط الحيّ: GitHub Pages أو Netlify مجاناً، أو نطاق العميل |
 
