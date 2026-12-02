@@ -3,7 +3,7 @@
 # Start Blender first: bash .claude/skills/blender-mcp/start_blender.sh
 import json, subprocess, os, sys
 env=dict(os.environ, DISABLE_TELEMETRY="1", BLENDER_MCP_DISABLE_TELEMETRY="1", BLENDERMCP_NO_UPDATE_CHECK="1")
-p=subprocess.Popen(["uvx","mcp-for-blender==2.4.1"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open("mcp-stderr.log","w"),env=env,text=True)
+p=subprocess.Popen(["uvx","mcp-for-blender==2.4.1"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open("/tmp/blendermcp-server.log","w"),env=env,text=True)
 n=[0]
 def rpc(method,params=None,notify=False):
     msg={"jsonrpc":"2.0","method":method}
