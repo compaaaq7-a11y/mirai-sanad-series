@@ -34,6 +34,7 @@
 | أسلوب بصري | «ورقٌ ونور» افتراضياً، أو `style-library`، أو جديد (مثل «حديقة اللبّاد») — لا قالب مكرر |
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
 | حركة GSAP سريعة ← فيديو (إعلانات خمسات، شعارات، ملصقات WebM شفافة، GIF) | `hyperframes` (HTML→MP4 محلياً، التتبّع مطفأ، المتصفح `chromium_headless_shell`؛ لا ميزات HeyGen السحابية). الرقصات تبقى على محرّكنا `seek(t)` |
+| كتابة أي حركة GSAP (فيديو، موقع عميل، تمرير، SVG، نص يتفكك) | مهارات `gsap-*` الرسمية (core، timeline، plugins مثل SplitText/MorphSVG/DrawSVG — كلها مجانية، scrolltrigger لمواقع خمسات، performance، utils، react/frameworks) |
 | ملصقات متحركة (منشورات المجتمع، نهايات الشورتس، واتساب) | `character-animation` (GIF/WebP/SVG شفافة) |
 | تحريك وجه صورة | `liveportrait` — **لعملاء خمسات فقط** (بموافقتهم). لسند وميراي: لا مجسّمات ثلاثية الأبعاد ولا صور حقيقية (قرار المستخدم)؛ نعمل بالشكل الرسمي v2 المرسوم |
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
