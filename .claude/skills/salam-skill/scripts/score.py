@@ -336,6 +336,31 @@ def section(buf, s, bpm, key):
                 m = mel[(k * 2) % 32]; m2 = mel[(k * 2 + 1) % 32]
                 if m is not None: add(buf, blip(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.45), t, g)
                 if m2 is not None: add(buf, blip(hz(sc[m2 % 7] + 12 + (12 if m2 >= 7 else 0)), beat * 0.45), t + beat / 2, 0.8 * g)
+    if st == 'calypso':   # كاريبي مرح: طبل فولاذي (ستيل بان) بإيقاع 3-3-2 + شيكر 1/16 + باص كاليبسو متقافز + بونغو + جرس بقرة خفيف
+        def pan(f, d):   # ستيل بان: أساس + أوكتاف + خامس عالٍ سريع الخفوت مع نقرة بداية
+            tq = tt(d)
+            return (np.sin(2 * np.pi * f * tq) + 0.55 * np.sin(2 * np.pi * 2 * f * tq) * np.exp(-tq * 6)
+                    + 0.22 * np.sin(2 * np.pi * 3.01 * f * tq) * np.exp(-tq * 14)) * np.minimum(1, tq / 0.003) * np.exp(-tq * 4.5) * 0.17
+        def bongo(f0, g2=1.0):
+            tq = tt(0.16); f = f0 * (1 + 0.25 * np.exp(-tq * 50)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tq * 22) * 0.4 * g2
+        mel = [4, None, 4, 5, None, 4, 2, None, 0, None, 2, 4, None, 2, 1, None,
+               4, None, 4, 5, None, 7, 5, None, 4, None, 2, 1, None, 2, 0, None]   # ثُمنيات (نصف نبضة)
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 4, 0, 3][(k // 4) % 4]; h = beat / 2
+            for j in range(4): add(buf, hp(noise(0.05), 0.75) * np.exp(-tt(0.05) * (50 if j % 2 else 80)) * (0.16 if j % 2 else 0.09), t + j * beat / 4, g)
+            if k % 2 == 0:   # باص كاليبسو: 1 ثم «و» 2 (متقافز)
+                add(buf, bass(hz(sc[deg] - 24), beat * 0.7), t, 0.5 * g)
+                add(buf, bass(hz(sc[(deg + 4) % 7] - 24), beat * 0.4), t + beat * 1.5, 0.4 * g)
+            add(buf, kickdrum(0.45), t, g) if k % 2 == 0 else add(buf, clap(0.4), t, g)
+            add(buf, bongo(330 if k % 2 else 250), t + h, 0.7 * g)
+            if k % 4 == 3: add(buf, bongo(390, 0.6), t + beat * 0.75, g)
+            for j, dd in ((0, 2), (3, 4), (6, 2)) if k % 2 == 0 else ():   # تآلف ستيل بان بنمط 3-3-2 على مدى نبضتين
+                add(buf, pan(hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0)), 0.5), t + j * beat / 4, 0.55 * g)
+            if s.get('melody', True):
+                for j in range(2):
+                    m = mel[(k * 2 + j) % 32]
+                    if m is not None: add(buf, pan(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), 0.7), t + j * h, g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

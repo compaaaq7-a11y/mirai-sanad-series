@@ -33,7 +33,7 @@
 | رقصة على أغنية | librosa للنبض + Whisper للكلمات (مثال كامل: `ads/dance-03/`) |
 | أسلوب بصري | «ورقٌ ونور» افتراضياً، أو `style-library`، أو جديد (مثل «حديقة اللبّاد») — لا قالب مكرر |
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
-| بناء مشهد/خلفية/منتج ثلاثي الأبعاد تفاعلياً | `blender-mcp` (شغّل `start_blender.sh` ثم أدوات `mcp__blender__*`؛ التتبّع مطفأ؛ لا أدوات التوليد المدفوعة). مجسّما سند وميراي: `ads/characters/3d/` (`build_chars3d.py` + GLB) |
+| بناء مشهد/خلفية/منتج ثلاثي الأبعاد تفاعلياً | `blender-mcp` (شغّل `start_blender.sh` ثم أدوات `mcp__blender__*`؛ التتبّع مطفأ؛ لا أدوات التوليد المدفوعة). مجسّما سند وميراي: `ads/characters/3d/` (`build_chars3d.py` + GLB)؛ رقصهما: `salam-skill/blocks/src/dance3d.js` (مفاصل صلبة على النبض، مثال `ads/dance-05-3d/`) |
 | حركة GSAP سريعة ← فيديو (إعلانات خمسات، شعارات، ملصقات WebM شفافة، GIF) | `hyperframes` (HTML→MP4 محلياً، التتبّع مطفأ، المتصفح `chromium_headless_shell`؛ لا ميزات HeyGen السحابية). الرقصات تبقى على محرّكنا `seek(t)` |
 | كتابة أي حركة GSAP (فيديو، موقع عميل، تمرير، SVG، نص يتفكك) | مهارات `gsap-*` الرسمية (core، timeline، plugins مثل SplitText/MorphSVG/DrawSVG — كلها مجانية، scrolltrigger لمواقع خمسات، performance، utils، react/frameworks) |
 | ملصقات متحركة (منشورات المجتمع، نهايات الشورتس، واتساب) | `character-animation` (GIF/WebP/SVG شفافة) |
