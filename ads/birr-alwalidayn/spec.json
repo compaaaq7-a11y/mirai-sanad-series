@@ -1,0 +1,112 @@
+{
+ "theme": "سحر",
+ "music": "none",
+ "bed_gain": 0.4,
+ "duration": 40.0,
+ "veil": false,
+ "card": "rosette",
+ "cardGlyph": "برّ",
+ "chipLabel": "وصيّة:",
+ "out": "birr-alwalidayn.mp4",
+ "blocks": [
+  {
+   "cmd": "الإحسان",
+   "cmd_words": [
+    0,
+    0
+   ],
+   "cap": [
+    1,
+    8
+   ],
+   "key": 8,
+   "demo": "spot",
+   "ref": "الإسراء: ٢٣"
+  },
+  {
+   "cmd": "الكلمةُ الطيّبة",
+   "cmd_words": [
+    9,
+    10
+   ],
+   "cap": [
+    11,
+    20
+   ],
+   "key": 20,
+   "demo": "words",
+   "from": 12,
+   "strike": 16,
+   "ref": "الإسراء: ٢٣"
+  },
+  {
+   "cmd": "التواضع",
+   "cmd_words": [
+    21,
+    21
+   ],
+   "cap": [
+    22,
+    27
+   ],
+   "key": 27,
+   "demo": "wing",
+   "wingAt": 22,
+   "ref": "الإسراء: ٢٤"
+  },
+  {
+   "cmd": "الدعاء",
+   "cmd_words": [
+    28,
+    28
+   ],
+   "cap": [
+    29,
+    34
+   ],
+   "key": 31,
+   "demo": "rise",
+   "ref": "الإسراء: ٢٤"
+  },
+  {
+   "cmd": "الشكر",
+   "cmd_words": [
+    35,
+    35
+   ],
+   "cap": [
+    36,
+    39
+   ],
+   "key": 39,
+   "demo": "heart",
+   "ref": "لقمان: ١٤"
+  },
+  {
+   "cmd": "خمسُ وصايا",
+   "cmd_words": [
+    40,
+    41
+   ],
+   "cap": [
+    40,
+    44
+   ],
+   "key": 41,
+   "demo": "recap"
+  },
+  {
+   "cmd": "الإحسان",
+   "cmd_words": [
+    46,
+    46
+   ],
+   "cap": [
+    45,
+    46
+   ],
+   "key": 46,
+   "demo": "loop"
+  }
+ ]
+}

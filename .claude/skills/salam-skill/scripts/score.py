@@ -459,6 +459,12 @@ def sfx(buf, name, t0, d=1.0, extra=None, ev=None):
         if fo and len(x) > fo: x[-fo:] *= np.linspace(1, 0, fo)
         x[:200] *= np.linspace(0, 1, 200)
         add(buf, x / max(1e-6, np.abs(x).max()) * g, t0); return
+    if name == 'chime':   # رنين ناعم طويل (جرسان بفاصل خامس) — للكلمة المهمة في المحتوى الهادئ
+        add(buf, bell(hz(19), 2.4), t0, 0.55); add(buf, bell(hz(26), 2.4), t0 + 0.06, 0.3); return
+    if name == 'shimmer':   # لمعان صاعد: نغمات جرسية خفيفة متتالية على مدى d
+        k = 0
+        while k * 0.11 < d: add(buf, bell(hz(14 + [0, 4, 7, 11, 12, 16, 19][k % 7] + 12 * (k // 7 % 2)), 0.9), t0 + k * 0.11, 0.09); k += 1
+        return
     if name == 'tick':   # نقرة كتابة/قلم قصيرة
         t = tt(0.03); add(buf, hp(noise(0.03), 0.85) * np.exp(-t * 180) * 0.35 + np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 300) * 0.08, t0); return
     if name == 'tap':

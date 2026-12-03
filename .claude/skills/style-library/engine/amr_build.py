@@ -42,7 +42,7 @@ for i, b in enumerate(S['blocks']):
     c0, c1 = b['cmd_words']
     t0 = 0.0 if i == 0 else max(0.0, min(W[c0]['start'], W[b['cap'][0]]['start']) - 0.3)
     blocks.append({'cmd': b['cmd'], 'cmdFrom': c0, 'cmdTo': c1, 'capFrom': b['cap'][0], 'capTo': b['cap'][1],
-                   'key': b.get('key'), 'demo': b['demo'], 'ticks': b.get('ticks'), 't0': round(t0, 3)})
+                   'key': b.get('key'), 'demo': b['demo'], 'ticks': b.get('ticks'), 'ref': b.get('ref'), 'strike': b.get('strike'), 'from': b.get('from'), 'wingAt': b.get('wingAt'), 't0': round(t0, 3)})
 for i, b in enumerate(blocks): b['t1'] = blocks[i + 1]['t0'] if i + 1 < len(blocks) else dur
 
 spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True)}
@@ -56,12 +56,16 @@ for i, b in enumerate(blocks):
     c0, c1 = W[b['cmdFrom']]['start'] - .05, W[b['cmdTo']]['end']; n = len(b['cmd'].replace(' ', ''))
     if i: ev.append(['whoosh', b['t0'], 0.35])
     for k in range(0, n, 2): ev.append(['tick', round(c0 + (c1 - c0) * k / n, 3)])
-    if b['key'] is not None: ev.append(['pop', W[b['key']]['start']])
+    if b['key'] is not None and b['demo'] not in ('words', 'heart'): ev.append(['chime' if S.get('music') == 'none' else 'pop', W[b['key']]['start']])
     if b['demo'] == 'stats': ev += [['pop', b['t0'] + .25 + j * .35] for j in range(3)]
     if b['demo'] == 'check': ev += [['tap', W[j]['start']] for j in (b['ticks'] or [])] + [['ding', W[b['key']]['start']]]
     if b['demo'] == 'recap': ev += [['pop', b['t0'] + .3 + j * .45] for j in range(5)]
+    if b['demo'] == 'words': ev += [['pop', W[b['from'] if b.get('from') is not None else b['capFrom']]['start']], ['swish', W[b['strike']]['start']], ['chime', W[b['key']]['start']]]
+    if b['demo'] == 'wing': ev += [['whoosh', W[b['wingAt'] if b.get('wingAt') is not None else b['capFrom']]['start'], 1.4]]
+    if b['demo'] == 'rise': ev += [['shimmer', b['t0'] + .3, b['t1'] - b['t0'] - .6]]
+    if b['demo'] == 'heart': ev += [['shimmer', W[b['key']]['start'] - .5, 1.0], ['chime', W[b['key']]['start'] + .5]]
 score = {'duration': dur, 'bpm': spec['bpm'], 'key': S.get('key', 'A'), 'music_gain': 1.0,
-         'sections': [{'from': 0, 'to': dur, 'style': S.get('music', 'inkbeat')}], 'events': ev}
+         'sections': [] if S.get('music') == 'none' else [{'from': 0, 'to': dur, 'style': S.get('music', 'inkbeat')}], 'events': ev}
 json.dump(score, open(os.path.join(D, 'score.json'), 'w'), ensure_ascii=False, indent=1)
 print('كُتب index.html و score.json —', len(blocks), 'كتل')
 
@@ -71,6 +75,6 @@ if a.render:
     run('python3', os.path.join(SCRIPTS, 'score.py'), os.path.join(D, 'score.json'), '-o', os.path.join(D, 'soundtrack.wav'))
     mix = os.path.join(D, 'mix.m4a')
     run('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(D, S.get('voice_file', 'voice.mp3')), '-i', os.path.join(D, 'soundtrack.wav'), '-filter_complex',
-        '[1:a]volume=0.32[m];[0:a]volume=1.0,apad[v];[v][m]amix=inputs=2:duration=longest:normalize=0,atrim=0:%s,loudnorm=I=-14:TP=-1.5' % dur,
+        '[1:a]volume=' + str(S.get('bed_gain', 0.32)) + '[m];[0:a]volume=1.0,apad[v];[v][m]amix=inputs=2:duration=longest:normalize=0,atrim=0:%s,loudnorm=I=-14:TP=-1.5' % dur,
         '-c:a', 'aac', '-b:a', '192k', mix)
     run('node', os.path.join(SCRIPTS, 'rec_html_par.mjs'), os.path.join(D, 'index.html'), os.path.join(D, S.get('out', 'video.mp4')), str(dur), a.parts, mix)
