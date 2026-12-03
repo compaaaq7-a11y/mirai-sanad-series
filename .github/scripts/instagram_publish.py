@@ -19,6 +19,8 @@ API = "https://graph.instagram.com/v21.0"
 
 def main(meta_path):
     meta = json.load(open(meta_path, encoding="utf-8"))
+    if meta.get("deeni") is not True:   # الحساب @p.spo للمحتوى الديني فقط، لا لسند وميراي
+        sys.exit("رُفض: حسابا @p.spo للمحتوى الديني فقط — أضف \"deeni\": true لعمل من docs/deeni.")
     ig = meta.get("instagram")
     if not ig:
         return print("لا يوجد قسم instagram — تخطٍّ.")

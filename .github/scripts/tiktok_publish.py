@@ -34,6 +34,8 @@ def access_token():
 
 def main(meta_path):
     meta = json.load(open(meta_path, encoding="utf-8"))
+    if meta.get("deeni") is not True:   # الحساب @p.spo للمحتوى الديني فقط، لا لسند وميراي
+        sys.exit("رُفض: حسابا @p.spo للمحتوى الديني فقط — أضف \"deeni\": true لعمل من docs/deeni.")
     tt = meta.get("tiktok")
     if not tt:
         return print("لا يوجد قسم tiktok — تخطٍّ.")
