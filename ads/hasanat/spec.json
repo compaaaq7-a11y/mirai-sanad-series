@@ -1,0 +1,20 @@
+{
+ "theme": "فجر",
+ "music": "none",
+ "sfx": false,
+ "duration": 47.1,
+ "veil": false,
+ "card": "rosette",
+ "cardGlyph": "أجر",
+ "chipLabel": "عمل:",
+ "out": "hasanat.mp4",
+ "blocks": [
+  {"cmd": "الذِّكر", "cmd_words": [0, 0], "cap": [1, 16], "key": 7, "demo": "balance", "ref": "البخاري ومسلم"},
+  {"cmd": "الصلاةُ على النبيّ ﷺ", "cmd_words": [17, 19], "cap": [20, 27], "key": 27, "demo": "multiply", "ref": "مسلم"},
+  {"cmd": "القرآن", "cmd_words": [28, 28], "cap": [29, 40], "key": 39, "demo": "rise", "ref": "الترمذي"},
+  {"cmd": "الكلمةُ الطيّبة", "cmd_words": [41, 42], "cap": [43, 45], "key": 45, "demo": "gift", "ref": "البخاري ومسلم"},
+  {"cmd": "الدوام", "cmd_words": [46, 46], "cap": [47, 53], "key": 51, "demo": "drip", "ref": "البخاري ومسلم"},
+  {"cmd": "خمسةُ أعمالٍ", "cmd_words": [54, 55], "cap": [54, 58], "key": 56, "demo": "recap"},
+  {"cmd": "الذِّكر", "cmd_words": [60, 60], "cap": [59, 60], "key": 60, "demo": "loop"}
+ ]
+}

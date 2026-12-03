@@ -90,7 +90,7 @@ const beat = 60 / S.bpm;
 
 /* ---------- السطر: كل كتلة تبني كلماتها ---------- */
 const cap = $('cap'), ul = $('ul');
-function capFor(b) { cap.innerHTML = ''; b.spans = [];
+function capFor(b) { cap.innerHTML = ''; b.spans = []; const nW = b.capTo - b.capFrom + 1; cap.style.fontSize = nW > 13 ? '50px' : nW > 10 ? '56px' : '';
   for (let i = b.capFrom; i <= b.capTo; i++) { const s = document.createElement('span'); s.textContent = W[i].w; cap.appendChild(s); b.spans.push([i, s]); } }
 /* ---------- المشهد داخل البطاقة (منتج عام: كوب قهوة بعلامة) ---------- */
 const NS = 'http://www.w3.org/2000/svg', svg = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (p || $('scene')).appendChild(e); return e; };
@@ -328,6 +328,22 @@ function render(t) {
     o += `<g opacity="${ab}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linecap="round"><line x1="${cx}" y1="${cy - 40}" x2="${cx}" y2="1330"/><path d="M${cx - 120} 1330 h240"/>
       <circle cx="${cx}" cy="${cy - 52}" r="14" fill="${TH.acc}"/><line x1="${cx - ex}" y1="${cy - ey}" x2="${cx + ex}" y2="${cy + ey}" stroke-width="7"/>${pan(cx - ex, cy - ey)}${pan(cx + ex, cy + ey)}</g>`;
     if (lv > 0 && lv < 1) o += `<circle cx="${cx}" cy="${cy}" r="${60 + 200 * lv}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${(1 - lv) * ab}"/>`; }
+  // التضاعف: نقطة نور واحدة تنقسم عشراً في دائرة حول البطاقة عند الكلمة المفتاح (حسنة بعشر أمثالها)
+  const am = act('multiply', .4);
+  if (am > 0) { const sp = eob((t - kT) / .9), N = 10, cyM = 1020;
+    o += `<circle cx="540" cy="${cyM}" r="${18 * (1 - .4 * cl(sp)) + 3 * Math.sin(t * 4)}" fill="${TH.acc}" opacity="${am}" style="${glow}"/>`;
+    if (sp > 0) for (let i = 0; i < N; i++) { const an = -Math.PI / 2 + i / N * Math.PI * 2 + t * .25, r = 430 * sp;
+      const x = 540 + Math.cos(an) * r, y = cyM + Math.sin(an) * r * 1.25;
+      o += `<line x1="540" y1="${cyM}" x2="${x}" y2="${y}" stroke="${TH.acc}" stroke-width="2" opacity="${am * .35 * cl(sp)}"/><circle cx="${x}" cy="${y}" r="${12 + 3 * Math.sin(t * 3 + i)}" fill="${TH.acc}" opacity="${am * cl(sp)}" style="${glow}"/>`; } }
+  // الدوام: قطرات نور تتابع بانتظام فتملأ حوضاً تحت البطاقة شيئاً فشيئاً (أدومها وإن قلّ)
+  const ad = act('drip', .4);
+  if (ad > 0) { const per = .55, n0 = Math.floor((t - b.t0) / per), lvl = cl((t - b.t0) / Math.max(1, b.t1 - b.t0 - .3));
+    const top = 1760 - 150 * lvl;
+    for (let k = Math.max(0, n0 - 2); k <= n0; k++) { const q = (t - b.t0 - k * per) / .7; if (q < 0 || q > 1) continue;
+      const y = lerp(1420, top, q * q); o += `<path d="M540 ${y - 30} Q558 ${y} 540 ${y + 12} Q522 ${y} 540 ${y - 30}Z" fill="${TH.acc}" opacity="${ad}" style="${glow}"/>`;
+      if (q > .92) o += `<ellipse cx="540" cy="${top}" rx="${40 + 160 * (q - .92) / .08}" ry="10" fill="none" stroke="${TH.acc}" stroke-width="3" opacity="${ad * (1 - (q - .92) / .08)}"/>`; }
+    o += `<path d="M340 ${1760 - 170} L380 1760 L700 1760 L740 ${1760 - 170}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linejoin="round" opacity="${ad}" style="${glow}"/>
+      <path d="M${380 - 40 * (1760 - top) / 170} ${top} L${700 + 40 * (1760 - top) / 170} ${top} L700 1760 L380 1760Z" fill="${TH.acc}" fill-opacity=".45" opacity="${ad}"/>`; }
   ov.innerHTML = o;
 }
 window.DURATION = S.duration;
