@@ -56,7 +56,7 @@ for i, b in enumerate(blocks):
     c0, c1 = W[b['cmdFrom']]['start'] - .05, W[b['cmdTo']]['end']; n = len(b['cmd'].replace(' ', ''))
     if i: ev.append(['whoosh', b['t0'], 0.35])
     for k in range(0, n, 2): ev.append(['tick', round(c0 + (c1 - c0) * k / n, 3)])
-    if b['key'] is not None and b['demo'] not in ('words', 'heart'): ev.append(['chime' if S.get('music') == 'none' else 'pop', W[b['key']]['start']])
+    if b['key'] is not None and b['demo'] not in ('words', 'heart', 'break'): ev.append(['chime' if S.get('music') == 'none' else 'pop', W[b['key']]['start']])
     if b['demo'] == 'stats': ev += [['pop', b['t0'] + .25 + j * .35] for j in range(3)]
     if b['demo'] == 'check': ev += [['tap', W[j]['start']] for j in (b['ticks'] or [])] + [['ding', W[b['key']]['start']]]
     if b['demo'] == 'recap': ev += [['pop', b['t0'] + .3 + j * .45] for j in range(5)]
@@ -64,6 +64,12 @@ for i, b in enumerate(blocks):
     if b['demo'] == 'wing': ev += [['whoosh', W[b['wingAt'] if b.get('wingAt') is not None else b['capFrom']]['start'], 1.4]]
     if b['demo'] == 'rise': ev += [['shimmer', b['t0'] + .3, b['t1'] - b['t0'] - .6]]
     if b['demo'] == 'heart': ev += [['shimmer', W[b['key']]['start'] - .5, 1.0], ['chime', W[b['key']]['start'] + .5]]
+    # آثار صلة الرحم: عُقد وخيوط، هدية، وصل، انقطاع ثم التئام، ميزان
+    if b['demo'] == 'threads': ev += [['tick', b['t0'] + .3 + j * .22] for j in range(8)] + [['shimmer', W[b['key']]['start'] - .2, 1.0]]
+    if b['demo'] == 'gift': ev += [['whoosh', W[b['key']]['start'] - .9, 1.0], ['shimmer', W[b['key']]['start'] + .1, .6]]
+    if b['demo'] == 'connect': ev += [['shimmer', b['t0'] + .4, max(.8, W[b['key']]['start'] - b['t0'] - .4)]]
+    if b['demo'] == 'break': ev += [['swish', W[b['key']]['start']], ['chime', b['t1'] - .4]]
+    if b['demo'] == 'balance': ev += [['tick', W[b['key']]['start'] - .3], ['tick', W[b['key']]['start'] + .1]]
 score = {'duration': dur, 'bpm': spec['bpm'], 'key': S.get('key', 'A'), 'music_gain': 1.0,
          'sections': [] if S.get('music') == 'none' else [{'from': 0, 'to': dur, 'style': S.get('music', 'inkbeat')}], 'events': ev}
 json.dump(score, open(os.path.join(D, 'score.json'), 'w'), ensure_ascii=False, indent=1)
