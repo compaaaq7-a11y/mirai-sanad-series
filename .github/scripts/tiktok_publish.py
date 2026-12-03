@@ -40,28 +40,36 @@ def main(meta_path):
     if not tt:
         return print("لا يوجد قسم tiktok — تخطٍّ.")
     auth = {"Authorization": f"Bearer {access_token()}"}
-    info = http(f"{API}/post/publish/creator_info/query/", js={}, headers=auth, who="تيك توك")["data"]
-    opts = info.get("privacy_level_options", ["SELF_ONLY"])
-    want = tt.get("privacy", "PUBLIC_TO_EVERYONE")
-    privacy = want if want in opts else ("SELF_ONLY" if "SELF_ONLY" in opts else opts[0])
-    print(f"خيارات الخصوصية المسموحة: {opts} — المطلوب {want} — المستعمل {privacy}")
     data = open(meta["video"], "rb").read(); size = len(data)
-    init = http(f"{API}/post/publish/video/init/", headers=auth, who="تيك توك", js={
-        "post_info": {"title": tt["caption"][:2200], "privacy_level": privacy, "disable_duet": False, "disable_comment": False,
-                      "disable_stitch": False, "is_aigc": bool(tt.get("is_aigc", True)), "brand_content_toggle": False, "brand_organic_toggle": False},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}})["data"]
+    src = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
+    draft = tt.get("mode", "draft") == "draft"
+    if draft:   # مسودة في صندوق تيك توك: يصل إشعار فيضغط صاحب الحساب «نشر» بنفسه (يعمل قبل مراجعة التطبيق، والحساب يبقى عاماً)
+        init = http(f"{API}/post/publish/inbox/video/init/", headers=auth, who="تيك توك", js={"source_info": src})["data"]
+    else:       # نشر مباشر (بعد موافقة تيك توك على التطبيق)
+        info = http(f"{API}/post/publish/creator_info/query/", js={}, headers=auth, who="تيك توك")["data"]
+        opts = info.get("privacy_level_options", ["SELF_ONLY"])
+        want = tt.get("privacy", "PUBLIC_TO_EVERYONE")
+        privacy = want if want in opts else ("SELF_ONLY" if "SELF_ONLY" in opts else opts[0])
+        print(f"خيارات الخصوصية المسموحة: {opts} — المطلوب {want} — المستعمل {privacy}")
+        init = http(f"{API}/post/publish/video/init/", headers=auth, who="تيك توك", js={
+            "post_info": {"title": tt["caption"][:2200], "privacy_level": privacy, "disable_duet": False, "disable_comment": False,
+                          "disable_stitch": False, "is_aigc": bool(tt.get("is_aigc", True)), "brand_content_toggle": False, "brand_organic_toggle": False},
+            "source_info": src})["data"]
     http(init["upload_url"], data=data, method="PUT", raw=True, who="تيك توك",
          headers={"Content-Type": "video/mp4", "Content-Length": str(size), "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    st = {}
     for _ in range(60):
         st = http(f"{API}/post/publish/status/fetch/", js={"publish_id": init["publish_id"]}, headers=auth, who="تيك توك")["data"]
-        if st.get("status") == "PUBLISH_COMPLETE":
+        if st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"):
             break
         if st.get("status") == "FAILED":
-            sys.exit(f"فشل النشر في تيك توك: {st.get('fail_reason')}")
+            sys.exit(f"فشل الرفع إلى تيك توك: {st.get('fail_reason')}")
         time.sleep(10)
-    note = "" if privacy == want else f" — نُشر «{privacy}» لأن التطبيق لم يُراجَع بعد: افتحه في تيك توك واجعله عاماً"
-    summary(f"✅ تيك توك ({info.get('creator_username', '')}): publish_id {init['publish_id']}{note}")
-
+    if draft:
+        summary(f"✅ تيك توك: وصل المقطع إلى صندوق حسابك ({st.get('status')}). افتح تطبيق تيك توك ← الإشعارات، والصق الوصف من publish/social ثم اضغط «نشر».\nالوصف:\n{tt['caption']}")
+    else:
+        note = "" if privacy == want else f" — نُشر «{privacy}» لأن التطبيق لم يُراجَع بعد: افتحه في تيك توك واجعله عاماً"
+        summary(f"✅ تيك توك ({info.get('creator_username', '')}): publish_id {init['publish_id']}{note}")
 
 if __name__ == "__main__":
     main(sys.argv[1])

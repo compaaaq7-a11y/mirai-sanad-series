@@ -10,7 +10,7 @@
 const R = location.origin + location.pathname, q = new URLSearchParams(location.search);
 function go(){ const ck = document.getElementById('ck').value.trim(); if(!ck) return;
   const st = Math.random().toString(36).slice(2); sessionStorage.setItem('tt_state', st);
-  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({client_key: ck, scope: 'user.info.basic,video.publish', response_type: 'code', redirect_uri: R, state: st}); }
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({client_key: ck, scope: 'user.info.basic,video.publish,video.upload', response_type: 'code', redirect_uri: R, state: st}); }
 if (q.get('code')) { document.getElementById('start').hidden = true; document.getElementById('done').hidden = false; document.getElementById('code').textContent = q.get('code');
   let s = null; try { s = sessionStorage.getItem('tt_state'); } catch (e) {}
   if (s && q.get('state') !== s) document.getElementById('err').textContent = 'تنبيه: رمز الحالة لا يطابق — لا تستعمل هذا الرمز وأعد المحاولة.'; }
