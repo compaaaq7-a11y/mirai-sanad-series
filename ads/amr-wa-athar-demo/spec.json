@@ -1,13 +1,111 @@
 {
- "theme": "كهرمان", "bpm": 100, "key": "A", "music": "inkbeat", "duration": 34.9, "voice": "voice.mp3", "out": "amr-wa-athar-khamsat.mp4",
- "checklist": ["الفكرة", "التصميم", "المراجعة", "التسليم"],
+ "topic": "خدمات",
+ "voice": "حماسي",
+ "duration": 28.6,
+ "out": "amr-wa-athar-khamsat.mp4",
+ "checklist": [
+  "الفكرة",
+  "التصميم",
+  "المراجعة",
+  "التسليم"
+ ],
  "blocks": [
-  {"cmd": "شعارٌ متحرك",     "cmd_words": [0, 1],   "cap": [2, 7],   "key": 5,  "demo": "spot"},
-  {"cmd": "موقعٌ للجوال",    "cmd_words": [8, 9],   "cap": [10, 16], "key": 16, "demo": "orbit"},
-  {"cmd": "إعلانٌ قصير",     "cmd_words": [17, 18], "cap": [19, 25], "key": 23, "demo": "timeline"},
-  {"cmd": "لوحةُ أرقام",     "cmd_words": [26, 27], "cap": [28, 33], "key": 30, "demo": "stats"},
-  {"cmd": "تسليمٌ في الموعد", "cmd_words": [34, 36], "cap": [37, 43], "key": 43, "demo": "check", "ticks": [38, 39, 41, 43]},
-  {"cmd": "خمسُ خدمات",      "cmd_words": [44, 45], "cap": [44, 49], "key": 47, "demo": "recap"},
-  {"cmd": "شعارٌ متحرك",     "cmd_words": [51, 52], "cap": [50, 52], "key": 51, "demo": "loop"}
+  {
+   "cmd": "شعارٌ متحرك",
+   "cmd_words": [
+    0,
+    1
+   ],
+   "cap": [
+    2,
+    7
+   ],
+   "key": 5,
+   "demo": "spot"
+  },
+  {
+   "cmd": "موقعٌ للجوال",
+   "cmd_words": [
+    8,
+    9
+   ],
+   "cap": [
+    10,
+    16
+   ],
+   "key": 16,
+   "demo": "orbit"
+  },
+  {
+   "cmd": "إعلانٌ قصير",
+   "cmd_words": [
+    17,
+    18
+   ],
+   "cap": [
+    19,
+    25
+   ],
+   "key": 23,
+   "demo": "timeline"
+  },
+  {
+   "cmd": "لوحةُ أرقام",
+   "cmd_words": [
+    26,
+    27
+   ],
+   "cap": [
+    28,
+    33
+   ],
+   "key": 30,
+   "demo": "stats"
+  },
+  {
+   "cmd": "تسليمٌ في الموعد",
+   "cmd_words": [
+    34,
+    36
+   ],
+   "cap": [
+    37,
+    43
+   ],
+   "key": 43,
+   "demo": "check",
+   "ticks": [
+    38,
+    39,
+    41,
+    43
+   ]
+  },
+  {
+   "cmd": "خمسُ خدمات",
+   "cmd_words": [
+    44,
+    45
+   ],
+   "cap": [
+    44,
+    49
+   ],
+   "key": 47,
+   "demo": "recap"
+  },
+  {
+   "cmd": "شعارٌ متحرك",
+   "cmd_words": [
+    51,
+    52
+   ],
+   "cap": [
+    50,
+    52
+   ],
+   "key": 51,
+   "demo": "loop"
+  }
  ]
 }

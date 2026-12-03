@@ -14,6 +14,7 @@ score.json:
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
 party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء)، papercraft (ورشة دافئة: غيتار نقر + باص يمشي + فرقعة أصابع).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
+`inkbeat` (كاليمبا مكتومة تحت الصوت)، `oud` (عود على مقام الحجاز + دربكة) — انظر قوالب الموضوع في style-library/styles/07-amr-wa-athar.md.
 """
 import argparse, json, wave
 import numpy as np
@@ -361,6 +362,24 @@ def section(buf, s, bpm, key):
                 for j in range(2):
                     m = mel[(k * 2 + j) % 32]
                     if m is not None: add(buf, pan(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), 0.7), t + j * h, g)
+    if st == 'oud':   # شرقي: عود نقر على مقام الحجاز + دربكة (دُم-تك-تك-دُم-تك) + رقّ خفيف + طنين قرار — للتراث والطبخ والمناسبات
+        r0 = NOTE[key] - 9; hj = [r0 + i for i in (0, 1, 4, 5, 7, 8, 10)]
+        def oud(f, d=0.5): return lp(pluck(f, d), 0.45) * 1.3
+        def dum(): tq = tt(0.25); return np.sin(2 * np.pi * (70 + 60 * np.exp(-tq * 30)) * tq) * np.exp(-tq * 9) * 0.6
+        def tek(g2=1.0): tq = tt(0.06); return (hp(noise(0.06), 0.6) * 0.6 + np.sin(2 * np.pi * 1100 * tq) * 0.3) * np.exp(-tq * 70) * 0.35 * g2
+        mel = [0, 1, 2, 1, 0, None, 4, 3, 2, 3, 4, 5, 4, None, 2, 1]
+        n = int((b - a) / beat)
+        add(buf, sum(np.sin(2 * np.pi * hz(hj[0] - 24) * hh * tt(b - a)) / hh for hh in (1, 2, 3)) * 0.05, a, g)
+        for k in range(n):
+            t = a + k * beat; h = beat / 2
+            pat = [(0, 'd'), (0.5, 't'), (1.0, 't'), (1.5, 'd'), (2.0, 'd'), (3.0, 't'), (3.5, 't')]
+            if k % 4 == 0:
+                for off, kind in pat: add(buf, dum() if kind == 'd' else tek(), t + off * beat, g)
+            add(buf, hp(noise(0.08), 0.85) * np.exp(-tt(0.08) * 40) * 0.08, t + h, g)
+            if s.get('melody', True):
+                for j in range(2):
+                    m = mel[(k * 2 + j) % 16]
+                    if m is not None: add(buf, oud(hz(hj[m % 7] + (12 if m >= 7 else 0))), t + j * h, (0.8 if j == 0 else 0.55) * g)
     if st == 'inkbeat':   # «أمرٌ وأثر»: كاليمبا مكتومة بأرپيجيو صاعد + باص عميق ناعم على 1 + حافة طبل مكتومة على 3 + نقرات قلم خفيفة 1/8 — يبقى تحت الصوت
         def kal(f, d=0.6):   # كاليمبا: أساس + نغمة جانبية غير توافقية سريعة الخفوت
             tq = tt(d)

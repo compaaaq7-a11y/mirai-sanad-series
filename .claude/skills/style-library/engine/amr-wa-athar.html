@@ -55,13 +55,24 @@ canvas#fx{position:absolute;inset:0}
 <script>
 /*SPEC*/
 const S = window.SPEC, T = S.theme, W = S.words, B = S.blocks;
-const TH = {
-  'كهرمان': {bg:'#0b0907', bg2:'#1d1712', chip:'#16120e', line:'rgba(255,214,160,.14)', ink:'#f6eee3', dim:'rgba(246,238,227,.42)', acc:'#ffb347', cardbg:'#241d17', glass:'rgba(40,32,25,.62)'},
-  'نعناع':  {bg:'#06110f', bg2:'#0f2420', chip:'#0b1a17', line:'rgba(140,255,220,.14)', ink:'#eafff8', dim:'rgba(234,255,248,.42)', acc:'#4fe3c1', cardbg:'#12302a', glass:'rgba(16,40,35,.62)'},
-  'توت':    {bg:'#120810', bg2:'#271225', chip:'#1a0c18', line:'rgba(255,170,220,.14)', ink:'#fff0f8', dim:'rgba(255,240,248,.42)', acc:'#ff6fa8', cardbg:'#2e1529', glass:'rgba(42,18,38,.62)'},
-  'بحر':    {bg:'#050d18', bg2:'#0e1f36', chip:'#0a1626', line:'rgba(150,200,255,.15)', ink:'#eef6ff', dim:'rgba(238,246,255,.42)', acc:'#59b8ff', cardbg:'#10243d', glass:'rgba(14,32,56,.62)'},
-  'ورق':    {bg:'#efe2cc', bg2:'#fbf3e4', chip:'#fffaf1', line:'rgba(43,29,20,.14)', ink:'#2b1d14', dim:'rgba(43,29,20,.42)', acc:'#e0712c', cardbg:'#f6ecd8', glass:'rgba(255,250,241,.75)'},
-}[T];
+const THEMES = {
+  // داكنة: مدارات نقاط
+  'كهرمان': {bgType:'orbit', bg:'#0b0907', bg2:'#1d1712', chip:'#16120e', line:'rgba(255,214,160,.14)', ink:'#f6eee3', dim:'rgba(246,238,227,.42)', acc:'#ffb347', cardbg:'#241d17', glass:'rgba(40,32,25,.62)'},
+  'نعناع':  {bgType:'orbit', bg:'#06110f', bg2:'#0f2420', chip:'#0b1a17', line:'rgba(140,255,220,.14)', ink:'#eafff8', dim:'rgba(234,255,248,.42)', acc:'#4fe3c1', cardbg:'#12302a', glass:'rgba(16,40,35,.62)'},
+  'توت':    {bgType:'orbit', bg:'#120810', bg2:'#271225', chip:'#1a0c18', line:'rgba(255,170,220,.14)', ink:'#fff0f8', dim:'rgba(255,240,248,.42)', acc:'#ff6fa8', cardbg:'#2e1529', glass:'rgba(42,18,38,.62)'},
+  'بحر':    {bgType:'orbit', bg:'#050d18', bg2:'#0e1f36', chip:'#0a1626', line:'rgba(150,200,255,.15)', ink:'#eef6ff', dim:'rgba(238,246,255,.42)', acc:'#59b8ff', cardbg:'#10243d', glass:'rgba(14,32,56,.62)'},
+  // فاتحة وملوّنة
+  'ورق':    {bgType:'paper', bg:'#efe2cc', bg2:'#fbf3e4', chip:'#fffaf1', line:'rgba(43,29,20,.14)', ink:'#2b1d14', dim:'rgba(43,29,20,.42)', acc:'#e0712c', cardbg:'#f6ecd8', glass:'rgba(255,250,241,.8)', layers:['#e9cfa4','#d9b27a','#c48f55']},
+  'سماء':   {bgType:'sky', bg:'#fff1dc', bg2:'#9fd4ff', chip:'#ffffff', line:'rgba(20,48,74,.14)', ink:'#14304a', dim:'rgba(20,48,74,.45)', acc:'#ff7a3d', cardbg:'#e6f3ff', glass:'rgba(255,255,255,.78)'},
+  'ليمون':  {bgType:'grid', bg:'#fff7d6', bg2:'#ffe27a', chip:'#ffffff', line:'rgba(42,36,16,.14)', ink:'#2a2410', dim:'rgba(42,36,16,.45)', acc:'#1f9d63', cardbg:'#fff3c4', glass:'rgba(255,255,255,.8)', shapes:['#1f9d63','#ff8a3d','#3d7bff']},
+  'حلوى':   {bgType:'blobs', bg:'#ffe3f0', bg2:'#e2d6ff', chip:'#ffffff', line:'rgba(58,22,64,.13)', ink:'#3a1640', dim:'rgba(58,22,64,.45)', acc:'#ff3d8b', cardbg:'#fff0f7', glass:'rgba(255,255,255,.75)', blobs:['#ff8cc0','#b79bff','#ffc48a','#8fd8ff']},
+  'غروب':   {bgType:'blobs', bg:'#3b1b4a', bg2:'#ff8a5b', chip:'rgba(30,10,40,.55)', line:'rgba(255,230,210,.2)', ink:'#fff4ea', dim:'rgba(255,244,234,.55)', acc:'#ffd166', cardbg:'#4a2156', glass:'rgba(60,25,70,.55)', blobs:['#ff6b6b','#ff9f43','#a55eea','#ff4fa3']},
+  'غابة':   {bgType:'paper', bg:'#dff0d2', bg2:'#f4fbe9', chip:'#ffffff', line:'rgba(24,52,30,.14)', ink:'#18341e', dim:'rgba(24,52,30,.45)', acc:'#e86f2d', cardbg:'#eef8e4', glass:'rgba(255,255,255,.8)', layers:['#a8d68b','#7fc06a','#5a9e4f']},
+};
+const TH = Object.assign({}, THEMES[T] || THEMES['كهرمان'], S.colors || {});
+if (S.bg) TH.bgType = S.bg; if (S.bgImage) TH.bgType = 'image';
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+const veil = a => TH.bgType === 'orbit' ? `rgba(0,0,0,${.72 * a})` : (TH.bg[0] === '#' ? hexA(TH.bg, .55 * a) : `rgba(0,0,0,${.5 * a})`);   // بقعة الضوء: تعتيم في الداكن، وغلالة فاتحة في الفاتح
 for (const k in TH) document.documentElement.style.setProperty('--' + ({bg2:'bg2',cardbg:'cardbg'}[k] || k), TH[k]);
 const $ = id => document.getElementById(id), cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x)), sm = p=>{p=cl(p);return p*p*(3-2*p)};
 const eob = p=>{p=cl(p);const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}, lerp=(a,b,p)=>a+(b-a)*p;
@@ -115,14 +126,37 @@ const pills = B.filter(b => b.demo !== 'recap' && b.demo !== 'loop').map((b, i) 
 
 /* ---------- الخلفية: مداران من النقاط + شرارات تنبض ---------- */
 const fx = $('fx').getContext('2d'); const sparks = Array.from({length:18}, () => ({x:R()*1080, y:300 + R()*1500, ph:R()*6, sp:.3 + R()*.6, r:4 + R()*4}));
+let bgImg = null;
+const bgLoad = S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
+const clouds = Array.from({length:7}, () => ({x:R()*1400 - 160, y:120 + R()*1500, s:.6 + R()*.8, v:6 + R()*10}));
+const shapes = Array.from({length:14}, (_, i) => ({x:R()*1080, y:R()*1920, k:i % 3, r:18 + R()*26, sp:(R() - .5) * .6, ph:R()*6}));
+function cloud(x, y, s) { fx.beginPath(); for (const [dx, dy, r] of [[0,0,60],[55,-25,70],[120,0,55],[60,20,60]]) { fx.moveTo(x + dx*s + r*s, y + dy*s); fx.arc(x + dx*s, y + dy*s, r*s, 0, 7); } fx.fill(); }
 function bg(t, pulse) {
-  fx.clearRect(0, 0, 1080, 1920);
-  for (const [r, n, dir, a] of [[470, 64, 1, .22], [640, 88, -1, .14], [820, 110, 1, .08]]) for (let i = 0; i < n; i++) {
+  fx.clearRect(0, 0, 1080, 1920); fx.globalAlpha = 1; const ty = TH.bgType;
+  if (ty !== 'orbit') { const g = fx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, ty === 'sky' ? TH.bg2 : TH.bg2); g.addColorStop(1, TH.bg); fx.fillStyle = g; fx.fillRect(0, 0, 1080, 1920); }
+  if (ty === 'image' && bgImg && bgImg.width) { const sc = Math.max(1080 / bgImg.width, 1920 / bgImg.height), w = bgImg.width * sc, h = bgImg.height * sc;
+    fx.drawImage(bgImg, (1080 - w) / 2 + Math.sin(t * .15) * 12, (1920 - h) / 2, w, h); }   // بلا تعتيم وبلا زوم: انجراف أفقي خفيف فقط
+  if (ty === 'orbit') for (const [r, n, dir, a] of [[470, 64, 1, .22], [640, 88, -1, .14], [820, 110, 1, .08]]) for (let i = 0; i < n; i++) {
     const an = i / n * Math.PI * 2 + dir * t * .05; fx.fillStyle = TH.ink; fx.globalAlpha = a * (.6 + .4 * Math.sin(i * 1.3 + t));
     fx.beginPath(); fx.arc(540 + Math.cos(an) * r, 1020 + Math.sin(an) * r * .98, 2.6, 0, 7); fx.fill(); }
+  if (ty === 'sky') { fx.fillStyle = '#fff'; for (const c of clouds) { fx.globalAlpha = .85; cloud(((c.x + t * c.v) % 1400) - 200, c.y, c.s); }
+    fx.globalAlpha = .5; fx.fillStyle = '#fff3b0'; fx.beginPath(); fx.arc(880, 260, 120 + 6 * pulse, 0, 7); fx.fill(); }
+  if (ty === 'grid') { fx.strokeStyle = TH.ink; fx.globalAlpha = .07; fx.lineWidth = 2; const o = (t * 12) % 72;
+    for (let x = -72 + o; x < 1080; x += 72) { fx.beginPath(); fx.moveTo(x, 0); fx.lineTo(x, 1920); fx.stroke(); }
+    for (let y = -72 + o; y < 1920; y += 72) { fx.beginPath(); fx.moveTo(0, y); fx.lineTo(1080, y); fx.stroke(); }
+    for (const sh of shapes) { fx.save(); fx.globalAlpha = .55; fx.translate(sh.x + Math.sin(t * .5 + sh.ph) * 18, sh.y + Math.cos(t * .4 + sh.ph) * 18); fx.rotate(t * sh.sp);
+      fx.fillStyle = fx.strokeStyle = TH.shapes[sh.k]; fx.lineWidth = 8; fx.lineCap = 'round';
+      if (sh.k === 0) { fx.beginPath(); fx.roundRect(-sh.r, -sh.r, sh.r * 2, sh.r * 2, 10); fx.fill(); }
+      else if (sh.k === 1) { fx.beginPath(); fx.arc(0, 0, sh.r, 0, 7); fx.stroke(); }
+      else { fx.beginPath(); fx.moveTo(-sh.r, 0); fx.lineTo(sh.r, 0); fx.moveTo(0, -sh.r); fx.lineTo(0, sh.r); fx.stroke(); } fx.restore(); } }
+  if (ty === 'blobs') { fx.save(); fx.filter = 'blur(90px)'; TH.blobs.forEach((c, i) => { fx.globalAlpha = .75; fx.fillStyle = c; fx.beginPath();
+      fx.arc(540 + Math.sin(t * .23 + i * 1.7) * 380, 960 + Math.cos(t * .19 + i * 2.3) * 700, 330 + 40 * Math.sin(t * .5 + i), 0, 7); fx.fill(); }); fx.restore(); }
+  if (ty === 'paper') TH.layers.forEach((c, i) => { const y0 = 1460 + i * 150, sp = [.2, .45, .8][i];
+    fx.globalAlpha = 1; fx.fillStyle = c; fx.shadowColor = 'rgba(0,0,0,.18)'; fx.shadowBlur = 24; fx.shadowOffsetY = -6; fx.beginPath(); fx.moveTo(0, 1920);
+    for (let x = 0; x <= 1080; x += 20) fx.lineTo(x, y0 + Math.sin(x / 140 + i * 2 + t * sp * .3) * 40 + Math.sin(x / 37 + i) * 6); fx.lineTo(1080, 1920); fx.fill(); fx.shadowBlur = 0; fx.shadowOffsetY = 0; });
   for (const s of sparks) { const y = s.y - ((t * 22 * s.sp) % 1500); const yy = y < 300 ? y + 1500 : y;
-    fx.globalAlpha = .35 + .55 * pulse * (.5 + .5 * Math.sin(s.ph)); fx.fillStyle = TH.acc; fx.shadowColor = TH.acc; fx.shadowBlur = 16;
-    fx.beginPath(); fx.arc(s.x + Math.sin(t * .7 + s.ph) * 20, yy, s.r, 0, 7); fx.fill(); fx.shadowBlur = 0; }
+    fx.globalAlpha = .35 + .55 * pulse * (.5 + .5 * Math.sin(s.ph)); fx.fillStyle = ty === 'orbit' || ty === 'blobs' && TH.ink === '#fff4ea' ? TH.acc : (ty === 'blobs' ? '#fff' : TH.acc); fx.shadowColor = fx.fillStyle; fx.shadowBlur = 16;
+    fx.beginPath(); fx.arc(s.x + Math.sin(t * .7 + s.ph) * 20, yy, s.r * (ty === 'orbit' ? 1 : .8), 0, 7); fx.fill(); fx.shadowBlur = 0; }
   fx.globalAlpha = 1;
 }
 
@@ -163,7 +197,7 @@ function render(t) {
   ring.setAttribute('stroke-dashoffset', 390 * (1 - lg)); logoT.setAttribute('opacity', cl(lg * 1.4 - .4));
   shine.setAttribute('x', -200 + 900 * cl((t - W[b.key ?? 0].start) / .8)); shine.setAttribute('opacity', b.demo === 'spot' ? .9 : 0);
   steam.forEach((p, i) => { p.setAttribute('opacity', .25 + .2 * Math.sin(t * 2 + i)); p.setAttribute('transform', `translate(0 ${-((t * 18 + i * 20) % 30)})`); });
-  $('spot').style.background = a1 ? `radial-gradient(42% 30% at ${50 + 18 * Math.sin(t * 1.6)}% 52%, transparent 0%, rgba(0,0,0,${.72 * a1}) 70%), linear-gradient(transparent, transparent)` : 'none';
+  $('spot').style.background = a1 ? `radial-gradient(42% 30% at ${50 + 18 * Math.sin(t * 1.6)}% 52%, transparent 0%, ${veil(a1)} 70%), linear-gradient(transparent, transparent)` : 'none';
   // 2) المدار
   const a2 = act('orbit', .45); $('orbitBack').innerHTML = ''; $('orbitFront').innerHTML = '';
   if (a2 > 0) phones.forEach((d, i) => { const an = i / 6 * Math.PI * 2 + t * .9, z = Math.sin(an);
@@ -192,6 +226,6 @@ function render(t) {
     const lit = b.demo === 'recap' && t > b.t0 + .3 + i * .45; d.style.color = lit ? TH.ink : TH.dim; d.style.borderColor = lit ? TH.acc : TH.line; });
 }
 window.DURATION = S.duration;
-window.engineReady = document.fonts.ready.then(() => { render(0); return true; });
+window.engineReady = Promise.all([document.fonts.ready, bgLoad]).then(() => { render(0); return true; });
 window.seek = t => { render(t); return true; };
 </script></body></html>
