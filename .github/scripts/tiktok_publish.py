@@ -44,6 +44,7 @@ def main(meta_path):
     opts = info.get("privacy_level_options", ["SELF_ONLY"])
     want = tt.get("privacy", "PUBLIC_TO_EVERYONE")
     privacy = want if want in opts else ("SELF_ONLY" if "SELF_ONLY" in opts else opts[0])
+    print(f"خيارات الخصوصية المسموحة: {opts} — المطلوب {want} — المستعمل {privacy}")
     data = open(meta["video"], "rb").read(); size = len(data)
     init = http(f"{API}/post/publish/video/init/", headers=auth, who="تيك توك", js={
         "post_info": {"title": tt["caption"][:2200], "privacy_level": privacy, "disable_duet": False, "disable_comment": False,
