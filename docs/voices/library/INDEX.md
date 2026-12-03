@@ -14,3 +14,11 @@
 | فيصل | `فيصل/sample-moknah` | 7.0 ث | عيّنة مكنة العامة | لو سوناها كذا أرباحنا بتكون أعلى بس ترى بال AI هيفرق معانا مرة خلينا ن… |
 | إياد | `إياد/sample-moknah` | 6.0 ث | عيّنة مكنة العامة | ابتسامة صادقة في وجه الآخرين تفتح أبواب القلوب المغلقة دون استئذان |
 | عماد | `عماد/sample-moknah` | 6.6 ث | عيّنة مكنة العامة | الصداقة الحقيقية كنز ثمين لا يقدر بثمان وجوهرة نادرة في هذا الزمن |
+| ندى | `ندى/bank-full` | 34.3 ث | مكنة — بنك العبارات (690 رصيداً) | قالَ تعالى صدقَ اللهُ العظيم وصيّةٌ من كتابِ الله الأولى الثانية الثال… |
+| فيصل | `فيصل/bank-full` | 37.3 ث | مكنة — بنك العبارات (690 رصيداً) | قالَ تعالى صدقَ اللهُ العظيم وصيّةٌ من كتابِ الله الأولى الثانية الثال… |
+| إياد | `إياد/bank-full` | 34.9 ث | مكنة — بنك العبارات (690 رصيداً) | قالَ تعالى صدقَ اللهُ العظيم وصيّةٌ من كتابِ الله الأولى الثانية الثال… |
+| عماد | `عماد/bank-full` | 35.2 ث | مكنة — بنك العبارات (690 رصيداً) | قالَ تعالى صدقَ اللهُ العظيم وصيّةٌ من كتابِ الله الأولى الثانية الثال… |
+| ندى | `ندى/bank/<عبارة>` | 22 مقطعاً | مكنة — مقطوع من bank-full | بنك العبارات: qala-taala, sadaqa, wasiyya, ordinals, awwaluha, akhiruha, tadhakkar, hal-talam, khams-nasaih, sharikha, subscribe, follow, khamsat-order, ontime, quality, contact, thanks, ula, thaniya, thalitha, rabia, khamisa |
+| فيصل | `فيصل/bank/<عبارة>` | 22 مقطعاً | مكنة — مقطوع من bank-full | بنك العبارات: qala-taala, sadaqa, wasiyya, ordinals, awwaluha, akhiruha, tadhakkar, hal-talam, khams-nasaih, sharikha, subscribe, follow, khamsat-order, ontime, quality, contact, thanks, ula, thaniya, thalitha, rabia, khamisa |
+| إياد | `إياد/bank/<عبارة>` | 22 مقطعاً | مكنة — مقطوع من bank-full | بنك العبارات: qala-taala, sadaqa, wasiyya, ordinals, awwaluha, akhiruha, tadhakkar, hal-talam, khams-nasaih, sharikha, subscribe, follow, khamsat-order, ontime, quality, contact, thanks, ula, thaniya, thalitha, rabia, khamisa |
+| عماد | `عماد/bank/<عبارة>` | 22 مقطعاً | مكنة — مقطوع من bank-full | بنك العبارات: qala-taala, sadaqa, wasiyya, ordinals, awwaluha, akhiruha, tadhakkar, hal-talam, khams-nasaih, sharikha, subscribe, follow, khamsat-order, ontime, quality, contact, thanks, ula, thaniya, thalitha, rabia, khamisa |
