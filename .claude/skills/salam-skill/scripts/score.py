@@ -361,6 +361,22 @@ def section(buf, s, bpm, key):
                 for j in range(2):
                     m = mel[(k * 2 + j) % 32]
                     if m is not None: add(buf, pan(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), 0.7), t + j * h, g)
+    if st == 'inkbeat':   # «أمرٌ وأثر»: كاليمبا مكتومة بأرپيجيو صاعد + باص عميق ناعم على 1 + حافة طبل مكتومة على 3 + نقرات قلم خفيفة 1/8 — يبقى تحت الصوت
+        def kal(f, d=0.6):   # كاليمبا: أساس + نغمة جانبية غير توافقية سريعة الخفوت
+            tq = tt(d)
+            return (np.sin(2 * np.pi * f * tq) + 0.3 * np.sin(2 * np.pi * 5.4 * f * tq) * np.exp(-tq * 30)) * np.minimum(1, tq / 0.002) * np.exp(-tq * 5) * 0.2
+        def rim(g2=1.0):
+            tq = tt(0.06); return (np.sin(2 * np.pi * 820 * tq) * 0.5 + hp(noise(0.06), 0.7)) * np.exp(-tq * 90) * 0.25 * g2
+        arp = [0, 2, 4, 6, 4, 2, 7, 4]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 3, 4][(k // 4) % 4]; h = beat / 2
+            if k % 4 == 0: add(buf, lp(bass(hz(sc[deg] - 24), beat * 1.8), 0.3), t, 0.6 * g); add(buf, kickdrum(0.3), t, g)
+            if k % 4 == 2: add(buf, rim(), t, g)
+            for j in range(2):
+                add(buf, hp(noise(0.03), 0.8) * np.exp(-tt(0.03) * 120) * (0.05 if j else 0.08), t + j * h, g)
+                m = arp[(k * 2 + j) % 8]
+                add(buf, kal(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + j * h, (0.9 if j == 0 else 0.6) * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:
@@ -424,6 +440,8 @@ def sfx(buf, name, t0, d=1.0, extra=None, ev=None):
         if fo and len(x) > fo: x[-fo:] *= np.linspace(1, 0, fo)
         x[:200] *= np.linspace(0, 1, 200)
         add(buf, x / max(1e-6, np.abs(x).max()) * g, t0); return
+    if name == 'tick':   # نقرة كتابة/قلم قصيرة
+        t = tt(0.03); add(buf, hp(noise(0.03), 0.85) * np.exp(-t * 180) * 0.35 + np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 300) * 0.08, t0); return
     if name == 'tap':
         t = tt(0.15); add(buf, np.sin(2 * np.pi * 140 * t) * np.exp(-t * 35) * 0.6 + hp(noise(0.15), 0.6) * np.exp(-t * 60) * 0.2, t0)
     elif name == 'kick':

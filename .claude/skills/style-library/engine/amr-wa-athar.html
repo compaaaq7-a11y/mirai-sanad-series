@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- محرّك أسلوب «أمرٌ وأثر» — 1080×1920، حتمي: window.seek(t). يُبنى بـ build.py (يحقن SPEC و{{FONTS}}). -->
+<style>
+@font-face{font-family:Sch;src:url('{{FONTS}}/ScheherazadeNew-700-arabic.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Plex;src:url('{{FONTS}}/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url('{{FONTS}}/IBMPlexSansArabic-700-arabic.woff2') format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 52%,var(--bg2) 0%,var(--bg) 62%)}
+canvas#fx{position:absolute;inset:0}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+/* شريط الأمر */
+#chip{position:absolute;top:212px;left:50%;transform:translateX(-50%);width:880px;height:96px;border-radius:30px;
+  background:var(--chip);border:2px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 34px;direction:rtl;
+  box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#chip .nib{width:40px;height:40px;flex:none}
+#chip .lbl{font:500 38px Plex;color:var(--dim)}
+#chip .cmd{font:700 44px Plex;color:var(--ink);white-space:pre}
+#chip .caret{width:4px;height:50px;border-radius:2px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+/* السطر */
+#cap{position:absolute;top:350px;left:90px;right:90px;text-align:center;font:700 62px/1.55 Sch;color:var(--ink);direction:rtl}
+#cap span{display:inline-block;margin:0 7px;transition:none}
+#ul{position:absolute;inset:0;pointer-events:none;overflow:visible}
+/* البطاقة */
+#card{position:absolute;left:260px;top:640px;width:560px;height:760px;border-radius:44px;background:#fff;padding:12px;
+  box-shadow:0 40px 90px rgba(0,0,0,.45)}
+#card .in{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--cardbg)}
+.layer{position:absolute;inset:0}
+.glass{position:absolute;border-radius:28px;background:var(--glass);border:1.5px solid var(--line);backdrop-filter:blur(14px);
+  box-shadow:0 20px 44px rgba(0,0,0,.35);color:var(--ink);font-family:Plex;direction:rtl}
+#spot{position:absolute;inset:0;pointer-events:none}
+.pill{position:absolute;left:50%;height:76px;border-radius:24px;background:var(--chip);border:2px solid var(--line);
+  font:700 38px Plex;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 34px;white-space:nowrap}
+</style></head><body>
+<div id="root">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="spot"></div>
+  <!-- مدار الشاشات (خلف البطاقة) -->
+  <div id="orbitBack" class="layer"></div>
+  <div id="card"><div class="in">
+    <svg id="scene" class="layer" viewBox="0 0 536 736"></svg>
+    <div id="check" class="glass" style="left:22px;right:22px;bottom:22px;height:330px;padding:26px 30px"></div>
+  </div></div>
+  <div id="orbitFront" class="layer"></div>
+  <div id="stats" class="layer"></div>
+  <div id="tline" class="glass" style="left:150px;width:780px;top:590px;height:150px;padding:18px 22px"></div>
+  <div id="recap" class="layer"></div>
+  <svg id="ul" viewBox="0 0 1080 1920"></svg>
+  <div id="chip"><svg class="nib" viewBox="0 0 40 40"><path d="M20 3 L33 18 L24 37 H16 L7 18 Z" fill="var(--acc)"/><circle cx="20" cy="19" r="3.4" fill="var(--chip)"/><path d="M20 22 V34" stroke="var(--chip)" stroke-width="2"/></svg>
+    <span class="lbl">اطلب:</span><span class="cmd" id="cmd"></span><span class="caret" id="caret"></span></div>
+  <div id="cap"></div>
+  <div id="grain"></div>
+</div>
+<script>
+/*SPEC*/
+const S = window.SPEC, T = S.theme, W = S.words, B = S.blocks;
+const TH = {
+  'كهرمان': {bg:'#0b0907', bg2:'#1d1712', chip:'#16120e', line:'rgba(255,214,160,.14)', ink:'#f6eee3', dim:'rgba(246,238,227,.42)', acc:'#ffb347', cardbg:'#241d17', glass:'rgba(40,32,25,.62)'},
+  'نعناع':  {bg:'#06110f', bg2:'#0f2420', chip:'#0b1a17', line:'rgba(140,255,220,.14)', ink:'#eafff8', dim:'rgba(234,255,248,.42)', acc:'#4fe3c1', cardbg:'#12302a', glass:'rgba(16,40,35,.62)'},
+  'توت':    {bg:'#120810', bg2:'#271225', chip:'#1a0c18', line:'rgba(255,170,220,.14)', ink:'#fff0f8', dim:'rgba(255,240,248,.42)', acc:'#ff6fa8', cardbg:'#2e1529', glass:'rgba(42,18,38,.62)'},
+  'بحر':    {bg:'#050d18', bg2:'#0e1f36', chip:'#0a1626', line:'rgba(150,200,255,.15)', ink:'#eef6ff', dim:'rgba(238,246,255,.42)', acc:'#59b8ff', cardbg:'#10243d', glass:'rgba(14,32,56,.62)'},
+  'ورق':    {bg:'#efe2cc', bg2:'#fbf3e4', chip:'#fffaf1', line:'rgba(43,29,20,.14)', ink:'#2b1d14', dim:'rgba(43,29,20,.42)', acc:'#e0712c', cardbg:'#f6ecd8', glass:'rgba(255,250,241,.75)'},
+}[T];
+for (const k in TH) document.documentElement.style.setProperty('--' + ({bg2:'bg2',cardbg:'cardbg'}[k] || k), TH[k]);
+const $ = id => document.getElementById(id), cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x)), sm = p=>{p=cl(p);return p*p*(3-2*p)};
+const eob = p=>{p=cl(p);const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}, lerp=(a,b,p)=>a+(b-a)*p;
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+let seed = 7; const R = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const beat = 60 / S.bpm;
+
+/* ---------- السطر: كل كتلة تبني كلماتها ---------- */
+const cap = $('cap'), ul = $('ul');
+function capFor(b) { cap.innerHTML = ''; b.spans = [];
+  for (let i = b.capFrom; i <= b.capTo; i++) { const s = document.createElement('span'); s.textContent = W[i].w; cap.appendChild(s); b.spans.push([i, s]); } }
+/* ---------- المشهد داخل البطاقة (منتج عام: كوب قهوة بعلامة) ---------- */
+const NS = 'http://www.w3.org/2000/svg', svg = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (p || $('scene')).appendChild(e); return e; };
+svg('rect', {x:0,y:0,width:536,height:736,fill:TH.cardbg});
+for (let i = 0; i < 9; i++) svg('circle', {cx:268, cy:470, r:60 + i * 46, fill:'none', stroke:TH.line, 'stroke-width':2});
+svg('ellipse', {cx:268, cy:610, rx:150, ry:22, fill:'rgba(0,0,0,.35)'});
+svg('path', {d:'M150 360 H386 L366 600 Q364 620 344 620 H192 Q172 620 170 600 Z', fill:TH.ink, opacity:.92});
+svg('path', {d:'M384 400 Q450 400 446 470 Q442 535 372 540', fill:'none', stroke:TH.ink, 'stroke-width':22, opacity:.92});
+const ring = svg('circle', {cx:268, cy:482, r:62, fill:'none', stroke:TH.acc, 'stroke-width':9, 'stroke-dasharray':390, 'stroke-dashoffset':390, transform:'rotate(-90 268 482)'});
+const logoT = svg('text', {x:268, y:505, 'text-anchor':'middle', 'font-family':'Sch', 'font-weight':700, 'font-size':70, fill:TH.acc, opacity:0}); logoT.textContent = 'ن';
+const steam = [0,1,2].map(i => svg('path', {d:`M${228 + i * 40} 330 q-16 -40 0 -80 q16 -40 0 -80`, fill:'none', stroke:TH.dim, 'stroke-width':8, 'stroke-linecap':'round'}));
+const shine = svg('rect', {x:-200, y:0, width:120, height:736, fill:'url(#sh)', opacity:.0});
+const defs = svg('defs', {}); const lg = svg('linearGradient', {id:'sh', x1:0, x2:1}, defs);
+svg('stop', {offset:0, 'stop-color':'#fff', 'stop-opacity':0}, lg); svg('stop', {offset:.5, 'stop-color':'#fff', 'stop-opacity':.55}, lg); svg('stop', {offset:1, 'stop-color':'#fff', 'stop-opacity':0}, lg);
+
+/* ---------- المؤثرات الخمسة ---------- */
+// 1) مدار شاشات الجوال
+const phones = []; for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.className = 'glass';
+  Object.assign(d.style, {width:'150px', height:'270px', borderRadius:'26px', padding:'14px', overflow:'hidden'});
+  d.innerHTML = `<div style="height:18px;width:60%;border-radius:9px;background:${TH.acc};opacity:.9"></div>` +
+    [0,1,2].map(k => `<div style="margin-top:14px;height:${[60,30,44][k]}px;border-radius:12px;background:${TH.ink};opacity:${[.22,.14,.18][k]}"></div>`).join('') +
+    `<div style="margin-top:14px;height:34px;width:70%;border-radius:17px;background:${TH.acc};opacity:.75"></div>`;
+  phones.push(d); }
+// 2) شريط المونتاج
+const tl = $('tline'); tl.innerHTML = `<div style="display:flex;gap:10px;height:42px">${[2,3,1.6,2.4].map((f,i)=>`<div style="flex:${f};border-radius:10px;background:${TH.acc};opacity:${[.95,.6,.8,.45][i]}"></div>`).join('')}</div>
+  <div id="wave" style="display:flex;align-items:center;gap:4px;height:56px;margin-top:14px">${Array.from({length:70},(_,i)=>`<i style="flex:1;height:${8+Math.abs(Math.sin(i*1.7)*Math.sin(i*.31))*48}px;border-radius:3px;background:${TH.ink};opacity:.35"></i>`).join('')}</div>
+  <div id="head" style="position:absolute;top:8px;bottom:8px;width:4px;border-radius:2px;background:${TH.ink};box-shadow:0 0 12px ${TH.acc}"></div>`;
+// 3) بطاقات الأرقام الزجاجية
+const stats = [[ 'زائر اليوم', 350, 90, 700, 0 ], ['إتمام الطلب', 85, 790, 860, 1], ['متابع جديد', 240, 70, 1230, 2]].map(([lbl, n, x, y, k]) => {
+  const d = document.createElement('div'); d.className = 'glass'; Object.assign(d.style, {left:x + 'px', top:y + 'px', width:'240px', height:k === 1 ? '230px' : '170px', padding:'22px 26px'});
+  d.innerHTML = k === 1 ? `<svg width="110" height="110" viewBox="0 0 110 110" style="display:block;margin:0 auto"><circle cx="55" cy="55" r="44" fill="none" stroke="${TH.line}" stroke-width="12"/><circle class="arc" cx="55" cy="55" r="44" fill="none" stroke="${TH.acc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="276" transform="rotate(-90 55 55)"/><text class="num" x="55" y="66" text-anchor="middle" font-family="Plex" font-weight="700" font-size="30" fill="${TH.ink}"></text></svg><div style="text-align:center;font:500 28px Plex;color:${TH.dim};margin-top:8px">${lbl}</div>`
+    : `<div class="num" style="font:700 58px Plex;color:${TH.ink}"></div><div style="font:500 28px Plex;color:${TH.dim}">${lbl}</div>`;
+  $('stats').appendChild(d); return {d, n, k}; });
+// 4) قائمة المهام
+const ITEMS = S.checklist || ['الفكرة', 'التصميم', 'المراجعة', 'التسليم'];
+$('check').innerHTML = `<div style="font:500 28px Plex;color:${TH.dim};margin-bottom:14px">خطوات طلبك</div>` + ITEMS.map((t,i) => `<div style="display:flex;align-items:center;gap:18px;height:62px;font:700 36px Plex;color:${TH.ink}">
+  <span class="box" style="width:40px;height:40px;border-radius:12px;border:3px solid ${TH.dim};display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 26 26"><path class="tick" d="M4 14 L11 20 L22 6" fill="none" stroke="${TH.bg}" stroke-width="4" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></span><span class="it">${t}</span></div>`).join('');
+// 5) ملخّص الأوامر
+const pills = B.filter(b => b.demo !== 'recap' && b.demo !== 'loop').map((b, i) => { const d = document.createElement('div'); d.className = 'pill';
+  d.innerHTML = `<svg width="26" height="26" viewBox="0 0 40 40"><path d="M20 3 L33 18 L24 37 H16 L7 18 Z" fill="${TH.acc}"/></svg>${b.cmd}`; $('recap').appendChild(d); return d; });
+
+/* ---------- الخلفية: مداران من النقاط + شرارات تنبض ---------- */
+const fx = $('fx').getContext('2d'); const sparks = Array.from({length:18}, () => ({x:R()*1080, y:300 + R()*1500, ph:R()*6, sp:.3 + R()*.6, r:4 + R()*4}));
+function bg(t, pulse) {
+  fx.clearRect(0, 0, 1080, 1920);
+  for (const [r, n, dir, a] of [[470, 64, 1, .22], [640, 88, -1, .14], [820, 110, 1, .08]]) for (let i = 0; i < n; i++) {
+    const an = i / n * Math.PI * 2 + dir * t * .05; fx.fillStyle = TH.ink; fx.globalAlpha = a * (.6 + .4 * Math.sin(i * 1.3 + t));
+    fx.beginPath(); fx.arc(540 + Math.cos(an) * r, 1020 + Math.sin(an) * r * .98, 2.6, 0, 7); fx.fill(); }
+  for (const s of sparks) { const y = s.y - ((t * 22 * s.sp) % 1500); const yy = y < 300 ? y + 1500 : y;
+    fx.globalAlpha = .35 + .55 * pulse * (.5 + .5 * Math.sin(s.ph)); fx.fillStyle = TH.acc; fx.shadowColor = TH.acc; fx.shadowBlur = 16;
+    fx.beginPath(); fx.arc(s.x + Math.sin(t * .7 + s.ph) * 20, yy, s.r, 0, 7); fx.fill(); fx.shadowBlur = 0; }
+  fx.globalAlpha = 1;
+}
+
+/* ---------- الرسم لكل إطار ---------- */
+let curB = -1;
+function render(t) {
+  const bi = Math.max(0, B.findIndex((b, i) => t >= b.t0 && (i === B.length - 1 || t < B[i + 1].t0))), b = B[bi];
+  if (bi !== curB) { curB = bi; capFor(b); }
+  const pulse = Math.pow(.5 + .5 * Math.cos(2 * Math.PI * t / beat), 4);
+  bg(t, pulse);
+  // الأمر: يُمحى بسرعة ثم يُكتب حرفاً حرفاً مع نطقه
+  const c0 = W[b.cmdFrom].start - .05, c1 = W[b.cmdTo].end, full = b.cmd;
+  const n = Math.round(full.length * cl((t - c0) / Math.max(.3, c1 - c0)));
+  const prev = bi > 0 ? B[bi - 1].cmd : '', del = cl((t - b.t0) / .25);
+  $('cmd').textContent = t < c0 ? prev.slice(0, Math.round(prev.length * (1 - del))) : full.slice(0, n);
+  $('caret').style.opacity = (t > c0 && t < c1) ? 1 : (Math.floor(t * 2.2) % 2 ? .15 : 1);
+  // السطر: الكلمة تضيء لحظة نطقها؛ الكلمة المفتاح بلون التمييز + خط حبر ذهبي يرسم نفسه تحتها (حركة التوقيع)
+  const capIn = sm((t - (W[b.capFrom].start - .25)) / .3), capOut = 1 - sm((t - (b.t1 - .22)) / .22);
+  cap.style.opacity = capIn * capOut; cap.style.transform = `translateY(${(1 - capIn) * 24}px)`; cap.style.filter = `blur(${(1 - capIn * capOut) * 6}px)`;
+  ul.innerHTML = '';
+  for (const [i, s] of b.spans) { const on = t >= W[i].start - .04, isK = b.key === i;
+    s.style.opacity = on ? 1 : .32; s.style.color = isK && on ? TH.acc : TH.ink;
+    s.style.transform = `translateY(${on ? -Math.max(0, 1 - (t - W[i].start) / .18) * 8 : 0}px)`;
+    if (isK && on) { const r = s.getBoundingClientRect(), p = cl((t - W[i].start) / .45), w = r.width * p;
+      ul.innerHTML = `<path d="M${r.right} ${r.bottom - 6} q${-w / 2} 14 ${-w} 2" fill="none" stroke="${TH.acc}" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 8px ${TH.acc})"/>`; } }
+  // البطاقة: نبضة صغيرة على الكلمة المفتاح
+  const kt = b.key != null ? W[b.key].start : -9, kp = Math.max(0, 1 - Math.abs(t - kt - .12) / .25);
+  const recapOn = b.demo === 'recap' || b.demo === 'loop' ? sm((t - b.t0) / .4) * (b.demo === 'loop' ? 1 - sm((t - b.t0 - .2) / .5) : 1) : 0;
+  const cardS = (1 + .03 * kp) * lerp(1, .78, recapOn);
+  const intro = eob(t / .6);   // خطّاف أول ثانية: البطاقة تقفز للداخل والشريط ينزلق من الأعلى
+  $('card').style.transform = `scale(${cardS * lerp(.55, 1, intro)}) rotate(${(1 - cl(intro)) * -6}deg)`; $('card').style.opacity = lerp(1, .25, recapOn) * cl(t / .2);
+  $('chip').style.transform = `translateX(-50%) translateY(${(1 - eob(t / .5)) * -160}px)`;
+  // حلقة الضوء من البطاقة عند الكلمة المفتاح
+  if (t > kt && t < kt + .9) { const p = (t - kt) / .9; fx.globalAlpha = .5 * (1 - p); fx.strokeStyle = TH.acc; fx.lineWidth = 6; fx.beginPath(); fx.ellipse(540, 1020, 300 + p * 260, 400 + p * 260, 0, 0, 7); fx.stroke(); fx.globalAlpha = 1; }
+  const act = (name, pad = .3) => b.demo === name ? sm((t - b.t0 - .15) / pad) * (1 - sm((t - (b.t1 - .3)) / .3)) : 0;
+  // 1) الشعار: يرسم حلقته وحرفه + بقعة ضوء تجتاح + لمعة
+  const a1 = act('spot'), lg = b.demo === 'spot' ? cl((t - W[b.key].start + .3) / .7) : (bi > 0 ? 1 : 0);
+  ring.setAttribute('stroke-dashoffset', 390 * (1 - lg)); logoT.setAttribute('opacity', cl(lg * 1.4 - .4));
+  shine.setAttribute('x', -200 + 900 * cl((t - W[b.key ?? 0].start) / .8)); shine.setAttribute('opacity', b.demo === 'spot' ? .9 : 0);
+  steam.forEach((p, i) => { p.setAttribute('opacity', .25 + .2 * Math.sin(t * 2 + i)); p.setAttribute('transform', `translate(0 ${-((t * 18 + i * 20) % 30)})`); });
+  $('spot').style.background = a1 ? `radial-gradient(42% 30% at ${50 + 18 * Math.sin(t * 1.6)}% 52%, transparent 0%, rgba(0,0,0,${.72 * a1}) 70%), linear-gradient(transparent, transparent)` : 'none';
+  // 2) المدار
+  const a2 = act('orbit', .45); $('orbitBack').innerHTML = ''; $('orbitFront').innerHTML = '';
+  if (a2 > 0) phones.forEach((d, i) => { const an = i / 6 * Math.PI * 2 + t * .9, z = Math.sin(an);
+    const x = 540 + Math.cos(an) * 400 * a2 - 75, y = 1000 + z * 120 - 135, s = .78 + .22 * (z + 1) / 2;
+    Object.assign(d.style, {left:x + 'px', top:y + 'px', transform:`scale(${s * a2})`, opacity: (.55 + .45 * (z + 1) / 2) * a2});
+    (z < 0 ? $('orbitBack') : $('orbitFront')).appendChild(d); });
+  // 3) المونتاج
+  const a3 = act('timeline'); tl.style.opacity = a3; tl.style.transform = `translateY(${(1 - a3) * -40}px) scale(${.9 + .1 * a3})`;
+  if (a3) { const hp = cl((t - b.t0 - .3) / (b.t1 - b.t0 - .6)); $('head').style.right = (22 + hp * 732) + 'px';
+    [...$('wave').children].forEach((e, i) => e.style.opacity = (i / 70 < hp ? .9 : .3)); }
+  // 4) الأرقام
+  const a4 = act('stats');
+  stats.forEach(({d, n, k}, i) => { const p = eob((t - b.t0 - .25 - i * .35) / .5) * (a4 > 0 ? 1 : 0); d.style.opacity = cl(p) * (b.demo === 'stats' ? 1 - sm((t - (b.t1 - .3)) / .3) : 0);
+    d.style.transform = `scale(${.6 + .4 * p}) translateY(${(1 - cl(p)) * 30}px)`;
+    const v = Math.round(n * sm((t - b.t0 - .3 - i * .35) / 1.4));
+    if (k === 1) { d.querySelector('.arc').setAttribute('stroke-dashoffset', 276 * (1 - v / 100)); d.querySelector('.num').textContent = AR(v) + '٪'; }
+    else d.querySelector('.num').textContent = (k === 2 ? '+' : '') + AR(v); });
+  // 5) المهام: علامة صح على كل خطوة لحظة نطق كلماتها
+  const a5 = act('check'); $('check').style.opacity = a5; $('check').style.transform = `translateY(${(1 - a5) * 120}px)`;
+  [...$('check').querySelectorAll('.tick')].forEach((p, i) => { const tt = W[b.ticks ? b.ticks[i] : 0].start; const q = b.demo === 'check' ? cl((t - tt) / .25) : 0;
+    p.setAttribute('stroke-dashoffset', 30 * (1 - q)); const box = p.closest('.box'); box.style.background = q > 0 ? TH.acc : 'transparent'; box.style.borderColor = q > 0 ? TH.acc : TH.dim;
+    p.closest('div').querySelector('.it').style.opacity = q > 0 ? 1 : .55; });
+  // الملخّص: قائمة الأوامر تتراصّ وتضيء واحداً واحداً
+  pills.forEach((d, i) => { const p = b.demo === 'recap' ? eob((t - b.t0 - .1 - i * .18) / .4) : (b.demo === 'loop' ? 1 - sm((t - b.t0) / .35) : 0);
+    d.style.top = (700 + i * 104) + 'px'; d.style.opacity = cl(p); d.style.transform = `translateX(-50%) scale(${.8 + .2 * cl(p)})`;
+    const lit = b.demo === 'recap' && t > b.t0 + .3 + i * .45; d.style.color = lit ? TH.ink : TH.dim; d.style.borderColor = lit ? TH.acc : TH.line; });
+}
+window.DURATION = S.duration;
+window.engineReady = document.fonts.ready.then(() => { render(0); return true; });
+window.seek = t => { render(t); return true; };
+</script></body></html>
