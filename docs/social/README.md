@@ -15,8 +15,8 @@
 ## الحسابات
 | المنصة | الحساب | الحالة |
 |---|---|---|
-| إنستغرام | [@p.spo](https://www.instagram.com/p.spo/) | ينتظر: تحويله لحساب احترافي + السرّان `IG_USER_ID` و`IG_ACCESS_TOKEN` |
-| تيك توك | — | ينتظر اسم الحساب |
+| إنستغرام | [@p.spo](https://www.instagram.com/p.spo/) | حسابنا مستقل غير مربوط بفيسبوك. ينتظر: تحويله لحساب احترافي + السرّان `IG_USER_ID` و`IG_ACCESS_TOKEN` |
+| تيك توك | [@p.spo](https://www.tiktok.com/@p.spo) | ينتظر: تطبيق المطوّرين + السرّان `TIKTOK_CLIENT_KEY` و`TIKTOK_CLIENT_SECRET` ثم الربط |
 
 ## الإعداد مرة واحدة (من جهازك، نحو 40 دقيقة)
 كل المفاتيح تُوضع في: GitHub ← المستودع ← **Settings ← Secrets and variables ← Actions ← New repository secret**. لا تُرسل أي مفتاح في المحادثة.
