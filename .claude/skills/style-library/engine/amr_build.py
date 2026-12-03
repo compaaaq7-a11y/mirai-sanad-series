@@ -21,18 +21,18 @@ dur = float(S['duration'])
 # قوالب الموضوع: السمة (الخلفية والألوان) + الموسيقى + النبض + المقام + الصوت المقترح. أي مفتاح في spec.json يغلب القالب.
 # لا تكرّر: غيّر المقام/النبض أو الأسلوب إن كان مسجّلاً في ads/music-log.md لإعلان سابق.
 TOPICS = {
-    'خدمات':  dict(theme='ليمون', music='inkbeat',    bpm=100, key='A',  voice='عمّار 2776'),
-    'تقنية':  dict(theme='بحر',   music='pulse',      bpm=112, key='F#', voice='عمّار 2776'),
-    'تعليم':  dict(theme='سماء',  music='glock',      bpm=96,  key='F',  voice='سامي 2783'),
-    'صحة':    dict(theme='نعناع', music='dreampad',   bpm=84,  key='E',  voice='حنين 2801'),
-    'طبخ':    dict(theme='غابة',  music='oud',        bpm=96,  key='D',  voice='حنين 2801'),
-    'تراث':   dict(theme='ورق',   music='oud',        bpm=88,  key='G',  voice='سامي 2783'),
-    'أطفال':  dict(theme='حلوى',  music='kidspop',    bpm=118, key='C',  voice='جنى 2777'),
-    'هدايا':  dict(theme='توت',   music='musicbox',   bpm=92,  key='A#', voice='حنين 2801'),
-    'تجميل':  dict(theme='غروب',  music='lofi',       bpm=82,  key='C#', voice='حنين 2801'),
-    'أعمال':  dict(theme='كهرمان', music='papercraft', bpm=104, key='G',  voice='سامي 2783'),
-    'رياضة':  dict(theme='غروب',  music='chase',      bpm=128, key='E',  voice='عمّار 2776'),
-    'سفر':    dict(theme='سماء',  music='calypso',    bpm=104, key='D',  voice='جنى 2777'),
+    'خدمات':  dict(theme='ليمون', music='inkbeat',    bpm=100, key='A',  voice='عماد 1714'),
+    'تقنية':  dict(theme='بحر',   music='pulse',      bpm=112, key='F#', voice='عماد 1714'),
+    'تعليم':  dict(theme='سماء',  music='glock',      bpm=96,  key='F',  voice='فيصل 1716'),
+    'صحة':    dict(theme='نعناع', music='dreampad',   bpm=84,  key='E',  voice='ندى 1722'),
+    'طبخ':    dict(theme='غابة',  music='oud',        bpm=96,  key='D',  voice='ندى 1722'),
+    'تراث':   dict(theme='ورق',   music='oud',        bpm=88,  key='G',  voice='فيصل 1716'),
+    'أطفال':  dict(theme='حلوى',  music='kidspop',    bpm=118, key='C',  voice='ندى 1722'),
+    'هدايا':  dict(theme='توت',   music='musicbox',   bpm=92,  key='A#', voice='ندى 1722'),
+    'تجميل':  dict(theme='غروب',  music='lofi',       bpm=82,  key='C#', voice='ندى 1722'),
+    'أعمال':  dict(theme='كهرمان', music='papercraft', bpm=104, key='G',  voice='فيصل 1716'),
+    'رياضة':  dict(theme='غروب',  music='chase',      bpm=128, key='E',  voice='عماد 1714'),
+    'سفر':    dict(theme='سماء',  music='calypso',    bpm=104, key='D',  voice='ندى 1722'),
 }
 # الصوت: طبيعي فقط (تسجيل بشري أو مكنة) — لا Edge TTS نهائياً. انظر docs/voices/README.md
 for k, v in TOPICS.get(S.get('topic'), {}).items(): S.setdefault(k, v)
