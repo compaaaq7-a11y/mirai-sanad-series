@@ -9,12 +9,102 @@
  "chipLabel": "وصيّة:",
  "out": "silat-alrahim.mp4",
  "blocks": [
-  {"cmd": "التقوى", "cmd_words": [0, 0], "cap": [1, 6], "key": 6, "demo": "threads", "ref": "النساء: ١"},
-  {"cmd": "العطاء", "cmd_words": [7, 7], "cap": [8, 11], "key": 11, "demo": "gift", "ref": "الإسراء: ٢٦"},
-  {"cmd": "الوصل", "cmd_words": [12, 12], "cap": [13, 20], "key": 20, "demo": "connect", "ref": "الرعد: ٢١"},
-  {"cmd": "التحذير", "cmd_words": [21, 21], "cap": [22, 31], "key": 30, "demo": "break", "ref": "محمد: ٢٢"},
-  {"cmd": "الأمرُ الإلهي", "cmd_words": [32, 33], "cap": [34, 41], "key": 37, "demo": "balance", "ref": "النحل: ٩٠"},
-  {"cmd": "خمسُ وصايا", "cmd_words": [42, 43], "cap": [42, 46], "key": 43, "demo": "recap"},
-  {"cmd": "التقوى", "cmd_words": [48, 48], "cap": [47, 48], "key": 48, "demo": "loop"}
- ]
+  {
+   "cmd": "التقوى",
+   "cmd_words": [
+    0,
+    0
+   ],
+   "cap": [
+    1,
+    6
+   ],
+   "key": 6,
+   "demo": "threads",
+   "ref": "النساء: ١"
+  },
+  {
+   "cmd": "العطاء",
+   "cmd_words": [
+    7,
+    7
+   ],
+   "cap": [
+    8,
+    11
+   ],
+   "key": 11,
+   "demo": "gift",
+   "ref": "الإسراء: ٢٦"
+  },
+  {
+   "cmd": "الوصل",
+   "cmd_words": [
+    12,
+    12
+   ],
+   "cap": [
+    13,
+    20
+   ],
+   "key": 20,
+   "demo": "connect",
+   "ref": "الرعد: ٢١"
+  },
+  {
+   "cmd": "التحذير",
+   "cmd_words": [
+    21,
+    21
+   ],
+   "cap": [
+    22,
+    31
+   ],
+   "key": 30,
+   "demo": "break",
+   "ref": "محمد: ٢٢"
+  },
+  {
+   "cmd": "الأمرُ الإلهي",
+   "cmd_words": [
+    32,
+    33
+   ],
+   "cap": [
+    34,
+    41
+   ],
+   "key": 37,
+   "demo": "balance",
+   "ref": "النحل: ٩٠"
+  },
+  {
+   "cmd": "خمسُ وصايا",
+   "cmd_words": [
+    42,
+    43
+   ],
+   "cap": [
+    42,
+    46
+   ],
+   "key": 43,
+   "demo": "recap"
+  },
+  {
+   "cmd": "التقوى",
+   "cmd_words": [
+    48,
+    48
+   ],
+   "cap": [
+    47,
+    48
+   ],
+   "key": 48,
+   "demo": "loop"
+  }
+ ],
+ "sfx": false
 }

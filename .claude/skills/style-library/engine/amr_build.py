@@ -70,6 +70,7 @@ for i, b in enumerate(blocks):
     if b['demo'] == 'connect': ev += [['shimmer', b['t0'] + .4, max(.8, W[b['key']]['start'] - b['t0'] - .4)]]
     if b['demo'] == 'break': ev += [['swish', W[b['key']]['start']], ['chime', b['t1'] - .4]]
     if b['demo'] == 'balance': ev += [['tick', W[b['key']]['start'] - .3], ['tick', W[b['key']]['start'] + .1]]
+if S.get('sfx') is False: ev = []   # المحتوى الديني: صوت التلاوة وحده، بلا مؤثرات فوق الآيات
 score = {'duration': dur, 'bpm': spec['bpm'], 'key': S.get('key', 'A'), 'music_gain': 1.0,
          'sections': [] if S.get('music') == 'none' else [{'from': 0, 'to': dur, 'style': S.get('music', 'inkbeat')}], 'events': ev}
 json.dump(score, open(os.path.join(D, 'score.json'), 'w'), ensure_ascii=False, indent=1)

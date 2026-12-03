@@ -227,7 +227,7 @@ function render(t) {
   if (t > kt && t < kt + .9) { const p = (t - kt) / .9; fx.globalAlpha = .5 * (1 - p); fx.strokeStyle = TH.acc; fx.lineWidth = 6; fx.beginPath(); fx.ellipse(540, 1020, 300 + p * 260, 400 + p * 260, 0, 0, 7); fx.stroke(); fx.globalAlpha = 1; }
   const act = (name, pad = .3) => b.demo === name ? sm((t - b.t0 - .15) / pad) * (1 - sm((t - (b.t1 - .3)) / .3)) : 0;
   // 1) الشعار: يرسم حلقته وحرفه + بقعة ضوء تجتاح + لمعة
-  const a1 = act('spot'), lg = b.demo === 'spot' ? cl((t - W[b.key].start + .3) / .7) : (bi > 0 ? 1 : 0);
+  const a1 = act('spot'), lg = b.demo === 'spot' ? cl((t - W[b.key].start + .3) / .7) : (bi > 0 ? 1 : cl((t - .2) / .9));
   ring.setAttribute('stroke-dashoffset', (S.card === 'rosette' ? 528 : 390) * (1 - lg)); logoT.setAttribute('opacity', cl(lg * 1.4 - .4));
   shine.setAttribute('x', -200 + 900 * cl((t - W[b.key ?? 0].start) / .8)); shine.setAttribute('opacity', b.demo === 'spot' ? .9 : 0);
   steam.forEach((p, i) => { p.setAttribute('opacity', .25 + .2 * Math.sin(t * 2 + i)); p.setAttribute('transform', `translate(0 ${-((t * 18 + i * 20) % 30)})`); });
@@ -288,6 +288,46 @@ function render(t) {
       const tx = 540 + hx * 19, ty = 980 + hy * 19, rx = 540 + Math.cos(i * 2.4 + t * .3) * (360 + (i % 5) * 40), ry = 1020 + Math.sin(i * 1.7 + t * .25) * 520;
       const x = lerp(rx, tx, j), y = lerp(ry, ty, j); pts.push([x, y]); o += `<circle cx="${x}" cy="${y}" r="7" fill="${TH.acc}" opacity="${ah}" style="${glow}"/>`; }
     const ln = cl((t - kt2 - .4) / 1.2); if (ln > 0) o += `<polyline points="${pts.slice(0, Math.round(N * ln) + 1).map(p => p.join(',')).join(' ')}${ln >= 1 ? ' ' + pts[0].join(',') : ''}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${ah * .85}" style="${glow}"/>`; }
+  // ---- آثار صلة الرحم ----
+  const kT = b.key != null ? W[b.key].start : b.t0 + 1;
+  // التقوى/الأرحام: عُقد نور حول البطاقة تظهر واحدة واحدة، وتصلها خيوط تُرسم، وتتوهّج كلها على الكلمة المفتاح
+  const at = act('threads', .4);
+  if (at > 0) { const N = 8, P = [], lit = 1 + .6 * Math.max(0, 1 - Math.abs(t - kT - .2) / .5);
+    for (let i = 0; i < N; i++) { const an = -Math.PI / 2 + i / N * Math.PI * 2 + .04 * Math.sin(t * .8 + i); P.push([540 + Math.cos(an) * 430, 1020 + Math.sin(an) * 560]); }
+    P.forEach(([x, y], i) => { const p = eob((t - b.t0 - .3 - i * .22) / .4);
+      const q = cl((t - b.t0 - .6 - i * .22) / .5), [x2, y2] = P[(i + 1) % N], mx = (x + x2) / 2 + (540 - (x + x2) / 2) * .25, my = (y + y2) / 2 + (1020 - (y + y2) / 2) * .25;
+      if (q > 0) o += `<path d="M${x} ${y} Q${mx} ${my} ${lerp(x, x2, q)} ${lerp(y, y2, q)}" fill="none" stroke="${TH.acc}" stroke-width="${3 * lit}" stroke-opacity="${.7 * at}" stroke-linecap="round" style="${glow}"/>`;
+      if (p > 0) o += `<circle cx="${x}" cy="${y}" r="${(10 + 3 * Math.sin(t * 3 + i)) * cl(p) * lit}" fill="${TH.acc}" opacity="${at}" style="${glow}"/>`; }); }
+  // العطاء: هدية من نور تنتقل في قوس من جهة إلى أخرى وتحطّ بلمعة
+  const ai = act('gift', .4);
+  if (ai > 0) { const m = sm((t - kT + .9) / 1.1), x = lerp(170, 910, m), y = 1330 - Math.sin(Math.PI * m) * 260, s = 1 + .15 * Math.sin(Math.PI * m), land = Math.max(0, 1 - Math.abs(t - kT - .25) / .45);
+    o += `<g transform="translate(${x} ${y}) scale(${s * ai}) rotate(${-8 + 16 * m})" opacity="${ai}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linejoin="round">
+      <rect x="-58" y="-30" width="116" height="86" rx="10" fill="${TH.acc}" fill-opacity=".14"/><rect x="-68" y="-56" width="136" height="30" rx="8" fill="${TH.acc}" fill-opacity=".22"/>
+      <line x1="0" y1="-56" x2="0" y2="56"/><path d="M0 -56 C-40 -100 -70 -60 0 -56 C70 -60 40 -100 0 -56"/></g>`;
+    for (let i = 0; i < 10 && land > 0; i++) { const an = i / 10 * 7, r = 70 + 110 * (1 - land); o += `<circle cx="${910 + Math.cos(an) * r}" cy="${1330 + Math.sin(an) * r}" r="5" fill="${TH.acc}" opacity="${land * ai}" style="${glow}"/>`; } }
+  // الوصل: خيط من نور يمتدّ بين نقطتين بعيدتين ثم يُعقد عند «يُوصَل»
+  const ac = act('connect', .4);
+  if (ac > 0) { const q = sm((t - b.t0 - .4) / Math.max(.8, kT - b.t0 - .4)), pts = [];
+    for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([lerp(150, 930, u), lerp(760, 1290, u) + Math.sin(u * Math.PI * 2 + t * 1.5) * 50 * (1 - u * u * 0)]); }
+    const nn = Math.round(60 * q); o += `<polyline points="${pts.slice(0, nn + 1).map(p => p.map(Math.round).join(',')).join(' ')}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linecap="round" opacity="${ac}" style="${glow}"/>`;
+    o += `<circle cx="150" cy="760" r="16" fill="${TH.acc}" opacity="${ac}" style="${glow}"/><circle cx="930" cy="1290" r="16" fill="${TH.acc}" opacity="${ac * (q > .98 ? 1 : .45)}" style="${glow}"/>`;
+    const kn = eob((t - kT) / .5); if (kn > 0) { const [kx, ky] = pts[30]; o += `<circle cx="${kx}" cy="${ky}" r="${30 * cl(kn)}" fill="none" stroke="${TH.acc}" stroke-width="7" opacity="${ac}" style="${glow}"/><circle cx="${kx}" cy="${ky}" r="${12 * cl(kn)}" fill="${TH.acc}" opacity="${ac}"/>`; } }
+  // التحذير: الخيط ينقطع عند «وتقطّعوا» فيتدلّى نصفاه ويخفت، ثم يعود فيلتئم قبل الوصية التالية
+  const ak = act('break', .4);
+  if (ak > 0) { const br = eob((t - kT) / .6), heal = sm((t - (b.t1 - 1.15)) / .75), d = br * (1 - heal), dim = 1 - .55 * d;
+    const half = (side) => { const ox = side < 0 ? 120 : 960, pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20, x = lerp(ox, 540 - side * 14 * d, u), sag = Math.sin(u * Math.PI / 2) * 230 * d, y = 1020 + sag + Math.sin(u * 6 + t * 2) * 6 * (1 - d); pts.push(Math.round(x) + ',' + Math.round(y)); } return pts.join(' '); };
+    for (const s2 of [-1, 1]) o += `<polyline points="${half(s2)}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linecap="round" opacity="${ak * dim}" style="${glow}"/>`;
+    o += `<circle cx="120" cy="1020" r="14" fill="${TH.acc}" opacity="${ak * dim}"/><circle cx="960" cy="1020" r="14" fill="${TH.acc}" opacity="${ak * dim}"/>`;
+    const sp = Math.max(0, 1 - Math.abs(t - kT - .1) / .35); for (let i = 0; i < 8 && sp > 0; i++) { const an = i / 8 * 7; o += `<line x1="540" y1="1020" x2="${540 + Math.cos(an) * 70 * (1.4 - sp)}" y2="${1020 + Math.sin(an) * 70 * (1.4 - sp)}" stroke="${TH.acc}" stroke-width="4" opacity="${sp * ak}"/>`; }
+    if (heal > 0) o += `<circle cx="540" cy="1020" r="${10 + 30 * heal}" fill="none" stroke="${TH.acc}" stroke-width="5" opacity="${heal * (1 - heal) * 3 * ak}" style="${glow}"/>`; }
+  // العدل: ميزان من نور تتأرجح كفّتاه ثم تستويان عند «بالعدل»
+  const ab = act('balance', .4);
+  if (ab > 0) { const lv = sm((t - kT + .2) / .7), ang = (1 - lv) * (-14 + 4 * Math.sin(t * 2.2)), cx = 540, cy = 860;
+    const a = ang * Math.PI / 180, ex = Math.cos(a) * 300, ey = Math.sin(a) * 300;
+    const pan = (px, py) => `<line x1="${px}" y1="${py}" x2="${px - 80}" y2="${py + 170}"/><line x1="${px}" y1="${py}" x2="${px + 80}" y2="${py + 170}"/><path d="M${px - 100} ${py + 170} Q${px} ${py + 240} ${px + 100} ${py + 170} Z" fill="${TH.acc}" fill-opacity=".2"/>`;
+    o += `<g opacity="${ab}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linecap="round"><line x1="${cx}" y1="${cy - 40}" x2="${cx}" y2="1330"/><path d="M${cx - 120} 1330 h240"/>
+      <circle cx="${cx}" cy="${cy - 52}" r="14" fill="${TH.acc}"/><line x1="${cx - ex}" y1="${cy - ey}" x2="${cx + ex}" y2="${cy + ey}" stroke-width="7"/>${pan(cx - ex, cy - ey)}${pan(cx + ex, cy + ey)}</g>`;
+    if (lv > 0 && lv < 1) o += `<circle cx="${cx}" cy="${cy}" r="${60 + 200 * lv}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${(1 - lv) * ab}"/>`; }
   ov.innerHTML = o;
 }
 window.DURATION = S.duration;
