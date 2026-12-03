@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""تعليق صوتي مجاني (edge-tts) مع توقيت كل كلمة.
+"""⛔ ممنوع للنشر (قرار المستخدم 3 ديسمبر 2026: أصوات Edge تبدو آلية) — استعمل صوتاً طبيعياً (تسجيل أو مكنة)، انظر docs/voices/README.md.
+تعليق صوتي (edge-tts) مع توقيت كل كلمة — للأعمال القديمة فقط.
 
   tts.py voice.txt -o voice.mp3 --words words.json [--voice ar-IQ-BasselNeural] [--rate +8%]
 
