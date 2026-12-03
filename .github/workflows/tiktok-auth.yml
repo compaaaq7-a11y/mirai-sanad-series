@@ -1,6 +1,8 @@
 name: ربط حساب تيك توك (مرة واحدة)
 
 on:
+  push:   # للتسجيل فقط (لا يُشغّل الربط): يجعل الزر/التشغيل متاحاً من فرع العمل
+    paths: [".github/workflows/tiktok-auth.yml"]
   workflow_dispatch:
     inputs:
       code:
@@ -12,6 +14,7 @@ permissions:
 
 jobs:
   auth:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,4 +30,5 @@ jobs:
           REDIRECT_URI: https://compaaaq7-a11y.github.io/mirai-sanad-series/site/tiktok-callback.html
         run: |
           echo "::add-mask::$CODE"
+          for n in TIKTOK_CLIENT_KEY TIKTOK_CLIENT_SECRET GH_SECRETS_PAT; do [ -n "${!n}" ] && echo "✔ $n موجود" || echo "✖ $n مفقود"; done
           python .github/scripts/tiktok_auth.py
