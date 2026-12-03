@@ -1,0 +1,50 @@
+name: نشر مباشر على إنستغرام وتيك توك
+
+# يعمل عند إضافة ملف جديد في publish/social/ فيه "approved": true (نشر صريح بموافقة صاحب الحساب).
+# أو يدوياً لملف محدد. كل منصة تُنشر فقط إن كان قسمها موجوداً في الملف.
+on:
+  push:
+    paths:
+      - publish/social/*.json
+  workflow_dispatch:
+    inputs:
+      meta:
+        description: "مسار ملف النشر (publish/social/xxx.json)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: النشر
+        env:
+          BEFORE: ${{ github.event.before }}
+          META_INPUT: ${{ github.event.inputs.meta }}
+        run: |
+          if [ -n "$META_INPUT" ]; then metas="$META_INPUT"; else
+            base="$BEFORE"; if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
+            metas=$(git diff --name-only --diff-filter=A "$base" HEAD -- 'publish/social/*.json'); fi
+          for meta in $metas; do
+            [ -f "$meta" ] || continue
+            ok=$(python -c "import json,sys; print(json.load(open(sys.argv[1])).get('approved') is True)" "$meta")
+            if [ "$ok" != "True" ]; then echo "تخطٍّ $meta (غير معتمد)"; continue; fi
+            echo "== $meta"
+            python .github/scripts/instagram_publish.py "$meta"
+            python .github/scripts/tiktok_publish.py "$meta"
+          done

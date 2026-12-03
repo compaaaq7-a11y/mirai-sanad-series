@@ -1,0 +1,30 @@
+name: ربط حساب تيك توك (مرة واحدة)
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "رمز الموافقة من صفحة الربط (tiktok-callback)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: تحويل الرمز وحفظه سرّاً
+        env:
+          CODE: ${{ github.event.inputs.code }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          REDIRECT_URI: https://compaaaq7-a11y.github.io/mirai-sanad-series/site/tiktok-callback.html
+        run: |
+          echo "::add-mask::$CODE"
+          python .github/scripts/tiktok_auth.py
