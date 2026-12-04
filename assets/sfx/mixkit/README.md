@@ -20,3 +20,8 @@
 | cricket-screech.wav | Single cricket screech (#1780) | 1.78 ث | صرصور الليل — جوّ ليلي هادئ |
 | horse-neigh.wav | Intense horse stallion neigh (#76) | 2.52 ث | حصان يصهل (يُخفض للأطفال) |
 | sheep-baa.wav | Sheep sounds (#1741) | 1.47 ث | خروف في المزرعة |
+| forest-birds-ambience.wav | Forest birds singing (#1212) | 2.22 ث | خلفية حديقة / غابة (تُكرَّر بهدوء تحت المشهد) |
+| cow-moo-barn.wav | Cow moo in the barn (#1751) | 2.12 ث | بقرة داخل الحظيرة (صدى) |
+| beast-roar.wav | Aggressive beast roar (#13) | 1.46 ث | زئير وحش — مخيف؛ للأطفال يُستعمل مخففاً أو مقلوباً لمقلب مضحك فقط |
+| dogs-barking-horde.wav | Horde of barking dogs (#60) | 10.53 ث | كلاب كثيرة تنبح (مقطع قصير منه) |
+| wolf-howl-single.wav | Wolf howling (#1775) | 8.03 ث | ذئب واحد يعوي ليلاً |
