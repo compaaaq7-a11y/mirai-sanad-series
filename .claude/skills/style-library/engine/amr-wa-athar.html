@@ -367,6 +367,29 @@ function render(t) {
       <circle cx="${x - 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><circle cx="${x + 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><path d="M${x - 32} ${y + 18} Q${x} ${y + 18 + 34 * s} ${x + 32} ${y + 18}"/></g>`;
     o += face(A, 1, 1) + face(B, rs, rs);
     for (let k = 0; k < 4; k++) { const q = ((t - b.t0) / 1.6 + k / 4) % 1, r = R + q * 620; o += `<circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${aR * (1 - q) * .6}"/>`; } }
+  // ---- آثار التوحيد (تحت البطاقة، مركزها 540,1660) ----
+  const OX = 540, OY = 1660;
+  // الأحد: نقطة نور واحدة تشتدّ عند الكلمة المفتاح وتخرج منها أشعة هادئة
+  const a1n = act('one', .4);
+  if (a1n > 0) { const k = eob((t - kT + .2) / .6), r = 16 + 14 * cl(k) + 3 * Math.sin(t * 2.5);
+    for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2 + t * .15, L = 60 + 90 * cl(k); o += `<line x1="${OX + Math.cos(an) * (r + 14)}" y1="${OY + Math.sin(an) * (r + 14)}" x2="${OX + Math.cos(an) * (r + 14 + L)}" y2="${OY + Math.sin(an) * (r + 14 + L)}" stroke="${TH.acc}" stroke-width="4" stroke-linecap="round" opacity="${a1n * .55 * cl(k)}"/>`; }
+    o += `<circle cx="${OX}" cy="${OY}" r="${r}" fill="${TH.acc}" opacity="${a1n}" style="${glow}"/>`; }
+  // المنزّه: دائرة كاملة تُرسم بلا بداية ولا نهاية حول النقطة
+  const aRg = act('ring', .4);
+  if (aRg > 0) { const q = sm((t - b.t0 - .3) / Math.max(.8, kT - b.t0)), R = 170, C = 2 * Math.PI * R;
+    o += `<circle cx="${OX}" cy="${OY}" r="${R}" fill="none" stroke="${TH.acc}" stroke-width="6" stroke-dasharray="${C * q} ${C}" transform="rotate(-90 ${OX} ${OY})" opacity="${aRg}" style="${glow}"/><circle cx="${OX}" cy="${OY}" r="20" fill="${TH.acc}" opacity="${aRg}" style="${glow}"/>`; }
+  // لا مثيل له: نقاط باهتة متشابهة تتلاشى، وتبقى نقطة النور وحدها
+  const aU = act('unique', .4);
+  if (aU > 0) { const f = 1 - sm((t - kT + .6) / 1.2);
+    for (let i = 0; i < 28; i++) { const x = 160 + (i * 137) % 760, y = 1500 + (i * 71) % 300 + Math.sin(t + i) * 8; if (Math.hypot(x - OX, y - OY) < 70) continue;
+      o += `<circle cx="${x}" cy="${y}" r="9" fill="${TH.dim}" opacity="${aU * f}"/>`; }
+    o += `<circle cx="${OX}" cy="${OY}" r="${24 + 6 * (1 - f)}" fill="${TH.acc}" opacity="${aU}" style="${glow}"/>`; }
+  // تعدل ثلث القرآن: دائرة يمتلئ ثلثها بالنور عند «ثُلُث»
+  const aTh = act('third', .4);
+  if (aTh > 0) { const q = eob((t - kT + .1) / .7), R = 150, an = -Math.PI / 2 + 2 * Math.PI / 3 * cl(q), x2 = OX + Math.cos(an) * R, y2 = OY + Math.sin(an) * R;
+    o += `<g opacity="${aTh}" style="${glow}"><circle cx="${OX}" cy="${OY}" r="${R}" fill="none" stroke="${TH.acc}" stroke-width="5"/>`;
+    if (q > 0) o += `<path d="M${OX} ${OY} L${OX} ${OY - R} A${R} ${R} 0 0 1 ${x2} ${y2} Z" fill="${TH.acc}" fill-opacity=".55"/>`;
+    o += `</g>`; }
   ov.innerHTML = o;
 }
 window.DURATION = S.duration;
