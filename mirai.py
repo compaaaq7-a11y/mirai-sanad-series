@@ -123,6 +123,7 @@ def configured_source() -> str:
 # ---------------------------------------------------------------- series
 def load_series() -> dict:
     data = tomllib.loads(SERIES_FILE.read_text(encoding="utf-8"))
+    data.setdefault("episodes", [])
     ids = [ep["id"] for ep in data.get("episodes", [])]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
