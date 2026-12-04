@@ -242,6 +242,7 @@ DARK = mat("dark", "#1A0E07", 0.2)
 MOUTH = mat("monkey_mouth", "#8E2B2B", 0.5)
 CAP_RED = mat("cap_red", "#E43B32", 0.45)
 CAP_WHITE = mat("cap_white", "#FFFFFF", 0.5)
+CAP_IN = mat("cap_inside", "#7E1C18", 0.8)
 BANANA = mat("banana", "#FFD93B", 0.45, vary=("#F7C928", 6))
 BANANA_TIP = mat("banana_tip", "#5B3A1E", 0.6)
 PEEL_IN = mat("peel_inside", "#FFF3B8", 0.6)
@@ -540,8 +541,8 @@ def giggle(t, dur=1.4, arms=True):
         mk_pose(t + dur + 0.05, a=(0, 0), b=(0, 0))
 
 
-def mk_hop(t0, t1, p0, p1, z=MK_GROUND_Z, h=0.16, step=0.2):
-    rz = heading(p0, p1)
+def mk_hop(t0, t1, p0, p1, z=MK_GROUND_Z, h=0.16, step=0.2, rz=None):
+    rz = heading(p0, p1) if rz is None else rz
     n = max(2, int(round((t1 - t0) / step)))
     for i in range(n + 1):
         u = i / n
@@ -588,6 +589,7 @@ def hemisphere():
             p.use_smooth = True
         sol = o.modifiers.new("sol", "SOLIDIFY")
         sol.thickness = 0.03
+        sol.material_offset = 1          # الوجه الداخلي بلون أغمق ليظهر التجويف
         bpy.context.view_layer.objects.active = o
         bpy.ops.object.modifier_apply(modifier="sol")
         _hemi = o.data
@@ -598,13 +600,22 @@ def hemisphere():
 cap = empty("cap")
 _dome = link(bpy.data.objects.new("cap_dome", hemisphere()))
 _dome.data.materials.append(CAP_RED)
+_dome.data.materials.append(CAP_IN)
 _dome.parent = cap
 _dome.scale = (0.6, 0.58, 0.42)
 part("cyl", "cap_brim", (0, -0.5, 0.0), (0.34, 0.3, 0.03), CAP_RED, cap, rot=(6, 0, 0))
 part("ball", "cap_button", (0, 0, 0.42), 0.05, CAP_WHITE, cap)
 part("sphere", "cap_logo", (0, -0.5, 0.2), (0.11, 0.03, 0.11), CAP_WHITE, cap, rot=(-25, 0, 0))
 part("star", "cap_logo_star", (0, -0.53, 0.205), 0.07, CAP_RED, cap, rot=(65, 0, 0))
-part("cyl", "cap_band", (0, 0, 0.02), (0.61, 0.59, 0.035), CAP_WHITE, cap)
+bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.035, major_segments=48, minor_segments=10)
+_band = bpy.context.object
+_band.name = "cap_band"
+for _p in _band.data.polygons:
+    _p.use_smooth = True
+_band.data.materials.append(CAP_WHITE)
+_band.parent = cap
+_band.location = (0, 0, 0.02)
+_band.scale = (0.6, 0.58, 0.6)       # حلقة مفتوحة: القبعة مجوّفة من الأسفل
 
 banana = empty("banana")
 R_B = 0.17
@@ -646,17 +657,29 @@ def pop_sparks(t, center, radius=0.6):
 CARRY: dict = {}
 
 
-def carry(obj, t0, holder, off=(0, 0, 0), rot=(0, 0, 0), s=1.0, blend=0.0, arc=0.0):
-    """من الثانية t0 يتبع obj «الحامل» (جسم أو نقطة ثابتة)؛ blend: انتقال ناعم بقوس arc."""
+def carry(obj, t0, holder, off=(0, 0, 0), rot=(0, 0, 0), s=1.0, blend=0.0, arc=0.0, yaw_of=None):
+    """من الثانية t0 يتبع obj «الحامل» (جسم أو نقطة ثابتة)؛ blend: انتقال ناعم بقوس arc.
+    yaw_of: إن أُعطي، يُؤخذ موضع الحامل فقط ويُوجَّه الجسم باتجاه جسم الشخصية (لا بزاوية الذراع)."""
     m = Matrix.Translation(Vector(off)) @ Euler([radians(v) for v in rot]).to_matrix().to_4x4()
-    CARRY.setdefault(obj, []).append((t0, holder, m, s, blend, arc))
+    CARRY.setdefault(obj, []).append((t0, (holder, yaw_of), m, s, blend, arc))
+
+
+def hold_cap(t0, who, hand, s=1.0, blend=0.0):
+    """إمساك القبعة من طرف الحافة: الفتحة نحو الأمام فيظهر تجويفها، والقبة إلى الخلف."""
+    rot = (-20, 0, 0)
+    tip = Euler([radians(v) for v in rot]).to_matrix() @ Vector((0, -0.78, 0.02))
+    carry(cap, t0, who["hands"][hand], tuple(-tip * s + Vector((0, -0.04, -0.03))), rot, s=s, blend=blend,
+          yaw_of=who["root"])
 
 
 def holder_matrix(seg, t):
-    _, holder, m, s, _, _ = seg
+    _, (holder, yaw_of), m, s, _, _ = seg
     sv = s(t) if callable(s) else s
     if isinstance(holder, (tuple, list, Vector)):
         base = Matrix.Translation(Vector(holder))
+    elif yaw_of is not None:
+        yaw = yaw_of.matrix_world.to_euler().z
+        base = Matrix.Translation(holder.matrix_world.translation) @ Matrix.Rotation(yaw, 4, "Z")
     else:
         loc, q, _ = holder.matrix_world.decompose()
         base = Matrix.Translation(loc) @ q.to_matrix().to_4x4()
@@ -672,7 +695,7 @@ S_FALL = (0.95, TRUNK.y)
 S1 = (-1.65, 0.0)
 M_IN = (7.5, -0.3)
 M1 = (1.15, -0.1)
-MK_G = (0.45, 0.25)
+MK_G = (0.4, -0.1)                # قريب من ميراي لتلتقي الأيدي
 TB = (TRUNK.x, TRUNK.y - 0.58)    # أسفل الجذع من الأمام
 M2 = (-0.15, -0.05)
 S3, M3 = (-1.1, -0.4), (0.45, -0.4)
@@ -695,7 +718,7 @@ carry(peel, 0, (0, 0, -5), s=0.001)
 
 # 0–2: الخطّاف — يد القرد تخطف القبعة!
 mk_pose(0.45, b=(-92, 0), mouth=0.3)
-carry(cap, 0.5, MK["hands"][1], (0, 0, -0.16), s=0.75, blend=0.08)
+hold_cap(0.5, MK, 1, s=0.62, blend=0.08)
 EVENTS["swoosh"].append(0.5)
 mk_pose(0.95, b=(-15, 0), head=(-40, 0, 0))
 mk_lie(1.0, reach=False)
@@ -789,7 +812,7 @@ pose(S, 17.5, head=(0, 0, 20))
 
 # 19–23: القرد ينزل، ويبادل القبعة بالموزة، ويصعد ثانية
 mk_pose(19.0, body=(0, 0, 0), head=(0, 0, 0), a=(0, 0), b=(-160, -10), mouth=0.4)
-carry(cap, 19.25, MK["hands"][1], (0, 0, -0.16), s=0.75, blend=0.2)
+hold_cap(19.25, MK, 1, s=0.62, blend=0.2)
 mk_pose(19.4, b=(-30, 0))
 mk_at(19.5, (B.x, B.y, MK_SEAT_Z), rz=0)
 mk_at(19.6, (B.x, B.y, MK_SEAT_Z), rz=180)
@@ -804,14 +827,17 @@ rz_gm = heading(MK_G, M1)
 mk_at(21.35, (MK_G[0], MK_G[1], MK_GROUND_Z), rz=rz_gm)
 mk_pose(21.35, body=(0, 0, 0), head=(-20, 0, 0), a=(-80, 0), b=(-85, 0), mouth=0.6)
 face(M, 21.2, M1, MK_G)
-pose(M, 21.4, spine=(28, 0, 0), head=(10, 0, 0), a=(-75, 0), b=(-75, 0))
-carry(cap, 21.6, M["hands"][0], (0, 0, -0.2), blend=0.15)
-carry(banana, 21.6, MK["hands"][0], (0, -0.03, -0.06), (0, 0, 90), blend=0.15)
-EVENTS["whoosh"].append(21.6)
-pop_sparks(21.65, (0.8, 0.0, 1.0), radius=0.4)
-mk_pose(21.8, a=(-120, 0), b=(0, 0), mouth=1.0, head=(-10, 0, 0))
-pose(M, 21.9, spine=(0, 0, 0), head=(0, 0, 0), a=(-110, 0), b=(0, 0))
-mk_hop(21.95, 22.5, MK_G, (TRUNK.x, TB[1] - 0.05))
+pose(M, 21.4, spine=(12, 0, 0), head=(8, 0, 0), a=(-20, 0), b=(-75, 0))
+carry(banana, 21.5, MK["hands"][0], (0, -0.03, -0.06), (0, 0, 90), blend=0.2)   # ميراي تعطيه الموزة
+mk_pose(21.6, a=(-110, 0), b=(-95, 0), mouth=1.0)
+carry(cap, 21.8, M["hands"][1], (0, 0, 0.07), s=0.55, blend=0.25, yaw_of=M["root"])   # ويعطيها القبعة: على قبضتها من الداخل
+EVENTS["whoosh"].append(21.8)
+pop_sparks(21.9, (0.9, -0.1, 1.0), radius=0.4)
+mk_pose(22.0, a=(-120, 0), b=(0, 0), mouth=1.0, head=(-10, 0, 0))
+pose(M, 21.85, spine=(12, 0, 0), a=(-20, 0), b=(-70, 0))
+pose(M, 22.2, spine=(0, 0, 0), head=(0, 0, 0), a=(-45, 0), b=(0, 0))
+mk_at(22.0, (MK_G[0], MK_G[1], MK_GROUND_Z), rz=rz_gm)       # يبقى مواجهاً لميراي حتى ينتهي التبادل
+mk_hop(22.05, 22.5, MK_G, (TRUNK.x, TB[1] - 0.05), rz=heading(MK_G, (TRUNK.x, TB[1] - 0.05)) % 360)
 mk_at(22.55, (TRUNK.x, TB[1] - 0.05, MK_GROUND_Z), rz=180)
 mk_pose(22.55, body=(0, 0, 0), a=(-150, 0), b=(-150, 0), la=-20, lb=-20)
 mk_at(23.0, (TRUNK.x, TB[1] - 0.05, MK_SEAT_Z + 0.05), rz=180)
@@ -842,7 +868,7 @@ carry(peel, 25.3, MK["hands"][0], (0, -0.02, -0.06))
 walk(M, 22.4, 23.4, [M1, M2], step=0.3, arms=False)
 face(M, 23.5, M2, S1)
 rest(M, 23.5)
-pose(M, 23.6, a=(-120, 15), b=(-120, -15))
+pose(M, 23.6, a=(-20, 0), b=(-75, -10))
 face(S, 23.5, S1, M2)
 pose(S, 24.2, head=(0, 0, 0))
 pose(S, 24.45, head=(18, 0, 0), spine=(8, 0, 0))
@@ -975,7 +1001,8 @@ SHOTS = [
     (13.4, 16.0, (3.2, -5.2, 1.6), (2.2, -5.0, 1.6), (3.0, -0.1, 1.1), (0.4, 0.0, 1.3), 32),
     (16.0, 17.8, (-0.9, 1.9, 1.5), (-0.8, 1.8, 1.5), (1.15, -0.1, 1.7), (1.15, -0.1, 1.75), 30),
     (17.8, 19.0, (0.6, -1.3, 2.5), (0.55, -1.2, 2.55), (-0.1, 0.8, 3.05), (-0.1, 0.8, 3.05), 28),
-    (19.0, 23.4, (1.6, -5.8, 1.9), (1.2, -5.6, 1.8), (0.3, 1.0, 1.45), (0.4, 0.6, 1.2), 28),
+    (19.0, 21.0, (1.6, -5.8, 1.9), (1.4, -5.7, 1.85), (0.3, 1.0, 1.45), (0.35, 0.8, 1.3), 28),
+    (21.0, 23.4, (0.15, -3.5, 1.15), (0.1, -3.7, 1.2), (0.8, -0.1, 0.85), (0.7, 0.1, 0.95), 30),   # التبادل يداً بيد
     (23.4, 25.8, (-0.6, -4.8, 1.7), (-0.6, -4.6, 1.7), (-0.6, 0.2, 1.75), (-0.6, 0.2, 1.75), 30),
     (25.8, 29.8, (-0.3, -4.7, 1.5), (-0.3, -4.5, 1.5), (-0.3, -0.3, 1.45), (-0.3, -0.3, 1.45), 30),
     (29.8, 32.9, (0.0, -5.0, 1.7), (0.1, -4.8, 1.7), (-0.5, 0.0, 1.95), (-0.5, 0.0, 1.95), 30),
