@@ -15,3 +15,8 @@
 | cat-meow-hungry.wav | Domestic cat hungry meow (#45) | 0.87 ث | قطة جائعة تطلب الطعام |
 | cow-moo.wav | Cow moo (#1744) | 2.86 ث | بقرة في المزرعة |
 | monkey-giggle-cartoon.wav | Cartoon monkey mocking and giggling (#108) | 2.01 ث | قرد يضحك ساخراً (مقلب / لحظة مضحكة) |
+| cat-meow-cartoon-little.wav | Cartoon little cat meow (#91) | 1.35 ث | قطة صغيرة كرتونية لطيفة |
+| cat-meow-pain.wav | Little cat pain meow (#87) | 1.38 ث | قطة صغيرة متألمة / عالقة (بداية قصة إنقاذ) |
+| cricket-screech.wav | Single cricket screech (#1780) | 1.78 ث | صرصور الليل — جوّ ليلي هادئ |
+| horse-neigh.wav | Intense horse stallion neigh (#76) | 2.52 ث | حصان يصهل (يُخفض للأطفال) |
+| sheep-baa.wav | Sheep sounds (#1741) | 1.47 ث | خروف في المزرعة |
