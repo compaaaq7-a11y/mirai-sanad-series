@@ -96,12 +96,44 @@ def sfx_step():
     return lowpass(noise(0.07), 0.25) * env(int(0.07 * SR), 0.002, 0.02) * 2.2
 
 
+def resonator(x, f, bw):
+    """مرشّح رنيني (formant) من الدرجة الثانية."""
+    r = np.exp(-np.pi * bw / SR); th = 2 * np.pi * f / SR
+    a1, a2 = -2 * r * np.cos(th), r * r; g = (1 - r * r) * 0.5
+    y = np.zeros_like(x); y1 = y2 = 0.0
+    for i, v in enumerate(x):
+        y0 = g * v - a1 * y1 - a2 * y2; y[i] = y0; y2, y1 = y1, y0
+    return y
+
+
+def one_quack(d, f0a, f0b, loud):
+    """«واك» واحدة لبطة بالغة: نبضات حنجرة خشنة + رنين أنفي، كما في نداء بطة البركة."""
+    n = int(d * SR); t = np.arange(n) / SR; u = t / d
+    f0 = f0a + (f0b - f0a) * u + 25 * np.sin(np.pi * u)              # ارتفاع ثم هبوط خفيف
+    f0 = f0 * (1 + 0.035 * rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1)))  # ارتعاش
+    ph = np.cumsum(f0) / SR
+    frac = ph % 1.0
+    pulse = np.exp(-frac * 9.0) * (1 + 0.6 * ((np.floor(ph) % 2) == 0))   # نبضات حادّة مع ازدواج دوري (خشونة)
+    src = np.diff(np.concatenate([[0], pulse])) + 0.015 * rng.standard_normal(n)
+    y = (resonator(src, 1050, 220) * 1.0 + resonator(src, 1750, 260) * 0.9 +
+         resonator(src, 2650, 320) * 0.55 + resonator(src, 3700, 420) * 0.3 + resonator(src, 520, 160) * 0.35)
+    att = np.minimum(1, t / 0.012)
+    rel = np.clip((d - t) / 0.06, 0, 1) ** 1.5
+    e = att * rel * (0.75 + 0.25 * np.sin(np.pi * np.clip(u * 1.3, 0, 1)))
+    y = np.tanh(y / (np.max(np.abs(y)) + 1e-9) * 2.2) * e * loud
+    y = lowpass(lowpass(y, 0.42), 0.42)          # لا طاقة فوق ~6 كيلوهرتز كما في الصوت الحقيقي
+    return y / (np.max(np.abs(y)) + 1e-9) * loud
+
+
 def sfx_quack():
-    t = t_axis(0.22); f0 = 520 * (1 - 0.35 * t / 0.22)
-    ph = 2 * np.pi * np.cumsum(f0) / SR
-    saw = 2 * ((ph / (2 * np.pi)) % 1) - 1
-    s = lowpass(saw, 0.18) + 0.3 * np.sin(ph * 2.5)
-    return s * np.sin(np.pi * np.clip(t / 0.22, 0, 1)) ** 0.6 * 0.9
+    """نداء متناقص: واك! واك واك واك (مثل البطة الأم الحقيقية)."""
+    k = int(rng.integers(2, 5)); out = np.zeros(int(1.4 * SR)); pos = 0.0
+    for i in range(k):
+        d = float(rng.uniform(0.17, 0.23)) * (1 - 0.08 * i)
+        q = one_quack(d, 300 - 12 * i + rng.uniform(-10, 10), 235 - 10 * i, 1.0 - 0.17 * i)
+        j = int(pos * SR); out[j:j + len(q)] += q[: len(out) - j]
+        pos += d + float(rng.uniform(0.06, 0.1))
+    return out[: int((pos + 0.1) * SR)]
 
 
 def sfx_peep():
@@ -144,7 +176,7 @@ def sfx_whoosh():
     return lowpass(n, 0.05 + 0.25 * np.sin(np.pi * t / 0.6)) * np.sin(np.pi * t / 0.6) * 1.1
 
 
-SFX = {"steps": (sfx_step, 0.35), "quack": (sfx_quack, 0.55), "peep": (sfx_peep, 0.35), "plop": (sfx_plop, 0.8),
+SFX = {"steps": (sfx_step, 0.35), "quack": (sfx_quack, 0.75), "peep": (sfx_peep, 0.35), "plop": (sfx_plop, 0.8),
        "splash": (sfx_splash, 0.6), "clank": (sfx_clank, 0.5), "thud": (sfx_thud, 0.8), "sparkle": (sfx_sparkle, 0.6),
        "clap": (sfx_clap, 0.7), "whoosh": (sfx_whoosh, 0.6)}
 
