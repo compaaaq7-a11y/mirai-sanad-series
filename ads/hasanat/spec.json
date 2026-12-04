@@ -2,7 +2,7 @@
  "theme": "غابة",
  "music": "none",
  "sfx": false,
- "duration": 47.1,
+ "duration": 51.75,
  "veil": false,
  "card": "rosette",
  "cardGlyph": "أجر",
@@ -105,5 +105,6 @@
    "key": 60,
    "demo": "loop"
   }
- ]
+ ],
+ "voice_file": "voice-outro.mp3"
 }

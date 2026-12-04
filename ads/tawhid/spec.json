@@ -2,20 +2,123 @@
  "theme": "زخرفة ليلية",
  "music": "none",
  "sfx": false,
- "duration": 35.1,
+ "duration": 39.76,
  "veil": false,
  "card": "rosette",
  "cardGlyph": "أحد",
  "chipLabel": "التوحيد:",
  "out": "tawhid.mp4",
  "blocks": [
-  {"cmd": "البسملة", "cmd_words": [0, 3], "cap": [0, 3], "key": 3, "demo": "none"},
-  {"cmd": "الأحد", "cmd_words": [4, 7], "cap": [4, 7], "key": 7, "demo": "one", "ref": "الإخلاص: ١"},
-  {"cmd": "الصمد", "cmd_words": [8, 9], "cap": [8, 9], "key": 9, "demo": "rise", "ref": "الإخلاص: ٢"},
-  {"cmd": "المنزّه", "cmd_words": [10, 13], "cap": [10, 13], "key": 13, "demo": "ring", "ref": "الإخلاص: ٣"},
-  {"cmd": "لا كُفْءَ له", "cmd_words": [14, 18], "cap": [14, 18], "key": 18, "demo": "one", "ref": "الإخلاص: ٤"},
-  {"cmd": "لا مثيلَ له", "cmd_words": [19, 24], "cap": [19, 24], "key": 21, "demo": "unique", "ref": "الشورى: ١١"},
-  {"cmd": "فضلُ السورة", "cmd_words": [25, 29], "cap": [25, 36], "key": 35, "demo": "third", "ref": "البخاري"},
-  {"cmd": "الخلاصة", "cmd_words": [37, 37], "cap": [38, 46], "key": 42, "demo": "one"}
- ]
+  {
+   "cmd": "البسملة",
+   "cmd_words": [
+    0,
+    3
+   ],
+   "cap": [
+    0,
+    3
+   ],
+   "key": 3,
+   "demo": "none"
+  },
+  {
+   "cmd": "الأحد",
+   "cmd_words": [
+    4,
+    7
+   ],
+   "cap": [
+    4,
+    7
+   ],
+   "key": 7,
+   "demo": "one",
+   "ref": "الإخلاص: ١"
+  },
+  {
+   "cmd": "الصمد",
+   "cmd_words": [
+    8,
+    9
+   ],
+   "cap": [
+    8,
+    9
+   ],
+   "key": 9,
+   "demo": "rise",
+   "ref": "الإخلاص: ٢"
+  },
+  {
+   "cmd": "المنزّه",
+   "cmd_words": [
+    10,
+    13
+   ],
+   "cap": [
+    10,
+    13
+   ],
+   "key": 13,
+   "demo": "ring",
+   "ref": "الإخلاص: ٣"
+  },
+  {
+   "cmd": "لا كُفْءَ له",
+   "cmd_words": [
+    14,
+    18
+   ],
+   "cap": [
+    14,
+    18
+   ],
+   "key": 18,
+   "demo": "one",
+   "ref": "الإخلاص: ٤"
+  },
+  {
+   "cmd": "لا مثيلَ له",
+   "cmd_words": [
+    19,
+    24
+   ],
+   "cap": [
+    19,
+    24
+   ],
+   "key": 21,
+   "demo": "unique",
+   "ref": "الشورى: ١١"
+  },
+  {
+   "cmd": "فضلُ السورة",
+   "cmd_words": [
+    25,
+    29
+   ],
+   "cap": [
+    25,
+    36
+   ],
+   "key": 35,
+   "demo": "third",
+   "ref": "البخاري"
+  },
+  {
+   "cmd": "الخلاصة",
+   "cmd_words": [
+    37,
+    37
+   ],
+   "cap": [
+    38,
+    46
+   ],
+   "key": 42,
+   "demo": "one"
+  }
+ ],
+ "voice_file": "voice-outro.mp3"
 }

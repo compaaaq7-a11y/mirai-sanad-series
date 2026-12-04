@@ -2,18 +2,88 @@
  "theme": "زخرفة",
  "music": "none",
  "sfx": false,
- "duration": 37.85,
+ "duration": 42.53,
  "veil": false,
  "card": "rosette",
  "cardGlyph": "صدقة",
  "chipLabel": "سُنّة:",
- "checklist": ["الصدقة", "المعروف", "القدوة", "الأثر"],
+ "checklist": [
+  "الصدقة",
+  "المعروف",
+  "القدوة",
+  "الأثر"
+ ],
  "out": "tabassum.mp4",
  "blocks": [
-  {"cmd": "الصدقة", "cmd_words": [0, 0], "cap": [1, 6], "key": 6, "demo": "smile", "ref": "الترمذي"},
-  {"cmd": "المعروف", "cmd_words": [7, 7], "cap": [8, 18], "key": 18, "demo": "seed", "ref": "مسلم"},
-  {"cmd": "القدوة", "cmd_words": [19, 19], "cap": [20, 31], "key": 24, "demo": "rise", "ref": "الترمذي"},
-  {"cmd": "الأثر", "cmd_words": [32, 32], "cap": [33, 47], "key": 45, "demo": "ripple", "ref": "البخاري ومسلم"},
-  {"cmd": "ابتسم", "cmd_words": [48, 48], "cap": [48, 56], "key": 53, "demo": "recap"}
- ]
+  {
+   "cmd": "الصدقة",
+   "cmd_words": [
+    0,
+    0
+   ],
+   "cap": [
+    1,
+    6
+   ],
+   "key": 6,
+   "demo": "smile",
+   "ref": "الترمذي"
+  },
+  {
+   "cmd": "المعروف",
+   "cmd_words": [
+    7,
+    7
+   ],
+   "cap": [
+    8,
+    18
+   ],
+   "key": 18,
+   "demo": "seed",
+   "ref": "مسلم"
+  },
+  {
+   "cmd": "القدوة",
+   "cmd_words": [
+    19,
+    19
+   ],
+   "cap": [
+    20,
+    31
+   ],
+   "key": 24,
+   "demo": "rise",
+   "ref": "الترمذي"
+  },
+  {
+   "cmd": "الأثر",
+   "cmd_words": [
+    32,
+    32
+   ],
+   "cap": [
+    33,
+    47
+   ],
+   "key": 45,
+   "demo": "ripple",
+   "ref": "البخاري ومسلم"
+  },
+  {
+   "cmd": "ابتسم",
+   "cmd_words": [
+    48,
+    48
+   ],
+   "cap": [
+    48,
+    56
+   ],
+   "key": 53,
+   "demo": "recap"
+  }
+ ],
+ "voice_file": "voice-outro.mp3"
 }
