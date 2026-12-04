@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body style="background:#1b1640"><canvas id="c" width="1080" height="1080"></canvas>
+<div class="ayah" style="top:770px;font-size:100px;color:#f1eeff">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div>
+<div class="ref" style="top:960px;color:rgba(241,238,255,.5)">طه · ١١٤</div>
+<script>
+// «شبكة المعرفة»: نقاط نور تظهر واحدة بعد أخرى وتتّصل بأقرب جاراتها، فتكبر الكوكبة مع كل لحظة
+const c = document.getElementById('c').getContext('2d'), P = 4;
+let s = 11; const R = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+const N = 46, pts = Array.from({length: N}, (_, i) => { const a = i * 2.39996, r = 26 * Math.sqrt(i) * 1.1 + 10; return {x: 540 + Math.cos(a) * r * 1.35 + (R() - .5) * 30, y: 370 + Math.sin(a) * r * .9 + (R() - .5) * 30}; });
+const edges = []; pts.forEach((p, i) => { pts.slice(0, i).map((q, j) => [Math.hypot(p.x - q.x, p.y - q.y), j]).sort((a, b) => a[0] - b[0]).slice(0, 2).forEach(([d, j]) => edges.push([j, i])); });
+function draw(t) {
+  const u = (t % P) / P, grow = Math.min(1, u / .7), fade = u > .85 ? 1 - (u - .85) / .15 : 1, n = 1 + grow * (N - 1);
+  const g = c.createRadialGradient(540, 380, 20, 540, 380, 800); g.addColorStop(0, '#2c2470'); g.addColorStop(1, '#14102e'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, 1080, 1080);
+  c.lineWidth = 2.4; c.strokeStyle = '#9d8cff';
+  for (const [a, b] of edges) { const k = Math.min(1, n - b); if (k <= 0) continue; c.globalAlpha = .55 * fade;
+    c.beginPath(); c.moveTo(pts[a].x, pts[a].y); c.lineTo(pts[a].x + (pts[b].x - pts[a].x) * k, pts[a].y + (pts[b].y - pts[a].y) * k); c.stroke(); }
+  pts.forEach((p, i) => { const k = Math.min(1, n - i); if (k <= 0) return; c.globalAlpha = fade; c.fillStyle = i === 0 ? '#ffd27a' : '#f1eeff';
+    c.shadowColor = i === 0 ? '#ffd27a' : '#b9a8ff'; c.shadowBlur = 18; c.beginPath(); c.arc(p.x, p.y, (i === 0 ? 11 : 5) * (0.6 + 0.4 * k) + (k < 1 ? 6 * (1 - k) : 0), 0, 7); c.fill(); });
+  c.shadowBlur = 0; c.globalAlpha = 1;
+}
+window.seek = draw; window.engineReady = document.fonts.ready.then(() => draw(0));
+</script>

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body style="background:#151311"><canvas id="c" width="1080" height="1080"></canvas>
+<div class="ayah" id="a" style="top:110px;font-size:104px;color:#fff6e6">﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</div>
+<div class="ref" style="top:325px;color:rgba(255,246,230,.5)">الشرح · ٦</div>
+<script>
+// «يُسر»: كتلة داكنة صلبة تنشقّ ببطء فيتدفّق منها ضوء دافئ وأشعة — اليسر يخرج من داخل العسر نفسه
+const c = document.getElementById('c').getContext('2d'), P = 4;
+function draw(t) {
+  const u = (t % P) / P, open = Math.pow(Math.sin(Math.PI * u), 1.6);   // يتّسع ثم يلتئم: حلقة سلسة
+  c.fillStyle = '#151311'; c.fillRect(0, 0, 1080, 1080);
+  for (let i = 0; i < 1400; i++) { const x = (i * 733.7) % 1080, y = (i * 389.3 + t * 7 * (i % 3)) % 1080; c.fillStyle = `rgba(255,240,220,${.03 + (i % 5) * .006})`; c.fillRect(x, y, 2, 2); }   // حُبيبات
+  const cx = 540, cy = 700, w = 520, h = 520, gap = 6 + 70 * open;
+  c.save(); c.translate(cx, cy); c.rotate(-0.6 + 0.08 * open);
+  c.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 14; k++) { const a = (k / 14 - .5) * (0.25 + 0.9 * open), len = 380 + 420 * open;
+    const gr = c.createLinearGradient(0, 0, Math.cos(a - Math.PI / 2) * len, Math.sin(a - Math.PI / 2) * len);
+    gr.addColorStop(0, `rgba(255,190,90,${.22 * open})`); gr.addColorStop(1, 'rgba(255,190,90,0)');
+    c.fillStyle = gr; c.beginPath(); c.moveTo(-gap / 2, 0); c.lineTo(Math.cos(a - Math.PI / 2 - .05) * len, Math.sin(a - Math.PI / 2 - .05) * len);
+    c.lineTo(Math.cos(a - Math.PI / 2 + .05) * len, Math.sin(a - Math.PI / 2 + .05) * len); c.lineTo(gap / 2, 0); c.fill();
+    c.beginPath(); c.moveTo(-gap / 2, 0); c.lineTo(-Math.cos(a - Math.PI / 2 - .05) * len, -Math.sin(a - Math.PI / 2 - .05) * len);
+    c.lineTo(-Math.cos(a - Math.PI / 2 + .05) * len, -Math.sin(a - Math.PI / 2 + .05) * len); c.lineTo(gap / 2, 0); c.fill(); }
+  c.globalCompositeOperation = 'source-over';
+  const core = c.createLinearGradient(-gap, 0, gap, 0); core.addColorStop(0, 'rgba(255,214,140,0)'); core.addColorStop(.5, `rgba(255,236,190,${.4 + .6 * open})`); core.addColorStop(1, 'rgba(255,214,140,0)');
+  c.fillStyle = core; c.fillRect(-gap * 1.5, -h / 2, gap * 3, h);
+  for (const s of [-1, 1]) { c.save(); c.translate(s * gap / 2, 0);
+    const gg = c.createLinearGradient(0, -h / 2, 0, h / 2); gg.addColorStop(0, '#3a332c'); gg.addColorStop(1, '#221e1a'); c.fillStyle = gg;
+    c.beginPath(); c.moveTo(0, -h / 2); for (let y = -h / 2; y <= h / 2; y += 26) c.lineTo(s * (8 * Math.sin(y * .09) + 6 * Math.sin(y * .23)), y);
+    c.lineTo(s * w / 2, h / 2); c.lineTo(s * w / 2, -h / 2); c.closePath(); c.fill();
+    c.strokeStyle = `rgba(255,200,120,${.25 + .6 * open})`; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -h / 2);
+    for (let y = -h / 2; y <= h / 2; y += 26) c.lineTo(s * (8 * Math.sin(y * .09) + 6 * Math.sin(y * .23)), y); c.stroke(); c.restore(); }
+  c.restore();
+  document.getElementById('a').style.textShadow = `0 0 ${20 + 40 * open}px rgba(255,190,90,${.35 * open})`;
+}
+window.seek = draw; window.engineReady = document.fonts.ready.then(() => draw(0));
+</script>

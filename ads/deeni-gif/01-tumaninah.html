@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<body style="background:#0b1626"><canvas id="c" width="1080" height="1080"></canvas>
+<div class="ayah" style="top:250px;font-size:92px;color:#f4ead2">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
+<div class="ref" style="top:585px;color:rgba(244,234,210,.55)">الرعد · ٢٨</div>
+<script>
+// «طمأنينة»: خطّ نبض مضطرب يهدأ تدريجياً حتى يصير موجة ساكنة، وهالة قلب تتنفّس
+const c = document.getElementById('c').getContext('2d'), P = 4;
+function draw(t) {
+  const u = (t % P) / P, calm = 0.5 - 0.5 * Math.cos(Math.min(1, u / 0.55) * Math.PI);   // 0 مضطرب → 1 ساكن
+  const back = u > 0.8 ? (u - 0.8) / 0.2 : 0, chaos = Math.max(1 - calm, back * back);
+  const g = c.createRadialGradient(540, 760, 40, 540, 760, 900); g.addColorStop(0, '#173a5c'); g.addColorStop(1, '#0b1626');
+  c.fillStyle = g; c.fillRect(0, 0, 1080, 1080);
+  const br = 1 + 0.04 * Math.sin(2 * Math.PI * u * 2);
+  c.save(); c.translate(540, 770); c.scale(br, br); c.globalAlpha = .18 + .12 * calm;
+  c.fillStyle = '#e9c77b'; c.shadowColor = '#e9c77b'; c.shadowBlur = 80; c.beginPath();
+  c.moveTo(0, 60); c.bezierCurveTo(-170, -40, -110, -170, 0, -95); c.bezierCurveTo(110, -170, 170, -40, 0, 60); c.fill(); c.restore();
+  c.lineWidth = 5; c.lineCap = 'round'; c.shadowBlur = 18; c.shadowColor = '#e9c77b';
+  for (let k = 0; k < 3; k++) { c.globalAlpha = [.95, .35, .18][k]; c.strokeStyle = '#f4ead2'; c.beginPath();
+    for (let x = 60; x <= 1020; x += 4) { const s = (x - 60) / 960, env = Math.sin(s * Math.PI);
+      const smooth = Math.sin(s * 6 * Math.PI - t * 1.6 + k * .6) * 22;
+      const spike = (Math.sin(x * .19 + t * 23) * Math.sin(x * .053 - t * 7) + (Math.abs(((x + t * 300) % 140) - 70) < 6 ? 2.2 : 0)) * 70;
+      const y = 960 - k * 10 + env * (smooth * (0.4 + 0.6 * calm) + spike * chaos);
+      x === 60 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+  c.globalAlpha = 1; c.shadowBlur = 0;
+}
+window.seek = draw; window.engineReady = document.fonts.ready.then(() => draw(0));
+</script>
