@@ -3,12 +3,15 @@
 <div class="ayah" style="top:360px;font-size:110px;color:#0f3d3a">﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾</div>
 <div class="ref" style="top:545px;color:rgba(15,61,58,.5)">البقرة · ١٥٢</div>
 <script>
+const V = location.hash === '#v', H = V ? 1920 : 1080, OY = (H - 1080) / 2;
+if (V) { document.body.classList.add('v'); document.getElementById('c').height = H; }
 // «صدى»: نداء يخرج من نقطة في الأسفل فيرتدّ جوابه أوسع من الأعلى — موجات تتلاقى حول الآية
 const c = document.getElementById('c').getContext('2d'), P = 4;
 function ring(x, y, r, a, col, w) { if (r <= 0 || a <= 0) return; c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); }
 function draw(t) {
+  c.setTransform(1, 0, 0, 1, 0, OY);
   const u = (t % P) / P;
-  const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, '#f6fbf9'); g.addColorStop(1, '#d6ebe4'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, 1080, 1080);
+  const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, '#f6fbf9'); g.addColorStop(1, '#d6ebe4'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, -OY, 1080, H);
   for (let k = 0; k < 4; k++) { const p = (u + k / 4) % 1;                       // الذِّكر: دوائر صغيرة من الأسفل
     ring(540, 930, 30 + 520 * p, .55 * (1 - p), '#1f8a7a', 4); }
   for (let k = 0; k < 4; k++) { const p = (u + k / 4 + .125) % 1;               // الجواب: دوائر أكبر من الأعلى

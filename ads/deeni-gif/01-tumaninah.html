@@ -3,13 +3,16 @@
 <div class="ayah" style="top:250px;font-size:92px;color:#f4ead2">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
 <div class="ref" style="top:585px;color:rgba(244,234,210,.55)">الرعد · ٢٨</div>
 <script>
+const V = location.hash === '#v', H = V ? 1920 : 1080, OY = (H - 1080) / 2;
+if (V) { document.body.classList.add('v'); document.getElementById('c').height = H; }
 // «طمأنينة»: خطّ نبض مضطرب يهدأ تدريجياً حتى يصير موجة ساكنة، وهالة قلب تتنفّس
 const c = document.getElementById('c').getContext('2d'), P = 4;
 function draw(t) {
+  c.setTransform(1, 0, 0, 1, 0, OY);
   const u = (t % P) / P, calm = 0.5 - 0.5 * Math.cos(Math.min(1, u / 0.55) * Math.PI);   // 0 مضطرب → 1 ساكن
   const back = u > 0.8 ? (u - 0.8) / 0.2 : 0, chaos = Math.max(1 - calm, back * back);
   const g = c.createRadialGradient(540, 760, 40, 540, 760, 900); g.addColorStop(0, '#173a5c'); g.addColorStop(1, '#0b1626');
-  c.fillStyle = g; c.fillRect(0, 0, 1080, 1080);
+  c.fillStyle = g; c.fillRect(0, -OY, 1080, H);
   const br = 1 + 0.04 * Math.sin(2 * Math.PI * u * 2);
   c.save(); c.translate(540, 770); c.scale(br, br); c.globalAlpha = .18 + .12 * calm;
   c.fillStyle = '#e9c77b'; c.shadowColor = '#e9c77b'; c.shadowBlur = 80; c.beginPath();

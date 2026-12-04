@@ -4,3 +4,5 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden}
 canvas{position:absolute;inset:0}
 .ayah{position:absolute;left:90px;right:90px;text-align:center;direction:rtl;font-family:Sch;line-height:1.55}
 .ref{position:absolute;left:0;right:0;text-align:center;direction:rtl;font-family:Plex;font-size:30px;letter-spacing:1px}
+body.v{height:1920px}
+body.v .ayah,body.v .ref{transform:translateY(420px)}

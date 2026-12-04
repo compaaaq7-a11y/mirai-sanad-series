@@ -3,12 +3,15 @@
 <div class="ayah" id="a" style="top:110px;font-size:104px;color:#fff6e6">﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</div>
 <div class="ref" style="top:325px;color:rgba(255,246,230,.5)">الشرح · ٦</div>
 <script>
+const V = location.hash === '#v', H = V ? 1920 : 1080, OY = (H - 1080) / 2;
+if (V) { document.body.classList.add('v'); document.getElementById('c').height = H; }
 // «يُسر»: كتلة داكنة صلبة تنشقّ ببطء فيتدفّق منها ضوء دافئ وأشعة — اليسر يخرج من داخل العسر نفسه
 const c = document.getElementById('c').getContext('2d'), P = 4;
 function draw(t) {
+  c.setTransform(1, 0, 0, 1, 0, OY);
   const u = (t % P) / P, open = Math.pow(Math.sin(Math.PI * u), 1.6);   // يتّسع ثم يلتئم: حلقة سلسة
-  c.fillStyle = '#151311'; c.fillRect(0, 0, 1080, 1080);
-  for (let i = 0; i < 1400; i++) { const x = (i * 733.7) % 1080, y = (i * 389.3 + t * 7 * (i % 3)) % 1080; c.fillStyle = `rgba(255,240,220,${.03 + (i % 5) * .006})`; c.fillRect(x, y, 2, 2); }   // حُبيبات
+  c.fillStyle = '#151311'; c.fillRect(0, -OY, 1080, H);
+  for (let i = 0; i < (V ? 2500 : 1400); i++) { const x = (i * 733.7) % 1080, y = (i * 389.3 + t * 7 * (i % 3)) % H - OY; c.fillStyle = `rgba(255,240,220,${.03 + (i % 5) * .006})`; c.fillRect(x, y, 2, 2); }   // حُبيبات
   const cx = 540, cy = 700, w = 520, h = 520, gap = 6 + 70 * open;
   c.save(); c.translate(cx, cy); c.rotate(-0.6 + 0.08 * open);
   c.globalCompositeOperation = 'lighter';
