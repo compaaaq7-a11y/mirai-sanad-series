@@ -85,5 +85,6 @@
    "demo": "recap"
   }
  ],
- "voice_file": "voice-outro.mp3"
+ "voice_file": "voice-outro.mp3",
+ "bgMixkit": "sun-over-hills-1183"
 }

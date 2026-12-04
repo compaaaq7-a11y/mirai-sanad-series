@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<!-- محرّك أسلوب «أمرٌ وأثر» — 1080×1920، حتمي: window.seek(t). يُبنى بـ build.py (يحقن SPEC وfile:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts). -->
+<!-- محرّك أسلوب «أمرٌ وأثر» — 1080×1920، حتمي: window.seek(t). يُبنى بـ build.py (يحقن SPEC وfile:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts). -->
 <style>
-@font-face{font-family:Sch;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/ScheherazadeNew-700-arabic.woff2') format('woff2');font-weight:700}
-@font-face{font-family:Plex;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
-@font-face{font-family:Plex;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-700-arabic.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Sch;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/ScheherazadeNew-700-arabic.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Plex;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-700-arabic.woff2') format('woff2');font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 52%,var(--bg2) 0%,var(--bg) 62%)}
@@ -21,6 +21,8 @@ canvas#fx{position:absolute;inset:0}
 /* السطر */
 #cap{position:absolute;top:350px;left:90px;right:90px;text-align:center;font:700 62px/1.55 Sch;color:var(--ink);direction:rtl}
 #cap span{display:inline-block;margin:0 7px;transition:none}
+body.vid #card{display:none}
+body.vid #cap{top:50%;transform:translateY(-50%);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:38px;padding:24px 34px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
 #ul{position:absolute;inset:0;pointer-events:none;overflow:visible}
 /* البطاقة */
 #card{position:absolute;left:260px;top:640px;width:560px;height:760px;border-radius:44px;background:#fff;padding:12px;
@@ -56,7 +58,7 @@ canvas#fx{position:absolute;inset:0}
   <div id="grain"></div>
 </div>
 <script>
-window.SPEC = {"theme": "فجر", "bg": null, "bgImage": null, "colors": null, "bpm": 100, "duration": 37.67, "words": [{"w": "الوصيّة", "start": 0.0, "end": 0.78}, {"w": "﴿وَالْجَارِ", "start": 0.78, "end": 1.35}, {"w": "ذِي", "start": 1.35, "end": 1.92}, {"w": "الْقُرْبَىٰ", "start": 1.92, "end": 2.72}, {"w": "وَالْجَارِ", "start": 2.72, "end": 3.48}, {"w": "الْجُنُبِ﴾", "start": 3.48, "end": 3.96}, {"w": "جبريل", "start": 4.7, "end": 5.42}, {"w": "مَا", "start": 5.42, "end": 6.16}, {"w": "زَالَ", "start": 6.16, "end": 6.76}, {"w": "جِبْرِيلُ", "start": 6.76, "end": 7.36}, {"w": "يُوصِينِي", "start": 7.36, "end": 7.82}, {"w": "بِالْجَارِ", "start": 7.82, "end": 8.58}, {"w": "حَتَّى", "start": 8.58, "end": 8.82}, {"w": "ظَنَنْتُ", "start": 8.82, "end": 9.36}, {"w": "أَنَّهُ", "start": 9.36, "end": 10.24}, {"w": "سَيُوَرِّثُهُ", "start": 11.9, "end": 12.62}, {"w": "الإكرام", "start": 12.62, "end": 13.24}, {"w": "مَنْ", "start": 13.24, "end": 13.64}, {"w": "كَانَ", "start": 13.64, "end": 14.16}, {"w": "يُؤْمِنُ", "start": 14.16, "end": 14.7}, {"w": "بِاللَّهِ", "start": 14.7, "end": 15.26}, {"w": "وَالْيَوْمِ", "start": 15.26, "end": 15.76}, {"w": "الْآخِرِ", "start": 15.76, "end": 16.52}, {"w": "فَلْيُكْرِمْ", "start": 16.52, "end": 17.12}, {"w": "جَارَهُ", "start": 19.8, "end": 20.5}, {"w": "الهديّة", "start": 20.5, "end": 21.04}, {"w": "إِذَا", "start": 21.04, "end": 21.52}, {"w": "طَبَخْتَ", "start": 21.52, "end": 21.98}, {"w": "مَرَقَةً", "start": 21.98, "end": 22.66}, {"w": "فَأَكْثِرْ", "start": 22.66, "end": 22.84}, {"w": "مَاءَهَا", "start": 22.84, "end": 23.48}, {"w": "وَتَعَاهَدْ", "start": 23.48, "end": 24.14}, {"w": "جِيرَانَكَ", "start": 24.14, "end": 24.78}, {"w": "الأمان", "start": 25.6, "end": 26.22}, {"w": "لَا", "start": 26.22, "end": 26.92}, {"w": "يَدْخُلُ", "start": 26.92, "end": 27.34}, {"w": "الْجَنَّةَ", "start": 27.34, "end": 27.92}, {"w": "مَنْ", "start": 27.92, "end": 28.1}, {"w": "لَا", "start": 28.1, "end": 28.28}, {"w": "يَأْمَنُ", "start": 28.28, "end": 28.64}, {"w": "جَارُهُ", "start": 28.64, "end": 29.14}, {"w": "بَوَائِقَهُ", "start": 29.14, "end": 29.88}, {"w": "خمسُ", "start": 30.72, "end": 31.2}, {"w": "وصايا", "start": 31.2, "end": 31.82}, {"w": "في", "start": 31.82, "end": 32.02}, {"w": "حُسنِ", "start": 32.02, "end": 32.48}, {"w": "الجوار", "start": 32.48, "end": 33.28}, {"w": "شارِكْها", "start": 33.28, "end": 34.02}, {"w": "لعلَّها", "start": 34.02, "end": 34.88}, {"w": "تكونُ", "start": 34.88, "end": 35.22}, {"w": "في", "start": 35.22, "end": 35.46}, {"w": "ميزانِ", "start": 35.46, "end": 35.92}, {"w": "حسناتِك", "start": 35.92, "end": 36.62}], "blocks": [{"cmd": "الوصيّة", "cmdFrom": 0, "cmdTo": 0, "capFrom": 1, "capTo": 5, "key": 5, "demo": "connect", "ticks": null, "ref": "النساء: ٣٦", "strike": null, "from": null, "wingAt": null, "t0": 0.0, "t1": 4.4}, {"cmd": "جبريل", "cmdFrom": 6, "cmdTo": 6, "capFrom": 7, "capTo": 15, "key": 15, "demo": "rise", "ticks": null, "ref": "البخاري ومسلم", "strike": null, "from": null, "wingAt": null, "t0": 4.4, "t1": 12.32}, {"cmd": "الإكرام", "cmdFrom": 16, "cmdTo": 16, "capFrom": 17, "capTo": 24, "key": 23, "demo": "heart", "ticks": null, "ref": "البخاري ومسلم", "strike": null, "from": null, "wingAt": null, "t0": 12.32, "t1": 20.2}, {"cmd": "الهديّة", "cmdFrom": 25, "cmdTo": 25, "capFrom": 26, "capTo": 32, "key": 32, "demo": "gift", "ticks": null, "ref": "مسلم", "strike": null, "from": null, "wingAt": null, "t0": 20.2, "t1": 25.3}, {"cmd": "الأمان", "cmdFrom": 33, "cmdTo": 33, "capFrom": 34, "capTo": 41, "key": 41, "demo": "ring", "ticks": null, "ref": "مسلم", "strike": null, "from": null, "wingAt": null, "t0": 25.3, "t1": 30.42}, {"cmd": "خمسُ وصايا", "cmdFrom": 42, "cmdTo": 43, "capFrom": 42, "capTo": 52, "key": 51, "demo": "recap", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 30.42, "t1": 37.67}], "checklist": ["الوصيّة", "جبريل", "الإكرام", "الهديّة", "الأمان"], "card": "rosette", "cardGlyph": "جار", "chipLabel": "وصيّة:", "veil": false};
+window.SPEC = {"theme": "فجر", "bg": null, "bgImage": null, "colors": null, "bpm": 100, "duration": 37.67, "words": [{"w": "الوصيّة", "start": 0.0, "end": 0.78}, {"w": "﴿وَالْجَارِ", "start": 0.78, "end": 1.35}, {"w": "ذِي", "start": 1.35, "end": 1.92}, {"w": "الْقُرْبَىٰ", "start": 1.92, "end": 2.72}, {"w": "وَالْجَارِ", "start": 2.72, "end": 3.48}, {"w": "الْجُنُبِ﴾", "start": 3.48, "end": 3.96}, {"w": "جبريل", "start": 4.7, "end": 5.42}, {"w": "مَا", "start": 5.42, "end": 6.16}, {"w": "زَالَ", "start": 6.16, "end": 6.76}, {"w": "جِبْرِيلُ", "start": 6.76, "end": 7.36}, {"w": "يُوصِينِي", "start": 7.36, "end": 7.82}, {"w": "بِالْجَارِ", "start": 7.82, "end": 8.58}, {"w": "حَتَّى", "start": 8.58, "end": 8.82}, {"w": "ظَنَنْتُ", "start": 8.82, "end": 9.36}, {"w": "أَنَّهُ", "start": 9.36, "end": 10.24}, {"w": "سَيُوَرِّثُهُ", "start": 11.9, "end": 12.62}, {"w": "الإكرام", "start": 12.62, "end": 13.24}, {"w": "مَنْ", "start": 13.24, "end": 13.64}, {"w": "كَانَ", "start": 13.64, "end": 14.16}, {"w": "يُؤْمِنُ", "start": 14.16, "end": 14.7}, {"w": "بِاللَّهِ", "start": 14.7, "end": 15.26}, {"w": "وَالْيَوْمِ", "start": 15.26, "end": 15.76}, {"w": "الْآخِرِ", "start": 15.76, "end": 16.52}, {"w": "فَلْيُكْرِمْ", "start": 16.52, "end": 17.12}, {"w": "جَارَهُ", "start": 19.8, "end": 20.5}, {"w": "الهديّة", "start": 20.5, "end": 21.04}, {"w": "إِذَا", "start": 21.04, "end": 21.52}, {"w": "طَبَخْتَ", "start": 21.52, "end": 21.98}, {"w": "مَرَقَةً", "start": 21.98, "end": 22.66}, {"w": "فَأَكْثِرْ", "start": 22.66, "end": 22.84}, {"w": "مَاءَهَا", "start": 22.84, "end": 23.48}, {"w": "وَتَعَاهَدْ", "start": 23.48, "end": 24.14}, {"w": "جِيرَانَكَ", "start": 24.14, "end": 24.78}, {"w": "الأمان", "start": 25.6, "end": 26.22}, {"w": "لَا", "start": 26.22, "end": 26.92}, {"w": "يَدْخُلُ", "start": 26.92, "end": 27.34}, {"w": "الْجَنَّةَ", "start": 27.34, "end": 27.92}, {"w": "مَنْ", "start": 27.92, "end": 28.1}, {"w": "لَا", "start": 28.1, "end": 28.28}, {"w": "يَأْمَنُ", "start": 28.28, "end": 28.64}, {"w": "جَارُهُ", "start": 28.64, "end": 29.14}, {"w": "بَوَائِقَهُ", "start": 29.14, "end": 29.88}, {"w": "خمسُ", "start": 30.72, "end": 31.2}, {"w": "وصايا", "start": 31.2, "end": 31.82}, {"w": "في", "start": 31.82, "end": 32.02}, {"w": "حُسنِ", "start": 32.02, "end": 32.48}, {"w": "الجوار", "start": 32.48, "end": 33.28}, {"w": "شارِكْها", "start": 33.28, "end": 34.02}, {"w": "لعلَّها", "start": 34.02, "end": 34.88}, {"w": "تكونُ", "start": 34.88, "end": 35.22}, {"w": "في", "start": 35.22, "end": 35.46}, {"w": "ميزانِ", "start": 35.46, "end": 35.92}, {"w": "حسناتِك", "start": 35.92, "end": 36.62}], "blocks": [{"cmd": "الوصيّة", "cmdFrom": 0, "cmdTo": 0, "capFrom": 1, "capTo": 5, "key": 5, "demo": "connect", "ticks": null, "ref": "النساء: ٣٦", "strike": null, "from": null, "wingAt": null, "t0": 0.0, "t1": 4.4}, {"cmd": "جبريل", "cmdFrom": 6, "cmdTo": 6, "capFrom": 7, "capTo": 15, "key": 15, "demo": "rise", "ticks": null, "ref": "البخاري ومسلم", "strike": null, "from": null, "wingAt": null, "t0": 4.4, "t1": 12.32}, {"cmd": "الإكرام", "cmdFrom": 16, "cmdTo": 16, "capFrom": 17, "capTo": 24, "key": 23, "demo": "heart", "ticks": null, "ref": "البخاري ومسلم", "strike": null, "from": null, "wingAt": null, "t0": 12.32, "t1": 20.2}, {"cmd": "الهديّة", "cmdFrom": 25, "cmdTo": 25, "capFrom": 26, "capTo": 32, "key": 32, "demo": "gift", "ticks": null, "ref": "مسلم", "strike": null, "from": null, "wingAt": null, "t0": 20.2, "t1": 25.3}, {"cmd": "الأمان", "cmdFrom": 33, "cmdTo": 33, "capFrom": 34, "capTo": 41, "key": 41, "demo": "ring", "ticks": null, "ref": "مسلم", "strike": null, "from": null, "wingAt": null, "t0": 25.3, "t1": 30.42}, {"cmd": "خمسُ وصايا", "cmdFrom": 42, "cmdTo": 43, "capFrom": 42, "capTo": 52, "key": 51, "demo": "recap", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 30.42, "t1": 37.67}], "checklist": ["الوصيّة", "جبريل", "الإكرام", "الهديّة", "الأمان"], "card": "rosette", "cardGlyph": "جار", "chipLabel": "وصيّة:", "veil": false, "bgFrames": "_bg/f%05d.jpg", "bgFps": 30, "bgCount": 221};
 const S = window.SPEC, T = S.theme, W = S.words, B = S.blocks;
 const THEMES = {
   // داكنة: مدارات نقاط
@@ -75,10 +77,11 @@ const THEMES = {
   'زخرفة ليلية': {bgType:'pattern', bg:'#08201f', bg2:'#0f3432', chip:'#0b2826', line:'rgba(232,196,120,.18)', ink:'#f6eedb', dim:'rgba(246,238,219,.5)', acc:'#e8c478', cardbg:'#0f2e2c', glass:'rgba(12,44,42,.6)', pat:'#e8c478'},
   'سحر':    {bgType:'night', bg:'#1a1840', bg2:'#070b1f', chip:'rgba(10,14,36,.7)', line:'rgba(230,220,255,.16)', ink:'#f3f0ff', dim:'rgba(243,240,255,.5)', acc:'#ffd98a', cardbg:'#14183a', glass:'rgba(20,24,58,.6)'},
   'فجر':    {bgType:'dawn', bg:'#ffd9a8', bg2:'#fff4e4', chip:'#ffffff', line:'rgba(74,40,20,.14)', ink:'#3d2414', dim:'rgba(61,36,20,.45)', acc:'#d9651f', cardbg:'#fff6ea', glass:'rgba(255,255,255,.8)', layers:['#f3b98a','#e39a6b','#c97b55']},
+  'أغصان':  {bgType:'vines', bg:'#f2d6d0', bg2:'#fdf2ec', chip:'#ffffff', line:'rgba(63,29,36,.14)', ink:'#3f1d24', dim:'rgba(63,29,36,.45)', acc:'#a8324f', cardbg:'#fcefe9', glass:'rgba(255,255,255,.8)', stem:'#5f7f52', leaf:'#85ab72', bloom:'#e48a9c'},   // صلة الرحم: أغصان تلتفّ وتتشابك
   'غابة':   {bgType:'paper', bg:'#dff0d2', bg2:'#f4fbe9', chip:'#ffffff', line:'rgba(24,52,30,.14)', ink:'#18341e', dim:'rgba(24,52,30,.45)', acc:'#e86f2d', cardbg:'#eef8e4', glass:'rgba(255,255,255,.8)', layers:['#a8d68b','#7fc06a','#5a9e4f']},
 };
 const TH = Object.assign({}, THEMES[T] || THEMES['كهرمان'], S.colors || {});
-if (S.bg) TH.bgType = S.bg; if (S.bgImage) TH.bgType = 'image';
+if (S.bg) TH.bgType = S.bg; if (S.bgImage) TH.bgType = 'image'; if (S.bgFrames) { TH.bgType = 'video'; document.body.classList.add('vid'); }
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
 const veil = a => TH.bgType === 'orbit' ? `rgba(0,0,0,${.72 * a})` : (TH.bg[0] === '#' ? hexA(TH.bg, .55 * a) : `rgba(0,0,0,${.5 * a})`);   // بقعة الضوء: تعتيم في الداكن، وغلالة فاتحة في الفاتح
 for (const k in TH) document.documentElement.style.setProperty('--' + ({bg2:'bg2',cardbg:'cardbg'}[k] || k), TH[k]);
@@ -145,13 +148,18 @@ const pills = B.filter(b => b.demo !== 'recap' && b.demo !== 'loop').map((b, i) 
 /* ---------- الخلفية: مداران من النقاط + شرارات تنبض ---------- */
 const fx = $('fx').getContext('2d'); const sparks = Array.from({length:18}, () => ({x:R()*1080, y:300 + R()*1500, ph:R()*6, sp:.3 + R()*.6, r:4 + R()*4}));
 let bgImg = null;
-const bgLoad = S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
+// خلفية فيديو طبيعي: إطارات JPG تُحمَّل إطاراً إطاراً (حتمي)، وتدور ذهاباً وإياباً فلا قفزة عند نهاية المقطع
+let vf = null;
+const vIndex = t => { const n = S.bgCount, per = 2 * (n - 1); let i = Math.floor(t * S.bgFps) % per; return i >= n ? per - i : i; };
+const loadV = t => new Promise(r => { const im = new Image(); im.onload = () => { vf = im; r(); }; im.onerror = () => r(); im.src = S.bgFrames.replace('%05d', String(vIndex(t) + 1).padStart(5, '0')); });
+const bgLoad = S.bgFrames ? loadV(0) : S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
 const clouds = Array.from({length:7}, () => ({x:R()*1400 - 160, y:120 + R()*1500, s:.6 + R()*.8, v:6 + R()*10}));
 const shapes = Array.from({length:14}, (_, i) => ({x:R()*1080, y:R()*1920, k:i % 3, r:18 + R()*26, sp:(R() - .5) * .6, ph:R()*6}));
 function cloud(x, y, s) { fx.beginPath(); for (const [dx, dy, r] of [[0,0,60],[55,-25,70],[120,0,55],[60,20,60]]) { fx.moveTo(x + dx*s + r*s, y + dy*s); fx.arc(x + dx*s, y + dy*s, r*s, 0, 7); } fx.fill(); }
 function bg(t, pulse) {
   fx.clearRect(0, 0, 1080, 1920); fx.globalAlpha = 1; const ty = TH.bgType;
   if (ty !== 'orbit') { const g = fx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, ty === 'sky' ? TH.bg2 : TH.bg2); g.addColorStop(1, TH.bg); fx.fillStyle = g; fx.fillRect(0, 0, 1080, 1920); }
+  if (ty === 'video' && vf) fx.drawImage(vf, 0, 0, 1080, 1920);   // بلا تعتيم
   if (ty === 'image' && bgImg && bgImg.width) { const sc = Math.max(1080 / bgImg.width, 1920 / bgImg.height), w = bgImg.width * sc, h = bgImg.height * sc;
     fx.drawImage(bgImg, (1080 - w) / 2 + Math.sin(t * .15) * 12, (1920 - h) / 2, w, h); }   // بلا تعتيم وبلا زوم: انجراف أفقي خفيف فقط
   if (ty === 'orbit') for (const [r, n, dir, a] of [[470, 64, 1, .22], [640, 88, -1, .14], [820, 110, 1, .08]]) for (let i = 0; i < n; i++) {
@@ -185,6 +193,18 @@ function bg(t, pulse) {
     fx.save(); fx.translate(540, 1430); fx.rotate(t * .03); for (let k = 0; k < 18; k++) { fx.rotate(Math.PI * 2 / 18); fx.globalAlpha = .12; fx.fillStyle = '#fff';
       fx.beginPath(); fx.moveTo(0, 0); fx.lineTo(-60, -1400); fx.lineTo(60, -1400); fx.fill(); } fx.restore();
     fx.globalAlpha = 1; fx.save(); fx.shadowColor = '#ffb25c'; fx.shadowBlur = 80; fx.fillStyle = '#ffcf7a'; fx.beginPath(); fx.arc(540, 1430, 150 + 6 * pulse, 0, 7); fx.fill(); fx.restore(); }
+  if (ty === 'vines') {   // أغصان: كرمتان من الجانبين تتشابكان، بأوراق وزهور تتمايل
+    const lanes = [[105, 0, 55], [1610, 1, 80], [1810, 0, 70]];   // بعيداً عن الآيات والبطاقة والمرجع
+    lanes.forEach(([y0, side, amp], li) => [0, 1].forEach(k => {
+      const dir = (side + k) % 2 ? -1 : 1, ph = li * 1.9 + k * Math.PI, pts = [];
+      for (let i = 0; i <= 60; i++) { const s = i / 60, x = dir > 0 ? -60 + s * 1200 : 1140 - s * 1200;
+        pts.push([x, y0 + Math.sin(s * Math.PI * 2.2 + ph) * amp + Math.sin(t * .6 + s * 4 + li) * 10]); }
+      fx.globalAlpha = .6; fx.strokeStyle = TH.stem; fx.lineWidth = 7; fx.lineCap = 'round'; fx.beginPath(); pts.forEach(([x, y], i) => i ? fx.lineTo(x, y) : fx.moveTo(x, y)); fx.stroke();
+      for (let i = 2; i < 60; i += 3) { const [x, y] = pts[i], [x2, y2] = pts[i + 1], an = Math.atan2(y2 - y, x2 - x) + (i % 2 ? 1 : -1) * (1.1 + .15 * Math.sin(t * 1.3 + i));
+        fx.save(); fx.translate(x, y); fx.rotate(an); fx.globalAlpha = .7; fx.fillStyle = TH.leaf; fx.beginPath(); fx.ellipse(26, 0, 26, 11, 0, 0, 7); fx.fill(); fx.restore(); }
+      for (let i = 7; i < 60; i += 13) { const [x, y] = pts[i]; fx.globalAlpha = .75 + .2 * pulse; fx.fillStyle = TH.bloom;
+        for (let q = 0; q < 5; q++) { const an = q / 5 * Math.PI * 2 + t * .2; fx.beginPath(); fx.arc(x + Math.cos(an) * 11, y + Math.sin(an) * 11, 9, 0, 7); fx.fill(); }
+        fx.fillStyle = '#f7d27a'; fx.beginPath(); fx.arc(x, y, 6, 0, 7); fx.fill(); } })); }
   if (ty === 'paper' || ty === 'dawn') TH.layers.forEach((c, i) => { const y0 = 1460 + i * 150, sp = [.2, .45, .8][i];
     fx.globalAlpha = 1; fx.fillStyle = c; fx.shadowColor = 'rgba(0,0,0,.18)'; fx.shadowBlur = 24; fx.shadowOffsetY = -6; fx.beginPath(); fx.moveTo(0, 1920);
     for (let x = 0; x <= 1080; x += 20) fx.lineTo(x, y0 + Math.sin(x / 140 + i * 2 + t * sp * .3) * 40 + Math.sin(x / 37 + i) * 6); fx.lineTo(1080, 1920); fx.fill(); fx.shadowBlur = 0; fx.shadowOffsetY = 0; });
@@ -394,5 +414,5 @@ function render(t) {
 }
 window.DURATION = S.duration;
 window.engineReady = Promise.all([document.fonts.ready, bgLoad]).then(() => { render(0); return true; });
-window.seek = t => { render(t); return true; };
+window.seek = async t => { if (S.bgFrames) await loadV(t); render(t); return true; };
 </script></body></html>

@@ -120,5 +120,6 @@
    "demo": "one"
   }
  ],
- "voice_file": "voice-outro.mp3"
+ "voice_file": "voice-outro.mp3",
+ "bgMixkit": "the-sun-hiding-on-the-horizon-3133"
 }

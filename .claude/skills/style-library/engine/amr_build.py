@@ -45,7 +45,25 @@ for i, b in enumerate(S['blocks']):
                    'key': b.get('key'), 'demo': b['demo'], 'ticks': b.get('ticks'), 'ref': b.get('ref'), 'strike': b.get('strike'), 'from': b.get('from'), 'wingAt': b.get('wingAt'), 't0': round(t0, 3)})
 for i, b in enumerate(blocks): b['t1'] = blocks[i + 1]['t0'] if i + 1 < len(blocks) else dur
 
-spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True)}
+# خلفية طبيعية من Mixkit (رخصة مجانية تجارية): "bgMixkit": "<الاسم-الرقم>" — تُنزَّل وتُقطَّع إطارات في _bg/ (لا تُحفظ في المستودع)
+if S.get('bgMixkit'):
+    import re, urllib.request, glob as _g
+    bgd = os.path.join(D, '_bg'); os.makedirs(bgd, exist_ok=True)
+    key = S['bgMixkit'] + ('|rev' if S.get('bgReverse') else '')
+    kf = os.path.join(bgd, 'clip.txt')
+    if not os.path.exists(kf) or open(kf).read() != key:   # تغيّر المقطع: امسح الإطارات القديمة
+        for f in _g.glob(os.path.join(bgd, '*')): os.remove(f)
+    if not _g.glob(os.path.join(bgd, 'f*.jpg')):
+        req = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+        page = req('https://mixkit.co/free-stock-video/%s/' % S['bgMixkit']).decode('utf-8', 'ignore')
+        src = re.search(r'"contentUrl":"([^"]+)"', page).group(1)
+        open(os.path.join(bgd, 'src.mp4'), 'wb').write(req(src))
+        vf = 'scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5,fps=30'
+        if S.get('bgReverse'): vf = 'reverse,' + vf
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(bgd, 'src.mp4'), '-vf', vf, '-q:v', '3', os.path.join(bgd, 'f%05d.jpg')], check=True)
+        open(kf, 'w').write(key)
+    S['bgFrames'], S['bgFps'], S['bgCount'] = '_bg/f%05d.jpg', 30, len(_g.glob(os.path.join(bgd, 'f*.jpg')))
+spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount')}
 html = open(os.path.join(HERE, 'amr-wa-athar.html'), encoding='utf-8').read()
 html = html.replace('{{FONTS}}', 'file://' + FONTS).replace('/*SPEC*/', 'window.SPEC = ' + json.dumps(spec, ensure_ascii=False) + ';')
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(html)

@@ -106,5 +106,6 @@
    "demo": "loop"
   }
  ],
- "voice_file": "voice-outro.mp3"
+ "voice_file": "voice-outro.mp3",
+ "bgMixkit": "cascading-waterfall-amid-lush-green-foliage-100170"
 }

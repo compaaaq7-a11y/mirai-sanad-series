@@ -21,6 +21,8 @@ canvas#fx{position:absolute;inset:0}
 /* السطر */
 #cap{position:absolute;top:350px;left:90px;right:90px;text-align:center;font:700 62px/1.55 Sch;color:var(--ink);direction:rtl}
 #cap span{display:inline-block;margin:0 7px;transition:none}
+body.vid #card{display:none}
+body.vid #cap{top:50%;transform:translateY(-50%);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:38px;padding:24px 34px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
 #ul{position:absolute;inset:0;pointer-events:none;overflow:visible}
 /* البطاقة */
 #card{position:absolute;left:260px;top:640px;width:560px;height:760px;border-radius:44px;background:#fff;padding:12px;
@@ -79,7 +81,7 @@ const THEMES = {
   'غابة':   {bgType:'paper', bg:'#dff0d2', bg2:'#f4fbe9', chip:'#ffffff', line:'rgba(24,52,30,.14)', ink:'#18341e', dim:'rgba(24,52,30,.45)', acc:'#e86f2d', cardbg:'#eef8e4', glass:'rgba(255,255,255,.8)', layers:['#a8d68b','#7fc06a','#5a9e4f']},
 };
 const TH = Object.assign({}, THEMES[T] || THEMES['كهرمان'], S.colors || {});
-if (S.bg) TH.bgType = S.bg; if (S.bgImage) TH.bgType = 'image';
+if (S.bg) TH.bgType = S.bg; if (S.bgImage) TH.bgType = 'image'; if (S.bgFrames) { TH.bgType = 'video'; document.body.classList.add('vid'); }
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
 const veil = a => TH.bgType === 'orbit' ? `rgba(0,0,0,${.72 * a})` : (TH.bg[0] === '#' ? hexA(TH.bg, .55 * a) : `rgba(0,0,0,${.5 * a})`);   // بقعة الضوء: تعتيم في الداكن، وغلالة فاتحة في الفاتح
 for (const k in TH) document.documentElement.style.setProperty('--' + ({bg2:'bg2',cardbg:'cardbg'}[k] || k), TH[k]);
@@ -146,13 +148,18 @@ const pills = B.filter(b => b.demo !== 'recap' && b.demo !== 'loop').map((b, i) 
 /* ---------- الخلفية: مداران من النقاط + شرارات تنبض ---------- */
 const fx = $('fx').getContext('2d'); const sparks = Array.from({length:18}, () => ({x:R()*1080, y:300 + R()*1500, ph:R()*6, sp:.3 + R()*.6, r:4 + R()*4}));
 let bgImg = null;
-const bgLoad = S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
+// خلفية فيديو طبيعي: إطارات JPG تُحمَّل إطاراً إطاراً (حتمي)، وتدور ذهاباً وإياباً فلا قفزة عند نهاية المقطع
+let vf = null;
+const vIndex = t => { const n = S.bgCount, per = 2 * (n - 1); let i = Math.floor(t * S.bgFps) % per; return i >= n ? per - i : i; };
+const loadV = t => new Promise(r => { const im = new Image(); im.onload = () => { vf = im; r(); }; im.onerror = () => r(); im.src = S.bgFrames.replace('%05d', String(vIndex(t) + 1).padStart(5, '0')); });
+const bgLoad = S.bgFrames ? loadV(0) : S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
 const clouds = Array.from({length:7}, () => ({x:R()*1400 - 160, y:120 + R()*1500, s:.6 + R()*.8, v:6 + R()*10}));
 const shapes = Array.from({length:14}, (_, i) => ({x:R()*1080, y:R()*1920, k:i % 3, r:18 + R()*26, sp:(R() - .5) * .6, ph:R()*6}));
 function cloud(x, y, s) { fx.beginPath(); for (const [dx, dy, r] of [[0,0,60],[55,-25,70],[120,0,55],[60,20,60]]) { fx.moveTo(x + dx*s + r*s, y + dy*s); fx.arc(x + dx*s, y + dy*s, r*s, 0, 7); } fx.fill(); }
 function bg(t, pulse) {
   fx.clearRect(0, 0, 1080, 1920); fx.globalAlpha = 1; const ty = TH.bgType;
   if (ty !== 'orbit') { const g = fx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, ty === 'sky' ? TH.bg2 : TH.bg2); g.addColorStop(1, TH.bg); fx.fillStyle = g; fx.fillRect(0, 0, 1080, 1920); }
+  if (ty === 'video' && vf) fx.drawImage(vf, 0, 0, 1080, 1920);   // بلا تعتيم
   if (ty === 'image' && bgImg && bgImg.width) { const sc = Math.max(1080 / bgImg.width, 1920 / bgImg.height), w = bgImg.width * sc, h = bgImg.height * sc;
     fx.drawImage(bgImg, (1080 - w) / 2 + Math.sin(t * .15) * 12, (1920 - h) / 2, w, h); }   // بلا تعتيم وبلا زوم: انجراف أفقي خفيف فقط
   if (ty === 'orbit') for (const [r, n, dir, a] of [[470, 64, 1, .22], [640, 88, -1, .14], [820, 110, 1, .08]]) for (let i = 0; i < n; i++) {
@@ -407,5 +414,5 @@ function render(t) {
 }
 window.DURATION = S.duration;
 window.engineReady = Promise.all([document.fonts.ready, bgLoad]).then(() => { render(0); return true; });
-window.seek = t => { render(t); return true; };
+window.seek = async t => { if (S.bgFrames) await loadV(t); render(t); return true; };
 </script></body></html>

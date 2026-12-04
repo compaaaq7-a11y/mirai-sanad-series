@@ -2,7 +2,7 @@
  "theme": "أغصان",
  "music": "none",
  "bed_gain": 0.4,
- "duration": 40.0,
+ "duration": 38.52,
  "veil": false,
  "card": "rosette",
  "cardGlyph": "صِلة",
@@ -106,5 +106,6 @@
    "demo": "loop"
   }
  ],
- "sfx": false
+ "sfx": false,
+ "bgMixkit": "birds-soaring-above-a-rocky-cliff-and-green-foliage-100177"
 }
