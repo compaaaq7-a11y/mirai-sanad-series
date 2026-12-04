@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<!-- محرّك أسلوب «أمرٌ وأثر» — 1080×1920، حتمي: window.seek(t). يُبنى بـ build.py (يحقن SPEC وfile:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts). -->
+<!-- محرّك أسلوب «أمرٌ وأثر» — 1080×1920، حتمي: window.seek(t). يُبنى بـ build.py (يحقن SPEC وfile:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts). -->
 <style>
-@font-face{font-family:Sch;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/ScheherazadeNew-700-arabic.woff2') format('woff2');font-weight:700}
-@font-face{font-family:Plex;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
-@font-face{font-family:Plex;src:url('file:///home/user/mirai-sanad-series/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-700-arabic.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Sch;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/ScheherazadeNew-700-arabic.woff2') format('woff2');font-weight:700}
+@font-face{font-family:Plex;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url('file:///tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/wz/.claude/skills/salam-skill/engine/fonts/IBMPlexSansArabic-700-arabic.woff2') format('woff2');font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 52%,var(--bg2) 0%,var(--bg) 62%)}
@@ -56,7 +56,7 @@ canvas#fx{position:absolute;inset:0}
   <div id="grain"></div>
 </div>
 <script>
-window.SPEC = {"theme": "سحر", "bg": null, "bgImage": null, "colors": null, "bpm": 100, "duration": 40.0, "words": [{"w": "التقوى", "start": 0.0, "end": 0.82}, {"w": "وَاتَّقُوا", "start": 0.82, "end": 1.84}, {"w": "اللَّهَ", "start": 1.84, "end": 2.14}, {"w": "الَّذِي", "start": 2.14, "end": 2.58}, {"w": "تَسَاءَلُونَ", "start": 2.58, "end": 3.7}, {"w": "بِهِ", "start": 3.7, "end": 3.98}, {"w": "وَالْأَرْحَامَ", "start": 3.98, "end": 5.08}, {"w": "العطاء", "start": 6.89, "end": 7.69}, {"w": "وَآتِ", "start": 7.69, "end": 8.15}, {"w": "ذَا", "start": 8.15, "end": 8.91}, {"w": "الْقُرْبَىٰ", "start": 8.91, "end": 9.59}, {"w": "حَقَّهُ", "start": 9.59, "end": 10.67}, {"w": "الوصل", "start": 11.92, "end": 12.64}, {"w": "وَالَّذِينَ", "start": 13.04, "end": 13.72}, {"w": "يَصِلُونَ", "start": 13.72, "end": 14.36}, {"w": "مَا", "start": 14.36, "end": 14.64}, {"w": "أَمَرَ", "start": 14.64, "end": 15.04}, {"w": "اللَّهُ", "start": 15.04, "end": 15.42}, {"w": "بِهِ", "start": 15.42, "end": 15.86}, {"w": "أَن", "start": 15.86, "end": 16.26}, {"w": "يُوصَلَ", "start": 16.26, "end": 16.66}, {"w": "التحذير", "start": 18.51, "end": 19.39}, {"w": "فَهَلْ", "start": 19.57, "end": 20.25}, {"w": "عَسَيْتُمْ", "start": 20.25, "end": 20.93}, {"w": "إِن", "start": 20.93, "end": 21.5}, {"w": "تَوَلَّيْتُمْ", "start": 21.5, "end": 22.07}, {"w": "أَن", "start": 22.07, "end": 22.27}, {"w": "تُفْسِدُوا", "start": 22.27, "end": 22.89}, {"w": "فِي", "start": 22.89, "end": 23.05}, {"w": "الْأَرْضِ", "start": 23.05, "end": 23.51}, {"w": "وَتُقَطِّعُوا", "start": 23.51, "end": 24.45}, {"w": "أَرْحَامَكُمْ", "start": 24.45, "end": 25.61}, {"w": "الأمرُ", "start": 26.86, "end": 27.46}, {"w": "الإلهي", "start": 27.46, "end": 28.56}, {"w": "إِنَّ", "start": 28.56, "end": 28.9}, {"w": "اللَّهَ", "start": 28.9, "end": 29.26}, {"w": "يَأْمُرُ", "start": 29.26, "end": 29.84}, {"w": "بِالْعَدْلِ", "start": 29.84, "end": 30.56}, {"w": "وَالْإِحْسَانِ", "start": 30.56, "end": 31.42}, {"w": "وَإِيتَاءِ", "start": 31.42, "end": 32.0}, {"w": "ذِي", "start": 32.0, "end": 32.58}, {"w": "الْقُرْبَىٰ", "start": 32.58, "end": 33.2}, {"w": "خمسُ", "start": 34.83, "end": 35.41}, {"w": "وصايا", "start": 35.41, "end": 35.99}, {"w": "في", "start": 35.99, "end": 36.21}, {"w": "صلةِ", "start": 36.21, "end": 36.59}, {"w": "الرحم", "start": 36.59, "end": 37.11}, {"w": "وأوّلُها", "start": 37.11, "end": 38.37}, {"w": "التقوى", "start": 38.37, "end": 39.63}], "blocks": [{"cmd": "التقوى", "cmdFrom": 0, "cmdTo": 0, "capFrom": 1, "capTo": 6, "key": 6, "demo": "threads", "ticks": null, "ref": "النساء: ١", "strike": null, "from": null, "wingAt": null, "t0": 0.0, "t1": 6.59}, {"cmd": "العطاء", "cmdFrom": 7, "cmdTo": 7, "capFrom": 8, "capTo": 11, "key": 11, "demo": "gift", "ticks": null, "ref": "الإسراء: ٢٦", "strike": null, "from": null, "wingAt": null, "t0": 6.59, "t1": 11.62}, {"cmd": "الوصل", "cmdFrom": 12, "cmdTo": 12, "capFrom": 13, "capTo": 20, "key": 20, "demo": "connect", "ticks": null, "ref": "الرعد: ٢١", "strike": null, "from": null, "wingAt": null, "t0": 11.62, "t1": 18.21}, {"cmd": "التحذير", "cmdFrom": 21, "cmdTo": 21, "capFrom": 22, "capTo": 31, "key": 30, "demo": "break", "ticks": null, "ref": "محمد: ٢٢", "strike": null, "from": null, "wingAt": null, "t0": 18.21, "t1": 26.56}, {"cmd": "الأمرُ الإلهي", "cmdFrom": 32, "cmdTo": 33, "capFrom": 34, "capTo": 41, "key": 37, "demo": "balance", "ticks": null, "ref": "النحل: ٩٠", "strike": null, "from": null, "wingAt": null, "t0": 26.56, "t1": 34.53}, {"cmd": "خمسُ وصايا", "cmdFrom": 42, "cmdTo": 43, "capFrom": 42, "capTo": 46, "key": 43, "demo": "recap", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 34.53, "t1": 36.81}, {"cmd": "التقوى", "cmdFrom": 48, "cmdTo": 48, "capFrom": 47, "capTo": 48, "key": 48, "demo": "loop", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 36.81, "t1": 40.0}], "checklist": null, "card": "rosette", "cardGlyph": "صِلة", "chipLabel": "وصيّة:", "veil": false};
+window.SPEC = {"theme": "أغصان", "bg": null, "bgImage": null, "colors": null, "bpm": 100, "duration": 40.0, "words": [{"w": "التقوى", "start": 0.0, "end": 0.82}, {"w": "وَاتَّقُوا", "start": 0.82, "end": 1.84}, {"w": "اللَّهَ", "start": 1.84, "end": 2.14}, {"w": "الَّذِي", "start": 2.14, "end": 2.58}, {"w": "تَسَاءَلُونَ", "start": 2.58, "end": 3.7}, {"w": "بِهِ", "start": 3.7, "end": 3.98}, {"w": "وَالْأَرْحَامَ", "start": 3.98, "end": 5.08}, {"w": "العطاء", "start": 6.89, "end": 7.69}, {"w": "وَآتِ", "start": 7.69, "end": 8.15}, {"w": "ذَا", "start": 8.15, "end": 8.91}, {"w": "الْقُرْبَىٰ", "start": 8.91, "end": 9.59}, {"w": "حَقَّهُ", "start": 9.59, "end": 10.67}, {"w": "الوصل", "start": 11.92, "end": 12.64}, {"w": "وَالَّذِينَ", "start": 13.04, "end": 13.72}, {"w": "يَصِلُونَ", "start": 13.72, "end": 14.36}, {"w": "مَا", "start": 14.36, "end": 14.64}, {"w": "أَمَرَ", "start": 14.64, "end": 15.04}, {"w": "اللَّهُ", "start": 15.04, "end": 15.42}, {"w": "بِهِ", "start": 15.42, "end": 15.86}, {"w": "أَن", "start": 15.86, "end": 16.26}, {"w": "يُوصَلَ", "start": 16.26, "end": 16.66}, {"w": "التحذير", "start": 18.51, "end": 19.39}, {"w": "فَهَلْ", "start": 19.57, "end": 20.25}, {"w": "عَسَيْتُمْ", "start": 20.25, "end": 20.93}, {"w": "إِن", "start": 20.93, "end": 21.5}, {"w": "تَوَلَّيْتُمْ", "start": 21.5, "end": 22.07}, {"w": "أَن", "start": 22.07, "end": 22.27}, {"w": "تُفْسِدُوا", "start": 22.27, "end": 22.89}, {"w": "فِي", "start": 22.89, "end": 23.05}, {"w": "الْأَرْضِ", "start": 23.05, "end": 23.51}, {"w": "وَتُقَطِّعُوا", "start": 23.51, "end": 24.45}, {"w": "أَرْحَامَكُمْ", "start": 24.45, "end": 25.61}, {"w": "الأمرُ", "start": 26.86, "end": 27.46}, {"w": "الإلهي", "start": 27.46, "end": 28.56}, {"w": "إِنَّ", "start": 28.56, "end": 28.9}, {"w": "اللَّهَ", "start": 28.9, "end": 29.26}, {"w": "يَأْمُرُ", "start": 29.26, "end": 29.84}, {"w": "بِالْعَدْلِ", "start": 29.84, "end": 30.56}, {"w": "وَالْإِحْسَانِ", "start": 30.56, "end": 31.42}, {"w": "وَإِيتَاءِ", "start": 31.42, "end": 32.0}, {"w": "ذِي", "start": 32.0, "end": 32.58}, {"w": "الْقُرْبَىٰ", "start": 32.58, "end": 33.2}, {"w": "خمسُ", "start": 34.83, "end": 35.41}, {"w": "وصايا", "start": 35.41, "end": 35.99}, {"w": "في", "start": 35.99, "end": 36.21}, {"w": "صلةِ", "start": 36.21, "end": 36.59}, {"w": "الرحم", "start": 36.59, "end": 37.11}, {"w": "وأوّلُها", "start": 37.11, "end": 38.37}, {"w": "التقوى", "start": 38.37, "end": 39.63}], "blocks": [{"cmd": "التقوى", "cmdFrom": 0, "cmdTo": 0, "capFrom": 1, "capTo": 6, "key": 6, "demo": "threads", "ticks": null, "ref": "النساء: ١", "strike": null, "from": null, "wingAt": null, "t0": 0.0, "t1": 6.59}, {"cmd": "العطاء", "cmdFrom": 7, "cmdTo": 7, "capFrom": 8, "capTo": 11, "key": 11, "demo": "gift", "ticks": null, "ref": "الإسراء: ٢٦", "strike": null, "from": null, "wingAt": null, "t0": 6.59, "t1": 11.62}, {"cmd": "الوصل", "cmdFrom": 12, "cmdTo": 12, "capFrom": 13, "capTo": 20, "key": 20, "demo": "connect", "ticks": null, "ref": "الرعد: ٢١", "strike": null, "from": null, "wingAt": null, "t0": 11.62, "t1": 18.21}, {"cmd": "التحذير", "cmdFrom": 21, "cmdTo": 21, "capFrom": 22, "capTo": 31, "key": 30, "demo": "break", "ticks": null, "ref": "محمد: ٢٢", "strike": null, "from": null, "wingAt": null, "t0": 18.21, "t1": 26.56}, {"cmd": "الأمرُ الإلهي", "cmdFrom": 32, "cmdTo": 33, "capFrom": 34, "capTo": 41, "key": 37, "demo": "balance", "ticks": null, "ref": "النحل: ٩٠", "strike": null, "from": null, "wingAt": null, "t0": 26.56, "t1": 34.53}, {"cmd": "خمسُ وصايا", "cmdFrom": 42, "cmdTo": 43, "capFrom": 42, "capTo": 46, "key": 43, "demo": "recap", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 34.53, "t1": 36.81}, {"cmd": "التقوى", "cmdFrom": 48, "cmdTo": 48, "capFrom": 47, "capTo": 48, "key": 48, "demo": "loop", "ticks": null, "ref": null, "strike": null, "from": null, "wingAt": null, "t0": 36.81, "t1": 40.0}], "checklist": null, "card": "rosette", "cardGlyph": "صِلة", "chipLabel": "وصيّة:", "veil": false};
 const S = window.SPEC, T = S.theme, W = S.words, B = S.blocks;
 const THEMES = {
   // داكنة: مدارات نقاط
@@ -75,6 +75,7 @@ const THEMES = {
   'زخرفة ليلية': {bgType:'pattern', bg:'#08201f', bg2:'#0f3432', chip:'#0b2826', line:'rgba(232,196,120,.18)', ink:'#f6eedb', dim:'rgba(246,238,219,.5)', acc:'#e8c478', cardbg:'#0f2e2c', glass:'rgba(12,44,42,.6)', pat:'#e8c478'},
   'سحر':    {bgType:'night', bg:'#1a1840', bg2:'#070b1f', chip:'rgba(10,14,36,.7)', line:'rgba(230,220,255,.16)', ink:'#f3f0ff', dim:'rgba(243,240,255,.5)', acc:'#ffd98a', cardbg:'#14183a', glass:'rgba(20,24,58,.6)'},
   'فجر':    {bgType:'dawn', bg:'#ffd9a8', bg2:'#fff4e4', chip:'#ffffff', line:'rgba(74,40,20,.14)', ink:'#3d2414', dim:'rgba(61,36,20,.45)', acc:'#d9651f', cardbg:'#fff6ea', glass:'rgba(255,255,255,.8)', layers:['#f3b98a','#e39a6b','#c97b55']},
+  'أغصان':  {bgType:'vines', bg:'#f2d6d0', bg2:'#fdf2ec', chip:'#ffffff', line:'rgba(63,29,36,.14)', ink:'#3f1d24', dim:'rgba(63,29,36,.45)', acc:'#a8324f', cardbg:'#fcefe9', glass:'rgba(255,255,255,.8)', stem:'#5f7f52', leaf:'#85ab72', bloom:'#e48a9c'},   // صلة الرحم: أغصان تلتفّ وتتشابك
   'غابة':   {bgType:'paper', bg:'#dff0d2', bg2:'#f4fbe9', chip:'#ffffff', line:'rgba(24,52,30,.14)', ink:'#18341e', dim:'rgba(24,52,30,.45)', acc:'#e86f2d', cardbg:'#eef8e4', glass:'rgba(255,255,255,.8)', layers:['#a8d68b','#7fc06a','#5a9e4f']},
 };
 const TH = Object.assign({}, THEMES[T] || THEMES['كهرمان'], S.colors || {});
@@ -90,7 +91,7 @@ const beat = 60 / S.bpm;
 
 /* ---------- السطر: كل كتلة تبني كلماتها ---------- */
 const cap = $('cap'), ul = $('ul');
-function capFor(b) { cap.innerHTML = ''; b.spans = [];
+function capFor(b) { cap.innerHTML = ''; b.spans = []; const nW = b.capTo - b.capFrom + 1; cap.style.fontSize = nW > 13 ? '50px' : nW > 10 ? '56px' : '';
   for (let i = b.capFrom; i <= b.capTo; i++) { const s = document.createElement('span'); s.textContent = W[i].w; cap.appendChild(s); b.spans.push([i, s]); } }
 /* ---------- المشهد داخل البطاقة (منتج عام: كوب قهوة بعلامة) ---------- */
 const NS = 'http://www.w3.org/2000/svg', svg = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (p || $('scene')).appendChild(e); return e; };
@@ -185,6 +186,18 @@ function bg(t, pulse) {
     fx.save(); fx.translate(540, 1430); fx.rotate(t * .03); for (let k = 0; k < 18; k++) { fx.rotate(Math.PI * 2 / 18); fx.globalAlpha = .12; fx.fillStyle = '#fff';
       fx.beginPath(); fx.moveTo(0, 0); fx.lineTo(-60, -1400); fx.lineTo(60, -1400); fx.fill(); } fx.restore();
     fx.globalAlpha = 1; fx.save(); fx.shadowColor = '#ffb25c'; fx.shadowBlur = 80; fx.fillStyle = '#ffcf7a'; fx.beginPath(); fx.arc(540, 1430, 150 + 6 * pulse, 0, 7); fx.fill(); fx.restore(); }
+  if (ty === 'vines') {   // أغصان: كرمتان من الجانبين تتشابكان، بأوراق وزهور تتمايل
+    const lanes = [[105, 0, 55], [1610, 1, 80], [1810, 0, 70]];   // بعيداً عن الآيات والبطاقة والمرجع
+    lanes.forEach(([y0, side, amp], li) => [0, 1].forEach(k => {
+      const dir = (side + k) % 2 ? -1 : 1, ph = li * 1.9 + k * Math.PI, pts = [];
+      for (let i = 0; i <= 60; i++) { const s = i / 60, x = dir > 0 ? -60 + s * 1200 : 1140 - s * 1200;
+        pts.push([x, y0 + Math.sin(s * Math.PI * 2.2 + ph) * amp + Math.sin(t * .6 + s * 4 + li) * 10]); }
+      fx.globalAlpha = .6; fx.strokeStyle = TH.stem; fx.lineWidth = 7; fx.lineCap = 'round'; fx.beginPath(); pts.forEach(([x, y], i) => i ? fx.lineTo(x, y) : fx.moveTo(x, y)); fx.stroke();
+      for (let i = 2; i < 60; i += 3) { const [x, y] = pts[i], [x2, y2] = pts[i + 1], an = Math.atan2(y2 - y, x2 - x) + (i % 2 ? 1 : -1) * (1.1 + .15 * Math.sin(t * 1.3 + i));
+        fx.save(); fx.translate(x, y); fx.rotate(an); fx.globalAlpha = .7; fx.fillStyle = TH.leaf; fx.beginPath(); fx.ellipse(26, 0, 26, 11, 0, 0, 7); fx.fill(); fx.restore(); }
+      for (let i = 7; i < 60; i += 13) { const [x, y] = pts[i]; fx.globalAlpha = .75 + .2 * pulse; fx.fillStyle = TH.bloom;
+        for (let q = 0; q < 5; q++) { const an = q / 5 * Math.PI * 2 + t * .2; fx.beginPath(); fx.arc(x + Math.cos(an) * 11, y + Math.sin(an) * 11, 9, 0, 7); fx.fill(); }
+        fx.fillStyle = '#f7d27a'; fx.beginPath(); fx.arc(x, y, 6, 0, 7); fx.fill(); } })); }
   if (ty === 'paper' || ty === 'dawn') TH.layers.forEach((c, i) => { const y0 = 1460 + i * 150, sp = [.2, .45, .8][i];
     fx.globalAlpha = 1; fx.fillStyle = c; fx.shadowColor = 'rgba(0,0,0,.18)'; fx.shadowBlur = 24; fx.shadowOffsetY = -6; fx.beginPath(); fx.moveTo(0, 1920);
     for (let x = 0; x <= 1080; x += 20) fx.lineTo(x, y0 + Math.sin(x / 140 + i * 2 + t * sp * .3) * 40 + Math.sin(x / 37 + i) * 6); fx.lineTo(1080, 1920); fx.fill(); fx.shadowBlur = 0; fx.shadowOffsetY = 0; });
@@ -328,6 +341,68 @@ function render(t) {
     o += `<g opacity="${ab}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linecap="round"><line x1="${cx}" y1="${cy - 40}" x2="${cx}" y2="1330"/><path d="M${cx - 120} 1330 h240"/>
       <circle cx="${cx}" cy="${cy - 52}" r="14" fill="${TH.acc}"/><line x1="${cx - ex}" y1="${cy - ey}" x2="${cx + ex}" y2="${cy + ey}" stroke-width="7"/>${pan(cx - ex, cy - ey)}${pan(cx + ex, cy + ey)}</g>`;
     if (lv > 0 && lv < 1) o += `<circle cx="${cx}" cy="${cy}" r="${60 + 200 * lv}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${(1 - lv) * ab}"/>`; }
+  // التضاعف: نقطة نور واحدة تنقسم عشراً في دائرة حول البطاقة عند الكلمة المفتاح (حسنة بعشر أمثالها)
+  const am = act('multiply', .4);
+  if (am > 0) { const sp = eob((t - kT) / .9), N = 10, cyM = 1020;
+    o += `<circle cx="540" cy="${cyM}" r="${18 * (1 - .4 * cl(sp)) + 3 * Math.sin(t * 4)}" fill="${TH.acc}" opacity="${am}" style="${glow}"/>`;
+    if (sp > 0) for (let i = 0; i < N; i++) { const an = -Math.PI / 2 + i / N * Math.PI * 2 + t * .25, r = 430 * sp;
+      const x = 540 + Math.cos(an) * r, y = cyM + Math.sin(an) * r * 1.25;
+      o += `<line x1="540" y1="${cyM}" x2="${x}" y2="${y}" stroke="${TH.acc}" stroke-width="2" opacity="${am * .35 * cl(sp)}"/><circle cx="${x}" cy="${y}" r="${12 + 3 * Math.sin(t * 3 + i)}" fill="${TH.acc}" opacity="${am * cl(sp)}" style="${glow}"/>`; } }
+  // الدوام: قطرات نور تتابع بانتظام فتملأ حوضاً تحت البطاقة شيئاً فشيئاً (أدومها وإن قلّ)
+  const ad = act('drip', .4);
+  if (ad > 0) { const per = .55, n0 = Math.floor((t - b.t0) / per), lvl = cl((t - b.t0) / Math.max(1, b.t1 - b.t0 - .3));
+    const top = 1760 - 150 * lvl;
+    for (let k = Math.max(0, n0 - 2); k <= n0; k++) { const q = (t - b.t0 - k * per) / .7; if (q < 0 || q > 1) continue;
+      const y = lerp(1420, top, q * q); o += `<path d="M540 ${y - 30} Q558 ${y} 540 ${y + 12} Q522 ${y} 540 ${y - 30}Z" fill="${TH.acc}" opacity="${ad}" style="${glow}"/>`;
+      if (q > .92) o += `<ellipse cx="540" cy="${top}" rx="${40 + 160 * (q - .92) / .08}" ry="10" fill="none" stroke="${TH.acc}" stroke-width="3" opacity="${ad * (1 - (q - .92) / .08)}"/>`; }
+    o += `<path d="M340 ${1760 - 170} L380 1760 L700 1760 L740 ${1760 - 170}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linejoin="round" opacity="${ad}" style="${glow}"/>
+      <path d="M${380 - 40 * (1760 - top) / 170} ${top} L${700 + 40 * (1760 - top) / 170} ${top} L700 1760 L380 1760Z" fill="${TH.acc}" fill-opacity=".45" opacity="${ad}"/>`; }
+  // ---- آثار الابتسامة ----
+  // الصدقة: خطّ من نور يُرسم فينحني ابتسامةً، وتظهر العينان عند الكلمة المفتاح، ثم تلمع
+  const aS = act('smile', .4);
+  if (aS > 0) { const dr = sm((t - b.t0 - .3) / Math.max(.8, kT - b.t0 - .6)), cv = sm((t - kT + .6) / .8), cy0 = 1640, N = 40, pts = [];
+    for (let i = 0; i <= N; i++) { const u = i / N, x = lerp(300, 780, u), y = cy0 + Math.sin(u * Math.PI) * 120 * cv - 10 * Math.sin(u * Math.PI * 2 + t * 2) * (1 - cv); pts.push(Math.round(x) + ',' + Math.round(y)); }
+    o += `<polyline points="${pts.slice(0, Math.round(N * dr) + 1).join(' ')}" fill="none" stroke="${TH.acc}" stroke-width="12" stroke-linecap="round" opacity="${aS}" style="${glow}"/>`;
+    const ey = eob((t - kT) / .5); if (ey > 0) for (const ex of [400, 680]) o += `<circle cx="${ex}" cy="1560" r="${22 * cl(ey)}" fill="${TH.acc}" opacity="${aS}" style="${glow}"/>`;
+    const sp = Math.max(0, 1 - Math.abs(t - kT - .5) / .5); for (let i = 0; i < 3 && sp > 0; i++) { const sx = 800 + i * 40, sy = 1560 - i * 50; o += `<path d="M${sx} ${sy - 20 * sp} L${sx + 6} ${sy} L${sx} ${sy + 20 * sp} L${sx - 6} ${sy}Z" fill="${TH.acc}" opacity="${sp * aS}"/>`; } }
+  // المعروف: بذرة صغيرة تنبت ساقاً وورقتين ثم تتفتّح زهرةً عند «طَلْق» (لا تحقرنّ شيئاً)
+  const aE = act('seed', .4);
+  if (aE > 0) { const gr = sm((t - b.t0 - .4) / Math.max(1, kT - b.t0 - .5)), bl = eob((t - kT + .1) / .7), bx = 540, by = 1850, top = by - 290 * gr, sw = Math.sin(t * 1.4) * 10 * gr;
+    o += `<g opacity="${aE}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="7" stroke-linecap="round"><path d="M${bx - 150} ${by} h300"/>
+      <ellipse cx="${bx}" cy="${by - 8}" rx="16" ry="11" fill="${TH.acc}"/>${gr > .02 ? `<path d="M${bx} ${by - 10} Q${bx - 30} ${(by + top) / 2} ${bx + sw} ${top}"/>` : ''}`;
+    for (const [k, s] of [[.4, -1], [.65, 1]]) { const lf = cl((gr - k) / .25); if (lf > 0) { const ly = by - 290 * k; o += `<path d="M${bx} ${ly} q${s * 70 * lf} ${-50 * lf} ${s * 110 * lf} ${-10 * lf} q${-s * 50 * lf} ${40 * lf} ${-s * 110 * lf} ${10 * lf}Z" fill="${TH.acc}" fill-opacity=".35"/>`; } }
+    if (bl > 0) for (let i = 0; i < 6; i++) { const an = i / 6 * Math.PI * 2 + t * .4; o += `<ellipse cx="${bx + sw + Math.cos(an) * 38 * cl(bl)}" cy="${top + Math.sin(an) * 38 * cl(bl)}" rx="${26 * cl(bl)}" ry="${14 * cl(bl)}" transform="rotate(${an * 57.3} ${bx + sw + Math.cos(an) * 38 * cl(bl)} ${top + Math.sin(an) * 38 * cl(bl)})" fill="${TH.acc}" fill-opacity=".4"/>`; }
+    if (bl > 0) o += `<circle cx="${bx + sw}" cy="${top}" r="${18 * cl(bl)}" fill="${TH.acc}"/>`; o += `</g>`; }
+  // الأثر: وجهان؛ من الأول تخرج دوائر تتّسع حتى تبلغ الثاني فيبتسم هو أيضاً عند «تبسّم»
+  const aR = act('ripple', .4);
+  if (aR > 0) { const A = [220, 1660], B = [860, 1660], R = 70, rs = sm((t - kT + .3) / .6);
+    const face = ([x, y], s, on) => `<g opacity="${aR}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="6" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${R}" fill="${TH.acc}" fill-opacity="${.12 + .2 * on}"/>
+      <circle cx="${x - 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><circle cx="${x + 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><path d="M${x - 32} ${y + 18} Q${x} ${y + 18 + 34 * s} ${x + 32} ${y + 18}"/></g>`;
+    o += face(A, 1, 1) + face(B, rs, rs);
+    for (let k = 0; k < 4; k++) { const q = ((t - b.t0) / 1.6 + k / 4) % 1, r = R + q * 620; o += `<circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${aR * (1 - q) * .6}"/>`; } }
+  // ---- آثار التوحيد (تحت البطاقة، مركزها 540,1660) ----
+  const OX = 540, OY = 1660;
+  // الأحد: نقطة نور واحدة تشتدّ عند الكلمة المفتاح وتخرج منها أشعة هادئة
+  const a1n = act('one', .4);
+  if (a1n > 0) { const k = eob((t - kT + .2) / .6), r = 16 + 14 * cl(k) + 3 * Math.sin(t * 2.5);
+    for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2 + t * .15, L = 60 + 90 * cl(k); o += `<line x1="${OX + Math.cos(an) * (r + 14)}" y1="${OY + Math.sin(an) * (r + 14)}" x2="${OX + Math.cos(an) * (r + 14 + L)}" y2="${OY + Math.sin(an) * (r + 14 + L)}" stroke="${TH.acc}" stroke-width="4" stroke-linecap="round" opacity="${a1n * .55 * cl(k)}"/>`; }
+    o += `<circle cx="${OX}" cy="${OY}" r="${r}" fill="${TH.acc}" opacity="${a1n}" style="${glow}"/>`; }
+  // المنزّه: دائرة كاملة تُرسم بلا بداية ولا نهاية حول النقطة
+  const aRg = act('ring', .4);
+  if (aRg > 0) { const q = sm((t - b.t0 - .3) / Math.max(.8, kT - b.t0)), R = 170, C = 2 * Math.PI * R;
+    o += `<circle cx="${OX}" cy="${OY}" r="${R}" fill="none" stroke="${TH.acc}" stroke-width="6" stroke-dasharray="${C * q} ${C}" transform="rotate(-90 ${OX} ${OY})" opacity="${aRg}" style="${glow}"/><circle cx="${OX}" cy="${OY}" r="20" fill="${TH.acc}" opacity="${aRg}" style="${glow}"/>`; }
+  // لا مثيل له: نقاط باهتة متشابهة تتلاشى، وتبقى نقطة النور وحدها
+  const aU = act('unique', .4);
+  if (aU > 0) { const f = 1 - sm((t - kT + .6) / 1.2);
+    for (let i = 0; i < 28; i++) { const x = 160 + (i * 137) % 760, y = 1500 + (i * 71) % 300 + Math.sin(t + i) * 8; if (Math.hypot(x - OX, y - OY) < 70) continue;
+      o += `<circle cx="${x}" cy="${y}" r="9" fill="${TH.dim}" opacity="${aU * f}"/>`; }
+    o += `<circle cx="${OX}" cy="${OY}" r="${24 + 6 * (1 - f)}" fill="${TH.acc}" opacity="${aU}" style="${glow}"/>`; }
+  // تعدل ثلث القرآن: دائرة يمتلئ ثلثها بالنور عند «ثُلُث»
+  const aTh = act('third', .4);
+  if (aTh > 0) { const q = eob((t - kT + .1) / .7), R = 150, an = -Math.PI / 2 + 2 * Math.PI / 3 * cl(q), x2 = OX + Math.cos(an) * R, y2 = OY + Math.sin(an) * R;
+    o += `<g opacity="${aTh}" style="${glow}"><circle cx="${OX}" cy="${OY}" r="${R}" fill="none" stroke="${TH.acc}" stroke-width="5"/>`;
+    if (q > 0) o += `<path d="M${OX} ${OY} L${OX} ${OY - R} A${R} ${R} 0 0 1 ${x2} ${y2} Z" fill="${TH.acc}" fill-opacity=".55"/>`;
+    o += `</g>`; }
   ov.innerHTML = o;
 }
 window.DURATION = S.duration;
