@@ -1,0 +1,103 @@
+{
+ "theme": "فجر",
+ "music": "none",
+ "sfx": false,
+ "duration": 37.67,
+ "veil": false,
+ "card": "rosette",
+ "cardGlyph": "جار",
+ "chipLabel": "وصيّة:",
+ "checklist": [
+  "الوصيّة",
+  "جبريل",
+  "الإكرام",
+  "الهديّة",
+  "الأمان"
+ ],
+ "out": "husn-aljiwar.mp4",
+ "blocks": [
+  {
+   "cmd": "الوصيّة",
+   "cmd_words": [
+    0,
+    0
+   ],
+   "cap": [
+    1,
+    5
+   ],
+   "key": 5,
+   "demo": "connect",
+   "ref": "النساء: ٣٦"
+  },
+  {
+   "cmd": "جبريل",
+   "cmd_words": [
+    6,
+    6
+   ],
+   "cap": [
+    7,
+    15
+   ],
+   "key": 15,
+   "demo": "rise",
+   "ref": "البخاري ومسلم"
+  },
+  {
+   "cmd": "الإكرام",
+   "cmd_words": [
+    16,
+    16
+   ],
+   "cap": [
+    17,
+    24
+   ],
+   "key": 23,
+   "demo": "heart",
+   "ref": "البخاري ومسلم"
+  },
+  {
+   "cmd": "الهديّة",
+   "cmd_words": [
+    25,
+    25
+   ],
+   "cap": [
+    26,
+    32
+   ],
+   "key": 32,
+   "demo": "gift",
+   "ref": "مسلم"
+  },
+  {
+   "cmd": "الأمان",
+   "cmd_words": [
+    33,
+    33
+   ],
+   "cap": [
+    34,
+    41
+   ],
+   "key": 41,
+   "demo": "ring",
+   "ref": "مسلم"
+  },
+  {
+   "cmd": "خمسُ وصايا",
+   "cmd_words": [
+    42,
+    43
+   ],
+   "cap": [
+    42,
+    52
+   ],
+   "key": 51,
+   "demo": "recap"
+  }
+ ]
+}
