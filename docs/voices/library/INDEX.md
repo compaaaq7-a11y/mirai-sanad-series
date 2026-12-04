@@ -24,3 +24,4 @@
 | عماد | `عماد/bank/<عبارة>` | 22 مقطعاً | مكنة — مقطوع من bank-full | بنك العبارات: qala-taala, sadaqa, wasiyya, ordinals, awwaluha, akhiruha, tadhakkar, hal-talam, khams-nasaih, sharikha, subscribe, follow, khamsat-order, ontime, quality, contact, thanks, ula, thaniya, thalitha, rabia, khamisa |
 | فيصل | `فيصل/silat-alrahim-full` | 33.7 ث | مكنة (826 رصيداً) | التقوى واتقوا الله الذي تساءلون به والأرحام العطاء وأاتذ القربى حقه ال… |
 | فيصل | `فيصل/hasanat-full` | 44.0 ث | مكنة (734 رصيداً) | الذكر كلمتان خفيفتان على اللسان ثقيلتان في الميزان حبيبتان إلى الرحمن … |
+| فيصل | `فيصل/tabassum-full` | 35.2 ث | مكنة 1002 رصيد | الصدقة تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ المعروف لَا تَحْقِ… |

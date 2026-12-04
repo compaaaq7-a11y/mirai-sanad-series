@@ -344,6 +344,29 @@ function render(t) {
       if (q > .92) o += `<ellipse cx="540" cy="${top}" rx="${40 + 160 * (q - .92) / .08}" ry="10" fill="none" stroke="${TH.acc}" stroke-width="3" opacity="${ad * (1 - (q - .92) / .08)}"/>`; }
     o += `<path d="M340 ${1760 - 170} L380 1760 L700 1760 L740 ${1760 - 170}" fill="none" stroke="${TH.acc}" stroke-width="5" stroke-linejoin="round" opacity="${ad}" style="${glow}"/>
       <path d="M${380 - 40 * (1760 - top) / 170} ${top} L${700 + 40 * (1760 - top) / 170} ${top} L700 1760 L380 1760Z" fill="${TH.acc}" fill-opacity=".45" opacity="${ad}"/>`; }
+  // ---- آثار الابتسامة ----
+  // الصدقة: خطّ من نور يُرسم فينحني ابتسامةً، وتظهر العينان عند الكلمة المفتاح، ثم تلمع
+  const aS = act('smile', .4);
+  if (aS > 0) { const dr = sm((t - b.t0 - .3) / Math.max(.8, kT - b.t0 - .6)), cv = sm((t - kT + .6) / .8), cy0 = 1640, N = 40, pts = [];
+    for (let i = 0; i <= N; i++) { const u = i / N, x = lerp(300, 780, u), y = cy0 + Math.sin(u * Math.PI) * 120 * cv - 10 * Math.sin(u * Math.PI * 2 + t * 2) * (1 - cv); pts.push(Math.round(x) + ',' + Math.round(y)); }
+    o += `<polyline points="${pts.slice(0, Math.round(N * dr) + 1).join(' ')}" fill="none" stroke="${TH.acc}" stroke-width="12" stroke-linecap="round" opacity="${aS}" style="${glow}"/>`;
+    const ey = eob((t - kT) / .5); if (ey > 0) for (const ex of [400, 680]) o += `<circle cx="${ex}" cy="1560" r="${22 * cl(ey)}" fill="${TH.acc}" opacity="${aS}" style="${glow}"/>`;
+    const sp = Math.max(0, 1 - Math.abs(t - kT - .5) / .5); for (let i = 0; i < 3 && sp > 0; i++) { const sx = 800 + i * 40, sy = 1560 - i * 50; o += `<path d="M${sx} ${sy - 20 * sp} L${sx + 6} ${sy} L${sx} ${sy + 20 * sp} L${sx - 6} ${sy}Z" fill="${TH.acc}" opacity="${sp * aS}"/>`; } }
+  // المعروف: بذرة صغيرة تنبت ساقاً وورقتين ثم تتفتّح زهرةً عند «طَلْق» (لا تحقرنّ شيئاً)
+  const aE = act('seed', .4);
+  if (aE > 0) { const gr = sm((t - b.t0 - .4) / Math.max(1, kT - b.t0 - .5)), bl = eob((t - kT + .1) / .7), bx = 540, by = 1850, top = by - 290 * gr, sw = Math.sin(t * 1.4) * 10 * gr;
+    o += `<g opacity="${aE}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="7" stroke-linecap="round"><path d="M${bx - 150} ${by} h300"/>
+      <ellipse cx="${bx}" cy="${by - 8}" rx="16" ry="11" fill="${TH.acc}"/>${gr > .02 ? `<path d="M${bx} ${by - 10} Q${bx - 30} ${(by + top) / 2} ${bx + sw} ${top}"/>` : ''}`;
+    for (const [k, s] of [[.4, -1], [.65, 1]]) { const lf = cl((gr - k) / .25); if (lf > 0) { const ly = by - 290 * k; o += `<path d="M${bx} ${ly} q${s * 70 * lf} ${-50 * lf} ${s * 110 * lf} ${-10 * lf} q${-s * 50 * lf} ${40 * lf} ${-s * 110 * lf} ${10 * lf}Z" fill="${TH.acc}" fill-opacity=".35"/>`; } }
+    if (bl > 0) for (let i = 0; i < 6; i++) { const an = i / 6 * Math.PI * 2 + t * .4; o += `<ellipse cx="${bx + sw + Math.cos(an) * 38 * cl(bl)}" cy="${top + Math.sin(an) * 38 * cl(bl)}" rx="${26 * cl(bl)}" ry="${14 * cl(bl)}" transform="rotate(${an * 57.3} ${bx + sw + Math.cos(an) * 38 * cl(bl)} ${top + Math.sin(an) * 38 * cl(bl)})" fill="${TH.acc}" fill-opacity=".4"/>`; }
+    if (bl > 0) o += `<circle cx="${bx + sw}" cy="${top}" r="${18 * cl(bl)}" fill="${TH.acc}"/>`; o += `</g>`; }
+  // الأثر: وجهان؛ من الأول تخرج دوائر تتّسع حتى تبلغ الثاني فيبتسم هو أيضاً عند «تبسّم»
+  const aR = act('ripple', .4);
+  if (aR > 0) { const A = [220, 1660], B = [860, 1660], R = 70, rs = sm((t - kT + .3) / .6);
+    const face = ([x, y], s, on) => `<g opacity="${aR}" style="${glow}" fill="none" stroke="${TH.acc}" stroke-width="6" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${R}" fill="${TH.acc}" fill-opacity="${.12 + .2 * on}"/>
+      <circle cx="${x - 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><circle cx="${x + 24}" cy="${y - 16}" r="7" fill="${TH.acc}"/><path d="M${x - 32} ${y + 18} Q${x} ${y + 18 + 34 * s} ${x + 32} ${y + 18}"/></g>`;
+    o += face(A, 1, 1) + face(B, rs, rs);
+    for (let k = 0; k < 4; k++) { const q = ((t - b.t0) / 1.6 + k / 4) % 1, r = R + q * 620; o += `<circle cx="${A[0]}" cy="${A[1]}" r="${r}" fill="none" stroke="${TH.acc}" stroke-width="4" opacity="${aR * (1 - q) * .6}"/>`; } }
   ov.innerHTML = o;
 }
 window.DURATION = S.duration;
