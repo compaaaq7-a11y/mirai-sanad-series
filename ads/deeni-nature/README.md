@@ -13,4 +13,4 @@
 tree-reflected-in-a-pond-1202 · waterfall-between-green-hills-100174 · clouds-traveling-slowly-with-the-wind-in-the-blue-sky-21582 · a-foggy-morning-in-the-forest-2187 · snow-falling-in-a-pine-forest-3352 · mist-at-the-base-of-a-snowy-mountain-3308 · moon-in-the-sky-at-the-evening-1938 · leaf-with-water-droplets-close-up-100916 · skyward-view-through-lush-trees-and-clouds-100175 · glowing-sun-through-a-tree-3979
 (الرابط: `https://mixkit.co/free-stock-video/<الاسم>/` — بحث عمودي: `https://mixkit.co/free-stock-video/discover/<كلمة>/?orientation=vertical`)
 
-البناء: `overlay.html` (طبقة الآية الشفافة) + ffmpeg (تكبير، ظهور واختفاء ناعم). الصوت: بانتظار اختيار المستخدم (تسجيل بشري أو فيصل من مكنة) — لا صوت مستنسخ للآيات.
+البناء: `overlay.html` (طبقة الآية الشفافة) + ffmpeg (تكبير، ظهور واختفاء ناعم). الصوت: فيصل (مكنة) — كل آية تُتلى مرتين (1.3 ث و5.8 ث)، بلا موسيقى ولا مؤثرات. التسجيل في `docs/voices/library/فيصل/deeni-nature-4ayat/`.
