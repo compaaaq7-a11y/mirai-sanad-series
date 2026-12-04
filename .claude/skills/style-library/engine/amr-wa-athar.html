@@ -276,7 +276,7 @@ function render(t) {
     p.closest('div').querySelector('.it').style.opacity = q > 0 ? 1 : .55; });
   // الملخّص: قائمة الأوامر تتراصّ وتضيء واحداً واحداً
   pills.forEach((d, i) => { const p = b.demo === 'recap' ? eob((t - b.t0 - .1 - i * .18) / .4) : (b.demo === 'loop' ? 1 - sm((t - b.t0) / .35) : 0);
-    d.style.top = (700 + i * 104) + 'px'; d.style.opacity = cl(p); d.style.transform = `translateX(-50%) scale(${.8 + .2 * cl(p)})`;
+    d.style.top = (S.bgFrames ? 330 + i * 98 : 700 + i * 104) + 'px'; d.style.opacity = cl(p); d.style.transform = `translateX(-50%) scale(${.8 + .2 * cl(p)})`;
     const lit = b.demo === 'recap' && t > b.t0 + .3 + i * .45; d.style.color = lit ? TH.ink : TH.dim; d.style.borderColor = lit ? TH.acc : TH.line; });
   // مرجع الآية (صغير تحت البطاقة)
   $('ref').textContent = b.ref || ''; $('ref').style.opacity = b.ref ? cap.style.opacity * .9 : 0;
