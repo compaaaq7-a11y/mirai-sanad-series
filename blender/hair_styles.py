@@ -160,6 +160,9 @@ def style_B():
                 pts.append(tip)
                 radii = [0.6] + [1.0] * (len(pts) - 3) + [0.7, 0.15]
                 lock(f"{who}_curlLock{k}", who, pts, radii, m, (0.11 if ring == 0 else 0.1) * (1 if who == "Sanad" else 0.92)); k += 1
+        # تاج ناعم يغطي نقطة التقاء الخصلات أعلى الرأس
+        top, _ = scalp(who, radians(90), 0.0, 1.07)
+        G["sph"](f"{who}_curlCrown", (top.x, top.y - 0.03, top.z - 0.035), (0.2, 0.2, 0.07), m, who)
         if who == "Mirai":   # ذيلان مموّجان ناعمان
             for s in (-1, 1):
                 base = Vector((c[0] + s * 0.5, 0.1, 1.74))

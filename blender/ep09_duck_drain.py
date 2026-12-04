@@ -32,7 +32,16 @@ def F(t: float) -> int:
 # ============================================================ الشخصيتان v2
 src = (HERE / "chars_v2.py").read_text(encoding="utf-8")
 src = src[: src.index("# ---------------- set:")]
-exec(compile(src, "chars_v2.py", "exec"), {"__name__": "chars_v2"})
+CH = {"__name__": "chars_v2"}
+exec(compile(src, "chars_v2.py", "exec"), CH)
+# شعر الخصلات المتموّجة (النموذج B الذي اختاره صاحب القناة) بدل الكرات
+_hs = (HERE / "hair_styles.py").read_text(encoding="utf-8")
+_hs = _hs[_hs.index("HAIR_PARTS ="): _hs.index("def stage():")]
+import math as _m, random as _r
+from math import cos as _c, sin as _s, radians as _rad
+_HS = {"G": CH, "sc": bpy.context.scene, "bpy": bpy, "math": _m, "random": _r, "Vector": Vector, "cos": _c, "sin": _s, "radians": _rad}
+exec(compile(_hs, "hair_styles.py", "exec"), _HS)
+_HS["style_B"]()
 
 scene = bpy.context.scene
 scene.render.fps = FPS
@@ -261,6 +270,16 @@ for side, (y0, y1) in (("back", (PATH_Y[1], 14)), ("front", (-10, PATH_Y[0]))):
     ps.child_percent = 2
 bpy.ops.mesh.primitive_plane_add(size=300, location=(0, 0, -0.004))
 bpy.context.object.data.materials.append(GRASS)
+# الأرضية الكبيرة كانت تسدّ فتحة المصرف: نثقبها
+import bmesh as _bm
+_g = bpy.context.object; _b = _bm.new(); _b.from_mesh(_g.data)
+_bm.ops.bisect_plane  # noqa
+for _x in (-HOLE[0], HOLE[0]):
+    _bm.ops.bisect_plane(_b, geom=_b.verts[:] + _b.edges[:] + _b.faces[:], plane_co=(_x, 0, 0), plane_no=(1, 0, 0))
+for _y in (-HOLE[1], HOLE[1]):
+    _bm.ops.bisect_plane(_b, geom=_b.verts[:] + _b.edges[:] + _b.faces[:], plane_co=(0, _y, 0), plane_no=(0, 1, 0))
+_bm.ops.delete(_b, geom=[f for f in _b.faces if abs(f.calc_center_median().x) < HOLE[0] and abs(f.calc_center_median().y) < HOLE[1]], context="FACES")
+_b.to_mesh(_g.data); _b.free()
 
 # الممر: بلاطات حول فتحة المصرف، وحافّتان
 hx, hy = HOLE
@@ -361,7 +380,7 @@ def rig(who, cx):
     arms = [empty(f"{who}_shoulder{s}", (s * 0.29, 0, 1.07 - 0.58), spine) for s in (-1, 1)]
     legs = [empty(f"{who}_hip{s}", (cx + s * 0.12, 0, 0.55), root) for s in (-1, 1)]
     bpy.context.view_layer.update()
-    for o in [o for o in bpy.data.objects if o.get("who") == who and o.type == "MESH"]:
+    for o in [o for o in bpy.data.objects if o.get("who") == who and o.type in ("MESH", "CURVE")]:
         nm = o.name
         tgt = neck if any(kk in nm for kk in HEAD_KEYS) and "teddy" not in nm else spine
         for i, s in enumerate((-1, 1)):
@@ -853,14 +872,14 @@ SHOTS = [
     (0.0, 2.2, (1.5, -2.7, 0.85), (1.0, -2.9, 0.9), (0.5, 0.0, 0.15), (0.0, 0.0, 0.1), 30),
     (2.2, 6.6, (-1.5, -9.0, 2.6), (-0.8, -8.6, 2.5), (-3.2, 0.0, 0.9), (-0.5, -0.4, 0.8), 34),
     (6.6, 8.6, (-0.6, 4.2, 2.3), (-0.5, 4.0, 2.2), (0.0, -0.8, 0.8), (0.0, -0.8, 0.75), 34),
-    (8.6, 10.2, (0.08, 0.12, -0.45), (0.06, 0.1, -0.42), (0.0, -0.55, 1.6), (0.0, -0.55, 1.6), 20),
-    (10.2, 11.6, (0.1, 0.95, 2.0), (0.08, 0.9, 1.85), (0.0, -0.05, -0.5), (0.0, -0.05, -0.5), 26),
+    (8.6, 10.2, (GAP_X + 0.05, 0.55, 0.8), (GAP_X + 0.03, 0.5, 0.72), (GAP_X, -0.05, -0.55), (GAP_X, -0.05, -0.55), 28),
+    (10.2, 11.6, (0.1, 1.0, 0.22), (0.05, 0.95, 0.2), (0.0, -0.9, 1.35), (0.0, -0.9, 1.3), 24),
     (11.6, 17.5, (1.9, 4.4, 2.3), (1.6, 4.2, 2.2), (0.0, -0.6, 0.8), (-0.1, -0.7, 0.75), 34),
     (17.5, 23.8, (0.4, -9.2, 2.8), (1.6, -8.8, 2.6), (-0.3, 0.0, 0.9), (1.6, 0.2, 0.9), 34),
     (23.8, 26.2, (2.4, -6.4, 2.2), (2.2, -6.2, 2.1), (0.8, -0.6, 0.6), (0.4, -0.6, 0.6), 34),
     (26.2, 28.8, (0.2, 0.8, 2.3), (0.15, 0.75, 2.1), (0.0, -0.05, -0.4), (0.0, -0.1, 0.1), 22),
-    (28.8, 33.0, (0.9, -7.6, 2.0), (0.7, -7.4, 1.9), (0.6, -0.8, 0.8), (0.6, -0.9, 0.75), 34),
-    (33.0, 35.0, (3.0, -4.8, 1.3), (2.6, -4.5, 1.2), (1.4, -0.4, 0.4), (0.9, -0.3, 0.3), 30),
+    (28.8, 33.0, (0.9, -7.6, 2.0), (0.7, -7.4, 1.9), (0.6, -0.8, 1.25), (0.6, -0.9, 1.2), 34),
+    (33.0, 35.0, (3.4, -7.0, 1.7), (3.0, -6.6, 1.6), (1.2, -0.4, 0.6), (0.8, -0.3, 0.5), 30),
 ]
 for t0, t1, c0, c1, g0, g1, lens in SHOTS:
     for f, c, g in ((F(t0), c0, g0), (F(t1) - 1, c1, g1)):
@@ -951,14 +970,10 @@ def main():
     cy.transparent_max_bounces = 2
     cy.caustics_reflective = False
     cy.caustics_refractive = False
-    for vt, look in (("AgX", "AgX - Punchy"), ("Filmic", "Medium High Contrast")):
-        try:
-            scene.view_settings.view_transform = vt
-            scene.view_settings.look = look
-            break
-        except TypeError:
-            continue
-    scene.view_settings.exposure = 0.15
+    # فلتر برّاق: ألوان المواد كما هي بلا تبهيت
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0.0
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"
     if args.save:
