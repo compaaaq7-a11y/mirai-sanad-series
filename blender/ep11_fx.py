@@ -1,4 +1,4 @@
-"""مؤثرات أنمي ثنائية الأبعاد فوق إطارات Blender لحلقة «الجرو أضاع كرته!» (بلا أي نص على الشاشة).
+"""مؤثرات ثنائية الأبعاد خفيفة فوق إطارات Blender لحلقة «الجرو أضاع كرته!» (بلا أي نص على الشاشة).
 
 - خطوط تركيز (focus lines) بيضاء حول رأس الجرو لحظة الصدمة (0–0.85 ث و 76.8–77.45 ث).
 - «إطار الضربة» عند العثور على الكرة: إطاران بالأبيض والأسود المعكوس ثم انفجار خطوط شعاعية حول الكرة.
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 FPS = 24
-FOCUS = [(0.0, 0.85), (76.8, 77.45)]
+FOCUS = []                      # أسلوب ثلاثي الأبعاد: لا خطوط تركيز أنمي
 IMPACT = 59.1
 HEARTS = [(64.5, 66.0), (66.2, 67.6)]
 
@@ -101,9 +101,7 @@ def main():
         jobs = []
         if any(t0 <= t < t1 for t0, t1 in FOCUS):
             jobs.append("focus")
-        if IMPACT <= t < IMPACT + 2 / FPS:
-            jobs.append("impact")
-        elif IMPACT + 2 / FPS <= t < IMPACT + 0.7:
+        if IMPACT <= t < IMPACT + 0.7:          # بلا إطار أبيض وأسود (أنمي)؛ يبقى الانفجار الذهبي حول الكرة
             jobs.append("burst")
         if any(t0 <= t < t1 for t0, t1 in HEARTS):
             jobs.append("hearts")

@@ -1,8 +1,8 @@
-name: حلقة أنمي يوتيوب - الجرو أضاع كرته
+name: حلقة ثلاثية الأبعاد يوتيوب - الجرو أضاع كرته
 
 # ترسم الحلقة (أفقية 16:9، ≈95 ثانية) في Blender على 40 جهازاً بالتوازي، وتولّد موسيقى أصلية ومؤثرات (بلا تعليق صوتي)،
 # ثم تركّب الفيديو وتضعه في فرع videos للمراجعة فقط. لا نشر على يوتيوب هنا إطلاقاً.
-# النسخة 2: مشاهد بلا تداخل (حجم الطفلين 0.78 ومسارات جديدة، تحقّق منها blender/ep11_lost_ball.py --check).
+# النسخة 3: أسلوب ثلاثي الأبعاد مثل ep10 (بلا أنمي)، ومشاهد بلا تداخل (حجم الطفلين 0.78 ومسارات جديدة، تحقّق منها blender/ep11_lost_ball.py --check).
 on:
   workflow_dispatch:
     inputs:
@@ -97,7 +97,7 @@ jobs:
         with:
           name: audio
           path: .
-      - name: مؤثرات أنمي ثنائية الأبعاد (خطوط تركيز، إطار الضربة، قلوب)
+      - name: مؤثرات خفيفة (انفجار ذهبي، قلوب)
         run: python blender/ep11_fx.py --frames frames --anchors anchors.json
       - name: تركيب الفيديو
         run: |
@@ -106,11 +106,11 @@ jobs:
           ffmpeg -y -framerate 24 -pattern_type glob -i 'frames/f_*.png' -i audio.wav \
             -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.6,eq=saturation=1.08:contrast=1.03,format=yuv420p" \
             -af "loudnorm=I=-14:TP=-1.5:LRA=9" -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k \
-            -shortest -movflags +faststart output/ep11-lost-ball-anime.mp4
+            -shortest -movflags +faststart output/ep11-lost-ball-3d.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: ep11-lost-ball-anime
-          path: output/ep11-lost-ball-anime.mp4
+          name: ep11-lost-ball-3d
+          path: output/ep11-lost-ball-3d.mp4
       - name: إضافة الفيديو إلى فرع videos (للمراجعة فقط)
         env:
           TOKEN: ${{ github.token }}
@@ -123,8 +123,8 @@ jobs:
           if git clone -q --depth 1 --branch videos "$URL" vb; then :; else
             mkdir vb && cd vb && git init -q -b videos && git remote add origin "$URL" && cd ..
           fi
-          cp output/ep11-lost-ball-anime.mp4 vb/
+          cp output/ep11-lost-ball-3d.mp4 vb/
           cd vb
-          git add ep11-lost-ball-anime.mp4
-          git commit -q -m "anime ep11 from run $RUN_ID"
+          git add ep11-lost-ball-3d.mp4
+          git commit -q -m "3d ep11 from run $RUN_ID"
           git push -q origin videos
