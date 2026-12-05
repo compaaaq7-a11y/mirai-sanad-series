@@ -13,6 +13,14 @@ on:
         description: "دقة الرسم (تُكبَّر إلى 1920x1080)"
         required: false
         default: "1280x720"
+  push:
+    branches: [claude/zealous-ride-c9m662]
+    paths:
+      - blender/ep11_lost_ball.py
+      - blender/ep11_audio.py
+      - blender/ep11_fx.py
+      - blender/anime_look.py
+      - .github/workflows/ep11-anime.yml
 
 permissions:
   contents: write
