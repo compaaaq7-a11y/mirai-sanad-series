@@ -63,7 +63,7 @@ if S.get('bgMixkit'):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(bgd, 'src.mp4'), '-vf', vf, '-q:v', '3', os.path.join(bgd, 'f%05d.jpg')], check=True)
         open(kf, 'w').write(key)
     S['bgFrames'], S['bgFps'], S['bgCount'] = '_bg/f%05d.jpg', 30, len(_g.glob(os.path.join(bgd, 'f*.jpg')))
-spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount')}
+spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount'), 'capStyle': S.get('capStyle')}
 html = open(os.path.join(HERE, 'amr-wa-athar.html'), encoding='utf-8').read()
 html = html.replace('{{FONTS}}', 'file://' + FONTS).replace('/*SPEC*/', 'window.SPEC = ' + json.dumps(spec, ensure_ascii=False) + ';')
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(html)
