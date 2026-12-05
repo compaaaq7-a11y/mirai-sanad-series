@@ -40,7 +40,7 @@ for k, v in TOPICS.get(S.get('topic'), {}).items(): S.setdefault(k, v)
 blocks = []
 for i, b in enumerate(S['blocks']):
     c0, c1 = b['cmd_words']
-    t0 = 0.0 if i == 0 else max(0.0, min(W[c0]['start'], W[b['cap'][0]]['start']) - 0.3)
+    t0 = 0.0 if i == 0 else max(0.0, min(W[c0]['start'], W[b['cap'][0]]['start']) - 0.3 - S.get('cmdLead', 0))
     blocks.append({'cmd': b['cmd'], 'cmdFrom': c0, 'cmdTo': c1, 'capFrom': b['cap'][0], 'capTo': b['cap'][1],
                    'key': b.get('key'), 'demo': b['demo'], 'ticks': b.get('ticks'), 'ref': b.get('ref'), 'strike': b.get('strike'), 'from': b.get('from'), 'wingAt': b.get('wingAt'), 't0': round(t0, 3)})
 for i, b in enumerate(blocks): b['t1'] = blocks[i + 1]['t0'] if i + 1 < len(blocks) else dur
@@ -75,7 +75,7 @@ if S.get('bgMixkit'):
         for f in sorted(_g.glob(os.path.join(bgd, 'n*.jpg'))): os.rename(f, os.path.join(bgd, 'f' + os.path.basename(f)[1:]))
         open(kf, 'w').write(key)
     S['bgFrames'], S['bgFps'], S['bgCount'] = '_bg/f%05d.jpg', 30, len(_g.glob(os.path.join(bgd, 'f*.jpg')))
-spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount'), 'capStyle': S.get('capStyle')}
+spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount'), 'capStyle': S.get('capStyle'), 'cmdLead': S.get('cmdLead', 0)}
 html = open(os.path.join(HERE, 'amr-wa-athar.html'), encoding='utf-8').read()
 html = html.replace('{{FONTS}}', 'file://' + FONTS).replace('/*SPEC*/', 'window.SPEC = ' + json.dumps(spec, ensure_ascii=False) + ';')
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(html)
@@ -83,7 +83,7 @@ open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(html)
 # الموسيقى والمؤثرات المرتبطة بالحركة: نقرة لكل حرف يُكتب، ووش عند كل أمر جديد، بوب للعناصر، دينغ على الكلمة المفتاح الأخيرة
 ev = []
 for i, b in enumerate(blocks):
-    c0, c1 = W[b['cmdFrom']]['start'] - .05, W[b['cmdTo']]['end']; n = len(b['cmd'].replace(' ', ''))
+    LD = S.get('cmdLead', 0); c0 = W[b['cmdFrom']]['start'] - .05 - LD; c1 = W[b['cmdFrom']]['start'] - .05 if LD else W[b['cmdTo']]['end']; n = len(b['cmd'].replace(' ', ''))
     if i: ev.append(['whoosh', b['t0'], 0.35])
     for k in range(0, n, 2): ev.append(['tick', round(c0 + (c1 - c0) * k / n, 3)])
     if b['key'] is not None and b['demo'] not in ('words', 'heart', 'break'): ev.append(['chime' if S.get('music') == 'none' else 'pop', W[b['key']]['start']])

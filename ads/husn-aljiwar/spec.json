@@ -2,7 +2,7 @@
  "theme": "فجر",
  "music": "none",
  "sfx": false,
- "duration": 45.11,
+ "duration": 47.84,
  "veil": false,
  "card": "rosette",
  "cardGlyph": "جار",
@@ -101,5 +101,6 @@
   }
  ],
  "bgMixkit": "palm-tree-in-front-of-the-sun-1191",
- "capStyle": "siraj"
+ "capStyle": "siraj",
+ "cmdLead": 0.5
 }
