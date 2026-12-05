@@ -25,3 +25,15 @@
 | beast-roar.wav | Aggressive beast roar (#13) | 1.46 ث | زئير وحش — مخيف؛ للأطفال يُستعمل مخففاً أو مقلوباً لمقلب مضحك فقط |
 | dogs-barking-horde.wav | Horde of barking dogs (#60) | 10.53 ث | كلاب كثيرة تنبح (مقطع قصير منه) |
 | wolf-howl-single.wav | Wolf howling (#1775) | 8.03 ث | ذئب واحد يعوي ليلاً |
+| dog-whimper-sad.wav | Dog whimper sad (#466) | 3.15 ث | جرو حزين يئنّ — لحظة ضياع الكرة |
+| dog-sad-whimper.wav | Sad dog whimper (#467) | 4.09 ث | أنين ثانٍ أخفّ |
+| puppy-barks-happy.wav | Puppy barks (#741) | 6.31 ث | نباح جرو فرح (مقطع قصير منه) |
+| dog-sniffing.wav | Dog sniffing (#49) | 4.86 ث | جرو يشمّ الأرض أثناء تتبّع الأثر |
+| kid-giggle-laugh.wav | Kid giggle laugh (#431) | 2.28 ث | ضحكة طفل مكتومة |
+| child-laughing-happily.wav | Child laughing happily (#2263) | 0.76 ث | ضحكة طفل قصيرة سعيدة |
+| rubber-duck-squeak.wav | Rubber duck squeak (#1014) | 0.67 ث | صفير البطة المطاطية |
+| boing-hit.wav | Cartoon boing (#2894) | 1.24 ث | «بوينغ» كرتوني (ميل الرأس، قفز الكرة) |
+| fairy-magic-sparkle.wav | Fairy magic sparkle (#871) | 1.30 ث | لمعة سحرية (فكرة، رؤية الكرة) |
+| magic-sparkle-whoosh.wav | Magic sparkle whoosh (#2350) | 3.5 ث | ظهور آثار الأقدام المضيئة |
+| cartoon-panic-squeak.wav | Cartoon panic squeak (#1010) | 0.84 ث | ذعر كرتوني |
+| magic-wand-sparkle.wav | Magic wand sparkle (#3062) | 2.5 ث | لحظة العثور على الكرة |
