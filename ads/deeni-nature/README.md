@@ -16,10 +16,10 @@
 |---|---|---|
 | شروق | sun-setting-or-rising-over-palm-trees-1170 | بِرّ الوالدين |
 | شروق | sun-over-hills-1183 | التبسّم |
-| شروق | meadow-covered-with-grass-and-trees-in-the-blazing-sun-40657 | حسن الجوار |
+| شروق | meadow-covered-with-grass-and-trees-in-the-blazing-sun-40657 | ⚠️ الكاميرا تتحرك — لا يُستعمل |
 | شروق | sun-hiding-between-hills-on-the-horizon-3980 (معكوس) | آية اليُسر 02 |
 | غروب | the-sun-hiding-on-the-horizon-3133 | التوحيد |
-| غروب | palm-tree-in-front-of-the-sun-1191 | متاح |
+| غروب | palm-tree-in-front-of-the-sun-1191 | حسن الجوار (كاميرا ثابتة) |
 | غروب | silhouette-of-a-lighthouse-during-sunset-3981 | متاح |
 | غروب | lake-on-the-outskirts-of-a-big-city-at-sunset-40651 | متاح |
 | طيور | birds-soaring-above-a-rocky-cliff-and-green-foliage-100177 | صلة الرحم |

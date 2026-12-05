@@ -163,7 +163,7 @@ const fx = $('fx').getContext('2d'); const sparks = Array.from({length:18}, () =
 let bgImg = null;
 // خلفية فيديو طبيعي: إطارات JPG تُحمَّل إطاراً إطاراً (حتمي)، وتدور ذهاباً وإياباً فلا قفزة عند نهاية المقطع
 let vf = null;
-const vIndex = t => { const n = S.bgCount, per = 2 * (n - 1); let i = Math.floor(t * S.bgFps) % per; return i >= n ? per - i : i; };
+const vIndex = t => Math.floor(t * S.bgFps) % S.bgCount;   // للأمام دائماً (الإطارات مُعدّة كحلقة ناعمة في amr_build)
 const loadV = t => new Promise(r => { const im = new Image(); im.onload = () => { vf = im; r(); }; im.onerror = () => r(); im.src = S.bgFrames.replace('%05d', String(vIndex(t) + 1).padStart(5, '0')); });
 const bgLoad = S.bgFrames ? loadV(0) : S.bgImage ? new Promise(r => { bgImg = new Image(); bgImg.onload = r; bgImg.onerror = r; bgImg.src = S.bgImage; }) : Promise.resolve();
 const clouds = Array.from({length:7}, () => ({x:R()*1400 - 160, y:120 + R()*1500, s:.6 + R()*.8, v:6 + R()*10}));

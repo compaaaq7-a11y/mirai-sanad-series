@@ -49,7 +49,7 @@ for i, b in enumerate(blocks): b['t1'] = blocks[i + 1]['t0'] if i + 1 < len(bloc
 if S.get('bgMixkit'):
     import re, urllib.request, glob as _g
     bgd = os.path.join(D, '_bg'); os.makedirs(bgd, exist_ok=True)
-    key = S['bgMixkit'] + ('|rev' if S.get('bgReverse') else '')
+    key = S['bgMixkit'] + ('|rev' if S.get('bgReverse') else '') + '|loop1'
     kf = os.path.join(bgd, 'clip.txt')
     if not os.path.exists(kf) or open(kf).read() != key:   # تغيّر المقطع: امسح الإطارات القديمة
         for f in _g.glob(os.path.join(bgd, '*')): os.remove(f)
@@ -61,6 +61,18 @@ if S.get('bgMixkit'):
         vf = 'scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5,fps=30'
         if S.get('bgReverse'): vf = 'reverse,' + vf
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(bgd, 'src.mp4'), '-vf', vf, '-q:v', '3', os.path.join(bgd, 'f%05d.jpg')], check=True)
+        # حلقة أمامية ناعمة (لا ذهاب وإياب): آخر ثانية تذوب في أول ثانية، فيستمر المشهد للأمام بلا ارتداد للكاميرا
+        from PIL import Image as _I
+        fr = sorted(_g.glob(os.path.join(bgd, 'f*.jpg'))); N = len(fr); L = min(30, N // 4)
+        head = [_I.open(f).convert('RGB') for f in fr[:L]]
+        for i in range(N - L):            # الإطار الجديد i = القديم i+L (الكتابة تتقدّم ولا تدوس ما لم يُقرأ بعد)
+            _im = _I.open(fr[i + L]).convert('RGB')
+            if i >= N - 2 * L:
+                u = (i - (N - 2 * L) + 1) / (L + 1); u = u * u * (3 - 2 * u)
+                _im = _I.blend(_im, head[i - (N - 2 * L)], u)
+            _im.save(os.path.join(bgd, 'n%05d.jpg' % (i + 1)), quality=90)
+        for f in fr: os.remove(f)
+        for f in sorted(_g.glob(os.path.join(bgd, 'n*.jpg'))): os.rename(f, os.path.join(bgd, 'f' + os.path.basename(f)[1:]))
         open(kf, 'w').write(key)
     S['bgFrames'], S['bgFps'], S['bgCount'] = '_bg/f%05d.jpg', 30, len(_g.glob(os.path.join(bgd, 'f*.jpg')))
 spec = {'theme': S.get('theme', 'كهرمان'), 'bg': S.get('bg'), 'bgImage': S.get('bgImage'), 'colors': S.get('colors'), 'bpm': S.get('bpm', 100), 'duration': dur, 'words': W, 'blocks': blocks, 'checklist': S.get('checklist'), 'card': S.get('card'), 'cardGlyph': S.get('cardGlyph'), 'chipLabel': S.get('chipLabel'), 'veil': S.get('veil', True), 'bgFrames': S.get('bgFrames'), 'bgFps': S.get('bgFps'), 'bgCount': S.get('bgCount'), 'capStyle': S.get('capStyle')}
