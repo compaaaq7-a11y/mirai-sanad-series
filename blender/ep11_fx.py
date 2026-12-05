@@ -3,6 +3,7 @@
 - خطوط تركيز (focus lines) بيضاء حول رأس الجرو لحظة الصدمة (0–0.85 ث و 76.8–77.45 ث).
 - «إطار الضربة» عند العثور على الكرة: إطاران بالأبيض والأسود المعكوس ثم انفجار خطوط شعاعية حول الكرة.
 - قلوب وردية تصعد من رأس الجرو أثناء اللعقات.
+- تدريج سينمائي لكل الإطارات: توهّج ناعم للأضواء وتظليل خفيف للأطراف.
 
     python blender/ep11_fx.py --frames frames --anchors build/ep11/anchors.json
 (يعدّل الإطارات في مكانها؛ أسماؤها f_0001.png ...)
@@ -13,7 +14,7 @@ import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 FPS = 24
 FOCUS = []                      # أسلوب ثلاثي الأبعاد: لا خطوط تركيز أنمي
@@ -88,6 +89,21 @@ def hearts(img, c, u, seed):
     return Image.alpha_composite(base, ov).convert("RGB")
 
 
+_VIG = {}
+
+
+def grade(img):
+    """تدريج سينمائي أخير: توهّج ناعم للأضواء العالية، وتظليل خفيف للأطراف يشدّ العين إلى الوسط."""
+    W, H = img.size
+    if (W, H) not in _VIG:
+        m = Image.radial_gradient("L").resize((W, H), Image.BILINEAR)          # 0 في الوسط ← 255 في الأطراف
+        _VIG[(W, H)] = m.point(lambda v: int(255 - 0.20 * 255 * min(1.0, (v / 255) ** 2 * 1.6)))
+    g = img.convert("L").point(lambda v: 0 if v < 205 else int((v - 205) * 5.1))
+    glow = Image.composite(img, Image.new("RGB", (W, H)), g).filter(ImageFilter.GaussianBlur(W / 90))
+    img = ImageChops.screen(img, glow.point(lambda v: int(v * 0.35)))
+    return ImageChops.multiply(img, Image.merge("RGB", [_VIG[(W, H)]] * 3))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", required=True)
@@ -105,8 +121,6 @@ def main():
             jobs.append("burst")
         if any(t0 <= t < t1 for t0, t1 in HEARTS):
             jobs.append("hearts")
-        if not jobs:
-            continue
         img = Image.open(f).convert("RGB")
         W, H = img.size
         i = min(idx - 1, len(an["head"]) - 1)
@@ -122,6 +136,7 @@ def main():
             elif j == "hearts":
                 t0 = next(x for x, y in HEARTS if x <= t < y)
                 img = hearts(img, head, (t - t0) / 1.5, int(t0))
+        img = grade(img)
         img.save(f)
     print("fx done")
 

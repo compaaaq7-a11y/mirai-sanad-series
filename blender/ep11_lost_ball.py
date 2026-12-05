@@ -1,10 +1,10 @@
-"""سند وميراي: الجرو أضاع كرته! (حلقة ثلاثية الأبعاد ≈ 95 ثانية لليوتيوب، أفقية 16:9، بلا تعليق صوتي).
+"""سند وميراي: الجرو أضاع كرته! (حلقة سينمائية ثلاثية الأبعاد ≈ 95 ثانية لليوتيوب، أفقية 16:9، بلا تعليق صوتي).
 
 الجرو «بندق» يجد سريره بلا كرته الحمراء فيبكي. سند يبحث مذعوراً، وميراي تعلّمهم أن يهدؤوا بنفَس عميق،
 ثم تظهر آثار أقدام مضيئة يتبعونها على رؤوس الأصابع (عطسة عند الزهور، وسند يتزحلق!) حتى الشجيرات،
 فيُخرج سند بطة مطاطية، وتبحث ميراي في الأماكن المنخفضة فتجد الكرة تحت المقعد. احتفال، ثم تقفز الكرة
 من فم الجرو مرة أخرى فتعيدها ميراي، وختام هادئ بلعبة «أحضِر الكرة».
-الدرس: اهدأ، تتبّع خطواتك، وابحث في الأماكن المنخفضة. أسلوب ثلاثي الأبعاد مثل ep10 (إضاءة ناعمة وظلال حقيقية).
+الدرس: اهدأ، تتبّع خطواتك، وابحث في الأماكن المنخفضة. أسلوب سينمائي: شمس العصر وضوء خلفي، بشرة ناعمة يعبرها الضوء، فرو مخملي، عمق ميدان وضبابية حركة.
 
     python blender/ep11_lost_ball.py --still 0.5,9,22,40,49.5,59.3,64.5,88 --res 960x540 --samples 8 --out build/ep11/stills
     python blender/ep11_lost_ball.py --frames 1 60 --res 1280x720 --samples 24 --out build/ep11/frames
@@ -1373,17 +1373,24 @@ for o in (cam, tgt, cam_d):
     if ad and ad.action:
         for fc in getattr(ad.action, "fcurves", []):
             for kp in fc.keyframe_points:
-                kp.interpolation = "LINEAR"
+                kp.interpolation = "BEZIER"          # حركة سينمائية: تسارع وتباطؤ ناعم داخل كل لقطة
+                kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
 
 # ============================================================ الإضاءة والسماء
 sun_d = bpy.data.lights.new("sun", "SUN")
-sun_d.energy = 3.4
-sun_d.color = (1.0, 0.93, 0.8)
-sun_d.angle = radians(8)
+sun_d.energy = 3.5                                         # شمس العصر: دافئة ومنخفضة وظلال أطول
+sun_d.color = (1.0, 0.86, 0.66)
+sun_d.angle = radians(4)
 sun = link(bpy.data.objects.new("sun", sun_d))
-sun.rotation_euler = (radians(45), 0, radians(-30))
+sun.rotation_euler = (radians(56), 0, radians(-34))
+rim_d = bpy.data.lights.new("rim", "SUN")                  # ضوء خلفي يرسم حدود الشخصيات بالنور
+rim_d.energy = 2.2
+rim_d.color = (1.0, 0.9, 0.75)
+rim_d.angle = radians(6)
+rim = link(bpy.data.objects.new("rim", rim_d))
+rim.rotation_euler = (radians(-62), 0, radians(18))
 fill_d = bpy.data.lights.new("fill", "SUN")                 # ضوء سماوي ناعم يملأ الظلال (أسلوب ep10 الثلاثي الأبعاد)
-fill_d.energy = 0.7
+fill_d.energy = 0.55
 fill_d.color = (0.75, 0.85, 1.0)
 fill_d.angle = radians(30)
 fill = link(bpy.data.objects.new("fill", fill_d))
@@ -1401,10 +1408,48 @@ mapn.inputs["Rotation"].default_value = (0, radians(-90), 0)
 wn.links.new(tco.outputs["Generated"], mapn.inputs["Vector"])
 wn.links.new(mapn.outputs["Vector"], grad.inputs["Vector"])
 wn.links.new(grad.outputs["Fac"], ramp.inputs["Fac"])
-ramp.color_ramp.elements[0].color = (*lin("#BFE3FF"), 1)
-ramp.color_ramp.elements[1].color = (*lin("#5BA8F0"), 1)
+ramp.color_ramp.elements[0].color = (*lin("#D6ECFF"), 1)    # أفق فاتح وقبة زرقاء
+ramp.color_ramp.elements[1].color = (*lin("#5FA6EE"), 1)
 wn.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-bg.inputs["Strength"].default_value = 0.9
+bg.inputs["Strength"].default_value = 0.95
+
+
+def cinematic():
+    """ترقية سينمائية للمواد: بشرة ناعمة يعبرها الضوء، فرو مخملي، لمعة شعر، عشب متنوّع اللون والملمس."""
+    for m in bpy.data.materials:
+        if not m.use_nodes or not m.node_tree:
+            continue
+        nt = m.node_tree
+        b = nt.nodes.get("Principled BSDF")
+        if b is None:
+            continue
+        n = m.name.lower()
+        if "skin" in n:
+            b.inputs["Subsurface Weight"].default_value = 0.22
+            b.inputs["Subsurface Radius"].default_value = (1.0, 0.42, 0.22)
+            b.inputs["Subsurface Scale"].default_value = 0.05
+            b.inputs["Roughness"].default_value = 0.5
+        elif n in ("pup_fur", "pup_white", "pup_ear"):
+            b.inputs["Sheen Weight"].default_value = 0.9
+            b.inputs["Sheen Roughness"].default_value = 0.4
+            b.inputs["Roughness"].default_value = 0.8
+            tx = nt.nodes.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = 420; tx.inputs["Detail"].default_value = 4
+            bn = nt.nodes.new("ShaderNodeBump"); bn.inputs["Strength"].default_value = 0.25
+            nt.links.new(tx.outputs["Fac"], bn.inputs["Height"]); nt.links.new(bn.outputs["Normal"], b.inputs["Normal"])
+        elif n.startswith("hair"):
+            b.inputs["Sheen Weight"].default_value = 0.35
+            b.inputs["Roughness"].default_value = 0.45
+        elif n in ("grass", "grass_dark"):
+            base = tuple(b.inputs["Base Color"].default_value)
+            tx = nt.nodes.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = 3.0; tx.inputs["Detail"].default_value = 5
+            rp = nt.nodes.new("ShaderNodeValToRGB")
+            rp.color_ramp.elements[0].color = (base[0] * 0.78, base[1] * 0.86, base[2] * 0.7, 1)
+            rp.color_ramp.elements[1].color = (min(1, base[0] * 1.25), min(1, base[1] * 1.08), base[2] * 0.75, 1)
+            nt.links.new(tx.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
+            t2 = nt.nodes.new("ShaderNodeTexNoise"); t2.inputs["Scale"].default_value = 160; t2.inputs["Detail"].default_value = 3
+            bn = nt.nodes.new("ShaderNodeBump"); bn.inputs["Strength"].default_value = 0.35
+            nt.links.new(t2.outputs["Fac"], bn.inputs["Height"]); nt.links.new(bn.outputs["Normal"], b.inputs["Normal"])
+            b.inputs["Sheen Weight"].default_value = 0.3
 
 
 # ============================================================ الرسم
@@ -1538,8 +1583,13 @@ def main():
     cy.transparent_max_bounces = 2
     cy.caustics_reflective = False
     cy.caustics_refractive = False
-    # أسلوب ثلاثي الأبعاد مثل ep10: إضاءة ناعمة وظلال حقيقية، بلا خطوط حبر
-    scene.view_settings.view_transform = "Standard"
+    # أسلوب سينمائي: مواد مطوّرة، عمق ميدان، ضبابية الحركة، وإدارة ألوان AgX
+    cinematic()
+    cam_d.dof.aperture_fstop = 3.2
+    r.use_motion_blur = True
+    r.motion_blur_shutter = 0.4
+    cy.diffuse_bounces = 3
+    scene.view_settings.view_transform = "Standard"      # ألوان الأطفال الزاهية كما هي (AgX يبهّتها)
     scene.view_settings.look = "None"
     scene.view_settings.exposure = 0.0
     r.image_settings.file_format = "PNG"
