@@ -34,6 +34,7 @@
 | رقصة على أغنية | librosa للنبض + Whisper للكلمات (مثال كامل: `ads/dance-03/`) |
 | أسلوب بصري | «ورقٌ ونور» افتراضياً، أو `style-library`، أو جديد (مثل «حديقة اللبّاد») — لا قالب مكرر |
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
+| لوحة مرسومة بالكود (خلفية حلقة، صورة مصغّرة، عمل ديني، «لوحة تُرسم أمامك») | `claude-drawing` (83 أسلوباً، numpy+Pillow مجاناً؛ اقرأ `CHANNEL-AR.md` أولاً) — مثال: `ads/drawing-night-meadow/` |
 | ملصقات متحركة (منشورات المجتمع، نهايات الشورتس، واتساب) | `character-animation` (GIF/WebP/SVG شفافة) |
 | تحريك وجه صورة | `liveportrait` (ليس للرسم المسطّح؛ للمجسّمات والصور، بقواعد الخصوصية) |
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
