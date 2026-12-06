@@ -16,4 +16,5 @@
 حركة ثانوية (لهاث، اهتزاز خفيف للكاميرا مع الهبّات)، ظلّ واضح دائماً. الكاميرا واسعة ثابتة.
 
 **البناء:** `python3 build.py` ← `python3 soundtrack.py` ثم `loudnorm` ← `rec_html_par.mjs karb.html karb-desert.mp4 32 4 soundtrack.wav` (المسارات مطلقة).
-**الصوت:** `voice/seg_*.wav` مقتطعة ومنظّفة من `docs/pronunciation/dua-karb-ref.m4a`؛ `steps.json` أوقات الخطوات من المحرّك.
+**الصوت:** `voice/seg_*.wav` مقتطعة ومنظّفة ومفخّمة تفخيماً خفيفاً (rubberband pitch=0.8909 formant=shifted + دفء 140Hz) حتى لا يُعرف صاحبه، من `docs/pronunciation/dua-karb-ref.m4a`؛ `steps.json` أوقات الخطوات من المحرّك.
+**الريح:** خفيفة جداً (WIND_GAIN=.07، نحو 24 dB تحت الصوت) بطلب صاحب القناة.
