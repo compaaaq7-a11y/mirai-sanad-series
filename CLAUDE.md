@@ -49,6 +49,7 @@
 | فيديو بمقدّم أفاتار يتكلم (إعلان عميل خمسات) | `avatar-video` (HeyGen مدفوع؛ اقرأ `CHANNEL-AR.md`: `liveportrait`/`effects` مجاناً أولاً، `test:true` للمعاينة، وصور الأشخاص بموافقتهم فقط ولا صور للطفلين أبداً) |
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
 | إعلانات خمسات وريلز | `shorts-pack`، `salam-skill`، `effects` (فيديو متكلم)، `pixel-art`، `logo-design` |
+| **فحص الجودة قبل أي معاينة أو نشر** | `character-animation-qa` (`scripts/qa.py --html … --mp4 …` ← pass/revise/fail + `contact.jpg` للمراجعة البصرية؛ تجمّد، إطارات فارغة، أخطاء متصفح، أبعاد، صوت) |
 | عنوان ووصف ووسوم | `yt-package` + `yt-seo` (انظر قائمة الرفع) |
 | تعليق صوتي عبر Azure الرسمي (بديل إن تعطّل edge-tts، أو ترخيص تجاري واضح لعميل) | `azure-text-to-speech` (اقرأ `CHANNEL-AR.md`: أصواتنا هي أصوات Azure نفسها؛ `tts.py` مجاناً افتراضياً؛ `scripts/azure_tts.py` يقدّر التكلفة ولا يتصل إلا بـ `--yes`) |
 | تفريغ صوت لنص (ترجمة، مزامنة كلمات، مقابلات عملاء) | `faster-whisper` محلياً مجاناً أولاً؛ `azure-speech-to-text` لتعدد المتحدثين أو ما يخطئ فيه whisper (`scripts/azure_stt.py` لا يتصل إلا بـ `--yes`؛ لا تسجيلات خاصة إلى السحابة) |
