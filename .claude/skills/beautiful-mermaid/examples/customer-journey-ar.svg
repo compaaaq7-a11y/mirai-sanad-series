@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 369.76141666666666 948.9999999999999" width="369.76141666666666" height="948.9999999999999" style="--bg:#eff1f5;--fg:#4c4f69;--line:#9ca0b0;--accent:#8839ef;--muted:#9ca0b0;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="يرى" points="198.2425,76.9 198.24250000000004,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="يسأل" points="198.24250000000004,230.10000000000002 198.24250000000004,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="يطلب" points="181.37083333333337,383.3 181.37083333333337,419.30000000000007 137.7425,419.30000000000007 137.7425,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="أعجبته الخدمة" points="120.57583333333334,585.4333333333335 120.57583333333334,638.6 99.13650000000001,638.6 99.13649999999998,718.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="لم يكمل" points="154.90916666666666,585.4333333333335 154.90916666666666,638.6 199.17041666666665,638.6 199.17041666666665,706.9 231.37491666666668,706.9 231.37491666666668,718.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="C" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="يعود للمحادثة" points="270.79925000000003,718.9 270.79925000000003,706.9 269.90541666666667,706.9 269.90541666666667,606.3000000000001 215.11416666666668,606.3000000000001 215.11416666666668,383.3" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="A2" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="يعود من جديد" points="99.13649999999998,755.8 99.1365,872.0999999999999" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="A" data-to="B" data-label="يرى">
+  <rect x="180.2425" y="119.9" width="35.47" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="197.97750000000002" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">يرى</text>
+</g>
+<g class="edge-label" data-from="B" data-to="C" data-label="يسأل">
+  <rect x="177.24250000000006" y="273.1" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="197.94750000000005" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">يسأل</text>
+</g>
+<g class="edge-label" data-from="C" data-to="D" data-label="يطلب">
+  <rect x="116.74249999999999" y="426.30000000000007" width="41.41" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="137.4475" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">يطلب</text>
+</g>
+<g class="edge-label" data-from="D" data-to="E" data-label="أعجبته الخدمة">
+  <rect x="53.6365" y="645.6" width="90.71200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="98.9925" y="660.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">أعجبته الخدمة</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="لم يكمل">
+  <rect x="171.17041666666665" y="645.6" width="55.072" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="198.70641666666666" y="660.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">لم يكمل</text>
+</g>
+<g class="edge-label" data-from="F" data-to="C" data-label="يعود للمحادثة">
+  <rect x="224.40541666666667" y="613.3000000000001" width="90.71200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="269.76141666666666" y="628.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">يعود للمحادثة</text>
+</g>
+<g class="edge-label" data-from="E" data-to="A2" data-label="يعود من جديد">
+  <rect x="58.6365" y="798.8" width="80.614" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="98.9435" y="813.9499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">يعود من جديد</text>
+</g>
+<g class="node" data-id="A" data-label="إعلانُك" data-shape="rectangle">
+  <rect x="151.3325" y="40" width="93.82" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="198.2425" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">إعلانُك</text>
+</g>
+<g class="node" data-id="B" data-label="صفحتُك" data-shape="rectangle">
+  <rect x="155.03750000000002" y="193.2" width="86.41" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="198.2425" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">صفحتُك</text>
+</g>
+<g class="node" data-id="C" data-label="المحادثة" data-shape="rectangle">
+  <rect x="147.62750000000003" y="346.40000000000003" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="198.2425" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">المحادثة</text>
+</g>
+<g class="node" data-id="D" data-label="الدفع" data-shape="diamond">
+  <polygon points="137.7425,499.60000000000014 189.2425,551.1000000000001 137.7425,602.6000000000001 86.2425,551.1000000000001" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="137.7425" y="551.1000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">الدفع</text>
+</g>
+<g class="node" data-id="E" data-label="عميلٌ دائم" data-shape="stadium">
+  <rect x="43.70499999999999" y="718.9" width="110.863" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="99.13649999999998" y="737.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">عميلٌ دائم</text>
+</g>
+<g class="node" data-id="F" data-label="تذكيرٌ لطيف" data-shape="rectangle">
+  <rect x="191.95058333333333" y="718.9" width="118.273" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="251.08708333333334" y="737.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">تذكيرٌ لطيف</text>
+</g>
+<g class="node" data-id="A2" data-label="إعلانٌ جديد" data-shape="stadium">
+  <rect x="40" y="872.0999999999999" width="118.273" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="99.1365" y="890.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">إعلانٌ جديد</text>
+</g>
+</svg>

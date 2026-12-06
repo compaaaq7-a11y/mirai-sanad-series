@@ -20,6 +20,7 @@ interface Args {
   output: string;
   padding: number;
   background?: string;
+  arabic?: boolean;
 }
 
 function parseArgs(): Args {
@@ -50,6 +51,10 @@ function parseArgs(): Args {
       case "-b":
         result.background = next;
         i++;
+        break;
+      case "--arabic":
+      case "-a":
+        result.arabic = true;   // قناتنا: خط Scheherazade New + إزالة استيراد خطوط Google
         break;
       case "--help":
       case "-h":
@@ -87,6 +92,7 @@ Options:
   -o, --output <file>      Output HTML file
   -p, --padding <pixels>   Padding around SVG (default: 40)
   -b, --background <color> Background colour (auto-detected from SVG)
+  -a, --arabic             Arabic: Scheherazade New font, no Google Fonts import
   -h, --help               Show this help
 
 Examples:
@@ -125,7 +131,14 @@ function main(): void {
     process.exit(1);
   }
 
-  const svgContent = readFileSync(svgPath, "utf-8");
+  let svgContent = readFileSync(svgPath, "utf-8");
+  let arabicCss = "";
+  if (args.arabic) {
+    svgContent = svgContent.replace(/@import url\([^)]*fonts\.googleapis\.com[^)]*\);?/g, "");
+    const font = resolve(__dirname, "../../salam-skill/engine/fonts/ScheherazadeNew-700-arabic.woff2");
+    arabicCss = `@font-face { font-family: "Scheherazade New"; src: url("file://${font}") format("woff2"); font-weight: 700; }
+    .container svg text, .container svg tspan { font-family: "Scheherazade New", serif !important; font-weight: 700; }`;
+  }
 
   // Determine background colour
   const background =
@@ -158,6 +171,7 @@ function main(): void {
       min-width: 1200px;
       height: auto;
     }
+    ${arabicCss}
   </style>
 </head>
 <body>
