@@ -34,6 +34,7 @@
 | رقصة على أغنية | librosa للنبض + Whisper للكلمات (مثال كامل: `ads/dance-03/`) |
 | أسلوب بصري | «ورقٌ ونور» افتراضياً، أو `style-library`، أو جديد (مثل «حديقة اللبّاد») — لا قالب مكرر |
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
+| مجسّمات ثلاثية الأبعاد (توليد/جلب/فحص قبل التجميع) | `3d-asset-generation` (اقرأ `CHANNEL-AR.md`: Kenney CC0 وTripo المجاني أولاً، المدفوع بإذن؛ فحص إلزامي `scripts/mesh_qa.py` في Blender) |
 | مخطط/رسم توضيحي متحرك (رحلة عميل، خطوات خدمة، نظام تقني، مخطط تسلسل، شرح كود) بتعليق فصيح متزامن | `animated-svg` (GSAP، 12 أسلوباً، عربي RTL؛ اقرأ `CHANNEL-AR.md` أولاً: لا HyperFrames، نُخرج بـ`rec_html_par.mjs`) — مثال: `ads/diagram-funnel/` |
 | لوحة مرسومة بالكود (خلفية حلقة، صورة مصغّرة، عمل ديني، «لوحة تُرسم أمامك») | `claude-drawing` (83 أسلوباً، numpy+Pillow مجاناً؛ اقرأ `CHANNEL-AR.md` أولاً) — مثال: `ads/drawing-night-meadow/` |
 | رسمة توضيحية لمقال/منشور شرح/خمسات (فكرة ← استعارة) | `ip-sketch` (شخصية «حِبر»، 16:9 أبيض، خط يدوي، تعليقات عربية قصيرة؛ محرّك محلي مجاني) — مثال: `.claude/skills/ip-sketch/examples/viral-shorts/` |
