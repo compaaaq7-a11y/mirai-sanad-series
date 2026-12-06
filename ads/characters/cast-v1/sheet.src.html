@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Scheherazade New";src:url(ScheherazadeNew-700-arabic.woff2) format("woff2");font-weight:700}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}text{font-family:"Scheherazade New";font-weight:700;fill:#3a2416}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><!--SDEFS-->
+<filter id="black"><feColorMatrix type="matrix" values="0 0 0 0 .17 0 0 0 0 .11 0 0 0 0 .08 0 0 0 1 0"/></filter>
+<filter id="stk" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
+<feGaussianBlur in="d" stdDeviation="5" result="b"/><feOffset in="b" dy="6" result="bo"/><feFlood flood-color="#3a2416" flood-opacity=".22"/><feComposite in2="bo" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1920" height="1080" fill="#f6eedf"/>
+<g id="kidsSrc" style="display:none"><!--SANAD--></g>
+<g id="root"></g>
+</svg>
+<script src="cast.js"></script>
+<script>
+const root=document.getElementById('root'), q=new URLSearchParams(location.search).get('c')||'nabil';
+function T(s,x,y,size,anchor='middle',fill){const t=el('text',{x,y,'font-size':size,'text-anchor':anchor},root);if(fill)t.setAttribute('style','fill:'+fill);t.textContent=s;return t;}
+function shadow(x,y,w){el('ellipse',{cx:x,cy:y,rx:w,ry:12,fill:'#3a2416',opacity:.12},root);}
+if(q==='lineup'){
+ T('شخصياتنا: المقارنة بالطول والظلّ',1860,80,54,'start');T('الأصليّة الجديدة مع سند وميراي (للمقياس). كلّ واحد يُعرف من ظلّه وحده.',1860,128,30,'start','#6b4a32');
+ const row=el('g',{id:'row'},root);
+ const put=(k,x,s)=>{shadow(x,560,60*s);figure(row,k,'front','happy',`translate(${x} 560) scale(${s})`);};
+ put('nabil',1620,0.82);put('salma',1330,0.82);put('yusuf',1050,0.82);
+ // سند وميراي من الشكل الرسمي v2 (طفلان ≈ ثلثا طول المراهق)
+ const kids=document.getElementById('kidsSrc'); const kg=el('g',{transform:'translate(560 560) scale(0.36) translate(-545 -1712)'},row);
+ while(kids.firstChild) kg.appendChild(kids.firstChild); document.getElementById('S').setAttribute('transform','translate(-55 0)');document.getElementById('M').setAttribute('transform','translate(55 0)');
+ shadow(560,560,110);
+ [['نبيل',1620],['سلمى',1330],['يوسف',1050],['سند وميراي',560]].forEach(([n,x])=>T(n,x,600,34));
+ el('use',{href:'#row',transform:'translate(0 495)',filter:'url(#black)'},root);
+ T('اختبار الظلّ',1860,700,34,'start','#6b4a32');
+}else{
+ const c=CAST[q];
+ T(c.name,1860,96,78,'start');T(c.role,1860,146,32,'start','#6b4a32');
+ const views=[['front','أمام',1560],['side','جانب',1250],['back','خلف',960]];
+ views.forEach(([v,lab,x])=>{shadow(x,930,70);figure(root,q,v,'happy',`translate(${x} 930) scale(1.22)`);T(lab,x,985,32,'middle','#6b4a32');});
+ const ex=[['happy','فرح',560,330],['surprised','دهشة',250,330],['sad','حزن أو ألم',560,640],['laugh','ضحك',250,640]];
+ ex.forEach(([e,lab,x,y])=>{const g=el('g',{filter:'url(#stk)'},root);headOnly(g,q,e,`translate(${x} ${y}) scale(${q==='salma'?1.45:1.75})`);T(lab,x,y+(q==='salma'?165:150),30,'middle','#6b4a32');});
+ T('التعابير',405,150,40);
+ // الألوان 60/30/10 والملاحظات
+ c.pal.forEach(([col,lab],k)=>{const x=700-k*250;el('rect',{x,y:832,width:50,height:50,rx:12,fill:col,stroke:'#2b1d14','stroke-width':3},root);T(lab,x-10,866,23,'start');});
+ const lines=['لغة الأشكال: '+c.shape,'السرد البصري: '+c.story.split('، ')[0],...c.story.split('، ').slice(1).map(x=>'• '+x),'الطول: '+c.heads];
+ lines.forEach((l,k)=>T(l,750,925+k*29,22,'start'));
+}
+window.ready=document.fonts.ready;
+</script></body></html>
