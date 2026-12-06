@@ -1,0 +1,5 @@
+Claude Drawing skill — Copyright (c) 2026 cloveric — MIT License (see LICENSE).
+Source: github.com/cloveric/claude-drawing-skill (uploaded by the user as a zip).
+Copied: lib/, SKILL.md, README.md, docs/*.md, requirements.txt. Not copied: docs images (thumbs, hero).
+Local changes: SKILL.md front matter (name, Arabic triggers, pointer to CHANNEL-AR.md); added CHANNEL-AR.md.
+Security review: Python uses only numpy, Pillow and the standard library; no network, subprocess, eval or downloads.
