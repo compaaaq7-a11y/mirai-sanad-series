@@ -42,6 +42,7 @@
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
 | إعلانات خمسات وريلز | `shorts-pack`، `salam-skill`، `effects` (فيديو متكلم)، `pixel-art`، `logo-design` |
 | عنوان ووصف ووسوم | `yt-package` + `yt-seo` (انظر قائمة الرفع) |
+| دعاء أو لفظ ديني بصوت آلي | **مرجع النطق** `docs/pronunciation/` (تسجيلات المستخدم ملزمة: «اللهم» مفخّمة موصولة ≈ 1 ث؛ نركّب لفظه إن لم يطابق الآلي) |
 | بعد النشر | `yt-comment` للردود، و`.github/scripts/youtube_stats.py` للأداء، و`yt-retention` لتحسين المقطع التالي |
 
 ## قائمة الرفع ليوتيوب (للانتشار) — طبّقها على كل رفع بلا سؤال
