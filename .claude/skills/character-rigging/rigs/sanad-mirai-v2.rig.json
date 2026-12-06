@@ -1,0 +1,51 @@
+{
+  "rig_type": "svg_rig",
+  "source": "ads/characters/chars-v2.part.svg",
+  "canvas": [1080, 1920],
+  "note": "الإحداثيات بفضاء SVG نفسه (1080×1920). الدوران: rotate(a px py) بالدرجات، موجب = مع عقارب الساعة. الذراع اليسرى في الصورة L.",
+  "characters": {
+    "S": {
+      "name": "سند",
+      "root": { "id": "S", "pivot": [370, 1712], "note": "القدمان على الأرض: squash/stretch و bob حول هذه النقطة" },
+      "parts": [
+        { "id": "S",   "kind": "body",  "layer": 10 },
+        { "id": "SaL", "kind": "limb",  "layer": 20, "parent": "S" },
+        { "id": "SaR", "kind": "limb",  "layer": 20, "parent": "S" },
+        { "id": "SH",  "kind": "head",  "layer": 30, "parent": "S" },
+        { "id": "SE",  "kind": "eyes",  "layer": 40, "parent": "SH" },
+        { "id": "SP",  "kind": "pupils","layer": 41, "parent": "SE" },
+        { "id": "SM",  "kind": "mouth", "layer": 42, "parent": "SH", "swap": "d" },
+        { "id": "ST",  "kind": "tongue","layer": 43, "parent": "SH", "swap": "d" }
+      ],
+      "joints": {
+        "SaL": { "pivot": [282, 1205], "rest": 12,  "rotation": [-40, 160], "hand": [258, 1400] },
+        "SaR": { "pivot": [462, 1205], "rest": -12, "rotation": [-160, 40], "hand": [486, 1385] },
+        "SH":  { "pivot": [370, 1150], "rest": 0,   "rotation": [-15, 15] },
+        "SE":  { "blink_axis_y": 900, "scaleY": [0.08, 1] },
+        "SP":  { "translate": { "x": [-10, 10], "y": [-6, 6] } }
+      }
+    },
+    "M": {
+      "name": "ميراي",
+      "root": { "id": "M", "pivot": [720, 1712] },
+      "parts": [
+        { "id": "M",   "kind": "body",  "layer": 10 },
+        { "id": "MaL", "kind": "limb",  "layer": 20, "parent": "M" },
+        { "id": "MaR", "kind": "limb",  "layer": 20, "parent": "M" },
+        { "id": "MH",  "kind": "head",  "layer": 30, "parent": "M" },
+        { "id": "ME",  "kind": "eyes",  "layer": 40, "parent": "MH" },
+        { "id": "MP",  "kind": "pupils","layer": 41, "parent": "ME" },
+        { "id": "MM",  "kind": "mouth", "layer": 42, "parent": "MH", "swap": "d" },
+        { "id": "MT",  "kind": "tongue","layer": 43, "parent": "MH", "swap": "d" }
+      ],
+      "joints": {
+        "MaL": { "pivot": [642, 1212], "rest": 12,  "rotation": [-40, 160], "hand": [614, 1385] },
+        "MaR": { "pivot": [798, 1212], "rest": -12, "rotation": [-160, 40], "hand": [826, 1385] },
+        "MH":  { "pivot": [720, 1150], "rest": 0,   "rotation": [-15, 15] },
+        "ME":  { "blink_axis_y": 910, "scaleY": [0.08, 1] },
+        "MP":  { "translate": { "x": [-10, 10], "y": [-6, 6] } }
+      }
+    }
+  },
+  "spacing": { "S": -55, "M": 55, "note": "إزاحة أفقية حتى يظهر كلٌّ كاملاً (من wave.html)" }
+}
