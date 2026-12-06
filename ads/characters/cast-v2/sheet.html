@@ -1,0 +1,27 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:SN;src:url(../cast-v1/ScheherazadeNew-700-arabic.woff2)}
+html,body{margin:0;background:#f3ece0}svg{display:block}text{font-family:SN,serif;fill:#4a3a2c}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#f3ece0"/><g id="root"></g></svg>
+<script src="cast2.js"></script>
+<script>
+const svg=document.getElementById('s'),root=document.getElementById('root');castDefs(svg);
+const T=(x,y,t,sz,a={})=>{const e=el2('text',Object.assign({x,y,'font-size':sz,'text-anchor':'middle'},a),root);e.textContent=t;return e;};
+const key=new URLSearchParams(location.search).get('c')||'nabil';
+if(key==='lineup'){
+ T(960,70,'شخصياتنا الأصلية — cast-v2 (أقرب للواقع)',40);
+ ['salma','yusuf','nabil'].forEach((k,i)=>{const x=480+i*480;figure2(root,k,'happy',`translate(${x} 900) scale(.7)`);T(x,960,CAST2[k].name,34);
+  const sil=figure2(root,k,'happy',`translate(${x+170} 1040) scale(.2)`);sil.setAttribute('filter','url(#c2sil)');});
+ T(960,1060,'اختبار الظلّ: كل شخصية تُعرف من ظلّها وحده',22,{opacity:.7});
+}else{
+ const c=CAST2[key];
+ figure2(root,key,'happy',`translate(420 1040) scale(.86)`);
+ T(1300,90,c.name,64);T(1300,135,c.role,26,{opacity:.8});
+ const ex=[['happy','مبتسم'],['surprised','متفاجئ'],['sad','حزين'],['laugh','يضحك']];
+ ex.forEach(([e,l],i)=>{const x=1000+(i%2)*600*0+ (i%4)*0;});
+ ex.forEach(([e,l],i)=>{const x=900+i*200+(i>1?0:0),cx=1660-i*220,cy=360;
+  headOnly2(root,key,e,`translate(${cx} ${cy}) scale(${key==='salma'?.78:.9})`);T(cx,cy+(key==='salma'?200:150),l,26);});
+ c.pal.forEach(([col,l],i)=>{const y=640+i*70;el2('rect',{x:1500,y:y-34,width:90,height:48,rx:10,fill:col,stroke:'#4a3a2c','stroke-width':2},root);T(1340,y,l,26);});
+ T(1300,900,'ضوء من اليسار، تدرّجات وطيّات قماش، وخطوط ملوّنة بدل الأسود',22,{opacity:.65});
+}
+window.ready=true;
+</script></body></html>
