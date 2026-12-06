@@ -38,6 +38,7 @@
 | مجسّمات ثلاثية الأبعاد (توليد/جلب/فحص قبل التجميع) | `3d-asset-generation` (اقرأ `CHANNEL-AR.md`: Kenney CC0 وTripo المجاني أولاً، المدفوع بإذن؛ فحص إلزامي `scripts/mesh_qa.py` في Blender) |
 | مخطط/رسم توضيحي متحرك (رحلة عميل، خطوات خدمة، نظام تقني، مخطط تسلسل، شرح كود) بتعليق فصيح متزامن | `animated-svg` (GSAP، 12 أسلوباً، عربي RTL؛ اقرأ `CHANNEL-AR.md` أولاً: لا HyperFrames، نُخرج بـ`rec_html_par.mjs`) — مثال: `ads/diagram-funnel/` |
 | لوحة مرسومة بالكود (خلفية حلقة، صورة مصغّرة، عمل ديني، «لوحة تُرسم أمامك») | `claude-drawing` (83 أسلوباً، numpy+Pillow مجاناً؛ اقرأ `CHANNEL-AR.md` أولاً) — مثال: `ads/drawing-night-meadow/` |
+| مخطط ثابت من كود Mermaid (انسيابي، تسلسل، حالات، قاعدة بيانات) كصورة SVG/PNG | `beautiful-mermaid` (اقرأ `CHANNEL-AR.md`: الحزمة تُثبَّت بإذن فقط — أزلنا التثبيت التلقائي؛ لقطة PNG بـ `scripts/shot.cjs`؛ للمتحرك استعمل `animated-svg`) |
 | رسمة توضيحية لمقال/منشور شرح/خمسات (فكرة ← استعارة) | `ip-sketch` (شخصية «حِبر»، 16:9 أبيض، خط يدوي، تعليقات عربية قصيرة؛ محرّك محلي مجاني) — مثال: `.claude/skills/ip-sketch/examples/viral-shorts/` |
 | تصميم شخصية جديدة أو تثبيت شكل شخصية | `character-design` (ظلّ، لغة أشكال، 60/30/10، اختبار الظلّ بالكود، ورقة تصميم من المحرّك) — شخصياتنا: سند وميراي v2، `ads/characters/desert-man/`، «حِبر» |
 | ملصقات متحركة (منشورات المجتمع، نهايات الشورتس، واتساب) | `character-animation` (GIF/WebP/SVG شفافة) |
