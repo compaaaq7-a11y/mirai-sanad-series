@@ -21,6 +21,7 @@ svg = f'''<!-- «يا الله… في الكرب» (تجريبي) — رجل ا
   <rect x="-200" y="-900" width="1480" height="3200" fill="url(#skyG)"/>
   <g id="sun"><circle id="halo" r="560" fill="url(#sunHalo)"/><circle id="disc" r="120" fill="url(#sunDisc)"/></g>
   <g id="rays"></g>
+  <g id="shamsa" fill="none" stroke="#ffe7aa" stroke-linecap="round"></g>
   <g id="dustBack"></g>
   <g id="dunes"></g>
   <g id="prints"></g>
@@ -33,6 +34,7 @@ svg = f'''<!-- «يا الله… في الكرب» (تجريبي) — رجل ا
 </g>
 <image id="tex" x="0" y="0" width="1080" height="1920" opacity=".1" style="mix-blend-mode:overlay" preserveAspectRatio="none"/>
 <rect width="1080" height="1920" fill="url(#vig)"/>
+<g id="orn" fill="none" stroke="#f3d48a" stroke-linecap="round" stroke-linejoin="round" filter="url(#txtGlow)"></g>
 <g id="txt" filter="url(#txtGlow)">
   <text id="ya0" class="ya" x="540" y="640" opacity="0">يَا اللّٰه</text><text id="ya1" class="ya" x="540" y="640" opacity="0">يَا اللّٰه</text><text id="ya2" class="ya" x="540" y="640" opacity="0">يَا اللّٰه</text>
   <g id="dl0" opacity="0"><text class="dua" x="540" y="600">لَا إِلَٰهَ إِلَّا اللَّهُ</text><text class="dua" x="540" y="686">الْعَظِيمُ الْحَلِيمُ</text></g>
