@@ -12,7 +12,8 @@ score.json:
               ["swish",21.7], ["crowd",21.8,4], ["whistle",22.0], ["wah",5.2], ["rise",7.1,1.5], ["steps",8.6,1.3,0.16] ] }
 
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
-party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
+party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء)،
+salsa / salsahot (لاتيني حارّ: كلافي + غويرو + تومباو + مونتونو؛ hot بتمبالس ونحاس).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
 """
 import argparse, json, wave
@@ -348,6 +349,31 @@ def section(buf, s, bpm, key):
             if st != 'desertlow' and s.get('melody', True) and k % 2 == 0:
                 m = mel[(k // 2) % 32]
                 if m is not None: add(buf, flute(hz(hj(m) + 12), beat * 0.95), t, (0.8 if st == 'desert' else 0.65) * g)
+    if st in ('salsa', 'salsahot'):   # لاتيني حارّ للأطفال: كلافي 3-2 خشبية + غويرو + باص «تومباو» + مونتونو بيانو متقاطع + ماريمبا؛ hot = تمبالس ونفخات نحاس
+        def wood(f, d=0.06): tq = tt(d); return np.sin(2 * np.pi * f * tq) * np.exp(-tq * 70) * 0.5
+        def guiro(d=0.12): tq = tt(d); return hp(noise(d), 0.7) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 70 * tq))) * np.exp(-tq * 14) * 0.18
+        hot = st == 'salsahot'; n = int((b - a) / beat); prog2 = [0, 3, 4, 4]
+        CL = [0, 1.5, 3, 5, 6]                                                 # كلافي 3-2 (بالنبضات خلال مازورتين)
+        mont = [0, 1, 1.5, 2.5, 3, 3.5]                                        # مونتونو: نقرات متقاطعة
+        mel = [4, None, 5, 4, 2, None, 0, 2, 4, 4, 5, 7, 5, None, 4, None]
+        for k in range(n):
+            t = a + k * beat; deg = prog2[(k // 4) % 4]
+            if k % 8 == 0:
+                for c in CL: add(buf, wood(2200), t + c * beat, 0.55 * g)
+            if k % 2 == 1: add(buf, guiro(beat * 0.45), t, g)
+            if k % 4 == 1: add(buf, bass(hz(sc[deg] - 24), beat * 0.9), t + beat / 2, 0.55 * g)
+            if k % 4 == 3: add(buf, bass(hz(sc[deg] - 24 + 7), beat * 0.9), t, 0.5 * g)
+            if k % 4 == 0:
+                for j, o in enumerate(mont):
+                    for dd in (0, 2, 4): add(buf, epiano(hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0)), beat * 0.3), t + o * beat, 0.09 * g)
+            m = mel[k % 16]
+            if m is not None and s.get('melody', True): add(buf, bell(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), 0.5), t, 0.16 * g)
+            if hot:
+                if k % 2 == 0: add(buf, kickdrum(0.45), t, g)
+                add(buf, wood(780, 0.1), t + beat * 0.75, 0.5 * g)            # تمبالس
+                if k % 4 == 2: add(buf, brass(hz(sc[deg] + 12), beat * 0.25), t + beat / 2, 0.22 * g)
+                if k % 8 == 7:
+                    for j in range(4): add(buf, wood(900 - j * 60, 0.08), t + j * beat / 4, 0.55 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

@@ -22,3 +22,4 @@
 | freesound-393402 هتاف «ياي» جماعي (Stevedrums) · 561089 تصفيقة (Sorinious_Genious) · 167803 طبلة خشبية (menegass) · 877983 ووش دوران (Qvantor) · 789793 «بوب» (quatricise) · 170583 بوق حفلة (audiosmedia) | CC0 | Freesound | https://freesound.org/s/<الرقم>/ |
 | freesound-352264.mp3 صيحات صقر الجراد/الهوبي (Northern hobby calling) | **CC BY 4.0 — يتطلب نسبة** | YleArkisto | https://freesound.org/s/352264/ |
 | freesound-543699.mp3 ارتطامات رمل ثقيلة (Heavy sand impacts) | CC0 | 200221-WeanBekker | https://freesound.org/s/543699/ |
+| freesound-659281 صفير غلاية (long9999999) · 698148 قضمة مقرمشة (tyballer92) · 106392 قضمة جزرة (j1987) · 449203 بلع ماء (AdrianoAnjos) · 183531 / 183538 فتح وإغلاق باب ثلاجة (Yoyodaman234) · 161122 بوينغ كرتوني (reelworldstudio) · 234782 فحيح بخار (wubitog) | CC0 | — | freesound.org/s/659281 · /698148 · /106392 · /449203 · /183531 · /183538 · /161122 · /234782 |
