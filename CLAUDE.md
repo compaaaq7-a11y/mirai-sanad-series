@@ -33,6 +33,7 @@
 | توليد الفيديو فعلياً بالذكاء الاصطناعي (نص/صورة ← فيديو) | `ai-video-gen` (اقرأ `CHANNEL-AR.md`: سلّم التكلفة — الكود مجاناً ← الأرصدة المجانية يدوياً ← OpenArt بعرض التكلفة ← fal/HeyGen/Kling/Gemini/Pika بإذن ومفتاح آمن فقط) |
 | تصميم أي حركة أو رقصة أو حلقة | `disney-principles` (المبادئ الـ12 وقائمة الفحص) + `rossark-motion` (انسياب، خمول دائم، تأخّر الأطراف، وجه حيّ) |
 | رقصة على أغنية | librosa للنبض + Whisper للكلمات (مثال كامل: `ads/dance-03/`) |
+| طقس وجزيئات (مطر، ثلج، أوراق، شرارات، غبار) خلف أو فوق المشهد | `canvas-procedural-animation` (اقرأ `CHANNEL-AR.md`: Canvas خام بلا p5، حتمي مع `seek(t)`؛ قالب `templates/weather-seek.html`) |
 | أسلوب بصري | «ورقٌ ونور» افتراضياً، أو `style-library`، أو جديد (مثل «حديقة اللبّاد») — لا قالب مكرر |
 | حلقات مكعبات / ثلاثي الأبعاد | `salam-skill/blocks` (three.js) و`rigging` (Blender: هيكل، أوزان، رقص، GLB) |
 | مجسّمات ثلاثية الأبعاد (توليد/جلب/فحص قبل التجميع) | `3d-asset-generation` (اقرأ `CHANNEL-AR.md`: Kenney CC0 وTripo المجاني أولاً، المدفوع بإذن؛ فحص إلزامي `scripts/mesh_qa.py` في Blender) |
