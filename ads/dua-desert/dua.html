@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#080a24;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- «دعاء في الصحراء» — ظلّ رجل على كثيب يرفع يديه بالدعاء فتصعد أنوار تصير نجوماً. بلا موسيقى ولا كتابة. لقطة واحدة واسعة، حركة كاميرا واحدة (إمالة للأعلى). -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="1460"><stop id="sk0" offset="0"/><stop id="sk1" offset=".62"/><stop id="sk2" offset="1"/></linearGradient>
+  <radialGradient id="sunHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c0" stop-opacity=".9"/><stop offset=".25" stop-color="#ffc070" stop-opacity=".55"/><stop offset="1" stop-color="#ff8050" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunDisc" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".7" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb860"/></radialGradient>
+  <radialGradient id="orb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffc860" stop-opacity="0"/></radialGradient>
+  <radialGradient id="milky" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9c4ff" stop-opacity=".2"/><stop offset=".6" stop-color="#8a86e0" stop-opacity=".12"/><stop offset="1" stop-color="#5a56b0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#05040f" stop-opacity="0"/><stop offset="1" stop-color="#05040f" stop-opacity=".5"/></radialGradient>
+  <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0a0" stop-opacity="0"/><stop offset="1" stop-color="#ffd0a0" stop-opacity=".35"/></linearGradient>
+  <pattern id="sandP" width="270" height="270" patternUnits="userSpaceOnUse"><image id="sandImg" width="270" height="270"/></pattern>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<g id="cam">
+  <rect x="-200" y="-900" width="1480" height="3200" fill="url(#skyG)"/>
+  <ellipse id="milkyE" cx="560" cy="200" rx="900" ry="150" fill="url(#milky)" transform="rotate(-28 560 200)" opacity="0"/>
+  <g id="stars"></g>
+  <g id="moon" opacity="0"><circle cx="250" cy="110" r="120" fill="#cfd2ff" opacity=".12" filter="url(#blur30)"/><path id="cres" fill="#f6f1dc"/></g>
+  <g id="sun"><circle id="halo" r="520" fill="url(#sunHalo)"/><circle r="165" fill="url(#sunDisc)"/></g>
+  <g id="dunes"></g>
+  <g id="sand"></g>
+  <g id="man"></g>
+  <g id="lights"></g>
+  <g id="fore"></g>
+</g>
+<image id="tex" x="0" y="0" width="1080" height="1920" opacity=".1" style="mix-blend-mode:overlay" preserveAspectRatio="none"/>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = p => { p = clamp(p); return p * p * (3 - 2 * p); };
+const lerp = (a, b, p) => a + (b - a) * p, seg = (t, a, b) => clamp((t - a) / (b - a)), TAU = Math.PI * 2, D2R = Math.PI / 180;
+const eout = p => 1 - Math.pow(1 - clamp(p), 3), wave = (t, per, ph = 0) => Math.sin((t / per + ph) * TAU);
+const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const mk = (tag, attrs, parent, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; (typeof parent === 'string' ? $(parent) : parent).appendChild(e); return e; };
+const hexL = (a, b, k) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1); };
+const f1 = v => v.toFixed(1), DUR = 28;
+const T = { headUp: 2.2, hands: 5.0, star1: 10.5, bow: 12.0, light0: 14.0, tilt: [15, 22], peak: 20.0, down: 23.6 };
+const NIGHT = t => sm(seg(t, 9, 19));
+// الريح: عصفة البداية ← متصلة ← تهدأ ← صمت عند الذروة ← نسمة
+const WIND = t => 1.0 * (1 - sm(seg(t, 1.8, 3.2))) + .5 * sm(seg(t, 1.8, 3.2)) * (1 - sm(seg(t, 11, 14.5))) + .12 * sm(seg(t, 11, 14.5)) * (1 - sm(seg(t, 17.5, 19))) + .18 * sm(seg(t, 22, 24));
+
+// ---------- السماء ----------
+const SKY = [[0, '#4a3d7a', '#c86f86', '#ffb36b'], [9, '#352d68', '#a65a7e', '#ff8f5a'], [13, '#1f2150', '#4e3a6e', '#c46a5e'], [18, '#0d1030', '#1c2050', '#3a3060'], [DUR, '#080a24', '#141a44', '#2a2a58']];
+function skyAt(t) { let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= t) i++; const a = SKY[i], b = SKY[i + 1], k = sm(seg(t, a[0], b[0])); return [1, 2, 3].map(j => hexL(a[j], b[j], k)); }
+const starPath = r => `M0 ${-r * 2.4} L${r * .45} ${-r * .45} L${r * 2.4} 0 L${r * .45} ${r * .45} L0 ${r * 2.4} L${-r * .45} ${r * .45} L${-r * 2.4} 0 L${-r * .45} ${-r * .45}Z`;
+// نجوم الخلفية (تظهر مع الليل) + نجوم الذروة (تتفتّح من مكان وصول الأنوار)
+const BG = [...Array(150)].map((_, i) => { const r = .8 + rnd(i, 2) * 1.6; return [mk('circle', { cx: f1(-150 + rnd(i) * 1380), cy: f1(-380 + rnd(i, 1) * 1450), r: f1(r), fill: '#fffbe8', opacity: 0 }, 'stars'), i]; });
+const BLOOM = [...Array(170)].map((_, i) => { const a = rnd(i, 7) * TAU, d = Math.pow(rnd(i, 8), .7) * 620, r = 1 + rnd(i, 9) * 2.4;
+  return [mk('path', { d: starPath(r), fill: '#fff6d6', opacity: 0, transform: `translate(${f1(560 + Math.cos(a) * d * 1.25)} ${f1(200 + Math.sin(a) * d * .75)})` }, 'stars'), i, d]; });
+const STAR1 = mk('path', { d: starPath(4.5), fill: '#fffbe8', opacity: 0, transform: 'translate(820 760)', filter: 'url(#glow)' }, 'stars');
+// هلال
+(function () { const cx = 250, cy = 110, R = 62; $('cres').setAttribute('d', `M${cx + 8} ${cy - R} A ${R} ${R} 0 1 0 ${cx + 8} ${cy + R} A ${R * .78} ${R * .86} 0 1 1 ${cx + 8} ${cy - R}Z`); })();
+
+// ---------- الكثبان (طبقات بملمس رمل) ----------
+const LAYERS = [
+  { d: 'M-300 1345 C 0 1300 200 1310 420 1330 C 700 1352 900 1300 1400 1335 V2400 H-300Z', day: '#d3929a', night: '#2a2b58', tex: .25 },
+  { d: 'M-300 1420 C -40 1370 160 1395 380 1410 C 640 1430 860 1360 1400 1405 V2400 H-300Z', day: '#de9a68', night: '#2e3060', tex: .35 },
+  { d: 'M-300 1600 C -100 1560 150 1500 380 1480 C 560 1500 780 1570 1000 1610 C 1150 1630 1300 1640 1400 1650 V2400 H-300Z', day: '#e9a868', night: '#2a2b5a', crest: 1, tex: .5 },
+  { d: 'M-300 1790 C 0 1740 300 1760 600 1800 C 850 1835 1100 1780 1400 1800 V2400 H-300Z', day: '#a8603c', night: '#1a1a40', tex: .6, front: 1 }];
+LAYERS.forEach((L, i) => { const g = mk('g', {}, L.front ? 'fore' : 'dunes'); L.el = g;
+  g.innerHTML = `<path class="b" d="${L.d}"/>` + (L.crest ? `<path class="sh" d="M-300 1600 C -100 1560 150 1500 380 1480 C 330 1560 200 1700 120 2400 H-300Z" opacity=".45"/>` : '') +
+    `<path d="${L.d}" fill="url(#sandP)" opacity="${L.tex}" style="mix-blend-mode:multiply"/>` + (i === 0 ? `<path d="${L.d}" fill="url(#haze)" opacity=".7"/>` : '') +
+    [...Array(L.crest ? 16 : (L.front ? 9 : 4))].map((_, k) => { const y = (L.crest ? 1560 : L.front ? 1830 : 1380 + i * 70) + k * (L.crest ? 26 : 30), x0 = -260 + rnd(k, i) * 700, w = 120 + rnd(k, i + 3) * 160;
+      return `<path d="M${f1(x0)} ${y} q ${f1(w * .5)} ${f1(-10 - rnd(k, 5) * 8)} ${f1(w)} 0 t ${f1(w)} 0 t ${f1(w)} 0" fill="none" stroke="#3a1e14" stroke-width="2.4" opacity="${L.front ? .35 : .18}"/>`; }).join(''); });
+
+// ---------- الرجل (ظلّ بحافة ضوء) ----------
+const MX = 380, MY = 1482, MS = 1.2;
+$('man').innerHTML = `<use id="manRim" href="#manB" style="color:#ffae62" fill="#ffae62"/><g id="manB" style="color:#170f1e" fill="#170f1e">
+  <path id="cloak"/><g id="armF"><path id="uaF" stroke="currentColor" stroke-width="24" stroke-linecap="round" fill="none"/><path id="faF" stroke="currentColor" stroke-width="17" stroke-linecap="round" fill="none"/><g id="hF"><path d="M-3 -1 C 3 -6 14 -8 22 -6 C 27 -4 27 2 21 5 C 13 8 3 8 -3 4 Z"/><g stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M9 -5 C 9 -11 10 -16 11 -21"/><path d="M14.5 -6 C 15 -12 16.5 -17 18 -22"/><path d="M19.5 -5 C 21 -10 23 -15 24.5 -19"/><path d="M23.5 -3 C 25.5 -7 27.5 -11 29 -14"/><path d="M2 -3 C 1 -8 2 -12 4 -14" stroke-width="5"/></g></g></g>
+  <path d="M-26 -262 C -40 -150 -46 -60 -48 0 L 44 0 C 38 -70 34 -160 24 -262 Q 0 -272 -26 -262Z"/>
+  <g id="head"><path id="ghTail"/><circle cx="6" cy="-292" r="23"/><path d="M-26 -296 Q -24 -330 6 -331 Q 34 -330 33 -298 L 31 -282 Q 26 -300 6 -302 Q -10 -300 -14 -280 L -30 -236 L -36 -250 Z"/><path d="M-22 -318 Q 6 -326 32 -316" stroke="currentColor" stroke-width="7" fill="none"/></g>
+  <g id="armN"><path id="uaN" stroke="currentColor" stroke-width="26" stroke-linecap="round" fill="none"/><path id="faN" stroke="currentColor" stroke-width="18" stroke-linecap="round" fill="none"/><g id="hN"><path d="M-3 -1 C 3 -6 14 -8 22 -6 C 27 -4 27 2 21 5 C 13 8 3 8 -3 4 Z"/><g stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M9 -5 C 9 -11 10 -16 11 -21"/><path d="M14.5 -6 C 15 -12 16.5 -17 18 -22"/><path d="M19.5 -5 C 21 -10 23 -15 24.5 -19"/><path d="M23.5 -3 C 25.5 -7 27.5 -11 29 -14"/><path d="M2 -3 C 1 -8 2 -12 4 -14" stroke-width="5"/></g></g></g>
+</g>`;
+const KEYS = [   // a1: العضد من الأسفل نحو الأمام، a2: الساعد، head: إمالة الرأس (سالب = للأعلى)، sh: هبوط الكتف (تحضير)
+  [0, { a1: 6, a2: 10, head: 0, sh: 0 }], [T.headUp, { a1: 6, a2: 10, head: 0 }], [4.2, { head: -20 }], [T.hands, { a1: 2, a2: 4, sh: 4, head: -20 }],
+  [6.6, { a1: 20, a2: 158, sh: 0, head: -16 }], [10.4, { a1: 20, a2: 160, head: -14 }], [11.2, { head: -26 }], [T.bow, { head: -24 }], [13.2, { head: 18, a1: 18, a2: 154 }],
+  [14.6, { head: 14 }], [16.0, { head: -22 }], [19.5, { head: -34 }], [T.down, { head: -30, a1: 20, a2: 158 }], [25.2, { a1: 10, a2: 205, head: -12 }], [DUR, { a1: 10, a2: 205, head: -10 }]];
+{ let prev = {}; KEYS.forEach(k => { k[1] = { ...prev, ...k[1] }; prev = k[1]; }); }
+function keyed(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const a = KEYS[i], b = KEYS[i + 1], k = sm(seg(t, a[0], b[0])), o = {}; for (const key in a[1]) o[key] = lerp(a[1][key], b[1][key], k); return o; }
+const dir = a => [Math.sin(a * D2R), Math.cos(a * D2R)];
+function arm(id, sx, sy, a1, a2, L1, L2) { const [d1x, d1y] = dir(a1), ex = sx + d1x * L1, ey = sy + d1y * L1, [d2x, d2y] = dir(a2), hx = ex + d2x * L2, hy = ey + d2y * L2;
+  $('ua' + id).setAttribute('d', `M${f1(sx)} ${f1(sy)} L${f1(ex)} ${f1(ey)}`); $('fa' + id).setAttribute('d', `M${f1(ex)} ${f1(ey)} L${f1(hx)} ${f1(hy)}`);
+  $('h' + id).setAttribute('transform', `translate(${f1(hx - 2)} ${f1(hy)}) scale(${id === 'N' ? 1.15 : 1.05})`); return [hx, hy]; }
+let PALM = [MX, MY - 300];
+function placeMan(t) {
+  const k = keyed(t), w = WIND(t), br = 1.5 * wave(t, 3.6);
+  const late = keyed(t - .12);
+  const hN = arm('N', 8, -250 + k.sh + br * .3, k.a1 + .3 * (late.a1 - k.a1), k.a2 + .3 * (late.a2 - k.a2), 78, 70);
+  arm('F', -10, -252 + k.sh, k.a1 - 10, k.a2 - 22, 76, 66);
+  $('head').setAttribute('transform', `rotate(${f1(k.head + 1.2 * wave(t, 4.1))} 2 -268) translate(0 ${f1(k.sh * .6 + br * .2)})`);
+  // ذيل الشماغ والبشت يرفرفان مع الريح (نحو اليسار)
+  const fl = (ph, a) => a * w * (Math.sin(t * 9 + ph) * .6 + Math.sin(t * 15.3 + ph * 2) * .4);
+  const tx = -58 - 40 * w + fl(0, 10), ty = -226 + fl(1, 12);
+  $('ghTail').setAttribute('d', `M-24 -292 Q ${f1(-44 - 24 * w)} ${f1(-270 + fl(2, 8))} ${f1(tx)} ${f1(ty)} Q ${f1(-40 - 14 * w)} ${f1(-240 + fl(3, 6))} -28 -244Z`);
+  const cx1 = -52 - 28 * w + fl(4, 8), cy1 = -120 + fl(5, 10), cx2 = -54 - 36 * w + fl(6, 12);
+  $('cloak').setAttribute('d', `M-24 -258 C ${f1(-44 - 14 * w)} -200 ${f1(cx1)} ${f1(cy1)} ${f1(cx2)} ${f1(-8 + fl(7, 10))} L -40 0 C -44 -80 -40 -170 -24 -258Z`);
+  const rim = 1 - sm(seg(t, 10, 15)), moonRim = sm(seg(t, 21, 24)) * .5;
+  $('manRim').setAttribute('style', `color:${hexL('#7a86d8', '#ffae62', rim)}`); $('manRim').setAttribute('fill', hexL('#7a86d8', '#ffae62', rim));
+  $('manRim').setAttribute('opacity', f1(Math.max(rim, moonRim))); $('manRim').setAttribute('transform', `translate(${f1(3 * rim - 2 * moonRim)} -1.5)`);
+  $('man').setAttribute('transform', `translate(${MX} ${MY}) scale(${MS})`);
+  PALM = [MX + hN[0] * MS, MY + (hN[1] - 8) * MS];
+}
+
+// ---------- رمل يتطاير من القمة ----------
+const GR = [...Array(90)].map((_, i) => mk('circle', { r: f1(1 + rnd(i, 3) * 2.2), fill: '#ffd9a0', opacity: 0 }, 'sand'));
+function placeSand(t) { const w = WIND(t);
+  GR.forEach((e, i) => { const per = 1.6 + rnd(i, 1) * 1.2, ph = ((t / per) + rnd(i, 2)) % 1, x0 = 300 + rnd(i) * 520, y0 = 1478 + (x0 - 380) * (x0 > 380 ? .16 : -.2);
+    const x = x0 - ph * (260 + 300 * w) * (0.6 + rnd(i, 4)), y = y0 - ph * (40 + 70 * rnd(i, 5)) * w + 30 * ph * ph;
+    const night = NIGHT(t); e.setAttribute('fill', hexL('#ffd9a0', '#8a8ac0', night));
+    e.setAttribute('cx', f1(x)); e.setAttribute('cy', f1(y)); e.setAttribute('opacity', f1(Math.sin(ph * Math.PI) * clamp(w * 1.4) * .8)); }); }
+
+// ---------- أنوار الدعاء ----------
+const N = 30, LG = [...Array(N)].map((_, i) => { const t0 = T.light0 + Math.pow(i / N, 1.25) * 5.2, tx = 560 + (rnd(i, 11) - .5) * 900, ty = -250 + rnd(i, 12) * 700;
+  return { t0, tx, ty, dur: 3.6 + rnd(i, 13) * 1.6, sw: 30 + rnd(i, 14) * 40, el: mk('g', { opacity: 0 }, 'lights', `<circle r="26" fill="url(#orb)"/><circle r="4" fill="#fffef4"/>`), st: mk('path', { d: starPath(2.6 + rnd(i, 15) * 1.6), fill: '#fff3c8', opacity: 0, transform: `translate(${f1(tx)} ${f1(ty)})`, filter: 'url(#glow)' }, 'stars') }; });
+function placeLights(t) {
+  LG.forEach((L, i) => { const k = seg(t, L.t0, L.t0 + L.dur);
+    if (t < L.t0) { L.el.setAttribute('opacity', 0); L.st.setAttribute('opacity', 0); return; }
+    const e = eout(k), x = lerp(PALM[0], L.tx, e) + L.sw * Math.sin(k * Math.PI * 2.2 + i) * (1 - k), y = lerp(PALM[1], L.ty, e);
+    const born = sm(seg(t, L.t0, L.t0 + .4)), arrive = sm(seg(k, .85, 1));
+    L.el.setAttribute('opacity', f1(born * (1 - arrive))); L.el.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${f1(lerp(.6, 1.1, born) * (1 + .12 * wave(t, .7, i * .1)))})`);
+    L.st.setAttribute('opacity', f1(arrive * (.75 + .25 * wave(t, 1.3 + rnd(i, 16), rnd(i, 17))))); });
+}
+
+function seek(t) {
+  t = clamp(t, 0, DUR);
+  const tilt = 360 * sm(seg(t, T.tilt[0], T.tilt[1]));   // حركة الكاميرا الوحيدة: إمالة للأعلى نتبع فيها نظره والأنوار
+  $('cam').setAttribute('transform', `translate(0 ${f1(tilt)})`);
+  const [s0, s1, s2] = skyAt(t); $('sk0').setAttribute('stop-color', s0); $('sk1').setAttribute('stop-color', s1); $('sk2').setAttribute('stop-color', s2);
+  const nk = NIGHT(t);
+  LAYERS.forEach(L => { L.el.querySelector('.b').setAttribute('fill', hexL(L.day, L.night, nk)); const sh = L.el.querySelector('.sh'); if (sh) sh.setAttribute('fill', hexL('#7a3e3e', '#0e0e26', nk)); });
+  const sk = seg(t, 0, 13.8), sy = lerp(1210, 1560, Math.pow(sk, 1.3));
+  $('sun').setAttribute('transform', `translate(${f1(lerp(770, 810, sk))} ${f1(sy)})`); $('halo').setAttribute('opacity', f1((1 - sm(seg(t, 11, 15))) * (.9 + .1 * wave(t, 3))));
+  BG.forEach(([e, i]) => e.setAttribute('opacity', f1(sm(seg(t, 12 + rnd(i, 3) * 6, 14 + rnd(i, 3) * 6)) * (.35 + .35 * wave(t, 1.8 + rnd(i, 4) * 2, rnd(i, 5))))));
+  STAR1.setAttribute('opacity', f1(sm(seg(t, T.star1, T.star1 + .8)) * (.85 + .15 * wave(t, 1.1))));
+  BLOOM.forEach(([e, i, d]) => { const t0 = T.peak - .4 + d / 620 * 1.6; e.setAttribute('opacity', f1(sm(seg(t, t0, t0 + .7)) * (.5 + .45 * wave(t, 1.4 + rnd(i, 10) * 1.8, rnd(i, 11))))); });
+  $('milkyE').setAttribute('opacity', f1(sm(seg(t, T.peak, T.peak + 2.2))));
+  $('moon').setAttribute('opacity', f1(sm(seg(t, 21, 24))));
+  placeMan(t); placeSand(t); placeLights(t);
+  return true;
+}
+(function tex() { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'), im = x.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 110 + rnd(i * .37) * 140; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); $('tex').setAttribute('href', c.toDataURL());
+  const s = document.createElement('canvas'); s.width = s.height = 270; const y = s.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 270, 270);
+  for (let i = 0; i < 2600; i++) { const g = 120 + rnd(i, 21) * 120; y.fillStyle = `rgb(${g},${g * .92 | 0},${g * .82 | 0})`; y.fillRect(rnd(i, 22) * 270, rnd(i, 23) * 270, 1 + rnd(i, 24) * 2, 1 + rnd(i, 25) * 1.5); }
+  $('sandImg').setAttribute('href', s.toDataURL()); })();
+window.seek = seek; window.DURATION = DUR; window.engineReady = Promise.resolve(true); seek(0);
+</script>
+</body></html>
