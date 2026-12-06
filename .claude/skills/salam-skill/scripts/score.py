@@ -322,6 +322,32 @@ def section(buf, s, bpm, key):
                 m = mel[(k * 2) % 32]; m2 = mel[(k * 2 + 1) % 32]
                 if m is not None: add(buf, blip(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.45), t, g)
                 if m2 is not None: add(buf, blip(hz(sc[m2 % 7] + 12 + (12 if m2 >= 7 else 0)), beat * 0.45), t + beat / 2, 0.8 * g)
+    if st in ('desert', 'desertlow', 'nightney'):   # صحراء بمقام الحجاز: عود نقر + دربكة مقسوم + ناي (desertlow: بلا دربكة ولا ناي؛ nightney: ناي ووسادة فقط)
+        r0 = NOTE[s.get('hkey', 'D')] - 9; HJ = [r0 + i for i in (0, 1, 4, 5, 7, 8, 10)]
+        hj = lambda d: HJ[d % 7] + 12 * (d // 7)
+        def doum(gg):
+            tq = tt(0.45); return np.sin(2 * np.pi * (95 * tq + 40 * (1 - np.exp(-25 * tq)) / 25)) * np.exp(-tq * 7) * 0.8 * gg
+        def tak(gg):
+            tq = tt(0.12); return (hp(noise(0.12), 0.6) * 0.5 + np.sin(2 * np.pi * 520 * tq) * 0.5) * np.exp(-tq * 45) * 0.45 * gg
+        mel = [4, None, 5, 4, 2, None, 1, 2, 4, 5, 7, None, 5, 4, 2, None, 1, None, 2, 1, 0, None, None, None, 2, 4, 5, 4, 2, 1, 0, None]
+        n = int((b - a) / (beat / 2))
+        for k in range(n):
+            t = a + k * beat / 2; bar = k // 8; deg = [0, 0, 3, 4][bar % 4]
+            if st == 'desert':
+                q = k % 8
+                if q in (0, 4): add(buf, doum(1), t, 0.55 * g)
+                if q in (1, 3, 6): add(buf, tak(1), t, 0.5 * g)
+                if q in (2, 5, 7): add(buf, tak(0.4), t, 0.3 * g)
+            if st != 'nightney':   # عود: نقرات أرپيجيو بمقام الحجاز
+                if k % 2 == 0 or st == 'desert': add(buf, pluck(hz(hj(deg + [0, 4, 2, 4, 7, 4, 2, 1][k % 8]) - 12), 0.7), t, (0.24 if st == 'desert' else 0.16) * g)
+                if k % 8 == 0: add(buf, bass(hz(HJ[deg % 7] - 24), beat * 3), t, 0.3 * g)
+            if st == 'nightney' and k % 8 == 0:   # وسادة ليلية ناعمة
+                for dd in (0, 4):
+                    tp = tt(beat * 4); f = hz(hj(deg + dd) - 12)
+                    add(buf, np.sin(2 * np.pi * f * tp) * np.minimum(1, tp / 0.9) * np.minimum(1, (beat * 4 - tp) / 0.8) * 0.06, t, g)
+            if st != 'desertlow' and s.get('melody', True) and k % 2 == 0:
+                m = mel[(k // 2) % 32]
+                if m is not None: add(buf, flute(hz(hj(m) + 12), beat * 0.95), t, (0.8 if st == 'desert' else 0.65) * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:
