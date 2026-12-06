@@ -18,6 +18,7 @@ html,body{margin:0;background:#2a1a12;overflow:hidden}svg{display:block;width:10
   <filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
   <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></linearGradient>
   <radialGradient id="dustB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b07a4e" stop-opacity=".75"/><stop offset=".6" stop-color="#9a6844" stop-opacity=".35"/><stop offset="1" stop-color="#8a5a3c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a3c" stop-opacity="0"/><stop offset=".06" stop-color="#8a5a3c" stop-opacity=".7"/><stop offset=".14" stop-color="#7a4e34" stop-opacity=".95"/><stop offset="1" stop-color="#7a4e34" stop-opacity=".95"/></linearGradient>
   <filter id="blur12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
 </defs>
 <g id="cam">
@@ -25,10 +26,12 @@ html,body{margin:0;background:#2a1a12;overflow:hidden}svg{display:block;width:10
   <g id="sun"><circle id="halo" r="560" fill="url(#sunHalo)"/><circle id="disc" r="120" fill="url(#sunDisc)"/></g>
   <g id="rays"></g>
   <g id="shamsa" fill="none" stroke="#ffe7aa" stroke-linecap="round"></g>
+  <g id="wallBack"></g>
   <g id="dustBack"></g>
   <g id="dunes"></g>
   <g id="prints"></g>
   <g id="sand"></g>
+  <g id="flaskW"></g>
   <g id="man"></g>
   <g id="motes"></g>
   <g id="fore"></g>
@@ -55,18 +58,21 @@ const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.54
 const mk = (tag, attrs, parent, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; $(parent).appendChild(e); return e; };
 const hexL = (a, b, k) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)); return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1); };
 const f1 = v => v.toFixed(1), DUR = 32;
+// مقدّمة 3 ث قبل القصة: شمس صافية ← جدار الغبار يبتلعها، والرجل يشرب من قربته فلا يجد ماءً فيسقطها
+const INTRO = 3, VDUR = DUR + INTRO, DROP = -0.95;
+const ARR = t => t >= 0 ? 1 : sm(seg(t, -2.2, -.2));   // وصول العاصفة
 
 // ---------- التوقيت (مضبوط على صوت صاحب القناة: soundtrack.py) ----------
 const YA = [[0.40, 1.95, 1], [4.30, 5.85, 1], [8.10, 9.80, .8]];                   // نداءات «يا الله»
 const DL = [[11.55, 15.6], [15.85, 19.75], [19.95, 25.7], [26.35, 31.5]];          // دعاء الكرب ثم «اللهم آمين»
 // العاصفة: هبّة عند التعثّر (3.25) وعند الانهيار (7.1)، ثم تهدأ مع الدعاء حتى تصير نسمة
 const CALM = t => sm(seg(t, 9.5, 23));
-const WIND = t => lerp(1, .13, CALM(t)) + .45 * bump(t, 3.25, .35) + .25 * bump(t, 7.1, .4) + .12 * Math.sin(t * 2.3) * Math.sin(t * .71) * (1 - CALM(t));
-const CLEAR = t => sm(seg(t, 13, 23));                 // ينجلي الغبار
+const WIND = t => lerp(.12, 1, ARR(t)) * lerp(1, .13, CALM(t)) / 1 + .45 * bump(t, 3.25, .35) + .25 * bump(t, 7.1, .4) + .12 * Math.sin(t * 2.3) * Math.sin(t * .71) * (1 - CALM(t));
+const CLEAR = t => t < 0 ? 1 - ARR(t) : sm(seg(t, 13, 23));                 // ينجلي الغبار
 const LIGHT = t => sm(seg(t, 19.6, 24.2));             // ينكسر الضوء عليه («رب السماوات والأرض»)
 
 // ---------- السماء: عاصفة بنّية ← فجر ----------
-const SKY = [[0, '#3b2620', '#7a4a30', '#a8703f'], [11, '#3b2620', '#7a4a30', '#a8703f'], [17, '#4a3a48', '#a06a52', '#d09058'],
+const SKY = [[-3, '#5a6c9c', '#e6a878', '#ffd49a'], [-2.3, '#5a6c9c', '#e6a878', '#ffd49a'], [-.3, '#3b2620', '#7a4a30', '#a8703f'], [0, '#3b2620', '#7a4a30', '#a8703f'], [11, '#3b2620', '#7a4a30', '#a8703f'], [17, '#4a3a48', '#a06a52', '#d09058'],
   [23, '#3e5f92', '#e8a27a', '#ffd79a'], [DUR, '#4a6ea0', '#f0b488', '#ffe2a8']];
 function skyAt(t) { let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= t) i++; const a = SKY[i], b = SKY[i + 1], k = sm(seg(t, a[0], b[0])); return [1, 2, 3].map(j => hexL(a[j], b[j], k)); }
 
@@ -100,6 +106,7 @@ const MOTE = [...Array(46)].map((_, i) => mk('circle', { r: f1(1.2 + rnd(i, 31) 
 // ---------- الرجل (نفس بناء رجل الصحراء — ads/characters/desert-man) ----------
 const MS = 1.18, MANC = '#2b1a17';
 const HAND = `<path d="M-1 -6.5 C 5 -8 11 -7.5 14.5 -4.5 C 17 -1.5 17 3 14 6 C 10 8.5 3 8 -1 6 Z"/><path d="M3 -6 C 4 -12.5 9 -13.5 11.5 -10 C 12 -8 10 -6 8.5 -5 Z"/>`;
+const FLASK = `<path d="M-6 -30 L6 -30 L6 -22 C 14 -20 15 -14 15 -8 L 15 22 C 15 27 11 30 6 30 L -6 30 C -11 30 -15 27 -15 22 L -15 -8 C -15 -14 -14 -20 -6 -22 Z"/><rect x="-8" y="-35" width="16" height="6" rx="2"/><path d="M-15 -4 C -30 4 -30 24 -15 26" fill="none" stroke="#2b1a17" stroke-width="3"/>`;
 const FOOT = 'M-10 -1 C -6 -7 8 -7 16 -3 C 20 0 16 3 6 3 L -10 3 Z';
 $('man').innerHTML = `<use id="manRim" href="#manB" fill="#ffae62"/><g id="manB" fill="${MANC}">
   <path id="cloak"/><path id="lower"/><path id="footA" d="${FOOT}"/><path id="footB" d="${FOOT}"/>
@@ -113,7 +120,7 @@ $('man').innerHTML = `<use id="manRim" href="#manB" fill="#ffae62"/><g id="manB"
       <path d="M-19 -366 C -27 -382 -24 -400 -14 -409 C -7 -417 4 -420 14 -418 C 24 -417 32 -410 34 -401 C 36 -394 34 -388 31 -384 C 24 -389 15 -391 6 -390 C -3 -389 -9 -384 -11 -376 C -12 -368 -12 -360 -10 -354 L -18 -350 Z"/>
       <path d="M-27 -389 C -33 -385 -33 -374 -27 -370 C -21 -368 -16 -374 -17 -381 C -18 -388 -22 -391 -27 -389 Z"/>
     </g>
-    <g id="armN"><path id="uaN" stroke="${MANC}" stroke-width="22" stroke-linecap="round" fill="none"/><path id="faN"/><g id="hN">${HAND}</g></g>
+    <g id="armN"><path id="uaN" stroke="${MANC}" stroke-width="22" stroke-linecap="round" fill="none"/><path id="faN"/><g id="hN">${HAND}<g id="flaskH" transform="translate(16 4) rotate(60)">${FLASK}</g></g></g>
   </g>
 </g>`;
 const STAND = [[30, -200], [33, -130], [38, -60], [44, -6], [22, 1], [-10, 1], [-46, -2], [-40, -70], [-32, -140], [-28, -200]];
@@ -124,7 +131,11 @@ function closedPath(P) { const n = P.length; let d = `M${f1(P[0][0])} ${f1(P[0][
   return d + 'Z'; }
 // px: موضعه على الكثيب، wk: سعة المشي، lean: انحناؤه للأمام ضد الريح، a1/a2 الذراع القريبة، b1/b2 البعيدة (0 = لأسفل، 90 = للأمام، 180 = للأعلى)
 const KEYS = [
-  [0, { px: 150, wk: 1, lean: 12, a1: 68, a2: 172, b1: -16, b2: -6, head: 6, sh: 2, sit: 0 }],          // يشقّ العاصفة، ذراعه تحمي وجهه
+  [-3, { px: 150, wk: 0, lean: 4, a1: 112, a2: 212, b1: -4, b2: 8, head: -30, sh: 0, sit: 0 }],      // يشرب من قربته
+  [-2.5, { head: -36, a2: 218 }], [-2.1, { a1: 86, a2: 200, head: 8 }],                                           // لا ماء… ينزلها وينظر فيها
+  [-1.3, { a1: 72, a2: 150, head: 10 }], [DROP, { a1: 40, a2: 36, head: 14, sh: 3 }],                    // يهزّها ثم يسقطها
+  [-.45, { head: -4, lean: 8, a1: 68, a2: 172, b1: -16, b2: -6, sh: 2 }],                                // يلتفت للريح ويحمي وجهه
+  [0.05, { px: 150, wk: 1, lean: 12, a1: 68, a2: 172, b1: -16, b2: -6, head: 6, sh: 2, sit: 0 }],          // يشقّ العاصفة، ذراعه تحمي وجهه
   [2.9, { px: 262, wk: 1, lean: 13 }],
   [3.15, { px: 270, wk: .3, lean: -5, head: -6 }],                                                      // الهبّة تدفعه للخلف (تحضير)
   [3.55, { px: 276, wk: 0, lean: 26, sit: .58, a1: 44, a2: 18, b1: 32, b2: 12, head: 16 }],             // يتعثّر على ركبة، يده إلى الأرض
@@ -164,7 +175,8 @@ function placeMan(t) {
   const leanB = k.lean * .3, leanU = k.lean * .7 + (w - .5) * 2.5;              // الجسد كله يميل قليلاً والجذع أكثر
   $('manB').setAttribute('transform', `rotate(${f1(leanB)})`); $('manRim').setAttribute('transform', `translate(3 -1.5) rotate(${f1(leanB)})`);
   $('upper').setAttribute('transform', `translate(${f1(4 * sitP)} ${f1(dy + k.sh * .4)}) rotate(${f1(leanU)} 0 -200)`);
-  const late = keyed(t - .12), lag = .35;                                       // تأخّر الساعد (متابعة)
+  const late = keyed(t - .12), lag = .35;
+  k.a2 += 16 * Math.sin(t * TAU * 5.5) * sm(seg(t, -2.0, -1.85)) * (1 - sm(seg(t, -1.4, -1.25)));   // يهزّ القربة                                       // تأخّر الساعد (متابعة)
   arm('N', 6, -322 + k.sh + br * .3, k.a1, k.a2 + lag * (late.a2 - k.a2), 66, 56);
   arm('F', -4, -324 + k.sh + br * .3, k.b1 + 9 * Math.sin(ph + Math.PI) * wk, k.b2 + lag * (late.b2 - k.b2) + 6 * Math.sin(ph + Math.PI) * wk, 64, 54);
   $('head').setAttribute('transform', `rotate(${f1(k.head + 1.2 * wave(t, 4.1) + 2 * Math.sin(2 * ph) * wk)} 6 -344) translate(0 ${f1(k.sh * .6 + br * .25)})`);
@@ -236,14 +248,28 @@ function placeOrn(t, sy) {
   rubP.forEach((e, i) => drawOn(e, sm(seg(t, r0 + i * .25, r0 + 1.1 + i * .25))));
 }
 
+// جدار الغبار الزاحف (يبتلع الشمس) + القربة الساقطة تتدحرج على الكثيب
+const WALLB = mk('rect', { x: 0, y: -900, width: 3000, height: 3200, fill: 'url(#wallG)' }, 'wallBack'), WALLF = mk('rect', { x: 0, y: 900, width: 3000, height: 1400, fill: 'url(#wallG)', opacity: .6 }, 'dustFront');
+const FW = mk('g', { opacity: 0 }, 'flaskW'); FW.innerHTML = `<g fill="${MANC}">${FLASK}</g>`;
+let F0 = null;
+function placeWall(t) { const u = seg(t, -2.4, -.2), x = lerp(1250, -1300, u), fade = 1 - sm(seg(t, -.5, .6));
+  WALLB.setAttribute('x', f1(x)); WALLB.setAttribute('opacity', f1(t < -2.4 ? 0 : fade)); WALLF.setAttribute('x', f1(x + 160)); WALLF.setAttribute('opacity', f1(t < -2.4 ? 0 : .6 * fade)); }
+function placeFlask(t) {
+  $('flaskH').setAttribute('opacity', t < DROP ? 1 : 0); $('flaskH').setAttribute('transform', `translate(16 4) rotate(${f1(lerp(60, 150, sm(seg(t, -2.35, -2.0))))})`);
+  if (t < DROP || !F0) { FW.setAttribute('opacity', 0); return; }
+  const fall = .42, tf = t - DROP; let x, y, a;
+  if (tf < fall) { const u = tf / fall; x = F0[0] - 18 * u; const yg = duneY(x) - 16; y = lerp(F0[1], yg, u * u); a = F0[2] + 140 * u; }
+  else { const u = eoutB(seg(tf, fall, fall + 1.9)) , d = 22 * clamp(u, 0, 1.02); x = F0[0] - 18 - d; y = duneY(x) - 16 - 9 * Math.abs(Math.sin(seg(tf, fall, fall + .5) * Math.PI)) * (1 - seg(tf, fall, fall + .5)); a = F0[2] + 140 - d / 16 / D2R; }
+  FW.setAttribute('opacity', f1(1 - .75 * sm(seg(t, 2.5, 8))));   // الرمل يدفنها ببطء
+  FW.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${MS})`); }
 let SHAKE = [0, 0];
-function seek(t) {
-  t = clamp(t, 0, DUR);
+function seek(T) {
+  T = clamp(T, 0, VDUR); const t = T - INTRO;
   const w = WIND(t), cl = CLEAR(t), li = LIGHT(t), storm = 1 - cl;
   const g = (.45 * bump(t, 3.25, .35) + .3 * bump(t, 7.1, .4) + .25 * storm) * 3.2;   // اهتزاز خفيف مع الهبّات فقط
   $('cam').setAttribute('transform', `translate(${f1(g * Math.sin(t * 37.1))} ${f1(g * .6 * Math.sin(t * 29.3 + 1))})`);
   const [s0, s1, s2] = skyAt(t); $('sk0').setAttribute('stop-color', s0); $('sk1').setAttribute('stop-color', s1); $('sk2').setAttribute('stop-color', s2);
-  const dk = sm(seg(t, 12, 25));
+  const dk = t < 0 ? 1 - ARR(t) : sm(seg(t, 12, 25));
   LAYERS.forEach(L => { L.el.querySelector('.b').setAttribute('fill', hexL(L.storm, L.dawn, dk)); const sh = L.el.querySelector('.sh'); if (sh) sh.setAttribute('fill', hexL('#3a2018', '#8a4a40', dk)); });
   const sy = lerp(1340, 1250, sm(seg(t, 14, DUR)));
   $('sun').setAttribute('transform', `translate(${SUNX} ${f1(sy)})`);
@@ -262,7 +288,7 @@ function seek(t) {
   MOTE.forEach((e, i) => { const per = 6 + rnd(i, 32) * 6, p = ((t / per) + rnd(i, 33)) % 1;
     const x = 200 + rnd(i, 34) * 620 - p * 80, y = 1200 + rnd(i, 35) * 300 - p * 160 + 12 * wave(t, 3 + rnd(i, 36) * 2, rnd(i, 37));
     e.setAttribute('cx', f1(x)); e.setAttribute('cy', f1(y)); e.setAttribute('opacity', f1(li * .8 * Math.sin(p * Math.PI) * (.6 + .4 * wave(t, 1.2 + rnd(i, 38), rnd(i, 39))))); });
-  placeMan(t); placeOrn(t, sy);
+  placeMan(t); placeOrn(t, sy); placeWall(t); placeFlask(t);
   PR.forEach(([e, s]) => { e.setAttribute('fill', '#4a2618'); e.setAttribute('opacity', f1(.7 * sm(seg(t, s, s + .1)) * (1 - sm(seg(t, s + 1.2, s + 3.2))))); });
   // «يا الله»: تظهر بنبضة عند النطق وتختفي
   YA.forEach(([a, b, o], i) => { const on = sm(seg(t, a, a + .22)), off = sm(seg(t, b - .5, b)), sc = lerp(.9, 1, eoutB(seg(t, a, a + .4)));
@@ -277,7 +303,9 @@ function eoutB(p) { p = clamp(p); const c = 1.7; return 1 + (c + 1) * Math.pow(p
   const s = document.createElement('canvas'); s.width = s.height = 270; const y = s.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 270, 270);
   for (let i = 0; i < 2600; i++) { const g = 120 + rnd(i, 21) * 120; y.fillStyle = `rgb(${g},${g * .92 | 0},${g * .82 | 0})`; y.fillRect(rnd(i, 22) * 270, rnd(i, 23) * 270, 1 + rnd(i, 24) * 2, 1 + rnd(i, 25) * 1.5); }
   $('sandImg').setAttribute('href', s.toDataURL()); })();
-window.seek = seek; window.DURATION = DUR; window.engineReady = Promise.resolve(true); seek(0);
+// موضع القربة لحظة السقوط (يُقاس مرة واحدة ليبقى العرض حتمياً)
+{ placeMan(DROP - .001); placeFlask(DROP - .001); const m = $('cam').getCTM().inverse().multiply($('flaskH').getCTM()); F0 = [m.e, m.f, Math.atan2(m.b, m.a) / D2R]; }
+window.seek = seek; window.DURATION = VDUR; window.engineReady = Promise.resolve(true); seek(0);
 
 </script>
 </body></html>

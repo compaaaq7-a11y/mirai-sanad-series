@@ -6,13 +6,14 @@ import json, numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import lfilter
 H = Path(__file__).parent
-SR, DUR = 48000, 32.0
-t = np.arange(int(SR * DUR)) / SR
+SR, DUR, INTRO = 48000, 32.0, 3.0                                       # مقدّمة 3 ث (القربة + وصول العاصفة)
+t = np.arange(int(SR * (DUR + INTRO))) / SR - INTRO                     # t = زمن القصة (سالب في المقدّمة)
 sm = lambda p: (lambda q: q * q * (3 - 2 * q))(np.clip(p, 0, 1))
 seg = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
 bump = lambda x, c, w: np.exp(-((x - c) / w) ** 2)
 CALM = sm(seg(t, 9.5, 23))
-WIND = (1 - CALM) * 1 + .13 * CALM + .45 * bump(t, 3.25, .35) + .25 * bump(t, 7.1, .4) + .12 * np.sin(t * 2.3) * np.sin(t * .71) * (1 - CALM)
+ARR = np.where(t >= 0, 1, sm(seg(t, -2.2, -.2)))
+WIND = (.12 + .88 * ARR) * ((1 - CALM) * 1 + .13 * CALM) + .45 * bump(t, 3.25, .35) + .25 * bump(t, 7.1, .4) + .12 * np.sin(t * 2.3) * np.sin(t * .71) * (1 - CALM)
 rng = np.random.default_rng(11)
 lp = lambda x, a, n=1: [x := lfilter([a], [1, a - 1], x) for _ in range(n)][-1]
 
@@ -28,7 +29,7 @@ for ch in range(2):
 out *= WIND_GAIN / (np.abs(out).max() + 1e-9)                         # الريح خفيفة جداً (بطلب صاحب القناة)
 
 def burst(at, dur, gain, a_lo, a_hi, seed):                            # ضجيج قصير مرشَّح (خطوة/ارتطام)
-    r = np.random.default_rng(seed); L = int(dur * SR); s0 = int(at * SR)
+    r = np.random.default_rng(seed); L = int(dur * SR); s0 = int((at + INTRO) * SR)
     x = r.normal(0, 1, L); x = lp(x, a_hi, 1) - lp(x, a_lo, 1)
     env = np.exp(-np.arange(L) / (L / 4)) * np.minimum(1, np.arange(L) / (.004 * SR))
     if s0 + L < len(t): out[s0:s0 + L] += (x * env * gain)[:, None]
@@ -36,6 +37,9 @@ for i, s in enumerate(json.loads((H / 'steps.json').read_text())):   # خطوا�
     burst(s + .02, .16, .05 if s < 5 else .04, .02, .35, i)
 burst(3.52, .35, .16, .004, .08, 90)                                   # ركبته على الرمل عند التعثّر
 burst(8.02, .45, .2, .003, .07, 91)                                   # الانهيار على ركبتيه
+for j, x in enumerate(np.arange(-1.95, -1.35, 1 / 11)): burst(x, .05, .035, .15, .6, 200 + j)   # هزّ القربة الفارغة
+burst(-.53, .25, .13, .01, .2, 300)                                   # القربة تسقط على الرمل
+for j, x in enumerate(np.arange(-.35, 1.3, .16)): burst(x, .09, .018 * (1 - (x + .35) / 1.8), .05, .3, 310 + j)   # تتدحرج
 
 # نسمة الفجر بعد السكون + تلاشٍ أخير
 out *= (1 - sm(seg(t, DUR - .8, DUR)))[:, None]
@@ -45,7 +49,7 @@ V = {k: sf.read(H / f'voice/seg_{k}.wav')[0] for k in ['P1', 'P2', 'P3', 'Y1', '
 PLACE = [('Y1', .45, 1.0), ('Y2', 4.35, 1.0), ('Y1', 8.15, .62), ('P1', 11.6, 1), ('P2', 15.9, 1), ('P3', 20.0, 1), ('A', 26.4, 1)]
 voice = np.zeros(len(t))
 for k, at, g in PLACE:
-    x = V[k] * g; s0 = int(at * SR); voice[s0:s0 + len(x)] += x[:len(voice) - s0]
+    x = V[k] * g; s0 = int((at + INTRO) * SR); voice[s0:s0 + len(x)] += x[:len(voice) - s0]
 # صدى صحراوي خفيف (ارتدادان) يقلّ مع العاصفة لأن الريح تبتلعه
 wet = np.zeros_like(voice)
 for d, g in [(.17, .2), (.39, .1)]: wet[int(d * SR):] += voice[:-int(d * SR)] * g
@@ -56,4 +60,4 @@ out *= duck[:, None]
 out[:, 0] += vv * .9; out[:, 1] += vv * .9
 out *= .89 / (np.abs(out).max() + 1e-9)
 sf.write(H / 'soundtrack_raw.wav', out, SR)
-print('soundtrack_raw.wav', DUR)
+print('soundtrack_raw.wav', DUR + INTRO)

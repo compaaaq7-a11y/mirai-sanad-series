@@ -15,6 +15,7 @@ svg = f'''<!-- «يا الله… في الكرب» (تجريبي) — رجل ا
 {defs}
   <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></linearGradient>
   <radialGradient id="dustB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b07a4e" stop-opacity=".75"/><stop offset=".6" stop-color="#9a6844" stop-opacity=".35"/><stop offset="1" stop-color="#8a5a3c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a3c" stop-opacity="0"/><stop offset=".06" stop-color="#8a5a3c" stop-opacity=".7"/><stop offset=".14" stop-color="#7a4e34" stop-opacity=".95"/><stop offset="1" stop-color="#7a4e34" stop-opacity=".95"/></linearGradient>
   <filter id="blur12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
 </defs>
 <g id="cam">
@@ -22,10 +23,12 @@ svg = f'''<!-- «يا الله… في الكرب» (تجريبي) — رجل ا
   <g id="sun"><circle id="halo" r="560" fill="url(#sunHalo)"/><circle id="disc" r="120" fill="url(#sunDisc)"/></g>
   <g id="rays"></g>
   <g id="shamsa" fill="none" stroke="#ffe7aa" stroke-linecap="round"></g>
+  <g id="wallBack"></g>
   <g id="dustBack"></g>
   <g id="dunes"></g>
   <g id="prints"></g>
   <g id="sand"></g>
+  <g id="flaskW"></g>
   <g id="man"></g>
   <g id="motes"></g>
   <g id="fore"></g>
