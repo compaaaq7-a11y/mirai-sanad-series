@@ -13,7 +13,8 @@ score.json:
 
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
 party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء)،
-salsa / salsahot (لاتيني حارّ: كلافي + غويرو + تومباو + مونتونو؛ hot بتمبالس ونحاس).
+salsa / salsahot (لاتيني حارّ: كلافي + غويرو + تومباو + مونتونو؛ hot بتمبالس ونحاس)،
+nylon / nylonalert / nylonwarm (صحي مطمئن: جيتار نايلون بنقر الأصابع + شيكر؛ alert متفرّق بتآلفات صغرى؛ warm بوسادة وجرس).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
 """
 import argparse, json, wave
@@ -390,6 +391,27 @@ def section(buf, s, bpm, key):
             if st == 'kalimbaglow' and k % 8 == 0:
                 for dd in (0, 2, 4): add(buf, epiano(hz(sc[(deg + dd) % 7] - 12), beat * 4), t, 0.07 * g)
                 add(buf, bell(hz(sc[deg] + 24), 1.4), t, 0.06 * g)
+    if st in ('nylon', 'nylonalert', 'nylonwarm'):   # صحي مطمئن: جيتار نايلون بنقر الأصابع (Travis) + شيكر ناعم؛ alert = متفرّق بتآلفات صغرى ووسادة منخفضة؛ warm = وسادة وجرس للختام
+        def nyl(f, d=1.1):
+            tq = tt(d); e = np.exp(-tq * 3.2) * np.minimum(1, tq / 0.006)
+            sig = np.sin(2*np.pi*f*tq) + 0.45*np.sin(2*np.pi*2*f*tq)*np.exp(-tq*4) + 0.18*np.sin(2*np.pi*3*f*tq)*np.exp(-tq*7)
+            nz = lp(noise(0.02), 0.5); sig[:len(nz)] += nz * 0.25
+            return sig * e * 0.45
+        def shk(d=0.06): tq = tt(d); return (noise(d) - lp(noise(d), 0.2)) * np.exp(-tq * 60) * 0.18
+        alert = st == 'nylonalert'
+        progN = [5, 2, 3, 4] if alert else [0, 5, 3, 4]       # vi iii IV V للتحذير، I vi IV V للدفء
+        n = int((b - a) / (beat / 2)); pat = [0, 4, 2, 4, 1, 4, 2, 4]   # 0 باص، 1 الخامسة، 2/4 أوتار عليا
+        for k in range(n):
+            t = a + k * beat / 2; deg = progN[(k // 8) % 4]; p_ = pat[k % 8]
+            chord = [sc[(deg + d) % 7] + (12 if deg + d >= 7 else 0) for d in (0, 2, 4)]
+            if p_ == 0: add(buf, nyl(hz(chord[0] - 24), 1.6), t, 0.42 * g)
+            elif p_ == 1: add(buf, nyl(hz(chord[2] - 24), 1.4), t, 0.32 * g)
+            elif not alert or k % 4 == 2:
+                add(buf, nyl(hz(chord[1 if p_ == 2 else 2] - 12 + (12 if p_ == 4 and k % 16 > 8 else 0))), t, 0.22 * g)
+            if not alert and k % 2 == 1: add(buf, shk(), t, g)
+            if (alert or st == 'nylonwarm') and k % 8 == 0:
+                for dd in (0, 2, 4): add(buf, epiano(hz(sc[(deg + dd) % 7] - 12), beat * 4), t, (0.06 if alert else 0.07) * g)
+            if st == 'nylonwarm' and k % 8 == 0: add(buf, bell(hz(chord[0] + 12), 1.4), t, 0.07 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

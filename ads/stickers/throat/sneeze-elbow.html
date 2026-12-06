@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Scheherazade New";src:url(fonts/ScheherazadeNew-700-arabic.woff2) format("woff2");font-weight:700}
+html,body{margin:0;background:transparent}svg{display:block}text{font-family:"Scheherazade New";font-weight:700;text-anchor:middle}
+.ink{stroke:#3a2416;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}</style></head><body>
+<svg id="root" xmlns="http://www.w3.org/2000/svg" viewBox="-270 -250 540 540" width="512" height="512"><defs>
+<filter id="stk" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="d"/>
+<feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="5" result="b"/><feOffset in="b" dy="5" result="bo"/>
+<feFlood flood-color="#3a2416" flood-opacity=".28"/><feComposite in2="bo" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="hot"><stop offset="0" stop-color="#e0452f" stop-opacity=".85"/><stop offset=".5" stop-color="#e0452f" stop-opacity=".3"/><stop offset="1" stop-color="#e0452f" stop-opacity="0"/></radialGradient>
+</defs><g filter="url(#stk)" id="art"></g></svg>
+<script>
+const NS='http://www.w3.org/2000/svg',TAU=Math.PI*2;function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const $=id=>document.getElementById(id),art=$('art'),cl=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x);
+function bubble(x,y,w,h,txt,size,tail){const g=el('g',{},art);el('path',{d:`M${x+40} ${y} H${x+w-40} Q${x+w} ${y} ${x+w} ${y+40} V${y+h-40} Q${x+w} ${y+h} ${x+w-40} ${y+h} H${tail[0]+40} L${tail[0]} ${tail[1]} L${tail[0]+5} ${y+h} H${x+40} Q${x} ${y+h} ${x} ${y+h-40} V${y+40} Q${x} ${y} ${x+40} ${y} Z`,fill:'#fff',class:'ink'},g);
+ const t=el('text',{x:x+w/2,y:y+h/2+size*0.33,'font-size':size,fill:'#3a2416'},g);t.textContent=txt;return g;}
+function heart(p){return el('path',{d:'M0 12 C-22 -6 -30 -20 -18 -30 C-8 -38 0 -30 0 -22 C0 -30 8 -38 18 -30 C30 -20 22 -6 0 12 Z',fill:'#e0566a',stroke:'#3a2416','stroke-width':4},p);}
+
+const g=el('g',{},art);el('circle',{cx:0,cy:-40,r:150,fill:'#fbf4e4',stroke:'#d9a441','stroke-width':8},g);
+const ic=el('g',{transform:'translate(0 -40)'},g);const lab=el('text',{x:0,y:200,'font-size':56,fill:'#3a2416'},art);lab.textContent='اعطِسْ في مرفقِك';
+
+const T=2.4;const fig=el('g',{},ic);el('path',{d:'M-90 70 L-10 0 L70 60',fill:'none',stroke:'#6b4a32','stroke-width':44,'stroke-linecap':'round','stroke-linejoin':'round'},fig);
+const hd=el('circle',{cx:-25,cy:-55,r:42,fill:'#f0c9a0',class:'ink','stroke-width':5},fig);
+const puff=[0,1,2,3,4,5].map(()=>el('circle',{r:7,fill:'#cfe3e6',stroke:'#8fb3b8','stroke-width':2},ic));
+function step(t){const u=(t/T)%1, ach=u<.35?sm(u/.35):u<.45?1-sm((u-.35)/.1):0;   // تمهيد «آ…» ثم عطسة
+ hd.setAttribute('transform',`translate(${(-6*ach).toFixed(1)} ${(-8*ach).toFixed(1)})`);fig.setAttribute('transform',`rotate(${(u>.35&&u<.5?6*Math.sin((u-.35)/.15*Math.PI):0).toFixed(2)} -10 0)`);
+ puff.forEach((p,k)=>{const q=cl((u-.38)/.5);p.setAttribute('cx',(-10+Math.cos(k*1.1-0.6)*q*55).toFixed(1));p.setAttribute('cy',(-30+Math.sin(k*1.1-0.6)*q*40).toFixed(1));p.setAttribute('opacity',(u>.38?(1-q):0).toFixed(2));});
+ g.setAttribute('transform',`translate(0 ${(Math.sin(u*TAU)*4).toFixed(1)})`);}
+
+window.DURATION=T;window.engineReady=document.fonts.ready.then(()=>{step(0);return true;});window.seek=t=>{step(t);return true;};
+</script></body></html>
