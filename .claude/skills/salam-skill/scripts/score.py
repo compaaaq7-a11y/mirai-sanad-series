@@ -374,6 +374,22 @@ def section(buf, s, bpm, key):
                 if k % 4 == 2: add(buf, brass(hz(sc[deg] + 12), beat * 0.25), t + beat / 2, 0.22 * g)
                 if k % 8 == 7:
                     for j in range(4): add(buf, wood(900 - j * 60, 0.08), t + j * beat / 4, 0.55 * g)
+    if st in ('kalimba', 'kalimbaglow'):   # شرح هادئ واثق: كاليمبا (أسنان معدنية بنغمة جانبية) بأرپيجيو خماسي + باص ناعم + نقرات فرشاة؛ glow = وسادة دافئة وجرس للختام
+        def kal(f, d=0.9):
+            tq = tt(d); e = np.exp(-tq * 5.5) * np.minimum(1, tq / 0.004)
+            return (np.sin(2 * np.pi * f * tq) + 0.28 * np.sin(2 * np.pi * f * 5.4 * tq) * np.exp(-tq * 22)) * e * 0.5
+        def brush(d=0.08): tq = tt(d); return lp(noise(d), 0.35) * np.exp(-tq * 45) * 0.25
+        pent = [0, 1, 2, 4, 5]; prog3 = [0, 5, 3, 4]; n = int((b - a) / (beat / 2))
+        arp = [0, 2, 4, 2, 1, 3, 4, 3]
+        for k in range(n):
+            t = a + k * beat / 2; deg = prog3[(k // 8) % 4]
+            idx = pent[arp[k % 8] % 5]
+            add(buf, kal(hz(sc[(deg + idx) % 7] + (12 if deg + idx >= 7 else 0))), t, 0.2 * g * (1.0 if k % 2 == 0 else 0.7))
+            if k % 8 == 0: add(buf, bass(hz(sc[deg] - 24), beat * 3), t, 0.32 * g)
+            if k % 4 == 2: add(buf, brush(), t, g)
+            if st == 'kalimbaglow' and k % 8 == 0:
+                for dd in (0, 2, 4): add(buf, epiano(hz(sc[(deg + dd) % 7] - 12), beat * 4), t, 0.07 * g)
+                add(buf, bell(hz(sc[deg] + 24), 1.4), t, 0.06 * g)
     if st == 'tension':   # تشويق: أوتار نقر متقطعة منخفضة + نبض خافت
         k = 0; t = a
         while t < b:

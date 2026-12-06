@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="./theme.css" />
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/DrawSVGPlugin.min.js"></script>
+    <script src="./vendor/MotionPathPlugin.min.js"></script>
+    <style>
+      html, body { width: 1080px; height: 1920px; overflow: hidden; }
+      #scene .card-bg { fill: #fff; stroke-width: 4; }
+      #scene .card-label { font-size: 44px; fill: var(--text); text-anchor: middle; font-weight: 700; }
+      #scene .ink:not([fill]) { fill: none; }
+      #scene .ink { stroke: var(--text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      #scene .edge { stroke-width: 5; }
+      #scene .flow { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; opacity: 0; }
+      #scene .small { font-size: 36px; fill: var(--text-muted); text-anchor: middle; }
+      #hud .title { font-size: 62px; text-anchor: middle; }
+      #hud .title.accent { fill: var(--accent); }
+      #hud .foot { font-size: 38px; fill: var(--text-muted); text-anchor: middle; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.5" data-width="1080" data-height="1920">
+      <svg id="scene" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <defs>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="card-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6b5b8f" flood-opacity="0.16" />
+          </filter>
+          <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+            <circle cx="18" cy="18" r="2.2" fill="#e9e2f3" />
+          </pattern>
+          <radialGradient id="warm" cx="50%" cy="45%" r="70%">
+            <stop offset="0" stop-color="#fff8ec" /><stop offset="1" stop-color="#fdf3f7" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1080" height="1920" fill="url(#warm)" />
+        <rect width="1080" height="1920" fill="url(#dots)" />
+
+        <g id="camera">
+          <rect id="cam-anchor" x="0" y="0" width="0.01" height="0.01" fill="none" stroke="none" />
+          <g id="layer-edges"></g>
+          <g id="layer-flow"></g>
+          <g id="layer-nodes"></g>
+          <g id="layer-labels">
+            <text id="label-viewer" class="small" x="330" y="600">مُشاهِدٌ عابر</text>
+            <text id="label-loop" class="small" transform="translate(1046 1100) rotate(-90)" style="font-size:30px">يعودُ من جديد</text>
+          </g>
+          <g id="layer-particles"></g>
+        </g>
+
+        <g id="hud">
+          <text id="t1" class="title" x="540" y="190">كيف يتحوّلُ المُشاهِدُ العابر</text>
+          <text id="t2" class="title accent" x="540" y="278">إلى عميلٍ دائم؟</text>
+          <text id="foot" class="foot" x="540" y="1880">رحلةُ عميلِك… مرسومةً في ثوانٍ</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin);
+      const NS = "http://www.w3.org/2000/svg";
+      const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      function el(tag, attrs, parent, html) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (html) e.innerHTML = html;
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+
+      /* ── المشهد: خمس بطاقات تتعرّج من اليمين إلى اليسار (اتجاه القراءة العربية) ── */
+      const CW = 280, CH = 230;
+      const NODES = [
+        { id: "ad",    x: 750, y: 520,  c: "--c-orange", label: "إعلانُك" },
+        { id: "page",  x: 330, y: 810,  c: "--c-blue",   label: "صفحتُك" },
+        { id: "chat",  x: 750, y: 1100, c: "--c-green",  label: "المحادثة" },
+        { id: "pay",   x: 330, y: 1390, c: "--c-violet", label: "الطلبُ والدفع" },
+        { id: "loyal", x: 750, y: 1680, c: "--c-rose",   label: "عميلٌ دائم" },
+      ];
+      const ICON = {
+        ad: `<g id="ic-ad">
+              <path d="M -26 -52 L 14 -74 L 14 -2 L -26 -24 Z" fill="#fff" class="ink"/>
+              <rect x="-44" y="-52" width="18" height="28" rx="5" fill="#fff" class="ink"/>
+              <path d="M -38 -24 L -30 0 L -18 0 L -22 -24" class="ink"/>
+              <path class="wave ink" d="M 26 -52 q 10 14 0 28"/>
+              <path class="wave ink" d="M 36 -62 q 18 24 0 48"/></g>`,
+        page: `<g id="ic-page">
+              <rect x="-46" y="-80" width="92" height="74" rx="10" fill="#fff" class="ink"/>
+              <path d="M -46 -64 H 46" class="ink"/>
+              <circle cx="34" cy="-72" r="3" fill="#4a4459"/><circle cx="24" cy="-72" r="3" fill="#4a4459"/><circle cx="14" cy="-72" r="3" fill="#4a4459"/>
+              <path class="pl ink" d="M 34 -50 H -10"/><path class="pl ink" d="M 34 -36 H -30"/><path class="pl ink" d="M 34 -22 H 0"/>
+              <rect x="-34" y="-54" width="18" height="16" rx="3" fill="#7dd3fc"/></g>`,
+        chat: `<g id="ic-chat">
+              <g id="b1"><path d="M 6 -82 h 40 a 10 10 0 0 1 10 10 v 22 a 10 10 0 0 1 -10 10 h -30 l -12 10 v -10 a 10 10 0 0 1 -8 -10 v -22 a 10 10 0 0 1 10 -10 z" fill="#fff" class="ink"/>
+                <text x="26" y="-48" style="font-size:34px;text-anchor:middle;fill:#4a4459">؟</text></g>
+              <g id="b2"><path d="M -8 -40 h -40 a 10 10 0 0 0 -10 10 v 20 a 10 10 0 0 0 10 10 h 30 l 12 10 v -10 a 10 10 0 0 0 8 -10 v -20 a 10 10 0 0 0 -10 -10 z" fill="#86efac" class="ink"/>
+                <circle class="td" cx="-40" cy="-20" r="4.5" fill="#4a4459"/><circle class="td" cx="-28" cy="-20" r="4.5" fill="#4a4459"/><circle class="td" cx="-16" cy="-20" r="4.5" fill="#4a4459"/></g></g>`,
+        pay: `<g id="ic-pay">
+              <path d="M 44 -76 H 30 L 20 -30 H -26 L -36 -62 H 26" fill="none" class="ink"/>
+              <circle cx="14" cy="-16" r="7" fill="#fff" class="ink"/><circle cx="-20" cy="-16" r="7" fill="#fff" class="ink"/>
+              <g id="chk"><circle cx="-30" cy="-74" r="20" fill="#86efac" class="ink"/>
+                <path id="chk-mark" d="M -40 -74 l 7 8 l 13 -15" class="ink"/></g></g>`,
+        loyal: `<g id="ic-loyal">
+              <path id="heart" d="M 0 -8 C -44 -36 -36 -78 -14 -78 C -5 -78 0 -70 0 -62 C 0 -70 5 -78 14 -78 C 36 -78 44 -36 0 -8 Z" fill="#fda4af" class="ink"/></g>`,
+      };
+      const nodesL = document.getElementById("layer-nodes");
+      for (const n of NODES) {
+        const g = el("g", { id: "node-" + n.id, class: "node", transform: `translate(${n.x} ${n.y})` }, nodesL);
+        const bob = el("g", { class: "bob" }, g);
+        el("rect", { class: "card-bg", x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 34,
+          stroke: css(n.c), filter: "url(#card-shadow)" }, bob);
+        el("circle", { cx: 0, cy: -40, r: 64, fill: css(n.c), opacity: 0.35 }, bob);
+        bob.insertAdjacentHTML("beforeend", ICON[n.id]);
+        el("text", { class: "card-label", x: 0, y: 84 }, bob, n.label);
+      }
+
+      /* ── الحواف: منحنى من جانب البطاقة إلى رأس التالية + رأس سهم منفصل ── */
+      const edgesL = document.getElementById("layer-edges"), flowL = document.getElementById("layer-flow");
+      const EDGES = [], TOKEN_SEGS = [];
+      function head(id, x, y, ang) {
+        return el("path", { id, class: "edge-head", d: "M 0 0 L -20 -11 L -20 11 Z",
+          transform: `translate(${x} ${y}) rotate(${ang})` }, edgesL);
+      }
+      for (let k = 0; k < 4; k++) {
+        const A = NODES[k], B = NODES[k + 1], dir = B.x < A.x ? -1 : 1;
+        const sx = A.x + dir * CW / 2, ey = B.y - CH / 2 - 16;
+        const d = `M ${sx} ${A.y} C ${B.x - dir * 10} ${A.y}, ${B.x} ${A.y + 40}, ${B.x} ${ey}`;
+        el("path", { id: `edge-${k}`, class: "edge", d }, edgesL);
+        el("path", { id: `flow-${k}`, class: "flow", d }, flowL);
+        head(`head-${k}`, B.x, ey + 14, 90);
+        // مسار الرمز: من مقعده فوق البطاقة، يلتفّ حول الزاوية، ثم الحافة، ثم مقعد البطاقة التالية
+        TOKEN_SEGS.push(`M ${A.x} ${A.y - CH / 2} Q ${sx} ${A.y - CH / 2} ${sx} ${A.y} ` + d.slice(d.indexOf("C")) + ` L ${B.x} ${B.y - CH / 2}`);
+      }
+      const loopD = `M ${750 + CW / 2} 1680 C 1050 1680, 1050 520, ${750 + CW / 2 + 22} 520`;
+      el("path", { id: "edge-loop", class: "edge", d: loopD, "stroke-dasharray": "14 14" }, edgesL);
+      el("path", { id: "flow-loop", class: "flow", d: loopD }, flowL);
+      head("head-loop", 750 + CW / 2 + 4, 520, 180);
+      const ENTRY = `M 330 520 C 430 430, 600 400, 750 ${520 - CH / 2}`;
+      const LOOP_T = `M 750 ${1680 - CH / 2} Q ${750 + CW / 2} ${1680 - CH / 2} ${750 + CW / 2} 1680 ` + loopD.slice(loopD.indexOf("C")) + ` Q ${750 + CW / 2} ${520 - CH / 2} 750 ${520 - CH / 2}`;
+
+      /* ── رمز المشاهد (يتحوّل من رمادي عابر إلى وردي محبّ) ── */
+      const partL = document.getElementById("layer-particles");
+      function makeToken(id, fill) {
+        const g = el("g", { id, opacity: 0 }, partL);
+        el("circle", { class: "tk-body", r: 26, fill, stroke: "#fff", "stroke-width": 5 }, g);
+        el("circle", { cx: 0, cy: -7, r: 7, fill: "#fff" }, g);
+        el("path", { d: "M -12 13 a 12 10 0 0 1 24 0 z", fill: "#fff" }, g);
+        return g;
+      }
+      const token = makeToken("token", "#b8b2c6");
+      const tokHeart = el("path", { id: "tok-heart", d: "M 0 -2 C -12 -10 -10 -22 -4 -22 C -1 -22 0 -20 0 -18 C 0 -20 1 -22 4 -22 C 10 -22 12 -10 0 -2 Z",
+        fill: "#fb7185", stroke: "#fff", "stroke-width": 2.5, transform: "translate(22 -14) scale(0)" }, token);
+      const extras = [makeToken("tk-a", "#fb923c"), makeToken("tk-b", "#fb7185"), makeToken("tk-c", "#a78bfa")];
+
+      // مسارات مخفية لحساب المواضع (حتمية مع seek)
+      const hidden = el("g", { style: "display:none" }, partL);
+      const P = s => el("path", { d: s }, hidden);
+      const pEntry = P(ENTRY), pSegs = TOKEN_SEGS.map(P), pLoop = P(LOOP_T);
+      const CHAIN = [...pSegs, pLoop], CHAIN_L = CHAIN.map(p => p.getTotalLength()), CHAIN_T = CHAIN_L.reduce((a, b) => a + b, 0);
+      const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const at = (p, u) => p.getPointAtLength(Math.max(0, Math.min(1, u)) * p.getTotalLength());
+      function chainAt(u) {
+        let d = ((u % 1) + 1) % 1 * CHAIN_T;
+        for (let i = 0; i < CHAIN.length; i++) { if (d <= CHAIN_L[i]) return CHAIN[i].getPointAtLength(d); d -= CHAIN_L[i]; }
+        return CHAIN[0].getPointAtLength(0);
+      }
+
+      /* ── توقيت التعليق الصوتي (من words.json: كل جملة = ضربة واحدة) ── */
+      const CUES = [
+        { i: 1, start: 0.102, end: 3.474 }, { i: 2, start: 4.388, end: 6.003 },
+        { i: 3, start: 6.914, end: 10.013 }, { i: 4, start: 10.925, end: 14.492 },
+        { i: 5, start: 15.404, end: 17.669 }, { i: 6, start: 18.581, end: 22.135 },
+        { i: 7, start: 23.047, end: 27.122 },
+      ];
+      const C = i => CUES[i - 1].start;
+      // رحلات الرمز: [بداية، نهاية، مسار]
+      const TRIPS = [[C(2) + 0.3, C(2) + 1.1, pEntry], [C(3) + 0.75, C(3) + 1.75, pSegs[0]],
+        [C(4) + 0.75, C(4) + 1.75, pSegs[1]], [C(5) + 0.6, C(5) + 1.4, pSegs[2]],
+        [C(6) + 0.7, C(6) + 1.6, pSegs[3]], [C(6) + 2.35, C(6) + 3.4, pLoop]];
+
+      /* حركة حيّة محسوبة من الزمن مباشرة: الرمز، تمايل البطاقات، والرموز الدوّارة في الختام */
+      function live(t) {
+        let pt = { x: 330, y: 520 }, squash = 1;
+        for (const [a, b, p] of TRIPS) {
+          if (t >= b) pt = at(p, 1);
+          else if (t > a) { const u = (t - a) / (b - a); pt = at(p, ease(u)); squash = 1 + 0.12 * Math.sin(Math.PI * u); break; }
+          else break;
+        }
+        const idle = Math.sin(t * 2.4) * 4;
+        token.setAttribute("transform", `translate(${pt.x} ${pt.y + idle}) scale(${squash} ${2 - squash})`);
+        document.querySelectorAll(".bob").forEach((b, i) => b.setAttribute("transform", `translate(0 ${Math.sin(t * 1.3 + i * 1.1) * 3.5})`));
+        const t7 = C(7) + 0.4;
+        extras.forEach((g, i) => {
+          const u = (t - t7) / 5.2 + i / 3;
+          g.setAttribute("opacity", t < t7 ? 0 : Math.min(1, (t - t7) / 0.5));
+          if (t >= t7) { const q = chainAt(u); g.setAttribute("transform", `translate(${q.x} ${q.y})`); }
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" }, onUpdate: () => live(tl.time()) });
+      const POP = { opacity: 0, scale: 0.6, transformOrigin: "50% 50%", duration: 0.6, ease: "back.out(1.7)" };
+      const node = id => `#node-${id} > .bob`;
+
+      // ضربة 1 — السؤال، والمشاهد يظهر
+      tl.from("#t1", { opacity: 0, y: 30, duration: 0.7 }, C(1) + 0.1)
+        .from("#t2", { opacity: 0, y: 30, duration: 0.7 }, C(1) + 1.2)
+        .to("#token", { opacity: 1, duration: 0.4 }, C(1) + 1.6)
+        .from("#token .tk-body", { attr: { r: 0 }, duration: 0.5, ease: "back.out(2)" }, C(1) + 1.6)
+        .from("#label-viewer", { opacity: 0, y: 14, duration: 0.5 }, C(1) + 2.0);
+
+      // ضربة 2 — الإعلان
+      tl.from(node("ad"), POP, C(2) + 0.1)
+        .to("#label-viewer", { opacity: 0, duration: 0.4 }, C(2) + 0.3)
+        .fromTo("#ic-ad .wave", { opacity: 0.15 }, { opacity: 1, duration: 0.25, stagger: 0.12, repeat: 3, yoyo: true }, C(2) + 0.6);
+
+      // ضربة 3 — الصفحة
+      const focus = (id, prev, t) => tl.to(prev.map(node), { opacity: 0.45, duration: 0.5 }, t);
+      focus("page", ["ad"], C(3) + 0.1);
+      tl.from("#edge-0", { drawSVG: "0%", duration: 0.7, ease: "power1.inOut" }, C(3) + 0.1)
+        .from("#head-0", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(2)" }, C(3) + 0.75)
+        .from(node("page"), POP, C(3) + 0.45)
+        .from("#ic-page .pl", { drawSVG: "0%", duration: 0.45, stagger: 0.25 }, C(3) + 1.8)
+        .to("#ic-page .pl", { x: -4, duration: 0.3, yoyo: true, repeat: 3, stagger: 0.1 }, C(3) + 2.6);
+
+      // ضربة 4 — المحادثة
+      focus("chat", ["page"], C(4) + 0.1);
+      tl.from("#edge-1", { drawSVG: "0%", duration: 0.7, ease: "power1.inOut" }, C(4) + 0.1)
+        .from("#head-1", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(2)" }, C(4) + 0.75)
+        .from(node("chat"), POP, C(4) + 0.45)
+        .from("#b1", { opacity: 0, scale: 0.3, transformOrigin: "20% 100%", duration: 0.4, ease: "back.out(2.2)" }, C(4) + 1.9)
+        .from("#b2", { opacity: 0, scale: 0.3, transformOrigin: "80% 100%", duration: 0.4, ease: "back.out(2.2)" }, C(4) + 2.4)
+        .to("#ic-chat .td", { y: -6, duration: 0.18, yoyo: true, repeat: 5, stagger: 0.1, ease: "sine.inOut" }, C(4) + 2.7);
+
+      // ضربة 5 — الطلب والدفع الآمن
+      focus("pay", ["chat"], C(5) + 0.05);
+      tl.from("#edge-2", { drawSVG: "0%", duration: 0.55, ease: "power1.inOut" }, C(5) + 0.05)
+        .from("#head-2", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(2)" }, C(5) + 0.55)
+        .from(node("pay"), POP, C(5) + 0.3)
+        .from("#chk", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2.5)" }, C(5) + 1.45)
+        .from("#chk-mark", { drawSVG: "0%", duration: 0.35 }, C(5) + 1.6);
+
+      // ضربة 6 — عميل دائم، ثم يعود من جديد
+      focus("loyal", ["pay"], C(6) + 0.1);
+      tl.from("#edge-3", { drawSVG: "0%", duration: 0.65, ease: "power1.inOut" }, C(6) + 0.1)
+        .from("#head-3", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(2)" }, C(6) + 0.7)
+        .from(node("loyal"), POP, C(6) + 0.45)
+        .to("#token .tk-body", { attr: { fill: "#fb7185" }, duration: 0.3 }, C(6) + 1.6)
+        .to("#tok-heart", { attr: { transform: "translate(22 -14) scale(1)" }, duration: 0.35, ease: "back.out(3)" }, C(6) + 1.65)
+        .to("#heart", { scale: 1.18, transformOrigin: "50% 60%", duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, C(6) + 1.6)
+        .from("#edge-loop", { drawSVG: "0%", duration: 0.8, ease: "power1.inOut" }, C(6) + 1.85)
+        .from("#head-loop", { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "back.out(2)" }, C(6) + 2.6)
+        .from("#label-loop", { opacity: 0, duration: 0.5 }, C(6) + 2.2)
+        .to(node("ad"), { opacity: 1, duration: 0.3 }, C(6) + 3.2)
+        .to(node("ad"), { scale: 1.07, transformOrigin: "50% 50%", duration: 0.16, yoyo: true, repeat: 1 }, C(6) + 3.4);
+      // شرارات حول القلب
+      for (let k = 0; k < 10; k++) {
+        const a = k / 10 * Math.PI * 2, s = el("circle", { cx: 750, cy: 1640, r: k % 2 ? 6 : 9, fill: k % 2 ? "#fcd34d" : "#fb7185", opacity: 0, visibility: "hidden" }, partL);
+        tl.set(s, { visibility: "visible" }, C(6) + 1.6);
+        tl.fromTo(s, { opacity: 1, x: 0, y: 0, immediateRender: false }, { x: Math.cos(a) * 170, y: Math.sin(a) * 130, opacity: 0, duration: 0.9, ease: "power2.out" }, C(6) + 1.62);
+      }
+
+      // ضربة 7 — الصورة كاملة: كل شيء حيّ والرحلة تدور
+      tl.to(["ad", "page", "chat", "pay", "loyal"].map(node), { opacity: 1, duration: 0.6 }, C(7) + 0.05)
+        .to(".flow", { opacity: 0.9, duration: 0.6 }, C(7) + 0.2)
+        .fromTo(".flow", { strokeDashoffset: 0 }, { strokeDashoffset: -480, duration: 29.5 - C(7) - 0.2, ease: "none" }, C(7) + 0.2)
+        .to("#camera", { scale: 0.95, x: 27, y: 48, transformOrigin: "0 0", duration: 1.4, ease: "power3.inOut" }, C(7) + 0.1)
+        .from("#foot", { opacity: 0, y: 16, duration: 0.6 }, C(7) + 0.6)
+        .to({}, { duration: 0.01 }, 29.49);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      /* ── جسر مُخرِجنا (rec_html_par.mjs) — بديل HyperFrames بلا تثبيت حزم ── */
+      window.DURATION = 29.5;
+      window.engineReady = document.fonts.ready.then(() => { tl.seek(0, false); live(0); return true; });
+      window.seek = t => { tl.seek(t, false); live(t); return true; };
+
+      if (!window.__hyperframes && !navigator.webdriver) document.fonts.ready.then(() => tl.play());
+    </script>
+  </body>
+</html>

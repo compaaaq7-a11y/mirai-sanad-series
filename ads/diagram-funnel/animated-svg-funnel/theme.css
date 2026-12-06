@@ -1,0 +1,139 @@
+/* ============================================================
+   animated-svg — base stylesheet (fonts + tokenized defaults)
+   A style preset from themes/ is appended below this block by
+   new_project.sh; it defines the CSS custom properties (palette,
+   fonts, shape language). See references/style-presets.md.
+   ============================================================ */
+
+/* Arabic — channel font #18 */
+@font-face { font-family: "Scheherazade New"; src: url("./fonts/ScheherazadeNew-700-arabic.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body { font-family: var(--font-body, "Inter", sans-serif); }
+
+/* ---- semantic SVG defaults — all theme-token driven.
+   Authors: do NOT hardcode rx / stroke-width / font-family on the standard
+   classes; the active style preset controls the shape language. ---- */
+
+#scene { display: block; }
+
+#scene text {
+  font-family: var(--font-body, "Inter", sans-serif);
+  fill: var(--text);
+}
+
+#scene .label { fill: var(--text-muted); }
+#scene .mono  { font-family: var(--font-mono, "JetBrains Mono", monospace); }
+
+#scene .region > rect,
+#scene .region > path {
+  fill: var(--region-fill);
+  stroke: var(--region-stroke);
+  stroke-width: var(--stroke-region, 2px);
+  stroke-dasharray: var(--dash-region, 8 6);
+  rx: var(--radius-region, 22px);
+}
+#scene .region-title {
+  fill: var(--region-stroke);
+  font-size: 26px;
+  letter-spacing: var(--tracking-region, 0.08em);
+}
+
+#scene .node > rect {
+  rx: var(--radius-node, 16px);
+}
+#scene .node > rect,
+#scene .node > circle,
+#scene .node > path.node-shape {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: var(--stroke-node, 2.5px);
+}
+
+#scene .edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: var(--stroke-edge, 3.5px);
+  stroke-linecap: round;
+  stroke-dasharray: var(--dash-edge, none);
+}
+
+#scene .edge--flow {           /* dotted data-flow line: animate stroke-dashoffset, NOT drawSVG */
+  fill: none;
+  stroke: var(--edge);
+  stroke-dasharray: var(--dash-flow, 2 12);
+  stroke-linecap: round;
+  stroke-width: var(--stroke-flow, 4px);
+}
+
+#scene .edge-head { fill: var(--edge); }   /* separate arrowhead, faded in after its edge draws */
+
+#scene .pulse { fill: var(--accent); }
+
+#scene .lifeline   { stroke: var(--edge); stroke-width: 2; stroke-dasharray: 6 8; }
+#scene .activation { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 2; }
+
+#hud .title {
+  fill: var(--text);
+  font-family: var(--font-title, var(--font-body, "Inter", sans-serif));
+  font-size: 54px;
+  font-weight: var(--weight-title, 650);
+}
+#hud .subtitle { fill: var(--text-muted); font-size: 30px; }
+/* style: pastel — Soft Pastel. Cream canvas, candy categorical fills, Nunito,
+   very rounded. Motion: bouncy back.out(1.7), playful staggers. */
+:root {
+  --bg:            #fffdf7;
+  --bg-raise:      #fff7ec;
+  --text:          #4a4459;
+  --text-muted:    #8d869e;
+
+  --region-fill:   rgba(167, 139, 250, 0.06);
+  --region-stroke: #c4b5fd;
+
+  --node-fill:     #fef3e7;
+  --node-stroke:   #f0abfc;
+
+  --edge:          #b0a6c9;
+  --accent:        #fb923c;
+
+  --font-title:    "Nunito", sans-serif;
+  --font-body:     "Nunito", sans-serif;
+  --font-mono:     "JetBrains Mono", monospace;
+  --weight-title:  800;
+
+  --radius-node:   28px;
+  --stroke-node:   3px;
+  --stroke-edge:   3.5px;
+  --dash-region:   1 0;
+  --radius-region: 34px;
+
+  --c-blue:   #7dd3fc; --c-violet: #c4b5fd; --c-green: #86efac;
+  --c-amber:  #fcd34d; --c-rose:   #fda4af; --c-cyan:  #67e8f9;
+  --c-orange: #fdba74;
+}
+/* lang-ar — Arabic / RTL overlay, appended AFTER the style preset by
+   `new_project.sh --lang ar`. Pairs Arabic fonts with the active style and
+   fixes Arabic typography rules. Flow GEOMETRY must also be mirrored when
+   authoring (right→left, see references/arabic-rtl.md). */
+:root {
+  --font-title: "Scheherazade New", serif;     /* editorial/sketch styles: switch to "Amiri" */
+  --font-body:  "Scheherazade New", serif;
+  --tracking-region: 0;          /* NEVER letter-space Arabic script */
+}
+
+/* Arabic shaping + bidi: keep mixed Latin tokens (API, HTTP) readable */
+#scene text, #hud text {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  letter-spacing: 0;
+}
+
+/* Arabic glyphs read smaller at equal size — bump labels slightly */
+#scene .label { font-size: 110%; }
