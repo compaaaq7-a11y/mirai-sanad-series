@@ -21,7 +21,7 @@ def thunder(at, g, seed):
     r = np.random.default_rng(seed); L = int(3 * SR); s0 = int(at * SR); x = lp(lp(r.normal(0, 1, L), .01), .01)
     env = np.exp(-np.arange(L) / (SR * .7)) * np.minimum(1, np.arange(L) / (SR * .08)); x = x * env / np.abs(x).max()
     e = min(len(t), s0 + L); amb[s0:e] += (x[:e - s0] * g)[:, None]
-for i, (a, g) in enumerate([(.4, .9), (4.4, .5), (9.2, .5), (13.7, .5), (18.4, .5), (40.0, .8), (41.4, .5), (45.2, .7)]): thunder(a, g, i)
+for i, (a, g) in enumerate([(.4, .9), (4.4, .5), (9.2, .5), (13.7, .5), (18.4, .5), (40.0, .8), (41.4, .5), (45.2, .7), (45.95, .45)]): thunder(a, g, i)
 amb *= .07 / np.abs(amb).max()                                  # خفيف جداً تحت التلاوة
 rec, sr = sf.read(H / 'recitation.wav'); assert sr == SR
 if rec.ndim == 1: rec = np.stack([rec, rec], 1)

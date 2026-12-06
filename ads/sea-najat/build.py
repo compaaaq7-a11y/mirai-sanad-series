@@ -35,10 +35,10 @@ svg = f'''<!-- «قل من ينجيكم» — سفينة في بحر هائج و
   <g id="seaB"></g>
   <ellipse id="glint" cx="830" cy="1180" rx="34" ry="150" fill="#fff6d8" filter="url(#blur30)" opacity="0"/>
   <g id="shore"></g>
-  <g id="landPeople"></g>
   <g id="ship"></g>
   <g id="seaM"></g>
   <g id="seaF"></g>
+  <g id="landScene" opacity="0"></g>
   <g id="rain"></g>
   <rect id="flash" x="-200" y="-900" width="1480" height="3200" fill="#dfe6ff" opacity="0"/>
 </g>

@@ -30,10 +30,10 @@ html,body{margin:0;background:#05070f;overflow:hidden}svg{display:block;width:10
   <g id="seaB"></g>
   <ellipse id="glint" cx="830" cy="1180" rx="34" ry="150" fill="#fff6d8" filter="url(#blur30)" opacity="0"/>
   <g id="shore"></g>
-  <g id="landPeople"></g>
   <g id="ship"></g>
   <g id="seaM"></g>
   <g id="seaF"></g>
+  <g id="landScene" opacity="0"></g>
   <g id="rain"></g>
   <rect id="flash" x="-200" y="-900" width="1480" height="3200" fill="#dfe6ff" opacity="0"/>
 </g>
@@ -98,7 +98,7 @@ function placeSea(t) { const m = MOON(t), s = STORM(t);
     for (let x = -40; x <= 1140; x += 20) { const y = H(x, t, L), y2 = H(x + 20, t, L); if (y2 < y - 2.4 * SEA(t) * L.amp) fo += `M${x} ${f1(y + 1)} L${x + 20} ${f1(y2 + 1)} `; }
     L.foam.setAttribute('d', fo); L.foam.setAttribute('opacity', f1((.12 + .5 * s) * (L.i > 1 ? 1 : .5))); });
   // انعكاس القمر على الماء
-  $('glint').setAttribute('opacity', f1(m * .55)); }
+  $('glint').setAttribute('opacity', f1(m * .55 * (1 - sm(seg(t, 29.2, 29.9))))); }
 
 // ---------- السفينة ----------
 const SC = '#0c0a0e';
@@ -106,7 +106,8 @@ const SC = '#0c0a0e';
 const MASTS = [[-150, -470, 1], [20, -560, 1.15], [180, -440, .95]];
 $('ship').innerHTML = `<g id="shipB" fill="${SC}">
   ${MASTS.map(([x, top]) => `<rect x="${x - 6}" y="${top}" width="12" height="${-top - 60}"/><path d="M${x - 70} ${top + 40}H${x + 70}M${x - 85} ${top + 190}H${x + 85}M${x - 95} ${top + 330}H${x + 95}" stroke="${SC}" stroke-width="7" fill="none"/>`).join('')}
-  <g id="sails" fill="#211c24"></g>
+  <g id="sails" fill="#211c24"></g><g id="seams" fill="none" stroke="#3a3240" stroke-width="2" opacity=".7"></g>
+  ${MASTS.map(([x, top]) => `<path class="pen" fill="${SC}"/>`).join('')}
   <path d="M-320 -60 L -360 -560 M 20 -560 L -320 -70 M 20 -560 L 330 -80 M 180 -440 L 420 -150 M-150 -470 L 180 -440" stroke="${SC}" stroke-width="2.4" fill="none" opacity=".85"/>
   <path d="M 300 -110 L 460 -190 L 466 -182 L 316 -96 Z"/>
   <path d="M-340 -150 L -250 -150 L -250 -110 L 300 -110 Q 350 -112 380 -150 L 395 -146 Q 372 -40 300 40 Q 200 70 -230 62 Q -300 50 -322 -20 Z"/>
@@ -115,7 +116,23 @@ $('ship').innerHTML = `<g id="shipB" fill="${SC}">
   <path d="M-330 -100 L 360 -100" stroke="#2c2630" stroke-width="3" fill="none"/>
   <path d="M-310 -28 Q 30 -6 370 -40" stroke="#2c2630" stroke-width="3" fill="none"/>
   <g id="crew"></g></g>`;
-const SAILS = MASTS.flatMap(([x, top, k], mi) => [[top + 40, top + 180, 70, 82], [top + 190, top + 322, 85, 95]].map(([y0, y1, w0, w1], j) => ({ el: mk('path', {}, 'sails'), x, y0, y1, w0, w1, mi, j })));
+const SAILS = MASTS.flatMap(([x, top, k], mi) => [[top + 40, top + 180, 70, 82], [top + 190, top + 322, 85, 95]].map(([y0, y1, w0, w1], j) => ({ el: mk('path', {}, 'sails'), sm1: mk('path', {}, 'seams'), sm2: mk('path', {}, 'seams'), x, y0, y1, w0, w1, mi, j })));
+const PENS = [...document.querySelectorAll('#ship .pen')];
+// شراع حيّ: انتفاخ يتنفّس مع الهبّات + ارتخاء خاطف ثم امتلاء بارتداد + تموّج يسري في الحافة السفلى والجانبين
+function sailAt(S, t, w) { const ph = S.mi * 1.7 + S.j * .9, x = S.x;
+  const gust = 1 + .28 * Math.sin(t * 1.9 + ph) + .14 * Math.sin(t * 4.7 + ph * 2);
+  const luff = Math.pow(Math.max(0, Math.sin(t * 1.05 + ph)), 8);                  // ارتخاء لحظي
+  const b = (14 + 62 * w) * gust * (1 - .55 * luff) * (S.j ? 1 : .85);
+  const fl = (2 + 7 * w) * (1 + 1.5 * luff), P = [];
+  for (let k = 0; k <= 6; k++) { const u = k / 6; P.push([lerp(x + S.w0, x + S.w1, u) + b * .42 * Math.sin(Math.PI * u) + fl * u * Math.sin(u * 9 - t * 13 + ph), lerp(S.y0, S.y1, u)]); }
+  for (let k = 1; k <= 8; k++) { const v = k / 8; P.push([lerp(x + S.w1, x - S.w1, v) + b * .3 * Math.sin(Math.PI * v), S.y1 + b * .32 * Math.sin(Math.PI * v) + fl * Math.sin(v * 12 + t * 11 + ph) * Math.sin(Math.PI * v)]); }
+  for (let k = 1; k <= 5; k++) { const u = 1 - k / 6; P.push([lerp(x - S.w0, x - S.w1, u) + b * .15 * Math.sin(Math.PI * u) + fl * .6 * u * Math.sin(u * 9 - t * 12 + ph + 1), lerp(S.y0, S.y1, u)]); }
+  S.el.setAttribute('d', `M${x - S.w0} ${S.y0} L${x + S.w0} ${S.y0} ` + P.map(p => `L${f1(p[0])} ${f1(p[1])}`).join(' ') + ' Z');
+  [[S.sm1, -.33], [S.sm2, .33]].forEach(([e, o]) => { const sx = x + o * S.w0;
+    e.setAttribute('d', `M${f1(sx)} ${S.y0 + 4} Q ${f1(sx + b * .45 + o * 10)} ${f1((S.y0 + S.y1) / 2)} ${f1(x + o * S.w1 + b * .3)} ${f1(S.y1 + b * .3 - 6)}`); }); }
+function penAt(e, i, t, w) { const [x, top] = MASTS[i], L = 70 + 30 * w, A = 4 + 9 * w; let d = `M${x} ${top}`, back = '';
+  for (let k = 1; k <= 8; k++) { const u = k / 8, y = top + 4 * u + A * u * Math.sin(u * 7 - t * 15 - i), xx = x + L * u; d += ` L${f1(xx)} ${f1(y)}`; back = ` L${f1(xx)} ${f1(y + 14 * (1 - u) + 1)}` + back; }
+  e.setAttribute('d', d + back + ` L${x} ${top + 15} Z`); }
 // ---------- الناس: ظلال صغيرة (ثوب، عمامة، ذراعان) ----------
 function person(par) { const g = mk('g', {}, par);
   g.innerHTML = `<path class="robe"/><circle class="hd" r="8.5"/><path class="tb"/><path class="aF" stroke="${SC}" stroke-width="5.5" stroke-linecap="round" fill="none"/><path class="aN" stroke="${SC}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`;
@@ -139,8 +156,7 @@ function pose(P, p, t) { const k = clamp(p.kneel || 0), d = p.dir || 1, hgt = le
 // طاقم السفينة (5) — مواضع على السطح
 const CREW = [-200, -110, -40, 90, 210].map((x, i) => ({ P: person('crew'), x, i }));
 // على البرّ بعد النزول (5)
-const LAND = [...Array(5)].map((_, i) => ({ P: person('landPeople'), i }));
-CREW.forEach(c => c.P.g.setAttribute('fill', SC)); LAND.forEach(c => c.P.g.setAttribute('fill', SC));
+CREW.forEach(c => c.P.g.setAttribute('fill', SC));
 
 function crewPose(c, t) { const i = c.i, s = STORM(t);
   const plead = sm(seg(t, 8.8 + i * .25, 9.8 + i * .25)), high = sm(seg(t, 15.7 + i * .2, 16.8 + i * .2));
@@ -151,28 +167,11 @@ function crewPose(c, t) { const i = c.i, s = STORM(t);
   // يقفون مع الهدوء ويلتفتون نحو البرّ
   const calm = sm(seg(t, 25.5 + i * .2, 27 + i * .2)); p.kneel *= 1 - calm; p.up *= 1 - calm; p.dir = calm > .5 ? 1 : p.dir;
   pose(c.P, p, t);
-  c.P.g.setAttribute('opacity', t < 29.6 + i * .15 ? 1 : 0); }
-// على الشاطئ: ينزلون ويتفرّقون (ثم أنتم تشركون) ← يجتمعون فريقين متقابلين (شيعاً) ← واحد يرفع رأسه في الختام
-const BEACH = t => SHOREX(t) + 690;
-function landPose(c, t) { const i = c.i, t0 = 29.6 + i * .15;
-  if (t < t0) { c.P.g.setAttribute('opacity', 0); return; }
-  const by = HZ + 105, gx = BEACH(t) - 30;
-  const spread = sm(seg(t, t0, t0 + 3.2)), target1 = [gx + 40 + [60, 140, 220, 300, 360][i], by + [8, -6, 14, 0, 10][i]];
-  const groups = sm(seg(t, 46.4, 49.5)), target2 = i < 2 ? [gx + 70 + i * 34, by + 6 + i * 4] : [gx + 250 + (i - 2) * 36, by + 4 + (i - 2) * 5];
-  const x = lerp(lerp(gx, target1[0], spread), target2[0], groups), y = lerp(lerp(by, target1[1], spread), target2[1], groups);
-  const moving = (spread > 0 && spread < 1) || (groups > 0 && groups < 1);
-  const p = { x, y, s: 1.05, dir: groups > .5 ? (i < 2 ? 1 : -1) : (i % 2 ? 1 : -1), walk: moving, ph: i * 1.7, look: -.6 * (1 - groups) };
-  p.bow = .25 * (1 - groups);                                                        // لا ينظرون إلى السماء
-  p.point = groups * sm(seg(t, 49.4, 50.2)) * (i === 1 || i === 2 ? 1 : .4) * (1 - sm(seg(t, 52.4, 53.4)));   // «بأس بعض»
-  if (i === 4) { const hope = sm(seg(t, 55.5, 57.5)); p.look = lerp(p.look, 1.6, hope); p.up = hope * .55; p.dir = -1; p.bow = p.bow * (1 - hope); }   // «لعلهم يفقهون»
-  p.y -= 2 * QUAKE(t) * Math.sin(t * 60 + i);
-  pose(c.P, p, t); c.P.g.setAttribute('opacity', 1); }
-
+  }
 function placeShip(t) { const L = LAY[2], x = SHIPX(t), y = H(x, t, L) + 10, sl = (H(x + 200, t, L) - H(x - 200, t, L)) / 400, rot = Math.atan(sl) / D2R * .9 + 2.5 * STORM(t) * Math.sin(t * 1.7);
   $('ship').setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})`);
-  const w = .3 + .7 * STORM(t), bil = 60 * w + 14 * w * Math.sin(t * 6.3);
-  SAILS.forEach(S => { const b = bil * (S.j ? 1 : .8) * (1 + .15 * Math.sin(t * 4 + S.mi)), x = S.x;
-    S.el.setAttribute('d', `M${x - S.w0} ${S.y0} L${x + S.w0} ${S.y0} Q ${f1(x + S.w1 + b * .25)} ${f1((S.y0 + S.y1) / 2)} ${x + S.w1} ${S.y1} Q ${f1(x - b * .9)} ${f1(S.y1 + b * .35)} ${x - S.w1} ${S.y1} Q ${f1(x - S.w1 - b * .5)} ${f1((S.y0 + S.y1) / 2)} ${x - S.w0} ${S.y0} Z`); });
+  const w = .3 + .7 * STORM(t) + .3 * WARN(t);
+  SAILS.forEach(S => sailAt(S, t, w)); PENS.forEach((e, i) => penAt(e, i, t, w));
   $('ports').setAttribute('opacity', f1(.3 + .4 * (1 - STORM(t) * .5)));
   CREW.forEach(c => crewPose(c, t)); }
 
@@ -181,13 +180,77 @@ $('shore').innerHTML = `<path id="sand" d="M690 ${HZ + 140} C 760 ${HZ + 70} 860
   <path d="M780 ${HZ + 40} C 880 ${HZ - 60} 1040 ${HZ - 80} 1300 ${HZ - 70} L 1300 ${HZ + 40} Z" fill="#0f1218"/>
   ${[[900, 0], [990, 1], [1180, 2]].map(([x, k]) => `<g transform="translate(${x} ${HZ + 20 - k * 10}) scale(${1 - k * .12})" fill="#0b0d12"><path d="M-4 0 Q 4 -90 14 -170 L 20 -170 Q 12 -90 6 0 Z"/>${[0, 1, 2, 3, 4, 5].map(j => `<path d="M17 -170 Q ${f1(17 + Math.cos(j * 1.05) * 50)} ${f1(-190 + Math.sin(j * 1.05) * 12 - 10)} ${f1(17 + Math.cos(j * 1.05) * 95)} ${f1(-160 + Math.abs(Math.sin(j * 1.05)) * 30)} Q ${f1(17 + Math.cos(j * 1.05) * 50)} ${f1(-176 + Math.sin(j * 1.05) * 10)} 17 -166 Z"/>`).join('')}</g>`).join('')}`;
 function placeShore(t) { $('shore').setAttribute('transform', `translate(${f1(SHOREX(t))} 0)`); $('shore').setAttribute('opacity', f1(sm(seg(t, 22.9, 24.5))));
-  $('sand').setAttribute('fill', hexL('#14181f', '#2a3a4a', MOON(t) * .7)); LAND.forEach(c => landPose(c, t)); }
+  $('sand').setAttribute('fill', hexL('#14181f', '#2a3a4a', MOON(t) * .7)); }
+
+
+// ================= اللقطة المكمّلة: على البرّ (من 29.4) =================
+// «ثم أنتم تشركون»: ينزلون ويسجدون لصنم حجري ← «من فوقكم»: صاعقة تشقّ الصنم ← «من تحت أرجلكم»: زلزلة تشقّ الأرض ويسقط الصنم
+// ← «يلبسكم شيعاً… بأس بعض»: ينقسمون فريقين على جانبي الشقّ ويتدافعون ← «لعلهم يفقهون»: واحد يلتفت عن الجميع ويرفع يديه للسماء
+const LANDX = t => sm(seg(t, 29.25, 29.8));
+const GY = 1560, IX = 790, IY = 1500;
+$('landScene').innerHTML = `<rect id="lSea" x="-200" y="${HZ}" width="1480" height="260" fill="#0e2030"/>
+  <path id="lWaves" fill="none" stroke="#9fc0d6" stroke-width="2" opacity=".25"/>
+  <use href="#shipB" id="farShip"/>
+  <path d="M-200 ${HZ + 4} C 0 ${HZ - 40} 160 ${HZ - 30} 300 ${HZ + 2} Z" fill="#0c1018"/>
+  <path id="lSand" d="M-200 1270 C 100 1230 420 1250 640 1238 C 820 1228 1000 1250 1280 1236 L 1280 2200 L -200 2200 Z"/>
+  ${[[930, 1252, 1], [1030, 1262, .85], [140, 1268, .7]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#090b10"><path d="M-4 0 Q 4 -90 14 -170 L 20 -170 Q 12 -90 6 0 Z"/>${[0, 1, 2, 3, 4, 5].map(j => `<path d="M17 -170 Q ${f1(17 + Math.cos(j * 1.05) * 50)} ${f1(-200 + Math.sin(j * 1.05) * 12)} ${f1(17 + Math.cos(j * 1.05) * 95)} ${f1(-160 + Math.abs(Math.sin(j * 1.05)) * 30)} Q ${f1(17 + Math.cos(j * 1.05) * 50)} ${f1(-176 + Math.sin(j * 1.05) * 10)} 17 -166 Z"/>`).join('')}</g>`).join('')}
+  <path d="M${IX - 90} ${IY + 6} Q ${IX - 70} ${IY - 46} ${IX} ${IY - 42} Q ${IX + 80} ${IY - 46} ${IX + 100} ${IY + 6} Z" fill="#14161c"/>
+  <g id="idol"><path fill="#3b3631" d="M-34 0 L34 0 L30 -34 L-30 -34 Z M-22 -34 L-30 -150 Q -30 -166 -12 -168 L 12 -168 Q 30 -166 30 -150 L 22 -34 Z"/><circle cx="0" cy="-192" r="24" fill="#3b3631"/>
+    <path id="idolCrack" d="M2 -216 L-6 -184 L8 -150 L-8 -112 L6 -70 L-4 -36" fill="none" stroke="#fff1c8" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></g>
+  <path id="crack" d="M600 2000 L586 1900 L612 1820 L580 1740 L606 1660 L584 1590 L598 1520 L590 1470" fill="none" stroke="#040507" stroke-width="16" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  <path id="iBolt" d="M640 -40 L700 160 L660 340 L740 560 L700 760 L780 960 L760 1120 L${IX} ${IY - 200}" stroke="#f4f7ff" stroke-width="6" fill="none" filter="url(#glow)" opacity="0"/>
+  <g id="sparks"></g>
+  <g id="lPeople"></g>`;
+const SPK = [...Array(14)].map((_, i) => mk('circle', { r: f1(2 + rnd(i, 61) * 3), fill: '#ffe6a8' }, 'sparks'));
+const LP = [...Array(5)].map((_, i) => { const P = person('lPeople'); P.g.setAttribute('fill', SC); return { P, i }; });
+const LWAVES = $('lWaves');
+//               موضع السجود أمام الصنم          الفريقان على جانبي الشقّ
+const BOWP = [[400, 1605], [490, 1590], [580, 1608], [665, 1592], [530, 1680]];
+const GRPP = [[400, 1640], [470, 1610], [690, 1620], [760, 1655], [835, 1630]];
+function idolAt(t) { const fall = eoutB(seg(t, 45.05, 46.0)), a = 84 * fall + 3 * QUAKE(t) * Math.sin(t * 50);
+  $('idol').setAttribute('transform', `translate(${IX} ${IY}) rotate(${f1(a)} 34 0)`);
+  const cr = $('idolCrack'); cr.setAttribute('stroke-dashoffset', f1(1 - sm(seg(t, 39.92, 40.15))));
+  cr.setAttribute('stroke', hexL('#fff1c8', '#0c0c10', sm(seg(t, 40.3, 41.5)))); cr.setAttribute('filter', t < 41 ? 'url(#glow)' : '');
+  $('iBolt').setAttribute('opacity', f1(clamp(bump(t, 39.9, .07) * 1.3 + .7 * bump(t, 40.06, .06))));
+  SPK.forEach((e, i) => { const p = seg(t, 39.92, 41.2), a = -Math.PI * rnd(i, 62), v = 120 + rnd(i, 63) * 220;
+    e.setAttribute('cx', f1(IX + Math.cos(a) * v * p)); e.setAttribute('cy', f1(IY - 200 + Math.sin(a) * v * p + 260 * p * p)); e.setAttribute('opacity', f1(p > 0 && p < 1 ? 1 - p : 0)); });
+  $('crack').setAttribute('stroke-dashoffset', f1(1 - sm(seg(t, 44.9, 45.6)))); }
+function lpose(c, t) { const i = c.i, d0 = i * .18;
+  const enter = sm(seg(t, 29.5 + d0, 31.6 + d0)), bowDown = sm(seg(t, 31.3 + d0, 32.2 + d0));
+  const nerv = sm(seg(t, 37.4 + d0 * .5, 38.4)), recoil = sm(seg(t, 39.92, 40.4)), settle = sm(seg(t, 41.5, 43));
+  const quake = QUAKE(t), groups = sm(seg(t, 46.4 + d0 * .4, 48.6 + d0 * .4)), fight = sm(seg(t, 48.4, 49.2)) * (1 - sm(seg(t, 52.2, 53.6)));
+  let x = lerp(-80 - i * 70, BOWP[i][0], enter), y = lerp(1700, BOWP[i][1], enter);
+  x -= 70 * recoil * (1 - groups);
+  x = lerp(x, GRPP[i][0], groups); y = lerp(y, GRPP[i][1], groups);
+  const left = i < 2, face = groups > .5 ? (left ? 1 : -1) : 1;
+  x += face * 10 * fight * Math.sin(t * 4.2 + i * 1.3);                                   // تدافع للأمام والخلف
+  const p = { x, y: y - 6 * quake * Math.abs(Math.sin(t * 40 + i)), s: 2.4, dir: face, ph: i * 1.7,
+    walk: (enter > 0 && enter < 1) || (groups > .02 && groups < .98) };
+  p.kneel = bowDown * (1 - recoil) + .55 * quake; p.bow = bowDown * (1 - recoil) * (1 - .5 * nerv) + .2 * (1 - enter) * (enter > 0 ? 1 : 0);
+  p.look = -.8 * bowDown * (1 - nerv) + 1.2 * nerv * (1 - recoil) - .6 * recoil * (1 - settle);
+  p.up = .65 * recoil * (1 - settle);                                                      // يحمون رؤوسهم من الصاعقة
+  p.point = fight * (i === 1 || i === 2 ? 1 : .6); p.plead = fight * .9;
+  if (i === 4) { const turn = sm(seg(t, 54.6, 55.4)), pray = sm(seg(t, 55.4, 56.6));       // «لعلّهم يفقهون»
+    p.x -= 40 * turn; p.y += 90 * turn; p.walk = p.walk || (turn > .02 && turn < .98); p.dir = turn > .5 ? 1 : p.dir;
+    p.look = lerp(p.look, 1.8, pray); p.up = Math.max(p.up, pray); p.point *= 1 - turn; p.plead *= 1 - turn; }
+  if (i === 3) { const q = sm(seg(t, 57, 58.2)); p.look = lerp(p.look, 1.2, q); p.dir = q > .5 ? 1 : p.dir; }   // يلتفت إليه آخر
+  pose(c.P, p, t); c.P.g.setAttribute('opacity', enter > 0 ? 1 : 0); }
+function placeLand(t) { const L = LANDX(t); $('landScene').setAttribute('opacity', f1(L));
+  ['seaB', 'shore', 'ship', 'seaM', 'seaF'].forEach(id => $(id).setAttribute('opacity', f1(1 - L)));
+  if (L <= 0) return;
+  const m = MOON(t), fl = clamp(FLASH(t) + bump(t, 39.9, .07));
+  $('lSand').setAttribute('fill', hexL(hexL('#1c2430', '#3a4c5e', m * .8 + .3 * sm(seg(t, 53, 57))), '#8a96b4', fl * .5));
+  $('lSea').setAttribute('fill', hexL('#0b1824', '#1c3a52', m));
+  let d = ''; for (let r = 0; r < 4; r++) { const y0 = HZ + 30 + r * 55; d += `M-40 ${y0}`; for (let x = 0; x <= 1120; x += 40) d += ` L${x} ${f1(y0 + (3 + r) * Math.sin(x * .02 - t * (1.2 + r * .3) + r))}`; }
+  LWAVES.setAttribute('d', d);
+  $('farShip').setAttribute('transform', `translate(190 ${f1(HZ + 150 + 3 * Math.sin(t * 1.1))}) rotate(${f1(1.5 * Math.sin(t * .9))}) scale(.3)`);
+  idolAt(t); LP.forEach(c => lpose(c, t)); }
 
 // ---------- المطر والرذاذ والبرق ----------
 const RAIN = [...Array(220)].map((_, i) => mk('line', { stroke: '#a9bccc', 'stroke-width': f1(1 + rnd(i, 21)), opacity: 0 }, 'rain'));
 function placeRain(t) { const r = STORM(t) * (1 - sm(seg(t, 23.5, 26)));
-  RAIN.forEach((e, i) => { const per = .55 + rnd(i, 22) * .35, p = ((t / per) + rnd(i, 23)) % 1, x = rnd(i, 24) * 1300 - 60 - p * 260, y = -100 + p * 2100;
-    e.setAttribute('x1', f1(x)); e.setAttribute('y1', f1(y)); e.setAttribute('x2', f1(x - 22)); e.setAttribute('y2', f1(y + 70)); e.setAttribute('opacity', f1(r * .35)); }); }
+  RAIN.forEach((e, i) => { const per = .55 + rnd(i, 22) * .35, p = ((t / per) + rnd(i, 23)) % 1, x = rnd(i, 24) * 1300 - 300 + p * 260, y = -100 + p * 2100;
+    e.setAttribute('x1', f1(x)); e.setAttribute('y1', f1(y)); e.setAttribute('x2', f1(x + 22)); e.setAttribute('y2', f1(y + 70)); e.setAttribute('opacity', f1(r * .35)); }); }
 const BOLT = STRIKES.map((s, i) => { let x = 200 + rnd(i, 41) * 700, y = 60, d = `M${f1(x)} ${y}`;
   while (y < (i >= 5 ? 980 : 700 + rnd(i, 42) * 300)) { x += (rnd(i * 31 + y, 43) - .5) * 90; y += 40 + rnd(i * 17 + y, 44) * 50; d += ` L${f1(x)} ${f1(y)}`; }
   return [mk('path', { d, stroke: '#f2f6ff', 'stroke-width': 4, fill: 'none', filter: 'url(#glow)', opacity: 0 }, 'bolts'), s]; });
@@ -223,7 +286,7 @@ function seek(T) {
     C.el.setAttribute('opacity', f1(clamp(lerp(.25, .95, cdark) * (nearMoon ? 1 - .85 * part : 1 - .4 * part) + .3 * sm(seg(t, 33.5, 39)) * (C.y < 520 ? 1 : 0) * (1 - sm(seg(t, 52.3, 55))) - .5 * sm(seg(t, 53, 57))))); });
   BOLT.forEach(([e, s0], i) => e.setAttribute('opacity', f1(clamp(bump(t, s0, .07) * 1.2 + .7 * bump(t, s0 + .16, .06)))));
   $('flash').setAttribute('opacity', f1(fl * .55));
-  placeSea(t); placeShip(t); placeShore(t); placeRain(t); placeText(t);
+  placeSea(t); placeShip(t); placeShore(t); placeLand(t); placeRain(t); placeText(t);
   return true; }
 window.seek = seek; window.DURATION = DUR; window.engineReady = Promise.resolve(true); seek(0);
 
