@@ -31,6 +31,7 @@
 | فكرة حلقة/شورت جديد | `trend-ideas` (Apify ≤ 0.5$) + `yt-viral` لمعادلة الرواج + `yt-plan` للأسبوع |
 | إخراج حلقة/إعلان قبل الرسم، أو برومبتات فيديو/صور بالذكاء الاصطناعي | `ai-video-director` (الدراما والتقطيع والرواج + `references/sanad-mirai.md` أولاً + `scripts/direct_prompt.py`) و`ai-image-prompts` (إطارات مرجعية) و`cinematic-director` (لوحة المخرج، الحجب، فحص الجودة قبل التوليد) و`film-director` (تقطيع بالعربية + دليل العدسات) — أمثلة: `ads/ai-director-falcon/` و`ads/dua-desert/` (عمل ديني) |
 | توليد الفيديو فعلياً بالذكاء الاصطناعي (نص/صورة ← فيديو) | `ai-video-gen` (اقرأ `CHANNEL-AR.md`: سلّم التكلفة — الكود مجاناً ← الأرصدة المجانية يدوياً ← OpenArt بعرض التكلفة ← fal/HeyGen/Kling/Gemini/Pika بإذن ومفتاح آمن فقط) |
+| سير عمل ComfyUI (صور/فيديو/موسيقى على كرت شاشة) | `comfyui` (اقرأ `CHANNEL-AR.md`: لا كرت في الحاوية، فيعمل على جهاز المستخدم أو Colab مجاناً؛ عقد Partner مدفوعة بإذن؛ العقد الخارجية كود يُراجَع؛ افحص أي سير عمل بـ `scripts/inspect_workflow.py`) |
 | تصميم أي حركة أو رقصة أو حلقة | `disney-principles` (المبادئ الـ12 وقائمة الفحص) + `rossark-motion` (انسياب، خمول دائم، تأخّر الأطراف، وجه حيّ) |
 | رقصة على أغنية | librosa للنبض + Whisper للكلمات (مثال كامل: `ads/dance-03/`) |
 | طقس وجزيئات (مطر، ثلج، أوراق، شرارات، غبار) خلف أو فوق المشهد | `canvas-procedural-animation` (اقرأ `CHANNEL-AR.md`: Canvas خام بلا p5، حتمي مع `seek(t)`؛ قالب `templates/weather-seek.html`) |
