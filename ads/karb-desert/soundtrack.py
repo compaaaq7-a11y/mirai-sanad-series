@@ -1,0 +1,56 @@
+# صوت «يا الله… في الكرب» (تجريبي): عاصفة تتبع منحنى WIND في karb.js، خطوات رمل على كل خطوة، ارتطام عند التعثّر والانهيار،
+# ثم سكون ونسمة مع الفجر — بلا موسيقى. والصوت: تسجيل صاحب القناة نفسه (voice/seg_*.wav من docs/pronunciation/dua-karb-ref.m4a).
+# python3 soundtrack.py → soundtrack.wav (32 ث، 48kHz ستيريو)
+import json, numpy as np, soundfile as sf
+from pathlib import Path
+from scipy.signal import lfilter
+H = Path(__file__).parent
+SR, DUR = 48000, 32.0
+t = np.arange(int(SR * DUR)) / SR
+sm = lambda p: (lambda q: q * q * (3 - 2 * q))(np.clip(p, 0, 1))
+seg = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
+bump = lambda x, c, w: np.exp(-((x - c) / w) ** 2)
+CALM = sm(seg(t, 9.5, 23))
+WIND = (1 - CALM) * 1 + .13 * CALM + .45 * bump(t, 3.25, .35) + .25 * bump(t, 7.1, .4) + .12 * np.sin(t * 2.3) * np.sin(t * .71) * (1 - CALM)
+rng = np.random.default_rng(11)
+lp = lambda x, a, n=1: [x := lfilter([a], [1, a - 1], x) for _ in range(n)][-1]
+
+out = np.zeros((len(t), 2))
+for ch in range(2):
+    n = rng.normal(0, 1, len(t))
+    roar = lp(n, .010, 2) * 10                                         # هدير منخفض
+    howl = lp(n, .05, 1) * (1 + .6 * np.sin(2 * np.pi * (.17 + .04 * ch) * t + ch))   # عويل يتموّج
+    hiss = (lp(n, .5, 1) - lp(n, .12, 1)) * 1.1                        # فحيح الرمل المتطاير
+    w = np.clip(WIND, 0, None)
+    out[:, ch] = (roar * .6 + howl * .4) * w ** 1.4 + hiss * np.clip(w - .1, 0, None) ** 1.6
+
+def burst(at, dur, gain, a_lo, a_hi, seed):                            # ضجيج قصير مرشَّح (خطوة/ارتطام)
+    r = np.random.default_rng(seed); L = int(dur * SR); s0 = int(at * SR)
+    x = r.normal(0, 1, L); x = lp(x, a_hi, 1) - lp(x, a_lo, 1)
+    env = np.exp(-np.arange(L) / (L / 4)) * np.minimum(1, np.arange(L) / (.004 * SR))
+    if s0 + L < len(t): out[s0:s0 + L] += (x * env * gain)[:, None]
+for i, s in enumerate(json.loads((H / 'steps.json').read_text())):   # خطوات في الرمل (من محرّك المشهد)
+    burst(s + .02, .16, .55 if s < 5 else .42, .02, .35, i)
+burst(3.52, .35, 1.6, .004, .08, 90)                                   # ركبته على الرمل عند التعثّر
+burst(8.02, .45, 2.0, .003, .07, 91)                                   # الانهيار على ركبتيه
+out *= .30 / (np.abs(out).max() + 1e-9)
+# نسمة الفجر بعد السكون + تلاشٍ أخير
+out *= (1 - sm(seg(t, DUR - .8, DUR)))[:, None]
+
+# ---------- الصوت: تسجيل صاحب القناة ----------
+V = {k: sf.read(H / f'voice/seg_{k}.wav')[0] for k in ['P1', 'P2', 'P3', 'Y1', 'Y2', 'A']}
+PLACE = [('Y1', .45, 1.0), ('Y2', 4.35, 1.0), ('Y1', 8.15, .62), ('P1', 11.6, 1), ('P2', 15.9, 1), ('P3', 20.0, 1), ('A', 26.4, 1)]
+voice = np.zeros(len(t))
+for k, at, g in PLACE:
+    x = V[k] * g; s0 = int(at * SR); voice[s0:s0 + len(x)] += x[:len(voice) - s0]
+# صدى صحراوي خفيف (ارتدادان) يقلّ مع العاصفة لأن الريح تبتلعه
+wet = np.zeros_like(voice)
+for d, g in [(.17, .2), (.39, .1)]: wet[int(d * SR):] += voice[:-int(d * SR)] * g
+wet = lp(wet, .25, 1) * (.4 + .6 * CALM)
+vv = voice + wet
+duck = 1 - .45 * np.clip(lp(np.abs(voice), .0005, 2) * 25, 0, 1)        # الريح تخفت قليلاً تحت الصوت
+out *= duck[:, None]
+out[:, 0] += vv * .9; out[:, 1] += vv * .9
+out *= .89 / (np.abs(out).max() + 1e-9)
+sf.write(H / 'soundtrack_raw.wav', out, SR)
+print('soundtrack_raw.wav', DUR)
