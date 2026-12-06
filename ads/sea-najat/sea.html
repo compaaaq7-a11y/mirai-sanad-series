@@ -28,7 +28,6 @@ html,body{margin:0;background:#05070f;overflow:hidden}svg{display:block;width:10
   <g id="clouds"></g>
   <g id="bolts"></g>
   <g id="seaB"></g>
-  <ellipse id="glint" cx="830" cy="1180" rx="34" ry="150" fill="#fff6d8" filter="url(#blur30)" opacity="0"/>
   <g id="shore"></g>
   <g id="ship"></g>
   <g id="seaM"></g>
@@ -98,7 +97,7 @@ function placeSea(t) { const m = MOON(t), s = STORM(t);
     for (let x = -40; x <= 1140; x += 20) { const y = H(x, t, L), y2 = H(x + 20, t, L); if (y2 < y - 2.4 * SEA(t) * L.amp) fo += `M${x} ${f1(y + 1)} L${x + 20} ${f1(y2 + 1)} `; }
     L.foam.setAttribute('d', fo); L.foam.setAttribute('opacity', f1((.12 + .5 * s) * (L.i > 1 ? 1 : .5))); });
   // انعكاس القمر على الماء
-  $('glint').setAttribute('opacity', f1(m * .55 * (1 - sm(seg(t, 29.2, 29.9))))); }
+ }
 
 // ---------- السفينة ----------
 const SC = '#0c0a0e';
