@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#080a24;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
-<!-- «دعاء في الصحراء» — ظلّ رجل على كثيب يرفع يديه بالدعاء فتصعد أنوار تصير نجوماً. بلا موسيقى ولا كتابة. لقطة واحدة واسعة، حركة كاميرا واحدة (إمالة للأعلى). -->
+<!-- «دعاء في الصحراء» — رجل على كثيب يتأمّل السماء ثم يجلس ويرفع يديه بالدعاء حتى يحلّ الليل. بلا موسيقى ولا كتابة. لقطة واحدة واسعة، حركة كاميرا واحدة (إمالة للأعلى تتبع نظره). -->
 <svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <linearGradient id="skyG" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="1460"><stop id="sk0" offset="0"/><stop id="sk1" offset=".62"/><stop id="sk2" offset="1"/></linearGradient>
@@ -37,7 +37,7 @@ const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.54
 const mk = (tag, attrs, parent, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; (typeof parent === 'string' ? $(parent) : parent).appendChild(e); return e; };
 const hexL = (a, b, k) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1); };
 const f1 = v => v.toFixed(1), DUR = 28;
-const T = { headUp: 2.2, hands: 5.0, star1: 10.5, bow: 12.0, light0: 14.0, tilt: [15, 22], peak: 20.0, down: 23.6 };
+const T = { headUp: 2.2, sit: 6.0, hands: 8.8, star1: 12.5, bow: 13.6, tilt: [18, 24], peak: 21.0, down: 24.6 };
 const NIGHT = t => sm(seg(t, 9, 19));
 // الريح: عصفة البداية ← متصلة ← تهدأ ← صمت عند الذروة ← نسمة
 const WIND = t => 1.0 * (1 - sm(seg(t, 1.8, 3.2))) + .5 * sm(seg(t, 1.8, 3.2)) * (1 - sm(seg(t, 11, 14.5))) + .12 * sm(seg(t, 11, 14.5)) * (1 - sm(seg(t, 17.5, 19))) + .18 * sm(seg(t, 22, 24));
@@ -66,60 +66,78 @@ LAYERS.forEach((L, i) => { const g = mk('g', {}, L.front ? 'fore' : 'dunes'); L.
     [...Array(L.crest ? 16 : (L.front ? 9 : 4))].map((_, k) => { const y = (L.crest ? 1560 : L.front ? 1830 : 1380 + i * 70) + k * (L.crest ? 26 : 30), x0 = -260 + rnd(k, i) * 700, w = 120 + rnd(k, i + 3) * 160;
       return `<path d="M${f1(x0)} ${y} q ${f1(w * .5)} ${f1(-10 - rnd(k, 5) * 8)} ${f1(w)} 0 t ${f1(w)} 0 t ${f1(w)} 0" fill="none" stroke="#3a1e14" stroke-width="2.4" opacity="${L.front ? .35 : .18}"/>`; }).join(''); });
 
-// ---------- الرجل (ظلّ بحافة ضوء) — مطابق لبناء رجل الفيديو المرجعي ----------
-// طويل نحيل (~7.5 رؤوس)، جانبي يتّجه نحو الشمس (يمين)، رأس صغير بأنف ولحية، شماغ بعقال وذيلان طويلان يرفرفان خلفه،
-// كتفان ضيّقان، ثوب يتّسع نحو الذيل، بشت مفتوح يطير للخلف، يدان صغيرتان في آخر كمّين طويلين.
-const MX = 380, MY = 1482, MS = 1.18;
-const HAND = `<path d="M0 -4.5 C 5 -6 10 -6.5 13 -5 C 15 -3 15 3 13 5 C 9 6.5 4 6 0 4.5 Z"/>` +
-  `<g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M12 -4 L 20 -6.5"/><path d="M13.5 -1.3 L 22 -2.2"/><path d="M13.5 1.4 L 21.5 1.6"/><path d="M12.5 4 L 19 5.4"/><path d="M4 -4 L 8 -10" stroke-width="3"/></g>`;
-$('man').innerHTML = `<use id="manRim" href="#manB" style="color:#ffae62" fill="#ffae62"/><g id="manB" style="color:#170f1e" fill="#170f1e">
-  <path id="cloak"/>
-  <g id="armF"><path id="uaF" stroke="currentColor" stroke-width="19" stroke-linecap="round" fill="none"/><path id="faF" stroke="currentColor" stroke-width="14" stroke-linecap="round" fill="none"/><g id="hF">${HAND}</g></g>
-  <path id="robe" d="M-10 -336 C -18 -300 -22 -250 -24 -190 C -27 -120 -36 -60 -44 0 L 40 0 C 36 -50 31 -110 29 -170 C 28 -230 27 -290 20 -330 Q 6 -342 -10 -336 Z"/>
-  <path id="cloakFront" d="M-14 -332 C -24 -280 -30 -200 -36 -120 C -40 -60 -46 -20 -50 0 L -30 0 C -26 -80 -18 -200 -6 -334 Z"/>
-  <g id="head"><path id="ghTail1"/><path id="ghTail2"/>
-    <path d="M-2 -350 L 10 -350 L 12 -338 L -4 -336 Z"/>
-    <path d="M-12 -372 C -14 -392 0 -402 14 -398 C 24 -394 28 -384 27 -376 L 32 -366 L 27 -363 C 28 -358 27 -354 24 -351 C 22 -346 14 -342 6 -343 C -2 -344 -8 -350 -10 -358 Z"/>
-    <path d="M-17 -364 C -24 -378 -21 -394 -12 -402 C -6 -410 4 -413 13 -411 C 22 -410 29 -404 31 -396 C 33 -390 31 -384 28 -380 C 22 -384 14 -386 6 -385 C -2 -384 -8 -380 -10 -372 C -11 -364 -10 -356 -8 -350 C -4 -344 2 -340 8 -338 L -2 -334 C -10 -338 -15 -346 -18 -354 Z"/>
-    <path d="M-24 -384 C -30 -380 -30 -370 -24 -366 C -18 -364 -14 -370 -15 -377 C -16 -383 -20 -386 -24 -384 Z"/>
-    <g id="folds" fill="none" stroke="#ffae62" stroke-width="2" stroke-linecap="round"><path d="M-12 -397 C 0 -404 16 -404 28 -396"/><path d="M-15 -387 C -4 -394 12 -395 26 -389"/><path d="M-16 -376 C -12 -383 -4 -386 4 -386"/></g></g>
-  <g id="armN"><path id="uaN" stroke="currentColor" stroke-width="20" stroke-linecap="round" fill="none"/><path id="faN" stroke="currentColor" stroke-width="15" stroke-linecap="round" fill="none"/><g id="hN">${HAND}</g></g>
+// ---------- الرجل — بناء رجل الفيديو المرجعي: جانبي نحو الشمس، رأس بعمامة ملفوفة ولحية كاملة، كتفان عريضان،
+// كمّان واسعان، قبضتان صغيرتان مضمومتان، ثوب طويل حتى الكعبين؛ لون بني داكن بحافة ضوء برتقالية ----------
+const MX = 380, MY = 1482, MS = 1.18, MANC = '#2b1a17';
+const HAND = `<path d="M-1 -6.5 C 5 -8 11 -7.5 14.5 -4.5 C 17 -1.5 17 3 14 6 C 10 8.5 3 8 -1 6 Z"/><path d="M3 -6 C 4 -12.5 9 -13.5 11.5 -10 C 12 -8 10 -6 8.5 -5 Z"/>`;
+$('man').innerHTML = `<use id="manRim" href="#manB" fill="#ffae62"/><g id="manB" fill="${MANC}">
+  <path id="cloak"/><path id="lower"/><path id="feet" d="M14 -1 C 18 -7 32 -7 40 -3 C 44 0 40 3 30 3 L 14 3 Z M-14 -1 C -10 -6 2 -6 8 -3 C 10 0 8 3 0 3 L -14 3 Z"/>
+  <g id="upper">
+    <g id="armF"><path id="uaF" stroke="${MANC}" stroke-width="21" stroke-linecap="round" fill="none"/><path id="faF"/><g id="hF">${HAND}</g></g>
+    <path d="M-8 -344 C -22 -338 -27 -326 -29 -306 C -31 -270 -30 -230 -28 -190 L 30 -190 C 33 -230 37 -262 37 -292 C 37 -316 30 -332 14 -342 Z"/>
+    <g id="head" transform="">
+      <path id="ghTail1"/><path id="ghTail2"/>
+      <path d="M-4 -352 L 12 -352 L 14 -336 L -6 -334 Z"/>
+      <path d="M-14 -374 C -16 -396 0 -408 16 -404 C 27 -400 31 -390 30 -381 L 36 -369 L 30 -366 C 31 -361 30 -358 27 -355 C 28 -350 26 -344 22 -340 C 16 -333 8 -331 0 -333 C -8 -336 -12 -346 -12 -358 Z"/>
+      <path d="M-19 -366 C -27 -382 -24 -400 -14 -409 C -7 -417 4 -420 14 -418 C 24 -417 32 -410 34 -401 C 36 -394 34 -388 31 -384 C 24 -389 15 -391 6 -390 C -3 -389 -9 -384 -11 -376 C -12 -368 -12 -360 -10 -354 L -18 -350 Z"/>
+      <path d="M-27 -389 C -33 -385 -33 -374 -27 -370 C -21 -368 -16 -374 -17 -381 C -18 -388 -22 -391 -27 -389 Z"/>
+      <g id="folds" fill="none" stroke="#ffae62" stroke-width="2" stroke-linecap="round"><path d="M-13 -403 C 0 -410 18 -410 31 -401"/><path d="M-17 -392 C -5 -399 13 -400 28 -393"/></g>
+    </g>
+    <g id="armN"><path id="uaN" stroke="${MANC}" stroke-width="22" stroke-linecap="round" fill="none"/><path id="faN"/><g id="hN">${HAND}</g></g>
+  </g>
 </g>`;
-// a1: العضد (0 = لأسفل، 90 = للأمام نحو الشمس)، a2: الساعد، head: إمالة الرأس (سالب = نحو السماء)، sh: هبوط الكتفين (تحضير)
+// نقاط الثوب من الورك إلى الأرض: واقف ← جالس على ركبتيه (نفس عدد النقاط ليتحوّل بسلاسة)
+const STAND = [[30, -200], [33, -130], [38, -60], [44, -6], [22, 1], [-10, 1], [-46, -2], [-40, -70], [-32, -140], [-28, -200]];
+const KNEEL = [[30, -88], [52, -64], [80, -42], [94, -14], [74, 1], [10, 1], [-50, 0], [-54, -28], [-44, -62], [-28, -88]];
+function closedPath(P) { const n = P.length; let d = `M${f1(P[0][0])} ${f1(P[0][1])}`;
+  for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    d += ` C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`; }
+  return d + 'Z'; }
+// a1: العضد (0 = لأسفل، 90 = للأمام نحو الشمس)، a2: الساعد، head: إمالة الرأس (سالب = نحو السماء)، sh: هبوط الكتفين، sit: 0 واقف ← 1 جالس
 const KEYS = [
-  [0, { a1: 3, a2: 6, head: 0, sh: 0 }], [T.headUp, { a1: 3, a2: 6, head: 0 }], [4.2, { head: -16 }],
-  [T.hands, { a1: 1, a2: 3, sh: 3, head: -14 }],                       // تحضير: الكتفان ينخفضان قليلاً
-  [5.7, { a1: 7, a2: 100, sh: 1 }],                                      // المرفق قريب من الجسم والساعد ينثني صاعداً
-  [6.5, { a1: 24, a2: 148, sh: -1, head: -12 }],                         // الكفّان أمام الصدر بارتفاع الكتف
-  [7.0, { a1: 24, a2: 138, sh: 0 }], [7.5, { a1: 25, a2: 141 }],        // استقرار طفيف
-  [10.4, { a1: 25, a2: 142, head: -12 }], [11.2, { head: -22 }], [T.bow, { head: -20 }],
-  [13.2, { head: 16, a1: 23, a2: 136 }], [14.6, { head: 12 }], [16.0, { head: -20, a2: 146 }], [19.5, { head: -30 }],
-  [T.down, { head: -26, a1: 25, a2: 144 }], [25.0, { a1: 9, a2: 168, head: -10 }], [DUR, { a1: 9, a2: 168, head: -8 }]];
+  [0, { a1: 13, a2: 30, head: 0, sh: 0, sit: 0 }], [T.headUp, { head: 0 }], [4.0, { head: -30 }],      // يقف ويرفع رأسه نحو السماء
+  [5.6, { head: -28 }], [T.sit, { head: -10, sh: 3, sit: -.04 }],                                     // تحضير: ينظر أمامه ويثني ركبتيه قليلاً
+  [7.4, { sit: .82, head: 4, a1: 16, a2: 36 }], [8.0, { sit: 1.02, head: 0 }], [8.4, { sit: 1, sh: 0 }], // يجلس على ركبتيه ثم يستقرّ
+  [T.hands, { a1: 12, a2: 30, sh: 2, head: -6 }],
+  [9.6, { a1: 14, a2: 92, sh: 1 }],                                                                   // المرفق قريب من الجسم والساعد يصعد
+  [10.4, { a1: 32, a2: 130, sh: -1, head: -14 }], [10.9, { a1: 30, a2: 122, sh: 0 }], [11.4, { a1: 31, a2: 126 }],
+  [13.0, { head: -16 }], [T.bow, { head: -2 }], [14.4, { head: 14 }], [15.8, { head: 12 }], [17.0, { head: -24 }],
+  [20.5, { head: -34 }], [T.down, { head: -30, a1: 31, a2: 126 }], [25.8, { a1: 9, a2: 168, head: -14 }], [DUR, { a1: 9, a2: 168, head: -16 }]];
 { let prev = {}; KEYS.forEach(k => { k[1] = { ...prev, ...k[1] }; prev = k[1]; }); }
 function keyed(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const a = KEYS[i], b = KEYS[i + 1], k = sm(seg(t, a[0], b[0])), o = {}; for (const key in a[1]) o[key] = lerp(a[1][key], b[1][key], k); return o; }
 const dir = a => [Math.sin(a * D2R), Math.cos(a * D2R)];
+// العضد خط، والساعد كمّ واسع يتّسع نحو المعصم، ثم قبضة صغيرة تكمل اتجاهه
 function arm(id, sx, sy, a1, a2, L1, L2) { const [d1x, d1y] = dir(a1), ex = sx + d1x * L1, ey = sy + d1y * L1, [d2x, d2y] = dir(a2), hx = ex + d2x * L2, hy = ey + d2y * L2;
-  $('ua' + id).setAttribute('d', `M${f1(sx)} ${f1(sy)} L${f1(ex)} ${f1(ey)}`); $('fa' + id).setAttribute('d', `M${f1(ex)} ${f1(ey)} L${f1(hx)} ${f1(hy)}`);
-  const ang = Math.atan2(d2y, d2x) / D2R;                                // اليد تكمل اتجاه الساعد
-  $('h' + id).setAttribute('transform', `translate(${f1(hx - d2x * 3)} ${f1(hy - d2y * 3)}) rotate(${f1(ang)})`);
-  return [hx + d2x * 14, hy + d2y * 14]; }
+  $('ua' + id).setAttribute('d', `M${f1(sx)} ${f1(sy)} L${f1(ex)} ${f1(ey)}`);
+  const nx = -d2y, ny = d2x, w0 = 9, w1 = 14;
+  $('fa' + id).setAttribute('d', `M${f1(ex + nx * w0)} ${f1(ey + ny * w0)} L${f1(hx + nx * w1)} ${f1(hy + ny * w1)} Q ${f1(hx + d2x * 4)} ${f1(hy + d2y * 4)} ${f1(hx - nx * w1)} ${f1(hy - ny * w1)} L${f1(ex - nx * w0)} ${f1(ey - ny * w0)} A ${w0} ${w0} 0 0 1 ${f1(ex + nx * w0)} ${f1(ey + ny * w0)}Z`);
+  const ang = Math.atan2(d2y, d2x) / D2R;
+  $('h' + id).setAttribute('transform', `translate(${f1(hx)} ${f1(hy)}) rotate(${f1(ang)})`);
+  return [hx + d2x * 9, hy + d2y * 9]; }
 let PALM = [MX, MY - 300];
 function placeMan(t) {
-  const k = keyed(t), w = WIND(t), br = 1.5 * wave(t, 3.6);
-  const late = keyed(t - .12);                                           // الساعد يتأخر قليلاً عن العضد
-  const hN = arm('N', 6, -324 + k.sh + br * .3, k.a1, k.a2 + .35 * (late.a2 - k.a2), 70, 60);
-  arm('F', -2, -326 + k.sh, k.a1 - 5, k.a2 + 7 + .35 * (late.a2 - k.a2), 68, 58);
-  $('head').setAttribute('transform', `rotate(${f1(k.head + 1.2 * wave(t, 4.1))} 4 -346) translate(0 ${f1(k.sh * .6 + br * .2)})`);
-  // ذيلا الشماغ يطيران أفقياً للخلف مع الريح، والبشت يرفرف من الأسفل
+  const k = keyed(t), w = WIND(t), br = 1.5 * wave(t, 3.6), sk = clamp(k.sit, -.1, 1.05), sitP = clamp(sk);
+  const dy = 112 * sk;                                                     // نزول الجزء العلوي عند الجلوس
+  $('upper').setAttribute('transform', `translate(${f1(4 * sitP)} ${f1(dy + k.sh * .4)})`);
+  const late = keyed(t - .12);
+  const hN = arm('N', 6, -322 + k.sh + br * .3, k.a1, k.a2 + .35 * (late.a2 - k.a2), 66, 56);
+  arm('F', -4, -324 + k.sh, k.a1 - 5, k.a2 + 7 + .35 * (late.a2 - k.a2), 64, 54);
+  $('head').setAttribute('transform', `rotate(${f1(k.head + 1.2 * wave(t, 4.1))} 6 -344) translate(0 ${f1(k.sh * .6 + br * .2)})`);
+  const L = STAND.map((p, i) => [lerp(p[0], KNEEL[i][0], sitP), lerp(p[1], KNEEL[i][1], sitP) + (i === 0 || i === 9 ? (dy - 112 * sitP) : 0)]);
+  $('lower').setAttribute('d', closedPath(L));
+  $('feet').setAttribute('opacity', f1(1 - sm(seg(sitP, .2, .6))));
+  // ذيلا العمامة من العقدة الخلفية، والبشت يرفرف (ويفترش الأرض خلفه عند الجلوس)
   const fl = (ph, a) => a * (.35 + w) * (Math.sin(t * 8 + ph) * .6 + Math.sin(t * 13.7 + ph * 2) * .4);
-  const tail = (y0, len, ph, id, wd) => { const L = len * (.55 + .45 * w), x0 = -22, x1 = x0 - L * .5, x2 = x0 - L;
+  const tail = (y0, len, ph, id, wd) => { const Ln = len * (.55 + .45 * w), x0 = -26, x1 = x0 - Ln * .5, x2 = x0 - Ln;
     $(id).setAttribute('d', `M${x0} ${y0 - wd} C ${f1(x1)} ${f1(y0 - wd - 2 + fl(ph, 8))} ${f1(x2 + 18)} ${f1(y0 - 3 + fl(ph + 1, 13))} ${f1(x2)} ${f1(y0 + 2 + fl(ph + 2, 15))} C ${f1(x2 + 22)} ${f1(y0 + 3 + fl(ph + 3, 9))} ${f1(x1)} ${f1(y0 + wd * .6 + fl(ph, 6))} ${x0} ${y0 + wd} Z`); };
-  tail(-380, 92, 0, 'ghTail1', 5); tail(-372, 70, 1.7, 'ghTail2', 4);
-  $('folds').setAttribute('opacity', f1(.32 * (1 - sm(seg(t, 10, 15)))));
-  const cx1 = -46 - 26 * w + fl(4, 6), cx2 = -60 - 40 * w + fl(6, 12);
-  $('cloak').setAttribute('d', `M-8 -334 C ${f1(-30 - 10 * w)} -280 ${f1(cx1)} -170 ${f1(cx1 - 6)} -90 C ${f1(cx2 + 10)} -50 ${f1(cx2)} ${f1(-18 + fl(7, 10))} ${f1(cx2 - 6)} ${f1(-2 + fl(8, 6))} L -40 0 C -36 -80 -26 -200 -12 -336 Z`);
+  tail(-382, 96, 0, 'ghTail1', 6); tail(-374, 74, 1.7, 'ghTail2', 5);
+  $('folds').setAttribute('opacity', f1(.3 * (1 - sm(seg(t, 10, 15)))));
+  const CS = [[-8, -334], [-34 - 10 * w, -262], [-46 - 24 * w + fl(4, 5), -150], [-56 - 36 * w + fl(6, 10), -40], [-60 - 40 * w + fl(7, 12), -1], [-38, 0], [-30, -150], [-14, -330]];
+  const CK = [[-8, -222], [-34 - 8 * w, -170], [-50 - 12 * w + fl(4, 4), -100], [-74 - 18 * w + fl(6, 6), -26], [-84 - 20 * w + fl(7, 6), -1], [-40, 0], [-30, -80], [-14, -218]];
+  const CP = CS.map((p, i) => [lerp(p[0], CK[i][0], sitP), lerp(p[1], CK[i][1], sitP) + ((i === 0 || i === 7) ? dy - 112 * sitP : 0)]);
+  $('cloak').setAttribute('d', closedPath(CP));
   const rim = 1 - sm(seg(t, 10, 15)), moonRim = sm(seg(t, 21, 24)) * .5;
-  $('manRim').setAttribute('style', `color:${hexL('#7a86d8', '#ffae62', rim)}`); $('manRim').setAttribute('fill', hexL('#7a86d8', '#ffae62', rim));
+  $('manRim').setAttribute('fill', hexL('#7a86d8', '#ffae62', rim));
   $('manRim').setAttribute('opacity', f1(Math.max(rim, moonRim))); $('manRim').setAttribute('transform', `translate(${f1(3 * rim - 2 * moonRim)} -1.5)`);
   $('man').setAttribute('transform', `translate(${MX} ${MY}) scale(${MS})`);
   PALM = [MX + hN[0] * MS, MY + hN[1] * MS];
@@ -147,7 +165,7 @@ function placeLights(t) {
 
 function seek(t) {
   t = clamp(t, 0, DUR);
-  const tilt = 360 * sm(seg(t, T.tilt[0], T.tilt[1]));   // حركة الكاميرا الوحيدة: إمالة للأعلى نتبع فيها نظره والأنوار
+  const tilt = 360 * sm(seg(t, T.tilt[0], T.tilt[1]));   // حركة الكاميرا الوحيدة: إمالة للأعلى نتبع فيها نظره إلى السماء
   $('cam').setAttribute('transform', `translate(0 ${f1(tilt)})`);
   const [s0, s1, s2] = skyAt(t); $('sk0').setAttribute('stop-color', s0); $('sk1').setAttribute('stop-color', s1); $('sk2').setAttribute('stop-color', s2);
   const nk = NIGHT(t);
@@ -156,10 +174,10 @@ function seek(t) {
   $('sun').setAttribute('transform', `translate(${f1(lerp(770, 810, sk))} ${f1(sy)})`); $('halo').setAttribute('opacity', f1((1 - sm(seg(t, 11, 15))) * (.9 + .1 * wave(t, 3))));
   BG.forEach(([e, i]) => e.setAttribute('opacity', f1(sm(seg(t, 12 + rnd(i, 3) * 6, 14 + rnd(i, 3) * 6)) * (.35 + .35 * wave(t, 1.8 + rnd(i, 4) * 2, rnd(i, 5))))));
   STAR1.setAttribute('opacity', f1(sm(seg(t, T.star1, T.star1 + .8)) * (.85 + .15 * wave(t, 1.1))));
-  BLOOM.forEach(([e, i, d]) => { const t0 = T.peak - .4 + d / 620 * 1.6; e.setAttribute('opacity', f1(sm(seg(t, t0, t0 + .7)) * (.5 + .45 * wave(t, 1.4 + rnd(i, 10) * 1.8, rnd(i, 11))))); });
+  BLOOM.forEach(([e, i, d]) => { const t0 = 14.5 + rnd(i, 12) * 8.5; e.setAttribute('opacity', f1(sm(seg(t, t0, t0 + .7)) * (.5 + .45 * wave(t, 1.4 + rnd(i, 10) * 1.8, rnd(i, 11))))); });
   $('milkyE').setAttribute('opacity', f1(sm(seg(t, T.peak, T.peak + 2.2))));
   $('moon').setAttribute('opacity', f1(sm(seg(t, 21, 24))));
-  placeMan(t); placeSand(t); placeLights(t);
+  placeMan(t); placeSand(t);
   return true;
 }
 (function tex() { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'), im = x.createImageData(540, 960);
