@@ -36,14 +36,14 @@ const eout = p => 1 - Math.pow(1 - clamp(p), 3), wave = (t, per, ph = 0) => Math
 const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 const mk = (tag, attrs, parent, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; (typeof parent === 'string' ? $(parent) : parent).appendChild(e); return e; };
 const hexL = (a, b, k) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1); };
-const f1 = v => v.toFixed(1), DUR = 28;
-const T = { headUp: 2.2, sit: 6.0, hands: 8.8, star1: 12.5, bow: 13.6, tilt: [18, 24], peak: 21.0, down: 24.6 };
-const NIGHT = t => sm(seg(t, 9, 19));
+const f1 = v => v.toFixed(1), DUR = 31;
+const T = { headUp: 2.2, sit: 6.0, hands: 8.8, voice: 10.6, star1: 13.0, bow: 17.4, tilt: [22.6, 28.4], peak: 24.0, down: 28.6 };
+const NIGHT = t => sm(seg(t, 9, 21));
 // الريح: عصفة البداية ← متصلة ← تهدأ ← صمت عند الذروة ← نسمة
-const WIND = t => 1.0 * (1 - sm(seg(t, 1.8, 3.2))) + .5 * sm(seg(t, 1.8, 3.2)) * (1 - sm(seg(t, 11, 14.5))) + .12 * sm(seg(t, 11, 14.5)) * (1 - sm(seg(t, 17.5, 19))) + .18 * sm(seg(t, 22, 24));
+const WIND = t => 1.0 * (1 - sm(seg(t, 1.8, 3.2))) + .5 * sm(seg(t, 1.8, 3.2)) * (1 - sm(seg(t, 9.6, 11.4))) + .12 * sm(seg(t, 9.6, 11.4)) * (1 - sm(seg(t, 20.6, 21.8))) + .18 * sm(seg(t, 26, 28));
 
 // ---------- السماء ----------
-const SKY = [[0, '#4a3d7a', '#c86f86', '#ffb36b'], [9, '#352d68', '#a65a7e', '#ff8f5a'], [13, '#1f2150', '#4e3a6e', '#c46a5e'], [18, '#0d1030', '#1c2050', '#3a3060'], [DUR, '#080a24', '#141a44', '#2a2a58']];
+const SKY = [[0, '#4a3d7a', '#c86f86', '#ffb36b'], [9, '#352d68', '#a65a7e', '#ff8f5a'], [14, '#1f2150', '#4e3a6e', '#c46a5e'], [20, '#0d1030', '#1c2050', '#3a3060'], [DUR, '#080a24', '#141a44', '#2a2a58']];
 function skyAt(t) { let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= t) i++; const a = SKY[i], b = SKY[i + 1], k = sm(seg(t, a[0], b[0])); return [1, 2, 3].map(j => hexL(a[j], b[j], k)); }
 const starPath = r => `M0 ${-r * 2.4} L${r * .45} ${-r * .45} L${r * 2.4} 0 L${r * .45} ${r * .45} L0 ${r * 2.4} L${-r * .45} ${r * .45} L${-r * 2.4} 0 L${-r * .45} ${-r * .45}Z`;
 // نجوم الخلفية (تظهر مع الليل) + نجوم الذروة (تتفتّح من مكان وصول الأنوار)
@@ -100,9 +100,11 @@ const KEYS = [
   [7.4, { sit: .82, head: 4, a1: 16, a2: 36 }], [8.0, { sit: 1.02, head: 0 }], [8.4, { sit: 1, sh: 0 }], // يجلس على ركبتيه ثم يستقرّ
   [T.hands, { a1: 12, a2: 30, sh: 2, head: -6 }],
   [9.6, { a1: 14, a2: 92, sh: 1 }],                                                                   // المرفق قريب من الجسم والساعد يصعد
-  [10.4, { a1: 32, a2: 130, sh: -1, head: -14 }], [10.9, { a1: 30, a2: 122, sh: 0 }], [11.4, { a1: 31, a2: 126 }],
-  [13.0, { head: -16 }], [T.bow, { head: -2 }], [14.4, { head: 14 }], [15.8, { head: 12 }], [17.0, { head: -24 }],
-  [20.5, { head: -34 }], [T.down, { head: -30, a1: 31, a2: 126 }], [25.8, { a1: 9, a2: 168, head: -14 }], [DUR, { a1: 9, a2: 168, head: -16 }]];
+  [10.4, { a1: 32, a2: 130, sh: -1, head: -14 }], [10.9, { a1: 30, a2: 122, sh: 0 }], [11.4, { a1: 31, a2: 126 }], // يبدأ الدعاء
+  [13.4, { head: -18 }], [16.6, { head: -16 }],                                                       // أول نجمة
+  [T.bow, { head: 4 }], [18.4, { head: 16 }], [21.4, { head: 14 }],                                  // «يا مقلّب القلوب»: خشوع
+  [22.6, { head: -24 }], [26.0, { head: -34 }],                                                       // صمت؛ يرفع نظره إلى السماء
+  [T.down, { head: -30, a1: 31, a2: 126 }], [29.8, { a1: 9, a2: 168, head: -14 }], [DUR, { a1: 9, a2: 168, head: -16 }]];
 { let prev = {}; KEYS.forEach(k => { k[1] = { ...prev, ...k[1] }; prev = k[1]; }); }
 function keyed(t) { let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const a = KEYS[i], b = KEYS[i + 1], k = sm(seg(t, a[0], b[0])), o = {}; for (const key in a[1]) o[key] = lerp(a[1][key], b[1][key], k); return o; }
 const dir = a => [Math.sin(a * D2R), Math.cos(a * D2R)];
@@ -131,17 +133,23 @@ function placeMan(t) {
   const tail = (y0, len, ph, id, wd) => { const Ln = len * (.55 + .45 * w), x0 = -26, x1 = x0 - Ln * .5, x2 = x0 - Ln;
     $(id).setAttribute('d', `M${x0} ${y0 - wd} C ${f1(x1)} ${f1(y0 - wd - 2 + fl(ph, 8))} ${f1(x2 + 18)} ${f1(y0 - 3 + fl(ph + 1, 13))} ${f1(x2)} ${f1(y0 + 2 + fl(ph + 2, 15))} C ${f1(x2 + 22)} ${f1(y0 + 3 + fl(ph + 3, 9))} ${f1(x1)} ${f1(y0 + wd * .6 + fl(ph, 6))} ${x0} ${y0 + wd} Z`); };
   tail(-382, 96, 0, 'ghTail1', 6); tail(-374, 74, 1.7, 'ghTail2', 5);
-  $('folds').setAttribute('opacity', f1(.3 * (1 - sm(seg(t, 10, 15)))));
+  $('folds').setAttribute('opacity', f1(.3 * (1 - sm(seg(t, 11, 16)))));
   const CS = [[-8, -334], [-34 - 10 * w, -262], [-46 - 24 * w + fl(4, 5), -150], [-56 - 36 * w + fl(6, 10), -40], [-60 - 40 * w + fl(7, 12), -1], [-38, 0], [-30, -150], [-14, -330]];
   const CK = [[-8, -222], [-34 - 8 * w, -170], [-50 - 12 * w + fl(4, 4), -100], [-74 - 18 * w + fl(6, 6), -26], [-84 - 20 * w + fl(7, 6), -1], [-40, 0], [-30, -80], [-14, -218]];
   const CP = CS.map((p, i) => [lerp(p[0], CK[i][0], sitP), lerp(p[1], CK[i][1], sitP) + ((i === 0 || i === 7) ? dy - 112 * sitP : 0)]);
   $('cloak').setAttribute('d', closedPath(CP));
-  const rim = 1 - sm(seg(t, 10, 15)), moonRim = sm(seg(t, 21, 24)) * .5;
+  const rim = 1 - sm(seg(t, 11, 16)), moonRim = sm(seg(t, 23.5, 26.5)) * .5;
   $('manRim').setAttribute('fill', hexL('#7a86d8', '#ffae62', rim));
   $('manRim').setAttribute('opacity', f1(Math.max(rim, moonRim))); $('manRim').setAttribute('transform', `translate(${f1(3 * rim - 2 * moonRim)} -1.5)`);
   $('man').setAttribute('transform', `translate(${MX} ${MY}) scale(${MS})`);
   PALM = [MX + hN[0] * MS, MY + hN[1] * MS];
 }
+
+// ---------- آثار أقدامه تصعد الكثيب، والريح تمحوها (الأثر يزول… والدعاء يبقى) ----------
+const STEPS = [...Array(14)].map((_, i) => { const u = i / 13, x = lerp(70, 352, u) + (i % 2 ? 9 : -9), y = lerp(1700, 1492, Math.pow(u, .85)) + (i % 2 ? 3 : -3);
+  return [mk('ellipse', { cx: f1(x), cy: f1(y), rx: f1(lerp(14, 7, u)), ry: f1(lerp(5.5, 3, u)), transform: `rotate(-24 ${f1(x)} ${f1(y)})` }, 'dunes'), u]; });
+function placeSteps(t) { const night = NIGHT(t);
+  STEPS.forEach(([e, u]) => { const gone = sm(seg(t, 3 + (1 - u) * 6, 12 + (1 - u) * 6)); e.setAttribute('fill', hexL('#6e3420', '#141436', night)); e.setAttribute('opacity', f1(.85 * (1 - gone))); }); }
 
 // ---------- رمل يتطاير من القمة ----------
 const GR = [...Array(90)].map((_, i) => mk('circle', { r: f1(1 + rnd(i, 3) * 2.2), fill: '#ffd9a0', opacity: 0 }, 'sand'));
@@ -170,14 +178,14 @@ function seek(t) {
   const [s0, s1, s2] = skyAt(t); $('sk0').setAttribute('stop-color', s0); $('sk1').setAttribute('stop-color', s1); $('sk2').setAttribute('stop-color', s2);
   const nk = NIGHT(t);
   LAYERS.forEach(L => { L.el.querySelector('.b').setAttribute('fill', hexL(L.day, L.night, nk)); const sh = L.el.querySelector('.sh'); if (sh) sh.setAttribute('fill', hexL('#7a3e3e', '#0e0e26', nk)); });
-  const sk = seg(t, 0, 13.8), sy = lerp(1210, 1560, Math.pow(sk, 1.3));
-  $('sun').setAttribute('transform', `translate(${f1(lerp(770, 810, sk))} ${f1(sy)})`); $('halo').setAttribute('opacity', f1((1 - sm(seg(t, 11, 15))) * (.9 + .1 * wave(t, 3))));
-  BG.forEach(([e, i]) => e.setAttribute('opacity', f1(sm(seg(t, 12 + rnd(i, 3) * 6, 14 + rnd(i, 3) * 6)) * (.35 + .35 * wave(t, 1.8 + rnd(i, 4) * 2, rnd(i, 5))))));
+  const sk = seg(t, 0, 15), sy = lerp(1210, 1560, Math.pow(sk, 1.3));
+  $('sun').setAttribute('transform', `translate(${f1(lerp(770, 810, sk))} ${f1(sy)})`); $('halo').setAttribute('opacity', f1((1 - sm(seg(t, 12, 16))) * (.9 + .1 * wave(t, 3))));
+  BG.forEach(([e, i]) => e.setAttribute('opacity', f1(sm(seg(t, 13 + rnd(i, 3) * 7, 15 + rnd(i, 3) * 7)) * (.35 + .35 * wave(t, 1.8 + rnd(i, 4) * 2, rnd(i, 5))))));
   STAR1.setAttribute('opacity', f1(sm(seg(t, T.star1, T.star1 + .8)) * (.85 + .15 * wave(t, 1.1))));
-  BLOOM.forEach(([e, i, d]) => { const t0 = 14.5 + rnd(i, 12) * 8.5; e.setAttribute('opacity', f1(sm(seg(t, t0, t0 + .7)) * (.5 + .45 * wave(t, 1.4 + rnd(i, 10) * 1.8, rnd(i, 11))))); });
+  BLOOM.forEach(([e, i, d]) => { const t0 = 15 + rnd(i, 12) * 10; e.setAttribute('opacity', f1(sm(seg(t, t0, t0 + .7)) * (.5 + .45 * wave(t, 1.4 + rnd(i, 10) * 1.8, rnd(i, 11))))); });
   $('milkyE').setAttribute('opacity', f1(sm(seg(t, T.peak, T.peak + 2.2))));
-  $('moon').setAttribute('opacity', f1(sm(seg(t, 21, 24))));
-  placeMan(t); placeSand(t);
+  $('moon').setAttribute('opacity', f1(sm(seg(t, 23.5, 26.5))));
+  placeMan(t); placeSand(t); placeSteps(t);
   return true;
 }
 (function tex() { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'), im = x.createImageData(540, 960);
