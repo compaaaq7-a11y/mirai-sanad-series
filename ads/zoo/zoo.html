@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#cfeefa;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- «سند وميراي في حديقة الحيوانات» — أسلوب «صلصال ناعم» (styles/07-salsal-naem.md). يُبنى بـ build.py. بلا كلام ولا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+
+
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ee"/><stop offset="1" stop-color="#f6ecd8"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0a6"/><stop offset="1" stop-color="#79b487"/></linearGradient>
+    <radialGradient id="cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f9a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8f9a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eebc92"/><stop offset="1" stop-color="#dfa679"/></linearGradient>
+    <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdcc6"/><stop offset="1" stop-color="#f2c6ab"/></linearGradient>
+    <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5233"/><stop offset="1" stop-color="#4e3220"/></linearGradient>
+    <linearGradient id="knitB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2cda8"/><stop offset="1" stop-color="#c9ae84"/></linearGradient>
+    <pattern id="cord" width="12" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#6b4528"/><path d="M3 0 V20" stroke="#56361e" stroke-width="3"/><path d="M8 0 V20" stroke="#7d5432" stroke-width="2"/></pattern>
+    <pattern id="ribB" width="14" height="20" patternUnits="userSpaceOnUse"><path d="M7 0 V20" stroke="#b99c70" stroke-width="4"/></pattern>
+    <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6040"/><stop offset="1" stop-color="#5a3a22"/></linearGradient>
+    <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f0e2"/><stop offset="1" stop-color="#e6dac4"/></linearGradient>
+    <pattern id="plaid" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#fbf8f2"/><path d="M0 1 H26 M1 0 V26" stroke="#6b5a4c" stroke-width="2.5"/><path d="M0 13 H26 M13 0 V26" stroke="#b9ab9c" stroke-width="1.2"/></pattern>
+    <pattern id="rib" width="14" height="20" patternUnits="userSpaceOnUse"><rect width="14" height="20" fill="none"/><path d="M7 0 V20" stroke="#d9ccb3" stroke-width="4"/></pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  
+
+  <linearGradient id="clSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f2"/><stop offset=".55" stop-color="#c9ecfa"/><stop offset=".78" stop-color="#fff0dc"/></linearGradient>
+  <linearGradient id="clGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6dc8e"/><stop offset="1" stop-color="#7cc678"/></linearGradient>
+  <linearGradient id="clPath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfb8"/><stop offset="1" stop-color="#efcd98"/></linearGradient>
+  <linearGradient id="clWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6f0"/><stop offset="1" stop-color="#3fa8d8"/></linearGradient>
+  <radialGradient id="clShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b4a2a" stop-opacity=".34"/><stop offset="1" stop-color="#3b4a2a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="clSunGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c0" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="clVig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#2a2440" stop-opacity="0"/><stop offset="1" stop-color="#2a2440" stop-opacity=".26"/></radialGradient>
+  <!-- «صلصال»: انتفاخ ثلاثي الأبعاد (ظلّ منتشر + لمعة) لأي شكل مسطّح -->
+  <filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1.32" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceAlpha" operator="in" result="dd"/>
+    <feBlend in="SourceGraphic" in2="dd" mode="multiply" result="m"/>
+    <feSpecularLighting in="b" surfaceScale="6" specularConstant=".75" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="58"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="ss"/>
+    <feComposite in="m" in2="ss" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
+  </filter>
+  <filter id="claySm" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.3" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceAlpha" operator="in" result="dd"/>
+    <feBlend in="SourceGraphic" in2="dd" mode="multiply" result="m"/>
+    <feSpecularLighting in="b" surfaceScale="4" specularConstant=".7" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="58"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="ss"/>
+    <feComposite in="m" in2="ss" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
+  </filter>
+  <!-- للشخصيتين: إضاءة حافّة ناعمة فقط (تحافظ على الرسم الرسمي) -->
+  <filter id="clayKid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="5" specularConstant=".45" specularExponent="16" lighting-color="#fff6e6" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="ss"/>
+    <feComposite in="SourceGraphic" in2="ss" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
+  </filter>
+  <filter id="dofFar"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="dofNear" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="whip" x="-30%" y="0" width="160%" height="100%"><feGaussianBlur id="whipB" stdDeviation="0 0"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" id="grainSeed"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .55 0"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="url(#clSky)"/>
+<g id="camZ">
+<g id="world" filter="url(#whip)">
+  <g id="sky"></g>
+  <g id="far" filter="url(#dofFar)"></g>
+  <g id="mid"></g>
+  <g id="ground"></g>
+  <g id="back"></g>
+</g>
+<ellipse id="shS" cx="250" cy="1590" rx="78" ry="15" fill="url(#clShadow)"/>
+<ellipse id="shM" cx="430" cy="1590" rx="80" ry="15" fill="url(#clShadow)"/>
+<g id="wS" filter="url(#clayKid)">
+  <!-- ================= سند (من صورته) ================= -->
+  <g id="S" stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- حذاء وبنطال بني -->
+    <path d="M262 1690 Q 260 1655 300 1652 L340 1652 Q 352 1690 340 1712 L275 1712 Q 258 1708 262 1690 Z" fill="#fff"/>
+    <path d="M402 1652 L446 1652 Q 488 1656 486 1690 Q 488 1710 470 1712 L410 1712 Q 396 1690 402 1652 Z" fill="#fff"/>
+    <path d="M268 1702 H340 M408 1702 H480" stroke="#8a6a50" stroke-width="6"/>
+    <path d="M285 1380 H455 L458 1662 H392 L372 1470 L350 1662 H282 Z" fill="url(#cord)"/>
+    <path d="M284 1640 H352 M390 1640 H458" stroke="#4a2e18" stroke-width="6"/>
+    <!-- ذراعان بأكمام القميص المربّع -->
+    <g id="SaL"><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="#3a2416" stroke-width="64"/><path d="M282 1205 Q 250 1290 258 1385" fill="none" stroke="url(#plaid)" stroke-width="52"/><circle cx="258" cy="1400" r="30" fill="url(#skinS)"/></g>
+    <!-- القميص المربّع تحت الصدرية -->
+    <path d="M268 1170 Q 370 1135 472 1170 L478 1395 Q 370 1415 262 1395 Z" fill="url(#plaid)"/>
+    <!-- صدرية صوف كريمية -->
+    <path d="M292 1180 L370 1268 L448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#knitB)"/>
+    <path d="M292 1180 L370 1268 L448 1180 L470 1400 Q 370 1420 270 1400 Z" fill="url(#ribB)" stroke="none" opacity=".35"/>
+    <path d="M272 1378 Q 370 1398 468 1378" fill="none" stroke="#b99c70" stroke-width="10"/>
+    <path d="M300 1190 L370 1268 L440 1190" fill="none" stroke="#b99c70" stroke-width="8"/>
+    <!-- ياقة القميص -->
+    <path d="M318 1160 Q 342 1205 370 1212 Q 350 1185 340 1158 Z M422 1160 Q 398 1205 370 1212 Q 390 1185 400 1158 Z" fill="url(#plaid)" stroke-width="5"/>
+    <!-- الدبدوب على الصدرية -->
+    <g transform="translate(410 1335)" stroke-width="4">
+      <circle cx="-30" cy="-34" r="16" fill="#a8743f"/><circle cx="30" cy="-34" r="16" fill="#a8743f"/>
+      <circle cx="-30" cy="-34" r="7" fill="#d9a16a" stroke="none"/><circle cx="30" cy="-34" r="7" fill="#d9a16a" stroke="none"/>
+      <ellipse cx="0" cy="0" rx="44" ry="40" fill="#b07c45"/>
+      <ellipse cx="0" cy="14" rx="20" ry="15" fill="#f3e2c6"/><circle cx="0" cy="8" r="6" fill="#2a1a10" stroke="none"/>
+      <circle cx="-15" cy="-8" r="5" fill="#2a1a10" stroke="none"/><circle cx="15" cy="-8" r="5" fill="#2a1a10" stroke="none"/>
+    </g>
+    <g id="SaR"><path d="M462 1205 Q 494 1290 486 1385" fill="none" stroke="#3a2416" stroke-width="64"/><path d="M462 1205 Q 494 1290 486 1385" fill="none" stroke="url(#plaid)" stroke-width="52"/><circle cx="488" cy="1400" r="30" fill="url(#skinS)"/></g>
+    <rect x="340" y="1110" width="60" height="60" rx="20" fill="url(#skinS)"/>
+    <!-- الرأس -->
+    <g id="SH"><g transform="translate(0 78)">
+      <circle cx="232" cy="905" r="40" fill="url(#skinS)"/><circle cx="508" cy="905" r="40" fill="url(#skinS)"/>
+      <ellipse cx="370" cy="895" rx="160" ry="172" fill="url(#skinS)"/>
+      <!-- شعر بني مموّج ممتلئ (من المجسّمات) -->
+      <path d="M210 880 Q 192 770 248 722 Q 256 684 302 690 Q 322 650 366 664 Q 400 634 438 662 Q 482 654 494 700 Q 540 728 532 868 Q 518 816 498 798 Q 476 776 448 782 Q 428 796 404 782 Q 378 798 352 784 Q 326 800 300 790 Q 268 806 250 846 Z" fill="url(#hairS)"/>
+      <path d="M262 740 q 22 -22 46 -8 M318 700 q 26 -20 52 -2 M384 684 q 28 -18 54 4 M446 712 q 24 -6 38 18 M290 770 q 20 -14 40 0 M360 750 q 22 -16 44 0 M428 760 q 20 -10 36 6" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
+      <path d="M300 790 Q 268 806 272 838 Q 280 858 300 846 Q 314 832 300 818" fill="url(#hairS)" stroke-width="6"/>
+      <!-- الحواجب والعيون البنية الكبيرة -->
+      <path d="M282 846 Q 312 830 342 842 M398 842 Q 428 830 458 846" fill="none" stroke-width="9"/>
+      <g id="SE" stroke="none">
+        <ellipse cx="315" cy="905" rx="40" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="425" cy="905" rx="40" ry="46" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+        <g id="SP"><circle cx="320" cy="912" r="28" fill="#5a3418"/><circle cx="430" cy="912" r="28" fill="#5a3418"/>
+        <circle cx="322" cy="914" r="15" fill="#140a04"/><circle cx="432" cy="914" r="15" fill="#140a04"/>
+        <circle cx="332" cy="898" r="9" fill="#fff"/><circle cx="442" cy="898" r="9" fill="#fff"/><circle cx="314" cy="926" r="4" fill="#fff"/><circle cx="424" cy="926" r="4" fill="#fff"/></g>
+      </g>
+      <path d="M366 952 Q 376 970 360 976" fill="none" stroke-width="6"/>
+      <ellipse cx="280" cy="990" rx="36" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="460" cy="990" rx="36" ry="22" fill="url(#cheek)" stroke="none"/>
+      <path id="SM" d="" fill="#8a2a2a"/><path id="ST" d="" fill="#ff7c8c" stroke="none"/>
+    </g></g>
+  </g>
+
+  </g>
+<g id="wM" filter="url(#clayKid)"><!-- ================= ميراي (من صورتها) ================= -->
+  <g id="M" stroke="#3a2416" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ساقان بجوارب بيج وحذاء أبيض -->
+    <path d="M680 1500 L676 1675 M760 1500 L766 1675" stroke="#3a2416" stroke-width="54" fill="none"/>
+    <path d="M680 1500 L676 1675 M760 1500 L766 1675" stroke="#4a4a52" stroke-width="40" fill="none"/>
+    <path d="M628 1690 Q 628 1660 660 1658 L700 1660 Q 706 1690 698 1712 L640 1712 Q 626 1708 628 1690 Z" fill="#fff"/>
+    <path d="M744 1660 L784 1658 Q 818 1662 816 1690 Q 816 1710 802 1712 L750 1712 Q 740 1690 744 1660 Z" fill="#fff"/>
+    <path d="M634 1700 H700 M748 1700 H812" stroke="#ff8fb0" stroke-width="6"/>
+    <!-- الذراعان بكمّي السترة الصوفية -->
+    <g id="MaL"><path d="M642 1212 Q 606 1290 614 1370" fill="none" stroke="#3a2416" stroke-width="58"/><path d="M642 1212 Q 606 1290 614 1370" fill="none" stroke="url(#knit)" stroke-width="46"/><circle cx="614" cy="1385" r="26" fill="url(#skinM)"/></g>
+    <!-- سترة صوف كريمية طويلة بأضلاع -->
+    <path d="M640 1165 Q 720 1135 800 1165 L 830 1490 Q 720 1525 610 1490 Z" fill="url(#knit)"/>
+    <path d="M640 1165 Q 720 1135 800 1165 L 830 1490 Q 720 1525 610 1490 Z" fill="url(#rib)" stroke="none" opacity=".7"/>
+    <path d="M720 1200 V1500" stroke-width="5"/>
+    <g fill="#4a3426" stroke-width="3"><circle cx="736" cy="1245" r="13"/><circle cx="732" cy="1242" r="2" fill="#2a1a10" stroke="none"/><circle cx="740" cy="1248" r="2" fill="#2a1a10" stroke="none"/><circle cx="736" cy="1310" r="13"/><circle cx="732" cy="1307" r="2" fill="#2a1a10" stroke="none"/><circle cx="740" cy="1313" r="2" fill="#2a1a10" stroke="none"/><circle cx="736" cy="1375" r="13"/><circle cx="732" cy="1372" r="2" fill="#2a1a10" stroke="none"/><circle cx="740" cy="1378" r="2" fill="#2a1a10" stroke="none"/><circle cx="736" cy="1440" r="13"/><circle cx="732" cy="1437" r="2" fill="#2a1a10" stroke="none"/><circle cx="740" cy="1443" r="2" fill="#2a1a10" stroke="none"/></g>
+    <path d="M614 1472 Q 720 1505 826 1472" fill="none" stroke="#d9ccb3" stroke-width="14"/>
+    <!-- ياقة/قبعة السترة -->
+    <path d="M650 1150 Q 640 1210 690 1225 Q 720 1235 750 1225 Q 800 1210 790 1150 Q 760 1190 720 1192 Q 680 1190 650 1150 Z" fill="url(#knit)"/>
+    <g id="MaR"><path d="M798 1212 Q 834 1290 826 1370" fill="none" stroke="#3a2416" stroke-width="58"/><path d="M798 1212 Q 834 1290 826 1370" fill="none" stroke="url(#knit)" stroke-width="46"/><circle cx="826" cy="1385" r="26" fill="url(#skinM)"/></g>
+    <rect x="694" y="1110" width="52" height="60" rx="18" fill="url(#skinM)"/>
+    <g id="MH"><g transform="translate(0 78)">
+      <!-- ضفيرتان عاليتان ممتلئتان بتجاعيد ملتفّة -->
+      <g fill="url(#hairM)">
+        <path d="M600 800 Q 540 770 500 812 Q 470 850 488 900 Q 462 940 486 985 Q 470 1030 506 1058 Q 520 1020 540 1012 Q 532 1050 562 1070 Q 570 1030 586 1012 Q 600 960 590 900 Q 610 850 600 800 Z"/>
+        <path d="M840 800 Q 900 770 940 812 Q 970 850 952 900 Q 978 940 954 985 Q 970 1030 934 1058 Q 920 1020 900 1012 Q 908 1050 878 1070 Q 870 1030 854 1012 Q 840 960 850 900 Q 830 850 840 800 Z"/>
+      </g>
+      <path d="M500 900 q -18 16 -4 36 M490 980 q -16 20 2 38 M940 900 q 18 16 4 36 M950 980 q 16 20 -2 38 M530 840 q -12 14 0 30 M910 840 q 12 14 0 30" fill="none" stroke="#5a3820" stroke-width="6"/>
+      <circle cx="590" cy="915" r="38" fill="url(#skinM)"/><circle cx="850" cy="915" r="38" fill="url(#skinM)"/>
+      <circle cx="584" cy="948" r="8" fill="#f2c24a" stroke-width="3"/><circle cx="856" cy="948" r="8" fill="#f2c24a" stroke-width="3"/>
+      <ellipse cx="720" cy="912" rx="156" ry="160" fill="url(#skinM)"/>
+      <!-- شعر بني فاتح بمفرق وخصلات مجعّدة -->
+      <path d="M568 880 Q 562 742 720 728 Q 878 742 872 880 Q 850 810 790 798 Q 750 790 722 772 Q 692 790 650 798 Q 590 810 568 880 Z" fill="url(#hairM)"/>
+      <path d="M722 772 Q 720 745 724 728" fill="none" stroke="#5a3820" stroke-width="5"/>
+      <g stroke-linecap="round"><path d="M512 880 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M500 930 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M508 985 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M530 1035 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M560 1050 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M548 900 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M560 960 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M930 880 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M942 930 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M936 985 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M912 1035 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M882 1050 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M892 900 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M880 960 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M612 780 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M650 764 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M690 754 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M752 754 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M792 764 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M830 780 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M600 830 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/><path d="M842 830 q -9 -10 0 -18 q 10 -6 14 4" fill="none" stroke="#b08458" stroke-width="4"/></g>
+      <g fill="#e8d83a" stroke-width="4"><circle cx="590" cy="806" r="12"/><circle cx="604" cy="822" r="12"/><circle cx="850" cy="806" r="12"/><circle cx="836" cy="822" r="12"/></g><g fill="#fff8b0" stroke="none"><circle cx="586" cy="802" r="4"/><circle cx="600" cy="818" r="4"/><circle cx="846" cy="802" r="4"/><circle cx="832" cy="818" r="4"/></g>
+      <path d="M600 840 q -14 14 -4 30 M840 840 q 14 14 4 30 M650 800 q -10 10 -4 22" fill="none" stroke="#6e4628" stroke-width="6"/>
+      <!-- عيون بنية واسعة برموش -->
+      <path d="M632 852 Q 660 840 688 852 M752 852 Q 780 840 808 852" fill="none" stroke="#6e4628" stroke-width="7"/>
+      <g id="ME" stroke="none">
+        <ellipse cx="664" cy="918" rx="42" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/><ellipse cx="776" cy="918" rx="42" ry="48" fill="#fff" stroke="#3a2416" stroke-width="6"/>
+        <g id="MP"><circle cx="668" cy="926" r="29" fill="#5a3418"/><circle cx="780" cy="926" r="29" fill="#5a3418"/>
+        <circle cx="670" cy="928" r="16" fill="#140a04"/><circle cx="782" cy="928" r="16" fill="#140a04"/>
+        <circle cx="681" cy="911" r="9" fill="#fff"/><circle cx="793" cy="911" r="9" fill="#fff"/><circle cx="660" cy="940" r="4" fill="#fff"/><circle cx="772" cy="940" r="4" fill="#fff"/></g>
+      </g>
+      <path d="M624 888 l-16 -12 M628 876 l-12 -16 M816 888 l16 -12 M812 876 l12 -16" stroke-width="6"/>
+      <path d="M716 968 Q 724 980 712 984" fill="none" stroke-width="6"/>
+      <ellipse cx="625" cy="1000" rx="40" ry="26" fill="url(#cheek)" stroke="none"/><ellipse cx="815" cy="1000" rx="40" ry="26" fill="url(#cheek)" stroke="none"/>
+      <!-- فم صغير مبتسم -->
+      <path id="MM" d="" fill="#9a2a3a"/><path id="MT" d="" fill="#ff8596" stroke="none"/>
+    </g></g>
+  </g>
+</g>
+<g id="front"></g>
+<g id="fx"></g>
+<g id="near" filter="url(#dofNear)"></g>
+</g>
+<rect width="1080" height="1920" filter="url(#grain)" opacity=".07"/>
+<rect width="1080" height="1920" fill="url(#clVig)"/>
+</svg>
+<script src="zoo.js"></script>
+</body></html>

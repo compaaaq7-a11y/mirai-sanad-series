@@ -336,6 +336,48 @@ def section(buf, s, bpm, key):
             add(buf, hat(0.8), t + beat / 4, g)
             if k % 4 == 0: add(buf, brass(hz(sc[[0, 0, 3, 4][(k // 4) % 4]]), beat * 0.4), t, 0.3 * g)
             t += beat / 2; k += 1
+    if st == 'safari':   # سفاري مرح: كاليمبا (بيانو الإبهام) بنمط متقاطع + جيمبي (دُم/تَك) + شيكر 1/8 + باص دافئ متقافز
+        def kal(f, d=0.7):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.35 * np.sin(2 * np.pi * f * 5.4 * tq) * np.exp(-tq * 30)) * np.exp(-tq * 5.5) * np.minimum(1, tq / 0.002) * 0.25
+        def djembe(low=True):
+            tq = tt(0.25); f0 = 95 if low else 260
+            return (np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.6 * np.exp(-tq * 40))) / SR) * np.exp(-tq * (14 if low else 30)) * 0.7 + hp(noise(0.25), 0.7) * np.exp(-tq * 60) * (0.1 if low else 0.35))
+        mel = [0, 4, 2, 4, 7, 4, 2, 4, 5, 4, 2, 0, 2, 4, 2, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 3, 4, 0][(k // 4) % 4]
+            add(buf, djembe(True), t, 0.5 * g) if k % 2 == 0 else add(buf, djembe(False), t, 0.4 * g)
+            if k % 4 == 3: add(buf, djembe(False), t + beat / 2, 0.3 * g)
+            for h in range(2): add(buf, hp(noise(0.05), 0.85) * np.exp(-tt(0.05) * 70) * (0.25 if h else 0.15), t + h * beat / 2, g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.5), t, 0.42 * g)
+            if k % 2 == 1: add(buf, bass(hz(sc[deg] - 12), beat * 0.3), t + beat / 2, 0.22 * g)
+            for h in range(2):
+                m = mel[(k * 2 + h) % 16]
+                if m is not None and s.get('melody', True): add(buf, kal(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + h * beat / 2, 0.9 * g)
+    if st == 'tiptoe':   # تسلّل على رؤوس الأصابع: نقرات منخفضة متقطعة + كاليمبا خافتة بعيدة
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat
+            add(buf, pluck(hz(sc[[0, 4, 2, 4][k % 4]] - 12), 0.25), t, 0.35 * g)
+            if k % 2 == 1: add(buf, pluck(hz(sc[[1, 3][k // 2 % 2]] - 12), 0.18), t + beat * 0.5, 0.22 * g)
+    if st == 'waddle':   # مشية البطريق: باص «أوم-با» نافخ + كاليمبا تتمايل + طبلة خشبية
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 4][(k // 2) % 2]
+            if k % 2 == 0: add(buf, brass(hz(sc[deg] - 24), beat * 0.7), t, 0.5 * g)
+            else:
+                for dd in (2, 4): add(buf, pluck(hz(sc[(deg + dd) % 7]), 0.3), t, 0.25 * g)
+            add(buf, bell(hz(sc[[0, 2, 4, 2][k % 4]] + 24), 0.5), t + beat / 2, 0.1 * g)
+            tq = tt(0.08); add(buf, np.sin(2 * np.pi * 900 * tq) * np.exp(-tq * 80) * 0.3, t, g)
+    if st == 'sparkle':   # لمعان قوس قزح: أرپيجيو كاليمبا عالٍ سريع فوق وسادة ناعمة
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 3, 4][(k // 4) % 4]
+            if k % 4 == 0:
+                for dd in (0, 2, 4):
+                    tp = tt(beat * 4); f = hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0))
+                    add(buf, np.sin(2 * np.pi * f * tp) * np.minimum(1, tp / 0.4) * np.minimum(1, (beat * 4 - tp) / 0.4) * 0.07, t, g)
+            for j in range(4): add(buf, bell(hz(sc[(deg + [0, 2, 4, 7][j]) % 7] + 24), 0.5), t + j * beat / 4, 0.11 * g)
     if st == 'roll':   # قرع يتسارع ويعلو
         t = a
         while t < b:
