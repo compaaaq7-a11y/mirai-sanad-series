@@ -6,7 +6,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = p => { p = 
 const seg = (t, a, b) => clamp((t - a) / (b - a)), eob = p => { p = clamp(p); const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
 const eio = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
 function rnd(s) { s >>>= 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-const DUR = 40, BPM = 108, BEAT = 60 / BPM, K = 0.42, GY = 1585, SX = 250, MX = 430;
+const EX = 170, DUR = 40, BPM = 108, BEAT = 60 / BPM, K = 0.42, GY = 1585, SX = 250, MX = 430;
 const PAL = ['#ff8a7a', '#ffd36e', '#4cc3b5', '#c9b6ff', '#7fd0f2', '#ff9ec7'];
 const f1 = n => (+n).toFixed(1);
 // ---------- الكاميرا: محطات على خط واحد، والطفلان يمشيان والعالم يمرّ ----------
@@ -37,8 +37,9 @@ function buildWorld() {
   let n = ''; for (let i = 0; i < 60; i++) { const x = -800 + i * 190 + R() * 60; n += `<g transform="translate(${f1(x)} ${f1(1890 + R() * 40)})" filter="url(#clay)"><ellipse cx="0" cy="0" rx="${f1(70 + R() * 40)}" ry="${f1(50 + R() * 20)}" fill="${['#69b874', '#7cc683', '#5aa86a'][i % 3]}"/></g>`; }
   $('near').innerHTML = `<g id="nearG">${n}</g>`;
   // المحطات: خلف الطفلين (back) وأمامهما (front)
-  $('back').innerHTML = ST.map((p, i) => `<g id="b${i}">${[gateB, giraffeB, elephantB, monkeyB, penguinB, lionB][i]()}</g>`).join('');
-  $('front').innerHTML = ST.map((p, i) => `<g id="f${i}">${[() => '', giraffeF, elephantF, monkeyF, () => '', () => ''][i]()}</g>`).join('');
+  const EXo = i => i === 2 ? ` transform="translate(${EX} 0)"` : '';
+  $('back').innerHTML = ST.map((p, i) => `<g id="b${i}"><g${EXo(i)}>${[gateB, giraffeB, elephantB, monkeyB, penguinB, lionB][i]()}</g></g>`).join('');
+  $('front').innerHTML = ST.map((p, i) => `<g id="f${i}"><g${EXo(i)}>${[() => '', giraffeF, elephantF, monkeyF, () => '', () => ''][i]()}</g></g>`).join('');
 }
 // ---------- البوابة ----------
 function gateB() {
@@ -89,11 +90,11 @@ function elephantB() {
   <path d="M560 1138 q 22 -14 44 -2" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
   <ellipse cx="625" cy="1250" rx="22" ry="12" fill="#ff9ec7" opacity=".6"/>
   <path d="M598 1300 q 26 18 52 4" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/>`;
+  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/><g id="eRain"></g>`;
 }
 function elephantF() {
   return `<g filter="url(#clay)"><path id="eT1" d="" stroke="#c3cde0" stroke-width="64" fill="none" stroke-linecap="round"/></g><path id="eT2" d="" stroke="#a5b0c6" stroke-width="58" fill="none" stroke-dasharray="3 30" opacity=".55"/>
-  <ellipse id="eTip" rx="22" ry="14" fill="#8e98b0"/><g id="eSpray"></g><g id="eRain"></g>
+  <ellipse id="eTip" rx="22" ry="14" fill="#8e98b0"/><g id="eSpray"></g>
   <g id="frog"><g filter="url(#claySm)"><ellipse cx="0" cy="-22" rx="34" ry="24" fill="#6fd06a"/><circle cx="-16" cy="-44" r="13" fill="#6fd06a"/><circle cx="16" cy="-44" r="13" fill="#6fd06a"/><ellipse cx="-26" cy="-4" rx="14" ry="7" fill="#5cbf58"/><ellipse cx="26" cy="-4" rx="14" ry="7" fill="#5cbf58"/></g>
     <circle cx="-16" cy="-45" r="7" fill="#fff"/><circle cx="16" cy="-45" r="7" fill="#fff"/><circle cx="-15" cy="-44" r="4" fill="#2b1d14"/><circle cx="17" cy="-44" r="4" fill="#2b1d14"/>
     <path d="M-12 -20 Q 0 -12 12 -20" stroke="#2b6a2a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse id="frogS" cx="0" cy="-12" rx="0" ry="0" fill="#ffd0e0" opacity=".85"/></g>`;
@@ -243,7 +244,7 @@ function props(t) {
   if (wet > 0) { const r = rnd(5); let s = ''; for (let i = 0; i < 9; i++) { const x0 = 250 + r() * 260, y0 = 760 + r() * 420, ph = ((t * .9 + r()) % 1); s += `<path transform="translate(${f1(x0)} ${f1(y0 + ph * 160)})" d="M0 -16 Q 10 0 0 10 Q -10 0 0 -16 Z" fill="#7fd6f0" stroke="#fff" stroke-width="3" opacity="${(1 - ph).toFixed(2)}"/>`; } $('sWet').innerHTML = s; }
 }
 // ---------- حركة التوقيع «العجنة»: دفقة كرات صلصال حول لحظة الذروة ----------
-const POPS = [[.2, 628, 1080, 1.2], [8.28, 262, 1160, .7], [17.35, 420, 1080, 1], [24.22, 236, 1300, .7], [33.45, 1000, 1540, .9], [37.3, 700, 1240, 1.1]];
+const POPS = [[.2, 628, 1080, 1.2], [8.28, 262, 1160, .7], [17.35, 340, 1130, 1], [24.22, 236, 1300, .7], [33.45, 1000, 1540, .9], [37.3, 700, 1240, 1.1]];
 function pops(t) { let s = '';
   for (const [t0, x, y, sc] of POPS) { const l = t - t0; if (l < 0 || l > 1) continue; const r = rnd(t0 * 100 | 0);
     s += `<ellipse cx="${x}" cy="${y}" rx="${f1(eob(l * 2) * 150 * sc)}" ry="${f1(eob(l * 2) * 110 * sc)}" fill="none" stroke="#fffdf8" stroke-width="${f1(14 * (1 - l))}" opacity="${(1 - l).toFixed(2)}"/>`;
@@ -279,10 +280,10 @@ function elephant(t) {
   $('eTail').setAttribute('transform', `rotate(${f1(Math.sin(t * 2.2) * 10)} 1095 1280)`);
   // الرشّ: قطرات على قوس من الخرطوم إلى وجه سند (فوق ميراي المنحنية)
   let s = '';
-  if (t > 15.45 && t < 16.9) { const r = rnd(3); const x0 = c[2][0] + sw, y0 = c[2][1], x1 = 262, y1 = 1270;
-    for (let i = 0; i < 46; i++) { const born = 15.45 + r() * 1.05, l = (t - born) / .32; if (l < 0 || l > 1) continue; const jx = (r() - .5) * 40, jy = (r() - .5) * 40;
-      const x = lerp(x0, x1 + jx, l), y = lerp(y0, y1 + jy, l) - Math.sin(l * Math.PI) * 120; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(9 + r() * 9)}" fill="#8fe0f6" stroke="#fff" stroke-width="3"/>`; }
-    if (t > 15.75) for (let i = 0; i < 14; i++) { const a = r() * Math.PI * 2, l = ((t * 3 + r()) % 1); s += `<circle cx="${f1(262 + Math.cos(a) * l * 110)}" cy="${f1(1270 + Math.sin(a) * l * 90)}" r="${f1(10 * (1 - l))}" fill="#bff0ff" opacity="${(1 - l).toFixed(2)}"/>`; } }
+  if (t > 15.45 && t < 16.9) { const r = rnd(3); const x0 = c[2][0] + sw, y0 = c[2][1], x1 = 262 - EX, y1 = 1270;
+    for (let i = 0; i < 80; i++) { const born = 15.45 + r() * 1.05, l = (t - born) / .3; if (l < 0 || l > 1) continue; const jx = (r() - .5) * 40, jy = (r() - .5) * 40;
+      const x = lerp(x0, x1 + jx, l), y = lerp(y0, y1 + jy, l) - Math.sin(l * Math.PI) * 120; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(7 + r() * 7)}" fill="#8fe0f6" stroke="#fff" stroke-width="3"/>`; }
+    if (t > 15.75) for (let i = 0; i < 14; i++) { const a = r() * Math.PI * 2, l = ((t * 3 + r()) % 1); s += `<circle cx="${f1(262 - EX + Math.cos(a) * l * 110)}" cy="${f1(1270 + Math.sin(a) * l * 90)}" r="${f1(10 * (1 - l))}" fill="#bff0ff" opacity="${(1 - l).toFixed(2)}"/>`; } }
   if (t > 14.35 && t < 15.1) { const l = seg(t, 14.35, 15.1); for (let i = 0; i < 8; i++) { const a = -Math.PI * (.15 + i * .1); s += `<circle cx="${f1(595 + Math.cos(a) * l * 90)}" cy="${f1(1500 + Math.sin(a) * l * 90 + l * l * 80)}" r="${f1(8 * (1 - l))}" fill="#8fe0f6"/>`; } }
   $('eSpray').innerHTML = s;
   // ضفدع يقفز من الحوض حين يغطس الخرطوم، ويستقرّ على حافّته ينقنق
@@ -291,7 +292,7 @@ function elephant(t) {
   $('frog').setAttribute('transform', `translate(${f1(fx)} ${f1(fy - hop2)}) scale(${(1 + sq2 * .5).toFixed(2)} ${(1 - sq2).toFixed(2)})`); $('frog').setAttribute('opacity', hide ? 0 : 1);
   const cr = [15.05, 15.5, 18.9].some(c => t > c && t < c + .3) ? 1 : 0; $('frogS').setAttribute('rx', cr * 16); $('frogS').setAttribute('ry', cr * 12);
   const rk = seg(t, 17.2, 17.9), rf = 1 - seg(t, 19.6, 20.2);
-  $('eRain').innerHTML = rk > 0 && rf > 0 ? `<g opacity="${(.85 * rf).toFixed(2)}" filter="url(#claySm)">${['#ff8a7a', '#ffb36e', '#ffd36e', '#8fd99a', '#7fd0f2', '#c9b6ff'].map((col, i) => { const r = 470 - i * 30; return `<path d="M${400 - r} 1420 A ${r} ${r} 0 0 1 ${400 + r} 1420" stroke="${col}" stroke-width="30" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - eob(rk)).toFixed(3)}"/>`; }).join('')}</g>` : '';
+  $('eRain').innerHTML = rk > 0 && rf > 0 ? `<g opacity="${(.85 * rf).toFixed(2)}" filter="url(#claySm)">${['#ff8a7a', '#ffb36e', '#ffd36e', '#8fd99a', '#7fd0f2', '#c9b6ff'].map((col, i) => { const r = 330 - i * 26, c = 340 - EX; return `<path d="M${c - r} 1440 A ${r} ${r} 0 0 1 ${c + r} 1440" stroke="${col}" stroke-width="30" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - eob(rk)).toFixed(3)}"/>`; }).join('')}</g>` : '';
 }
 function monkey(t) {
   // 22.4–23.2 جالس يراقب ← يركض على الغصن ← يتدلّى ويخطف (24.22) ← يصعد ويأكل ← يصفّق
