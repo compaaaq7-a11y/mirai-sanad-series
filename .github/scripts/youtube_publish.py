@@ -65,8 +65,10 @@ def main():
         "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta.get("tags", []),
                     "categoryId": meta.get("categoryId", "1"), "defaultLanguage": meta.get("lang", "ar"), "defaultAudioLanguage": meta.get("audioLang", meta.get("lang", "ar"))},
         # محتوى موجّه للأطفال: يلزم التصريح بذلك (قانون COPPA وسياسة يوتيوب)
-        "status": {"privacyStatus": meta.get("privacy", "public"),
-                   "selfDeclaredMadeForKids": meta.get("madeForKids", True)},
+        "status": {"privacyStatus": "private" if meta.get("publishAt") else meta.get("privacy", "public"),
+                   "selfDeclaredMadeForKids": meta.get("madeForKids", True),
+                   # جدولة: يُرفع خاصاً ويُنشر تلقائياً في الموعد (RFC3339 بتوقيت UTC)
+                   **({"publishAt": meta["publishAt"]} if meta.get("publishAt") else {})},
     }, ensure_ascii=False).encode()
     size = video.stat().st_size
     with http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
