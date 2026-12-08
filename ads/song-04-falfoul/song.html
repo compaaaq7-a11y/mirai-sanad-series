@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#9fdcff;overflow:hidden}svg{display:block}</style></head><body>
+<!-- أغنية «الثعلب فات فات» (2:41) — أسلوب «بيت الأغاني» + كتاب منبثق: ثلاثة عوالم تنطوي وتنبثق على الضربة
+     (الحديقة ← بستان التفاح ← مرج الاحتفال)، ثماني شخصيات تتمايل على النبض، عدّ التفاحات السبع، وتوقيع «لفّات الذيل السبع».
+     أفقي 1920×1080 افتراضياً؛ #v = عمودي 1080×1920 للشورتس (نفس العالم، كاميرا تتبع الحدث). بلا كتابة وبلا تعليق. -->
+<svg id="v" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc2ff"/><stop offset=".6" stop-color="#bfe9ff"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
+  <linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e7cf0"/><stop offset=".5" stop-color="#ff9fc8"/><stop offset="1" stop-color="#ffd8a0"/></linearGradient>
+  <linearGradient id="grassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe08a"/><stop offset="1" stop-color="#4fb85a"/></linearGradient>
+  <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7ef9f"/><stop offset="1" stop-color="#7fd27a"/></linearGradient>
+  <linearGradient id="hillF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7a0f0"/><stop offset="1" stop-color="#9f86e0"/></linearGradient>
+  <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9783e"/><stop offset="1" stop-color="#8a5228"/></linearGradient>
+  <radialGradient id="leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9df07f"/><stop offset=".6" stop-color="#4cc25a"/><stop offset="1" stop-color="#2f9a48"/></radialGradient>
+  <radialGradient id="apple" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd6d0"/><stop offset=".3" stop-color="#ff4f4f"/><stop offset="1" stop-color="#b81c2a"/></radialGradient>
+  <radialGradient id="appleGold" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd43b"/><stop offset="1" stop-color="#e0901a"/></radialGradient>
+  <radialGradient id="sunG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#f5a623"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c0"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".55"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bush" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8ee86f"/><stop offset=".7" stop-color="#3fae4f"/><stop offset="1" stop-color="#2a8a3e"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".8"><stop offset=".72" stop-color="#3a2a50" stop-opacity="0"/><stop offset="1" stop-color="#3a2a50" stop-opacity=".18"/></radialGradient>
+  <filter id="vol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="8" diffuseConstant="1.05" lighting-color="#fff4e0" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+    <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="lit"/>
+    <feSpecularLighting in="b" surfaceScale="8" specularConstant=".5" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="lit" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".42" k4="0" result="o"/>
+    <feComposite in="o" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="10" result="o"/><feFlood flood-color="#2a5a2a" flood-opacity=".22"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<g id="cam">
+  <rect id="sky" x="-400" y="-700" width="2720" height="2500" fill="url(#skyG)"/>
+  <rect id="skyF2" x="-400" y="-700" width="2720" height="2500" fill="url(#skyF)" opacity="0"/>
+  <g id="sun"></g>
+  <g id="clouds"></g>
+  <g id="sets"></g>
+  <g id="shadows" filter="url(#blur10)"></g>
+  <g id="back"></g>
+  <g id="chars" filter="url(#vol)"></g>
+  <g id="front"></g>
+  <g id="fx"></g>
+</g>
+<rect id="vigR" width="1920" height="1920" fill="url(#vig)"/>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script src="../characters/lawza.js"></script>
+<script src="../characters/school-kids.js"></script>
+<script src="../characters/falfoul.js"></script>
+<script src="beats.js"></script>
+<script>
+const VERT = location.hash.includes('v'), W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080;
+const DUR = 161.4, GY = 900, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id), f1 = v => (+v).toFixed(1);
+const sv = $('v'); sv.setAttribute('width', W); sv.setAttribute('height', H); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); $('vigR').setAttribute('width', W); $('vigR').setAttribute('height', H);
+document.body.style.width = W + 'px';
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS + Lawza.DEFS + Kids.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], seg(t, ks[i - 1][0], ks[i][0])); return ks[ks.length - 1][1]; }
+const inR = (t, R) => R.some(([a, b]) => t >= a && t < b);
+
+// ===== شبكة النبض =====
+const B = window.BEATS, BP = .4644;
+function beat(t) { if (t <= B[0]) return (t - B[0]) / BP; if (t >= B[B.length - 1]) return B.length - 1 + (t - B[B.length - 1]) / BP;
+  let lo = 0, hi = B.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (B[m] <= t) lo = m; else hi = m; } return lo + (t - B[lo]) / (B[hi] - B[lo]); }
+
+// ===== الخطة الزمنية (من تحليل الصوت وكلمات المستخدم) =====
+const SING = [[15.4, 61.8], [66.4, 110], [112.5, 152]];                    // غناء + رقص
+const TAILSPIN = [19.2, 26.7, 46.0, 70.1, 95.8, 120.8, 131.9, 143.0];   // «في ذيله سبع لفات»
+const GIRLS = [[30.0, 33.1], [72.5, 75.3], [99.4, 103.0], [124.0, 127.0]];   // «يا بنات يا بنات»: دوران البنات
+const CLAP = [[53.7, 55.8], [75.3, 77.2], [116.2, 118.4], [134.2, 136.4]];   // «نصفّق / صفّقوا»
+const RIPPLE = [[77.2, 84.6], [137.0, 144.5]];                             // «هيّا هيّا يا أطفال»: موجة أذرع
+const JUMPS = [58.9, 60.1, 103.2, 104.4, 106.0, 107.4, 119.4, 120.2, 147.9, 149.0];
+const HEARTS = [[88.0, 91.0]];
+const COUNT = [51.5, 52.25, 53.0, 55.9, 56.6, 57.3, 58.0];                 // واحد… سبعة
+// العوالم: g حديقة، o بستان، f احتفال — والانتقال «كتاب منبثق» حول خط الأرض
+const SETS = [[0, 'g'], [37.0, 'o'], [64.6, 'f'], [91.0, 'g'], [112.6, 'f'], [150.2, 'g']];
+const FLIP = .7;
+
+// ===== المواقع =====
+const X = { ali: 250, omar: 450, S: 660, F: 880, M: 1100, maryam: 1300, noor: 1490, L: 1040 };
+const ORDER = ['ali', 'omar', 'S', 'M', 'maryam', 'noor'];
+const KS = .66, SMS = .37;
+
+// ===== المشاهد (ثابتة، تُبنى مرة) =====
+function cloud(x, y, k) { return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#soft)"><path d="M-120,30 Q-130,-20 -66,-26 Q-44,-76 10,-60 Q66,-86 98,-32 Q150,-26 130,30 Z" fill="#fff"/></g>`; }
+function tree(x, y, k, apples) { return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#soft)"><path d="M-26,0 C-20,-120 -30,-200 -14,-300 L16,-300 C30,-200 22,-120 28,0Z" fill="url(#trunk)"/>
+  ${[[0, -390, 150], [-120, -300, 110], [120, -300, 110], [-60, -480, 110], [70, -470, 100]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#leaf)"/>`).join('')}
+  ${(apples || []).map(([ax, ay]) => `<circle cx="${ax}" cy="${ay}" r="24" fill="url(#apple)"/><ellipse cx="${ax - 7}" cy="${ay - 9}" rx="7" ry="4" fill="#fff" opacity=".7"/>`).join('')}</g>`; }
+function bushS(x, y, k) { return `<g transform="translate(${x},${y}) scale(${k})" filter="url(#soft)"><path d="M-170,0 C-200,-90 -120,-150 -60,-120 C-40,-190 60,-190 80,-120 C150,-150 210,-70 170,0Z" fill="url(#bush)"/>
+  <circle cx="-80" cy="-90" r="10" fill="#ff8fbf"/><circle cx="40" cy="-130" r="10" fill="#ffd43b"/><circle cx="110" cy="-60" r="10" fill="#fff"/></g>`; }
+function flowers(n, x0, x1, y0, y1, seed) { let o = ''; for (let i = 0; i < n; i++) { const r = ((i * 9301 + seed * 49297) % 233280) / 233280, r2 = ((i * 4253 + seed * 1171) % 1000) / 1000;
+  const x = lerp(x0, x1, r), y = lerp(y0, y1, r2), c = ['#ff6b6b', '#ffd43b', '#fff', '#845ef7', '#4dabf7'][i % 5];
+  o += `<g transform="translate(${f1(x)},${f1(y)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-9" rx="6" ry="9" transform="rotate(${a})" fill="${c}"/>`).join('')}<circle r="5" fill="#ffb300"/></g>`; } return o; }
+const GROUND = (fill) => `<path d="M-400,${GY - 30} C200,${GY - 70} 700,${GY - 20} 1100,${GY - 50} C1500,${GY - 80} 1900,${GY - 40} 2320,${GY - 60} L2320,1700 L-400,1700Z" fill="${fill}"/>`;
+const SETSVG = {
+  g: `<g filter="url(#soft)"><path d="M-400,${GY - 120} C100,${GY - 300} 500,${GY - 260} 900,${GY - 160} C1300,${GY - 320} 1800,${GY - 280} 2320,${GY - 150} L2320,${GY} L-400,${GY}Z" fill="url(#hillG)"/></g>
+    <g filter="url(#soft)"><rect x="40" y="${GY - 420}" width="360" height="380" rx="40" fill="#ffe6c4"/><path d="M10,${GY - 400} L220,${GY - 600} L430,${GY - 400}Z" fill="#ff6b6b" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+      <rect x="160" y="${GY - 230}" width="120" height="190" rx="50" fill="#4dabf7"/><circle cx="255" cy="${GY - 130}" r="9" fill="#ffd43b"/><rect x="70" y="${GY - 350}" width="90" height="90" rx="20" fill="#bfe9ff" stroke="#fff" stroke-width="10"/><rect x="290" y="${GY - 350}" width="90" height="90" rx="20" fill="#bfe9ff" stroke="#fff" stroke-width="10"/></g>
+    ${GROUND('url(#grassG)')}
+    <g filter="url(#soft)">${Array.from({ length: 12 }, (_, i) => `<rect x="${470 + i * 52}" y="${GY - 150}" width="30" height="130" rx="15" fill="#fff"/>`).join('')}<rect x="455" y="${GY - 120}" width="630" height="18" rx="9" fill="#fff"/><rect x="455" y="${GY - 70}" width="630" height="18" rx="9" fill="#fff"/></g>
+    ${tree(1930, GY - 20, .9, [[-80, -330], [60, -420], [100, -300]])}${flowers(40, -300, 2200, GY + 40, GY + 560, 3)}`,
+  o: `<g filter="url(#soft)"><path d="M-400,${GY - 90} C200,${GY - 260} 600,${GY - 240} 1000,${GY - 140} C1400,${GY - 280} 1900,${GY - 230} 2320,${GY - 120} L2320,${GY} L-400,${GY}Z" fill="url(#hillG)"/></g>
+    ${tree(180, GY - 40, .8, [[-90, -320], [40, -420], [110, -290], [-20, -360]])}${tree(1640, GY - 30, 1.05, [])}${tree(1960, GY - 30, .75, [[-70, -330], [80, -400], [10, -280]])}
+    ${GROUND('url(#grassG)')}${flowers(26, -300, 2200, GY + 60, GY + 560, 7)}
+    <g filter="url(#soft)"><path d="M1760,${GY + 40} h170 l-20,100 h-130z" fill="#d9894a"/><path d="M1760,${GY + 40} h170" stroke="#a8622e" stroke-width="16" stroke-linecap="round"/><path d="M1780,${GY + 75} h130 M1785,${GY + 105} h120" stroke="#a8622e" stroke-width="7"/></g>`,
+  f: `<g filter="url(#soft)"><path d="M-400,${GY - 110} C200,${GY - 280} 600,${GY - 250} 1000,${GY - 150} C1400,${GY - 300} 1900,${GY - 250} 2320,${GY - 130} L2320,${GY} L-400,${GY}Z" fill="url(#hillF)"/></g>
+    ${GROUND('url(#grassG)')}
+    <g filter="url(#soft)"><path d="M-100,${GY - 520} Q960,${GY - 380} 2020,${GY - 520}" stroke="#fff" stroke-width="8" fill="none"/>
+      ${Array.from({ length: 22 }, (_, i) => { const x = -60 + i * 96, y = GY - 520 + 560 * (x + 100) / 2120 * (1 - (x + 100) / 2120) * .5 * 1.0 + 0; const yy = GY - 520 + 4 * 140 * ((x + 100) / 2120) * (1 - (x + 100) / 2120); return `<path d="M${x - 30},${f1(yy)} L${x + 30},${f1(yy)} L${x},${f1(yy + 64)}Z" fill="${['#ff6b6b', '#ffd43b', '#51cf66', '#4dabf7', '#845ef7'][i % 5]}"/>`; }).join('')}</g>
+    ${[[140, GY - 30, '#ff6b6b'], [1800, GY - 30, '#4dabf7']].map(([x, y, c]) => `<g filter="url(#soft)"><rect x="${x - 6}" y="${y - 380}" width="12" height="380" rx="6" fill="#fff"/>${[0, 1, 2].map(k => `<ellipse cx="${x + (k - 1) * 60}" cy="${y - 420 - (k % 2) * 50}" rx="48" ry="58" fill="${['#ff8fbf', '#ffd43b', '#4dabf7'][k]}"/><path d="M${x + (k - 1) * 60},${y - 362 - (k % 2) * 50} L${x},${y - 380}" stroke="#fff" stroke-width="3"/>`).join('')}</g>`).join('')}
+    ${flowers(36, -300, 2200, GY + 50, GY + 560, 11)}`,
+};
+$('sets').innerHTML = Object.keys(SETSVG).map(k => `<g id="set_${k}" style="display:none">${SETSVG[k]}</g>`).join('');
+$('clouds').innerHTML = [[200, 120, 1], [900, 60, .8], [1500, 150, 1.1], [600, -200, .9], [1300, -330, .8]].map((c, i) => `<g id="cl${i}">${cloud(0, 0, c[2])}</g>`).join('');
+const CLD = [[200, 120], [900, 60], [1500, 150], [600, -200], [1300, -330]];
+
+function setAt(t) { let cur = SETS[0], nxt = null; for (let i = 0; i < SETS.length; i++) if (t >= SETS[i][0]) { cur = SETS[i]; nxt = SETS[i + 1]; } return { cur, nxt }; }
+function drawSets(t) {
+  const { cur, nxt } = setAt(t);
+  ['g', 'o', 'f'].forEach(k => $('set_' + k).style.display = 'none');
+  // انبثاق: يرتفع العالم الجديد من الأرض بارتداد؛ وانطواء القديم قبل حدّه
+  const kin = cur[0] === 0 ? 1 : (() => { const u = cl((t - cur[0]) / FLIP); return u < 1 ? 1 - Math.pow(1 - u, 3) * Math.cos(u * 7) * 1 : 1; })();
+  const kout = nxt ? 1 - seg(t, nxt[0] - .35, nxt[0]) : 1;
+  const k = Math.max(.001, Math.min(kin, kout));
+  const g = $('set_' + cur[1]); g.style.display = ''; g.setAttribute('transform', `translate(0,${GY}) scale(1,${k.toFixed(4)}) translate(0,${-GY})`);
+  const fest = cur[1] === 'f' ? seg(t, cur[0], cur[0] + .6) : (nxt && nxt[1] === 'f' ? 0 : 0);
+  const prevF = SETS.find((s, i) => SETS[i + 1] && SETS[i + 1][0] === cur[0]);
+  $('skyF2').setAttribute('opacity', (cur[1] === 'f' ? seg(t, cur[0] - .3, cur[0] + .5) : (prevF && prevF[1] === 'f' ? 1 - seg(t, cur[0] - .3, cur[0] + .5) : 0)).toFixed(3));
+  return { set: cur[1], k, flipT: t - cur[0] };
+}
+function pageFx(t) {   // أوراق تتطاير لحظة الانبثاق
+  let o = ''; for (const [t0] of SETS.slice(1)) { const u = (t - t0 + .2) / 1.1; if (u < 0 || u > 1) continue;
+    for (let i = 0; i < 16; i++) { const x = 60 + i * 120 + 40 * Math.sin(i * 3), y = GY - 40 - 520 * u * (0.6 + (i % 4) * .15) + 300 * u * u, r = u * 360 * (i % 2 ? 1 : -1) + i * 30;
+      o += `<rect x="${f1(x - 18)}" y="${f1(y - 12)}" width="36" height="24" rx="6" fill="${['#ff6b6b', '#ffd43b', '#51cf66', '#4dabf7', '#845ef7', '#fff'][i % 6]}" transform="rotate(${f1(r)} ${f1(x)} ${f1(y)})" opacity="${f1(1 - u)}"/>`; } }
+  return o; }
+
+// ===== حالة الرقص العامة لكل شخصية =====
+// ph: إزاحة طور (موجة)، يعيد {dip, side, clap, up, air, twirl, wave}
+function groove(t, who, ph = 0) {
+  const sing = inR(t, SING), b = beat(t) + ph, bi = Math.floor(b), u = b - bi;
+  const G = { dip: 0, side: 0, clap: 0, up: 0, air: 0, twirl: 0, wave: 0, mo: .3, swing: 0 };
+  // خمول دائم
+  G.dip = .25 * (.5 + .5 * Math.sin(TAU * t / 3 + ph * 3));
+  if (!sing) return G;
+  G.dip = Math.pow(Math.sin(Math.PI * u), 2); G.side = (bi % 4 < 2 ? -1 : 1) * ss(Math.min(1, u * 2)) * (bi % 2 ? 1 : 1);
+  G.side = Math.sin(TAU * b / 4); G.mo = .45 + .45 * G.dip; G.clap = bi % 2 ? bump(u, 0, .55) : 0; G.swing = Math.sin(TAU * b / 2);
+  if (bi % 8 === 7) { G.up = bump(u, 0, 1); G.air = bump(u, .05, .9); }
+  if (inR(t, CLAP)) { G.clap = bump(u, 0, .5); G.up = 0; G.air = 0; }
+  const rp = RIPPLE.find(([a, c]) => t >= a && t < c); if (rp) { const idx = ORDER.indexOf(who); const wv = (beat(t) - beat(rp[0])) / 2 - (idx < 0 ? 3 : idx) * .25; G.up = Math.pow(Math.max(0, Math.sin(Math.PI * (wv % 2))), 2) * (wv > 0 ? 1 : 0); G.clap = 0; G.air = 0; }
+  for (const j of JUMPS) { const a = bump(t, j - .05, j + .45); if (a > 0) { G.air = Math.max(G.air, a); G.up = Math.max(G.up, a); } }
+  return G;
+}
+const girl = w => ['M', 'maryam', 'noor'].includes(w);
+function twirlK(t, w) { if (!girl(w)) return 1; const g = GIRLS.find(([a, c]) => t >= a && t < c); if (!g) return 1; const k = seg(t, g[0], g[0] + 1.3); return k > 0 && k < 1 ? Math.cos(TAU * k) : 1; }
+function twirlUp(t, w) { if (!girl(w)) return 0; const g = GIRLS.find(([a, c]) => t >= a && t < c); return g ? bump(t, g[0], g[1]) : 0; }
+
+// ===== فلفول: المسار والحالة =====
+function falfoulState(t) {
+  // 0–4: يختبئ خلف الشجيرة ويطلّ؛ 3.6 يقفز خارجاً؛ 4.4–6 يهرول إلى الوسط؛ ثم يجلس أمامياً
+  const P = { x: X.F, y: GY + 40, s: .56, face: 1, mode: 'front', head: { lx: 0, ly: 0, mo: 0 }, front: { pawL: 0, pawR: 0, bounce: 0 }, knot: 0, tail: undefined };
+  const trot = (x0, x1, t0, t1, hz = 3.2) => { const k = cl((t - t0) / (t1 - t0)), ph = TAU * hz * (t - t0), st = 30, lift = 26;
+    const ft = p => [st * Math.cos(ph + p), -lift * Math.max(0, Math.sin(ph + p))];
+    Object.assign(P, { mode: 'side', x: lerp(x0, x1, ss(k) * .2 + k * .8), face: x1 > x0 ? 1 : -1, side: { by: -232 - 8 * Math.abs(Math.sin(ph)), feet: { fb: ft(.4), nb: ft(0), ff: ft(Math.PI + .4), nf: ft(Math.PI) } },
+      tail: [-30 + 10 * Math.sin(ph), 20 + 10 * Math.sin(ph - 1), 20 + 14 * Math.sin(ph - 2)], knot: 18 * Math.sin(ph * 2), head: { lx: 1, mo: .4, tilt: 3 * Math.sin(ph * 2) } }); };
+  const hop = (x0, x1, t0, t1, h = 160) => { const k = cl((t - t0) / (t1 - t0)), a = Math.sin(Math.PI * k);
+    Object.assign(P, { mode: 'side', x: lerp(x0, x1, k), y: GY + 40 - h * a, face: x1 > x0 ? 1 : -1, rot: (x1 > x0 ? -1 : 1) * 14 * Math.cos(Math.PI * k), side: { by: -236 + 20 * a, feet: { fb: [-30 * a, -40 * a], nb: [-40 * a, -30 * a], ff: [40 * a, -50 * a], nf: [50 * a, -40 * a] } },
+      tail: [-10 + 40 * a, 20, 20], head: { lx: 1, mo: .7 * a } }); };
+  if (t < 3.0) {                                       // إطلالة من خلف الشجيرة (يمين)
+    Object.assign(P, { mode: 'side', x: 1730, face: -1, y: GY + 40 + K(t, [[0, 230], [.35, 150], [.7, 110], [2.6, 110], [3.0, 260]]), head: { lx: 1, lid: bump(t, 1.4, 1.6), earL: 14 * bump(t, .2, .5), brow: seg(t, .8, 1.1) } });
+    P.side = { by: -232 }; P.clip = true;
+  } else if (t < 3.55) { Object.assign(P, { mode: 'side', x: 1730, face: -1, y: GY + 300 }); P.clip = true; }
+  else if (t < 4.4) hop(1750, 1480, 3.55, 4.4, 240);
+  else if (t < 6.0) trot(1480, X.F, 4.4, 6.0);
+  else if (t < 37.0 || (t >= 91 && t < 112.6) || t >= 150.2) frontSing(P, t);
+  else if (t < 40.0) trot(X.F, 1640, 37.0, 39.6);
+  else if (t < 43.3) { trot(1640, 1640, 39.6, 43.3); P.x = 1640; P.side.feet = { fb: [0, 0], nb: [0, 0], ff: [0, 0], nf: [0, 0] }; P.side.by = -232; P.head = { lx: 1, ly: -1, mo: 0, brow: 1 }; P.face = -1; P.head.lx = -1; P.tail = [-20 + 15 * Math.sin(t * 6), 30, 30]; }
+  else if (t < 46.0) { // يقفز ثلاث مرات عند الجذع ليهزّ الشجرة
+    const k = ((t - 43.4) / .9) % 1; hop(1640, 1640, 43.4 + Math.floor((t - 43.4) / .9) * .9, 43.4 + (Math.floor((t - 43.4) / .9) + 1) * .9, 110); P.face = 1; }
+  else if (t < 51.0) { frontSing(P, t); P.x = K(t, [[46, 1640], [49.5, X.F]]); }
+  else if (t < 64.6) frontSing(P, t);
+  else if (t < 66.4) trot(X.F, X.F, 64.6, 66.4);
+  else if (t < 84.7 || t >= 88) frontSing(P, t);
+  else if (t < 88.0) { const k = (t - 84.7) / 3.3; trot(K(t, [[84.7, X.F], [85.5, 1650], [87.2, 200], [88, X.F]]), K(t, [[84.7, X.F], [85.5, 1650], [87.2, 200], [88, X.F]]) + (t < 85.5 || t > 87.2 ? 1 : -1), 84.7, 88.0, 4); }
+  if (t >= 150.2) {                                     // الختام: يعود إلى الشجيرة ويطلّ (تلتفّ على البداية)
+    if (t >= 156.0 && t < 157.0) hop(X.F, 1480, 156.0, 157.0, 150);
+    else if (t >= 157.0 && t < 158.4) trot(1480, 1730, 157.0, 158.4);
+    else if (t >= 158.4) { Object.assign(P, { mode: 'side', x: 1730, face: -1, y: GY + 40 + K(t, [[158.4, 110], [159.4, 260], [160.4, 260], [161.0, 150], [161.4, 230]]), head: { lx: 1 } }); P.side = { by: -232 }; P.clip = true; }
+  }
+  return P;
+}
+function frontSing(P, t) {
+  const G = groove(t, 'F');
+  Object.assign(P, { mode: 'front', y: GY + 40 - 70 * G.air, face: 1, front: { bounce: 18 * G.dip, pawL: 60 * G.up + 20 * G.swing * (inR(t, SING) ? 1 : 0), pawR: 60 * G.up - 20 * G.swing * (inR(t, SING) ? 1 : 0) }, head: { tilt: 10 * G.side, lx: .3 * G.side, mo: inR(t, SING) ? G.mo : 0, lid: bump((t + 1.3) % 4.2, 2, 2.2) }, knot: 8 * G.side });
+  if (t > 6 && t < 10.5) { P.front.pawR = 150 + 25 * Math.sin(t * 12); P.head.mo = .6; P.head.tilt = 8; }   // يلوّح للأطفال
+  if (t > 10.5 && t < 13.5) { P.head.tilt = 14; P.head.lx = .9; P.head.lid = .4 * bump(t, 11.4, 12.6); }      // أنفه بأنف لوزة
+  // دوران الذيل
+  const ts = TAILSPIN.find(a => t >= a && t < a + 3.4); const w = ts ? (t - ts) / 3.4 : 0;
+  P.tail = ts ? [30 + 60 * Math.sin(TAU * 7 * w / 2), 48 + 40 * Math.cos(TAU * 7 * w / 2), 52] : [24 + 14 * Math.sin(TAU * beat(t) / 2), 48 + 10 * Math.sin(TAU * beat(t) / 2 - 1), 52];
+  return P;
+}
+
+// ===== الأطفال =====
+function kidP(name, t) {
+  const idx = ORDER.indexOf(name), G = groove(t, name, idx * .06), tw = twirlUp(t, name);
+  const P = { x: X[name], y: GY, s: KS, face: 1, bob: 0, crouch: 22 * G.dip, air: 90 * G.air, lean: 4 * G.side,
+    head: { tilt: 8 * G.side, lx: .35 * G.side, smile: .8, lid: bump((t + idx * .9) % 4.1, 2, 2.18), mouth: inR(t, SING) && G.mo > .7 ? 'o' : undefined },
+    arms: { L: [lerp(lerp(8 + 14 * G.swing * (inR(t, SING) ? 1 : 0), 14, G.clap), 165, Math.max(G.up, tw)), lerp(lerp(8, 125, G.clap), 12, Math.max(G.up, tw))], R: [lerp(lerp(8 - 14 * G.swing * (inR(t, SING) ? 1 : 0), 14, G.clap), 165, Math.max(G.up, tw)), lerp(lerp(8, 125, G.clap), 12, Math.max(G.up, tw))] }, braid: .8 * G.side };
+  reactCommon(P, t, name, 'kid');
+  return P;
+}
+function smP(w, t) {
+  const idx = ORDER.indexOf(w), G = groove(t, w, idx * .06), tw = twirlUp(t, w);
+  const P = { x: X[w], y: GY, s: SMS, head: { tilt: 9 * G.side, lx: .4 * G.side, ly: 0, mo: inR(t, SING) ? G.mo : .3, eye: 0 }, arms: { L: [7, 6], R: [7, 6] }, legs: { L: [0, 0], R: [0, 0] }, crouch: 18 * G.dip, lean: 5 * G.side, air: 150 * G.air };
+  const up = Math.max(G.up, tw); const a1 = lerp(lerp(18 + 10 * G.swing * (inR(t, SING) ? 1 : 0), 45, G.clap), 150, up), a2 = lerp(lerp(30, 110, G.clap), 10, up);
+  P.arms.L = [a1, a2]; P.arms.R = [a1, a2];
+  if (G.air > .1) { P.legs.L = [0, 40 * G.air]; P.legs.R = [0, 40 * G.air]; }
+  reactCommon(P, t, w, 'sm');
+  return P;
+}
+// تفاعلات مشتركة: الدهشة من فلفول، التلويح، النظر إليه، «وين رايح؟»
+function reactCommon(P, t, w, kind) {
+  const fx = falfoulState(t).x, lookF = cl((fx - P.x) / 400, -1, 1);
+  const H = P.head;
+  if (t < 3.6) { H.lx = lerp(H.lx, cl((1730 - P.x) / 500, -1, 1), seg(t, .3, .9)); H.tilt = 6 * seg(t, .5, 1.2); }
+  if (t >= 3.6 && t < 6.2) { const s = bump(t, 3.6, 4.6); H.lx = lookF; if (kind === 'kid') { H.mouth = s > .3 ? 'o' : H.mouth; H.brow = s; P.air = (P.air || 0) + 50 * bump(t, 3.7, 4.2); P.arms.L = [lerp(8, 60, s), lerp(8, 120, s)]; P.arms.R = [lerp(8, 60, s), lerp(8, 120, s)]; }
+    else { H.mO = s > .3 ? 1 : 0; P.air += 80 * bump(t, 3.7, 4.2); P.arms.L = [lerp(7, 60, s), lerp(6, 120, s)]; P.arms.R = [lerp(7, 60, s), lerp(6, 120, s)]; } }
+  if (t >= 6.2 && t < 10.6) { const s = seg(t, 6.6, 7.0) * (1 - seg(t, 10.0, 10.5)); H.lx = lookF; H.smile = 1;
+    if (kind === 'kid') P.arms.R = [lerp(8, 150, s), lerp(8, 30 + 25 * Math.sin(t * 12 + P.x), s)]; else { const side = P.x < X.F ? 'R' : 'L'; P.arms[side] = [lerp(7, 150, s), lerp(6, 30 + 25 * Math.sin(t * 12 + P.x), s)]; } }
+  if (t >= 10.6 && t < 15.3) { H.lx = cl((X.L - 60 - P.x) / 400, -1, 1); if (t > 12.2 && t < 13.6) { const c = bump(((t - 12.2) / .35) % 1, 0, 1); if (kind === 'kid') { P.arms.L = [14, 117 * c + 8]; P.arms.R = [14, 117 * c + 8]; } else { P.arms.L = [45, 110 * c + 20]; P.arms.R = [45, 110 * c + 20]; } } }
+  if (t >= 37.0 && t < 43.3) { H.lx = lookF; }
+  if (t >= 40.0 && t < 43.3) { const s = bump(t, 40.1, 43.1); H.tilt = 14 * s; H.ly = -.4 * s;    // «وين رايح؟» كتفان مرفوعتان وكفّان مفتوحتان
+    if (kind === 'kid') { P.arms.L = [lerp(8, 70, s), lerp(8, 80, s)]; P.arms.R = [lerp(8, 70, s), lerp(8, 80, s)]; H.brow = s; } else { P.arms.L = [lerp(7, 70, s), lerp(6, 90, s)]; P.arms.R = [lerp(7, 70, s), lerp(6, 90, s)]; } }
+  if (t >= 43.3 && t < 51.0) { H.lx = cl((1640 - P.x) / 400, -1, 1); H.ly = -.6 * bump(t, 43.3, 46.5); }
+  if (t >= 51.0 && t < 58.6) { const n = COUNT.filter(c => t >= c).length; if (n) { const ax = APX(n - 1); H.lx = cl((ax - P.x) / 400, -1, 1); H.ly = .5; } }
+  if (t >= 84.7 && t < 88) H.lx = lookF;
+  if (t >= 150.2 && t < 158.4) { const s = seg(t, 152.4, 152.9) * (1 - seg(t, 157.5, 158.2)); H.lx = t > 155.5 ? lookF : H.lx; H.smile = 1;
+    if (kind === 'kid') P.arms.R = [lerp(P.arms.R[0], 150, s), lerp(P.arms.R[1], 30 + 25 * Math.sin(t * 12 + P.x), s)]; else { const side = P.x < X.F ? 'R' : 'L'; P.arms[side] = [lerp(P.arms[side][0], 150, s), lerp(P.arms[side][1], 30 + 25 * Math.sin(t * 12 + P.x), s)]; } }
+  if (t >= 158.4) { H.lx = cl((1730 - P.x) / 500, -1, 1); }
+}
+
+// ===== لوزة =====
+function lawzaP(t) {
+  const G = groove(t, 'L', .1), w = TAU * t / 2.4;
+  if (t < 3.6) {                                      // تشمّ الأرض قرب الشجيرة
+    const ph = TAU * 1.6 * t;
+    return { x: 1450, y: GY + 60, s: .5, mode: 'quad', sticker: false, face: 1, quad: { by: -82, rot: 6 + 2 * Math.sin(ph) }, head: { lx: 1, ly: .8, earL: 10 * bump(t, .3, .6) }, tail: [150, -50 + 8 * Math.sin(ph), -40 + 12 * Math.sin(ph - 1)], knot: 3 * Math.sin(ph) };
+  }
+  if (t < 4.6) { const k = seg(t, 3.6, 4.6), a = bump(t, 3.6, 4.4);   // تقفز مذعورة للخلف
+    return { x: lerp(1450, 1400, k), y: GY + 60 - 120 * a, s: .5, mode: 'quad', sticker: false, face: 1, quad: { by: -90, rot: -10 * a }, head: { lx: 1, ly: -.3, earL: -16 * a, earR: -16 * a, mouth: 'o' }, tail: [100, 40, 40] }; }
+  if (t < 10.6) return { x: 1400, y: GY + 60, s: .5, mode: 'stand', face: -1, sticker: false, head: { lx: -1, tilt: 8 * Math.sin(w), earL: 6 }, arms: { l: 0, r: 0 }, tail: [-10, 30 + 20 * Math.sin(w), 60 + 30 * Math.sin(w - .9)] };
+  if (t < 12.0) { const k = (t - 10.6) / 1.4, ph = TAU * 3 * (t - 10.6), ft = (hx, p) => [hx + 26 * Math.cos(ph + p), -20 * Math.max(0, Math.sin(ph + p))];
+    return { x: lerp(1400, X.L, k), y: GY + 60, s: .5, mode: 'quad', sticker: false, face: -1, quad: { by: -82 - 4 * Math.abs(Math.sin(ph)), rot: Math.sin(ph * 2), feet: { fb: ft(-50, .4), nb: ft(-64, 0), ff: ft(66, Math.PI + .4), nf: ft(52, Math.PI) } }, head: { lx: 1 }, tail: [150, -50, -40], knot: 10 * Math.sin(ph * 2) }; }
+  const P = { x: X.L, y: GY + 60 - 60 * G.air, s: .5, mode: 'stand', face: -1, sticker: false, head: { tilt: 10 * G.side, lx: -.3 * G.side, mouth: inR(t, SING) && G.mo > .75 ? 'o' : undefined, lid: bump((t + 2.1) % 3.7, 2, 2.2) },
+    arms: { l: 60 * Math.max(G.up, G.clap), r: 60 * Math.max(G.up, G.clap) }, tail: [-10, 30 + 25 * Math.sin(w), 60 + 30 * Math.sin(w - .9)], knot: 4 * Math.sin(w) };
+  if (t < 13.6) { P.head = { tilt: -10, lx: -1, lid: .5 * bump(t, 12, 13.4), mouth: t > 12.3 && t < 12.8 ? 'o' : undefined }; P.x = X.L - 10 * bump(t, 12, 13.2); }
+  if (t >= 37 && t < 51) { const fx = falfoulState(t).x; P.head.lx = cl((fx - P.x) / -300, -1, 1); }
+  return P;
+}
+
+// ===== التفاحات السبع =====
+const APX = i => 520 + i * 125, APY = GY + 105;
+function apples(t) {
+  if (t < 43.5 || t > 66.4) return '';
+  let o = '';
+  for (let i = 0; i < 7; i++) {
+    const drop = 44.0 + i * .26;                     // تسقط من الشجرة
+    const tx0 = 1640 + (i - 3) * 60, ty0 = GY - 420 - (i % 3) * 50;
+    const land = [1500 + (i - 3) * 60 + (i % 2) * 30, GY + 110 + (i % 3) * 18];
+    let x, y, r = 0, sc = 1;
+    if (t < drop) { x = tx0; y = ty0; }
+    else if (t < drop + .5) { const k = (t - drop) / .5; x = lerp(tx0, land[0], k); y = lerp(ty0, land[1], k * k); r = 300 * k; }
+    else { x = land[0]; y = land[1] - 40 * bump(t, drop + .5, drop + .8); }
+    const c = COUNT[i];
+    if (t >= c - .25) { const k = seg(t, c - .25, c + .1); x = lerp(x, APX(i), k); y = lerp(y, APY, k) - 140 * bump(t, c - .25, c + .1); sc = 1 + .5 * bump(t, c, c + .4); }
+    if (t >= 62.0) { const k = seg(t, 62.0 + i * .12, 62.9 + i * .12); x = lerp(x, 1845, k); y = lerp(y, GY + 60, k) - 160 * bump(t, 62.0 + i * .12, 62.9 + i * .12); sc *= 1 - .4 * k; }
+    const gold = i === 6, R = 30 * sc * (gold ? 1.15 : 1);
+    o += `<g transform="translate(${f1(x)},${f1(y)}) rotate(${f1(r)})"><circle r="${f1(R)}" fill="url(#${gold ? 'appleGold' : 'apple'})" stroke="#7a1420" stroke-width="3"/><path d="M0,${f1(-R)} q4,-16 12,-20" stroke="#6b3a1a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4,${f1(-R - 8)} q18,-14 28,0 q-14,10 -28,0z" fill="#51cf66"/><ellipse cx="${f1(-R * .35)}" cy="${f1(-R * .35)}" rx="${f1(R * .25)}" ry="${f1(R * .15)}" fill="#fff" opacity=".8"/></g>`;
+    if (t >= c && t < c + .6) o += burst(t - c, APX(i), APY, gold ? 14 : 8, gold ? '#ffd43b' : '#fff');
+  }
+  return o;
+}
+function burst(dt, x, y, n, col) { const k = dt / .6; let o = `<circle cx="${x}" cy="${y}" r="${f1(30 + 90 * k)}" fill="none" stroke="${col}" stroke-width="${f1(10 * (1 - k))}" opacity="${f1(1 - k)}"/>`;
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, r = 40 + 110 * k; o += `<circle cx="${f1(x + r * Math.cos(a))}" cy="${f1(y + r * Math.sin(a))}" r="${f1(9 * (1 - k))}" fill="${['#ffd43b', '#ff6b6b', '#4dabf7', '#51cf66'][i % 4]}"/>`; } return o; }
+
+// ===== التوقيع: «لفّات الذيل السبع» — سبع حلقات ذهبية تخرج من طرف الذيل حلقةً حلقة =====
+function tailRings(t, F) {
+  const ts = TAILSPIN.find(a => t >= a && t < a + 4.2); if (ts === undefined || F.mode !== 'front') return '';
+  const cx = F.x + 170 * F.s, cy = F.y - 210 * F.s; let o = '';
+  for (let i = 0; i < 7; i++) { const t0 = ts + i * .45, k = (t - t0) / 1.6; if (k < 0 || k > 1) continue;
+    const r = 30 + 170 * Math.sqrt(k), a = -1.2 + i * .55;
+    o += `<ellipse cx="${f1(cx + 60 * k * Math.cos(a))}" cy="${f1(cy - 150 * k - 30 * Math.sin(a))}" rx="${f1(r)}" ry="${f1(r * .42)}" fill="none" stroke="#ffd43b" stroke-width="${f1(14 * (1 - k) + 2)}" opacity="${f1(1 - k)}" transform="rotate(${f1(-15 + i * 6)} ${f1(cx)} ${f1(cy)})"/>`;
+    if (k < .25) o += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(40 * (1 - k * 4))}" fill="url(#glow)"/>`; }
+  return o; }
+// قوس النغمات (توقيع «بيت الأغاني») في عالم الاحتفال
+function notes(t, set) { if (set !== 'f') return ''; let o = ''; const C = ['#ff6b6b', '#ffd43b', '#51cf66', '#4dabf7', '#845ef7'];
+  for (let i = 0; i < 5; i++) { const a = Math.PI * (.15 + .7 * i / 4), x = 880 - 600 * Math.cos(a), y = 380 - 200 * Math.sin(a), on = Math.floor(beat(t)) % 5 === i, k = beat(t) % 1, pop = on ? Math.sin(Math.PI * Math.min(1, k * 2)) : 0;
+    o += `<g transform="translate(${f1(x)},${f1(y - 30 * pop)}) scale(${f1(1 + .4 * pop)}) rotate(${f1(10 * Math.sin(t * 3 + i))})"><ellipse cx="0" cy="34" rx="30" ry="24" fill="${C[i]}"/><rect x="22" y="-60" width="12" height="96" rx="6" fill="${C[i]}"/><path d="M28,-60 q40,10 34,46 q-10,-22 -34,-20z" fill="${C[i]}"/><ellipse cx="-8" cy="26" rx="10" ry="6" fill="#fff" opacity=".8"/></g>`; }
+  return o; }
+function hearts(t, F) { const h = HEARTS.find(([a, c]) => t >= a && t < c + 1); if (!h) return ''; let o = '';
+  for (let i = 0; i < 9; i++) { const t0 = h[0] + i * .3, k = (t - t0) / 1.4; if (k < 0 || k > 1) continue; const x = F.x + (i % 2 ? 1 : -1) * (40 + 30 * i) * k * .8, y = F.y - 300 * F.s * 1.4 - 260 * k, s = .6 + .6 * Math.sin(Math.PI * k);
+    o += `<path transform="translate(${f1(x)},${f1(y)}) scale(${f1(s)})" d="M0,18 C-40,-10 -26,-44 0,-24 C26,-44 40,-10 0,18Z" fill="${i % 3 ? '#ff6b9d' : '#ff4f6d'}" opacity="${f1(1 - k * k)}"/>`; } return o; }
+function confetti(t) { const a = Math.max(bump(t, 105.8, 112.4), bump(t, 147.6, 151.5)); if (a <= 0) return ''; let o = '';
+  for (let i = 0; i < 60; i++) { const x = ((i * 211) % 1920) + 30 * Math.sin(t * 2 + i), y = ((i * 307 + t * (220 + (i % 4) * 50)) % 1500) - 300;
+    o += `<rect x="${f1(x)}" y="${f1(y)}" width="22" height="13" rx="5" transform="rotate(${f1(t * 200 + i * 40)} ${f1(x + 10)} ${f1(y + 6)})" fill="${['#ff6b6b', '#4dabf7', '#ffd43b', '#51cf66', '#845ef7'][i % 5]}" opacity="${f1(a)}"/>`; } return o; }
+// الذروة: كوكبة ذهبية ترسم وجه فلفول ثم يغمز
+function constellation(t) { const k = seg(t, 147.9, 149.6), out = 1 - seg(t, 151.2, 152.0); if (k <= 0 || out <= 0) return '';
+  const cx = 960, cy = 230, P = [[-140, 40], [-120, -150], [-60, -40], [0, -60], [60, -40], [120, -150], [140, 40], [60, 120], [0, 160], [-60, 120], [-140, 40]];
+  const n = k * (P.length - 1); let d = `M${cx + P[0][0]},${cy + P[0][1]}`; for (let i = 1; i <= Math.floor(n); i++) d += `L${cx + P[i][0]},${cy + P[i][1]}`;
+  const fr = n - Math.floor(n), a = P[Math.floor(n)], b = P[Math.min(P.length - 1, Math.floor(n) + 1)]; if (k < 1) d += `L${f1(cx + lerp(a[0], b[0], fr))},${f1(cy + lerp(a[1], b[1], fr))}`;
+  const wink = bump(t, 150.3, 150.7);
+  return `<g opacity="${f1(out)}"><circle cx="${cx}" cy="${cy}" r="${f1(320 * k)}" fill="url(#glow)" opacity=".55"/><path d="${d}" fill="none" stroke="#ffe066" stroke-width="7" stroke-linejoin="round" stroke-dasharray="2 16" stroke-linecap="round"/>
+    ${P.slice(0, Math.floor(n) + 1).map(p => `<circle cx="${cx + p[0]}" cy="${cy + p[1]}" r="15" fill="url(#glow)"/><circle cx="${cx + p[0]}" cy="${cy + p[1]}" r="6" fill="#fff6d8"/>`).join('')}
+    ${k >= 1 ? `<circle cx="${cx - 50}" cy="${cy + 10}" r="12" fill="#fff6d8"/><ellipse cx="${cx + 50}" cy="${cy + 10}" rx="12" ry="${f1(12 * (1 - wink) + 2)}" fill="#fff6d8"/><circle cx="${cx}" cy="${cy + 90}" r="10" fill="#fff6d8"/>` : ''}</g>`; }
+
+// ===== الكاميرا (العمودي يتبع الحدث) =====
+function camX(t) { return K(t, [[0, 1450], [3.4, 1450], [5.8, 1000], [7, 900], [37, 900], [39.5, 1400], [49, 1400], [51, 1000], [58.5, 1000], [62, 1500], [64.5, 900], [84.7, 900], [85.5, 1300], [87.2, 620], [88.2, 900], [155.5, 900], [158.4, 1450], [161.4, 1450]]); }
+
+function seek(t) {
+  const { set, k } = drawSets(t);
+  if (VERT) { const cx = camX(t); $('cam').setAttribute('transform', `translate(${f1(540 - cx + 3 * Math.sin(t * .4))},${f1(560 + 3 * Math.sin(t * .3))})`); }
+  else $('cam').setAttribute('transform', `translate(${f1(4 * Math.sin(t * .4))},${f1(3 * Math.sin(t * .3))})`);
+  CLD.forEach((c, i) => $('cl' + i).setAttribute('transform', `translate(${f1(((c[0] + t * (10 + i * 5) + 300) % 2600) - 300)},${c[1]})`));
+  $('sun').innerHTML = `<circle cx="1660" cy="${set === 'f' ? 260 : 120}" r="170" fill="url(#glow)" opacity=".7"/><circle cx="1660" cy="${set === 'f' ? 260 : 120}" r="80" fill="url(#sunG)"/>`;
+  const F = falfoulState(t), L = lawzaP(t);
+  const chars = [];
+  ['ali', 'omar', 'maryam', 'noor'].forEach(n => { const P = kidP(n, t), tw = twirlK(t, n); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${Kids.draw(n, P)}</g>`]); });
+  ['S', 'M'].forEach(w => { const P = smP(w, t), tw = twirlK(t, w); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${SM.draw(w, P)}</g>`]); });
+  chars.push([L.y + 1, Lawza.draw(L)]);
+  let fsvg = Falfoul.draw(F);
+  if (F.clip) fsvg = `<g clip-path="url(#bushClip)">${fsvg}</g>`;
+  chars.push([F.y + 2, fsvg]);
+  // لوزة وفلفول في الصف الأمامي
+  $('chars').innerHTML = chars.sort((a, b) => a[0] - b[0]).map(c => c[1]).join('');
+  const shadow = (x, r, y = GY + 4) => `<ellipse cx="${f1(x)}" cy="${y}" rx="${r}" ry="22" fill="#1f4a1f" opacity=".3"/>`;
+  $('shadows').innerHTML = ORDER.map(n => shadow(X[n], 95)).join('') + shadow(L.x, 70, GY + 62) + (F.clip ? '' : shadow(F.x, 100, GY + 42));
+  // شجيرة الإطلالة أمام فلفول (في الحديقة)
+  $('front').innerHTML = set === 'g' ? `<g transform="translate(0,${GY}) scale(1,${k.toFixed(4)}) translate(0,${-GY})">${bushS(1730, GY + 60, 1.05)}</g>` : '';
+  $('fx').innerHTML = pageFx(t) + apples(t) + tailRings(t, F) + notes(t, set) + hearts(t, F) + confetti(t) + constellation(t);
+}
+$('defs').insertAdjacentHTML('beforeend', `<clipPath id="bushClip"><rect x="-400" y="-800" width="2800" height="${GY - 40 + 800}"/></clipPath>`);
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>
