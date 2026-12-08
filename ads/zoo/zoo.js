@@ -85,19 +85,19 @@ function elephantB() {
   <g filter="url(#clay)"><ellipse cx="870" cy="1290" rx="235" ry="175" fill="#b9c3d6"/></g>
   <g id="eEar" filter="url(#clay)"><ellipse cx="735" cy="1225" rx="108" ry="142" fill="#a9b4ca"/><ellipse cx="728" cy="1228" rx="72" ry="100" fill="#f3b7c4"/></g>
   <g filter="url(#clay)"><circle cx="640" cy="1215" r="135" fill="#c3cde0"/></g>
-  <g filter="url(#claySm)"><ellipse cx="600" cy="1560" rx="95" ry="34" fill="#ff8a7a"/><rect x="505" y="1500" width="190" height="62" rx="26" fill="#ff8a7a"/><ellipse cx="600" cy="1502" rx="86" ry="22" fill="url(#clWater)"/></g>
+  <g filter="url(#claySm)" transform="translate(600 1490) scale(.8) translate(-600 -1560)"><ellipse cx="600" cy="1560" rx="95" ry="34" fill="#ff8a7a"/><rect x="505" y="1500" width="190" height="62" rx="26" fill="#ff8a7a"/><ellipse cx="600" cy="1502" rx="86" ry="22" fill="url(#clWater)"/></g>
   <g id="eEye"><ellipse cx="588" cy="1172" rx="20" ry="24" fill="#fff"/><circle cx="582" cy="1178" r="13" fill="#2b1d14"/><circle cx="578" cy="1172" r="5" fill="#fff"/></g>
   <path d="M560 1138 q 22 -14 44 -2" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
   <ellipse cx="625" cy="1250" rx="22" ry="12" fill="#ff9ec7" opacity=".6"/>
   <path d="M598 1300 q 26 18 52 4" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/><g id="eRain"></g><g filter="url(#clay)"><path id="eT1" d="" stroke="#c3cde0" stroke-width="64" fill="none" stroke-linecap="round"/></g><path id="eT2" d="" stroke="#a5b0c6" stroke-width="58" fill="none" stroke-dasharray="3 30" opacity=".55"/>
+  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/><g id="eRain"></g>
+  <g id="frog"><g filter="url(#claySm)"><ellipse cx="0" cy="-22" rx="34" ry="24" fill="#6fd06a"/><circle cx="-16" cy="-44" r="13" fill="#6fd06a"/><circle cx="16" cy="-44" r="13" fill="#6fd06a"/><ellipse cx="-26" cy="-4" rx="14" ry="7" fill="#5cbf58"/><ellipse cx="26" cy="-4" rx="14" ry="7" fill="#5cbf58"/></g>
+    <circle cx="-16" cy="-45" r="7" fill="#fff"/><circle cx="16" cy="-45" r="7" fill="#fff"/><circle cx="-15" cy="-44" r="4" fill="#2b1d14"/><circle cx="17" cy="-44" r="4" fill="#2b1d14"/>
+    <path d="M-12 -20 Q 0 -12 12 -20" stroke="#2b6a2a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse id="frogS" cx="0" cy="-12" rx="0" ry="0" fill="#ffd0e0" opacity=".85"/></g><g filter="url(#clay)"><path id="eT1" d="" stroke="#c3cde0" stroke-width="64" fill="none" stroke-linecap="round"/></g><path id="eT2" d="" stroke="#a5b0c6" stroke-width="58" fill="none" stroke-dasharray="3 30" opacity=".55"/>
   <ellipse id="eTip" rx="22" ry="14" fill="#8e98b0"/>`;
 }
 function elephantF() {
-  return `<g id="eSpray"></g>
-  <g id="frog"><g filter="url(#claySm)"><ellipse cx="0" cy="-22" rx="34" ry="24" fill="#6fd06a"/><circle cx="-16" cy="-44" r="13" fill="#6fd06a"/><circle cx="16" cy="-44" r="13" fill="#6fd06a"/><ellipse cx="-26" cy="-4" rx="14" ry="7" fill="#5cbf58"/><ellipse cx="26" cy="-4" rx="14" ry="7" fill="#5cbf58"/></g>
-    <circle cx="-16" cy="-45" r="7" fill="#fff"/><circle cx="16" cy="-45" r="7" fill="#fff"/><circle cx="-15" cy="-44" r="4" fill="#2b1d14"/><circle cx="17" cy="-44" r="4" fill="#2b1d14"/>
-    <path d="M-12 -20 Q 0 -12 12 -20" stroke="#2b6a2a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse id="frogS" cx="0" cy="-12" rx="0" ry="0" fill="#ffd0e0" opacity=".85"/></g>`;
+  return `<g id="eSpray"></g>`;
 }
 // ---------- القرد ----------
 function banana(x, y, rot, s, half, peel) {
@@ -136,7 +136,7 @@ function penguin(i) {
     <path d="M-12 -114 L12 -114 L0 -98 Z" fill="#ff9a3c"/><ellipse cx="-30" cy="-108" rx="9" ry="5" fill="#ff9ec7" opacity=".7"/><ellipse cx="30" cy="-108" rx="9" ry="5" fill="#ff9ec7" opacity=".7"/></g>`;
 }
 function penguinB() {
-  return `<g filter="url(#clay)"><ellipse cx="1040" cy="1560" rx="190" ry="54" fill="#e9f6ff"/></g><ellipse cx="1040" cy="1556" rx="160" ry="38" fill="url(#clWater)"/>
+  return `<g filter="url(#clay)"><ellipse cx="1040" cy="1482" rx="170" ry="44" fill="#e9f6ff"/></g><ellipse cx="1040" cy="1478" rx="140" ry="30" fill="url(#clWater)"/>
   <g filter="url(#clay)"><rect x="880" y="1330" width="110" height="90" rx="22" fill="#eef8ff"/><rect x="960" y="1260" width="120" height="160" rx="26" fill="#e2f2ff"/><rect x="820" y="1380" width="90" height="70" rx="20" fill="#f4fbff"/></g>
   <g id="pSplash"></g>${[0, 1, 2].map(penguin).join('')}`;
 }
@@ -299,7 +299,7 @@ function props(t) {
   if (wet > 0) { const r = rnd(5); let s = ''; for (let i = 0; i < 9; i++) { const x0 = 250 + r() * 260, y0 = 760 + r() * 420, ph = ((t * .9 + r()) % 1); s += `<path transform="translate(${f1(x0)} ${f1(y0 + ph * 160)})" d="M0 -16 Q 10 0 0 10 Q -10 0 0 -16 Z" fill="#7fd6f0" stroke="#fff" stroke-width="3" opacity="${(1 - ph).toFixed(2)}"/>`; } $('sWet').innerHTML = s; }
 }
 // ---------- حركة التوقيع «العجنة»: دفقة كرات صلصال حول لحظة الذروة ----------
-const POPS = [[.2, 628, 1080, 1.2], [8.28, 262, 1160, .7], [17.35, 340, 1130, 1], [24.22, 236, 1300, .7], [33.45, 1000, 1540, .9], [37.3, 700, 1240, 1.1]];
+const POPS = [[.2, 628, 1080, 1.2], [8.28, 262, 1160, .7], [17.35, 340, 1130, 1], [24.22, 236, 1300, .7], [33.45, 1000, 1470, .9], [37.3, 700, 1240, 1.1]];
 function pops(t) { let s = '';
   for (const [t0, x, y, sc] of POPS) { const l = t - t0; if (l < 0 || l > 1) continue; const r = rnd(t0 * 100 | 0);
     s += `<ellipse cx="${x}" cy="${y}" rx="${f1(eob(l * 2) * 150 * sc)}" ry="${f1(eob(l * 2) * 110 * sc)}" fill="none" stroke="#fffdf8" stroke-width="${f1(14 * (1 - l))}" opacity="${(1 - l).toFixed(2)}"/>`;
@@ -321,7 +321,7 @@ function giraffe(t) {
   $('gTail').setAttribute('transform', `rotate(${f1(Math.sin(t * 3) * 12)} 1030 1170)`);
 }
 function elephant(t) {
-  const P = { rest: [[500, 1340], [470, 1450], [520, 1490]], dip: [[520, 1350], [560, 1490], [590, 1520]], aim: [[480, 1250], [430, 1150], [470, 1110]], up: [[500, 1150], [470, 980], [540, 900]] };
+  const P = { rest: [[500, 1340], [470, 1450], [520, 1490]], dip: [[520, 1340], [560, 1420], [596, 1452]], aim: [[480, 1250], [430, 1150], [470, 1110]], up: [[500, 1150], [470, 980], [540, 900]] };
   const mix = (A, B, k) => A.map((p, i) => [lerp(p[0], B[0][0] * 0 + B[i][0], k), lerp(p[1], B[i][1], k)]);
   let c = P.rest;
   if (t < 14.6) c = mix(P.rest, P.dip, sm(seg(t, 13.7, 14.4)));
@@ -339,10 +339,10 @@ function elephant(t) {
     for (let i = 0; i < 80; i++) { const born = 15.45 + r() * 1.05, l = (t - born) / .3; if (l < 0 || l > 1) continue; const jx = (r() - .5) * 40, jy = (r() - .5) * 40;
       const x = lerp(x0, x1 + jx, l), y = lerp(y0, y1 + jy, l) - Math.sin(l * Math.PI) * 120; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(7 + r() * 7)}" fill="#8fe0f6" stroke="#fff" stroke-width="3"/>`; }
     if (t > 15.75) for (let i = 0; i < 14; i++) { const a = r() * Math.PI * 2, l = ((t * 3 + r()) % 1); s += `<circle cx="${f1(262 - EX + Math.cos(a) * l * 110)}" cy="${f1(1270 + Math.sin(a) * l * 90)}" r="${f1(10 * (1 - l))}" fill="#bff0ff" opacity="${(1 - l).toFixed(2)}"/>`; } }
-  if (t > 14.35 && t < 15.1) { const l = seg(t, 14.35, 15.1); for (let i = 0; i < 8; i++) { const a = -Math.PI * (.15 + i * .1); s += `<circle cx="${f1(595 + Math.cos(a) * l * 90)}" cy="${f1(1500 + Math.sin(a) * l * 90 + l * l * 80)}" r="${f1(8 * (1 - l))}" fill="#8fe0f6"/>`; } }
+  if (t > 14.35 && t < 15.1) { const l = seg(t, 14.35, 15.1); for (let i = 0; i < 8; i++) { const a = -Math.PI * (.15 + i * .1); s += `<circle cx="${f1(595 + Math.cos(a) * l * 90)}" cy="${f1(1446 + Math.sin(a) * l * 90 + l * l * 80)}" r="${f1(8 * (1 - l))}" fill="#8fe0f6"/>`; } }
   $('eSpray').innerHTML = s;
   // ضفدع يقفز من الحوض حين يغطس الخرطوم، ويستقرّ على حافّته ينقنق
-  const fj = seg(t, 14.35, 14.85), fx = lerp(600, 690, fj), fy = t < 14.35 ? 1530 : lerp(1500, 1500, fj) - Math.sin(fj * Math.PI) * 170, hide = t < 14.35;
+  const fj = seg(t, 14.35, 14.85), fx = lerp(600, 690, fj), fy = t < 14.35 ? 1470 : lerp(1450, 1452, fj) - Math.sin(fj * Math.PI) * 170, hide = t < 14.35;
   const hop2 = t > 18.4 && t < 18.8 ? Math.sin(seg(t, 18.4, 18.8) * Math.PI) * 60 : 0, sq2 = fj > .95 && t < 15.0 ? .2 : 0;
   $('frog').setAttribute('transform', `translate(${f1(fx)} ${f1(fy - hop2)}) scale(${(1 + sq2 * .5).toFixed(2)} ${(1 - sq2).toFixed(2)})`); $('frog').setAttribute('opacity', hide ? 0 : 1);
   const cr = [15.05, 15.5, 18.9].some(c => t > c && t < c + .3) ? 1 : 0; $('frogS').setAttribute('rx', cr * 16); $('frogS').setAttribute('ry', cr * 12);
@@ -385,12 +385,12 @@ function penguins(t) {
   xs.forEach((x0, i) => { const b = (t - 30.45) / BEAT, on = t > 30.45 && t < 33.0, ph = b * Math.PI + i * .4;
     let x = x0, y = GY, rot = on ? Math.sin(ph) * 11 : Math.sin(t * 2 + i) * 3, jy = on ? Math.abs(Math.sin(ph)) * 10 : 0, fl = on ? Math.abs(Math.sin(ph)) * 30 : 6 + Math.sin(t * 3 + i) * 6;
     if (t > 33.55) fl = Math.abs(Math.sin((t - 33.55) / BEAT * Math.PI)) * 50;
-    if (i === 2 && t > 33.0) { const k = seg(t, 33.0, 33.45); rot = lerp(0, 80, sm(k)); x = lerp(x0, 1010, eio(k)); y = GY - 30 * Math.sin(k * Math.PI); if (t > 33.45) { x = 1010 + (t - 33.45) * 30; y = GY + 40 * seg(t, 33.45, 33.7); rot = 80; } }
+    if (i === 2 && t > 33.0) { const k = seg(t, 33.0, 33.45); rot = lerp(0, 80, sm(k)); x = lerp(x0, 1010, eio(k)); y = lerp(GY, 1488, k) - 60 * Math.sin(k * Math.PI); if (t > 33.45) { x = 1010 + (t - 33.45) * 30; y = 1488 + 40 * seg(t, 33.45, 33.7); rot = 80; } }
     const vis = i === 2 && t > 33.7 ? 0 : 1;
     $('p' + i).setAttribute('transform', `translate(${f1(x)} ${f1(y - jy)}) rotate(${f1(rot)})`); $('p' + i).setAttribute('opacity', vis);
     $('p' + i + 'fl').setAttribute('transform', `rotate(${f1(fl)} -56 -120)`); $('p' + i + 'fr').setAttribute('transform', `rotate(${f1(-fl)} 56 -120)`); });
   let s = ''; if (t > 33.45 && t < 34.6) { const l = seg(t, 33.45, 34.6), r = rnd(9); for (let i = 0; i < 16; i++) { const a = -Math.PI * (.1 + r() * .8), d = eob(l * 1.5) * (60 + r() * 90);
-    s += `<circle cx="${f1(1030 + Math.cos(a) * d)}" cy="${f1(1545 + Math.sin(a) * d + l * l * 160)}" r="${f1(12 * (1 - l))}" fill="#8fe0f6" stroke="#fff" stroke-width="3"/>`; } }
+    s += `<circle cx="${f1(1030 + Math.cos(a) * d)}" cy="${f1(1475 + Math.sin(a) * d + l * l * 160)}" r="${f1(12 * (1 - l))}" fill="#8fe0f6" stroke="#fff" stroke-width="3"/>`; } }
   $('pSplash').innerHTML = s;
 }
 function lion(t) {
