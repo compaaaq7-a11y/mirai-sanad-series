@@ -12,17 +12,40 @@
   const DEFS = `<filter id="lzStk" x="-20%" y="-20%" width="140%" height="140%">
     <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="d"/><feFlood flood-color="#fffaf0"/><feComposite in2="d" operator="in" result="w"/>
     <feGaussianBlur in="d" stdDeviation="6" result="b"/><feOffset in="b" dx="0" dy="10" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".28"/><feComposite in2="o" operator="in" result="sh"/>
-    <feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="lzFade"><stop offset=".72" stop-color="#000"/><stop offset=".97" stop-color="#fff"/></radialGradient>`;
 
   // ذيل بثلاث قطع: زوايا (درجات، 0 = أفقي نحو +x، الموجب للأعلى)
+
+  // ===== مفاصل بلا فواصل (seamless-rigging) =====
+  // uni(): كل أجزاء الطرف تُرسم مرتين — تمريرة حدود ثم تمريرة تعبئة — فيظهر خط الحبر حول الكتلة المتّحدة فقط، لا عند الالتقاء.
+  // limb: مسار مخطوط بسُمك w (يتصل بالجذع)، shape: شكل مملوء.
+  function uni(parts, col, mask) {
+    const o = parts.map(q => q.w ? `<path d="${q.d}" fill="none" stroke="${C.line}" stroke-width="${q.w + SW * 2}" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="${q.d}" fill="${C.line}" stroke="${C.line}" stroke-width="${SW * 2}" stroke-linejoin="round"/>`).join('');
+    const fl = parts.map(q => q.w ? `<path d="${q.d}" fill="none" stroke="${q.c || col}" stroke-width="${q.w}" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="${q.d}" fill="${q.c || col}"/>`).join('');
+    return `<g${mask ? ` mask="url(#${mask})"` : ''}>${o}</g>${fl}`;
+  }
+  // قناع يذيب خط الحبر تدريجياً عند منبت الطرف (كتف/ورك) فيخرج الطرف من الجذع كقطعة واحدة
+  function fade(id, cx, cy, r) {
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="url(#lzFade)"/></mask>`;
+  }
+  // منحنى بيزييه يمرّ بالمفصل نفسه (لا زاوية حادة): نقطة التحكم = 2·المفصل − منتصف الطرفين
+  const thru = (a, k, b) => `M${f(a[0])},${f(a[1])}Q${f(2 * k[0] - (a[0] + b[0]) / 2)},${f(2 * k[1] - (a[1] + b[1]) / 2)} ${f(b[0])},${f(b[1])}`;
+  const ell = (cx, cy, rx, ry) => `M${f(cx - rx)},${f(cy)}a${f(rx)},${f(ry)} 0 1,0 ${f(2 * rx)},0a${f(rx)},${f(ry)} 0 1,0 ${f(-2 * rx)},0Z`;
+
   function tail(bx, by, A, seg = 30) {
     let x = bx, y = by, a = 0; const P = [[x, y]];
     for (const d of A) { a += d * Math.PI / 180; x += seg * Math.cos(a); y -= seg * Math.sin(a); P.push([x, y]); }
-    const p = (i, j) => `M${f(P[i][0])},${f(P[i][1])}` + P.slice(i + 1, j + 1).map(q => `L${f(q[0])},${f(q[1])}`).join('');
-    return `<path d="${p(0, 3)}" fill="none" stroke="${C.line}" stroke-width="${17 + SW * 2}" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${p(0, 3)}" fill="none" stroke="${C.fur}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${p(2, 3)}" fill="none" stroke="${C.ink}" stroke-width="17" stroke-linecap="round"/>
-      <path d="M${f(P[1][0] + (P[2][0] - P[1][0]) * .45)},${f(P[1][1] + (P[2][1] - P[1][1]) * .45)}L${f(P[1][0] + (P[2][0] - P[1][0]) * .62)},${f(P[1][1] + (P[2][1] - P[1][1]) * .62)}" stroke="${C.ink}" stroke-width="17"/>`;
+    const g = i => P[Math.max(0, Math.min(3, i))];
+    let d = `M${f(P[0][0])},${f(P[0][1])}`;
+    for (let i = 0; i < 3; i++) { const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`; }
+    return `<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${17 + SW * 2}" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="${C.fur}" stroke-width="17" stroke-linecap="round"/>
+      <path d="${d}" pathLength="100" fill="none" stroke="${C.ink}" stroke-width="17" stroke-linecap="round" stroke-dasharray="0 68 40"/>
+      <path d="${d}" pathLength="100" fill="none" stroke="${C.ink}" stroke-width="17" stroke-dasharray="0 50 8 100"/>`;
   }
 
   function ear(side, rot) { // side -1 يسار، 1 يمين — محور الدوران عند القاعدة
@@ -101,11 +124,12 @@
         <circle cx="48" cy="-2" r="9" fill="${C.scarf}" stroke="${C.scarfD}" stroke-width="3.5"/></g></g>`;
   }
 
-  function arm(side, rot) {
-    const s = side, px = 40 * s, py = -122;
-    return `<g transform="rotate(${f(rot * s)} ${px} ${py})">
-      <path d="M${px - 11},${py + 2} Q${px},${py - 12} ${px + 11},${py + 2} C${px + 13},${py + 20} ${px + 14},${py + 34} ${px + 12},${py + 42} Q${px},${py + 54} ${px - 12},${py + 42} C${px - 14},${py + 34} ${px - 13},${py + 20} ${px - 11},${py + 2} Z" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round"/>
-      <path d="M${px - 4},${py + 40} l0,7 M${px + 4},${py + 40} l0,7" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  function arm(side, rot, uid) {
+    const s = side, px = 40 * s, py = -124, id = uid + 'arm' + (s > 0 ? 'R' : 'L');
+    const d = thru([px, py], [px + 3 * s, py + 22], [px + 1 * s, py + 44]);
+    return `<g transform="rotate(${f(rot * s)} ${px} ${py})">${fade(id, px, py, 26)}
+      ${uni([{ d, w: 24 }], C.fur, id)}
+      <path d="M${px - 4},${py + 46} l0,7 M${px + 4},${py + 46} l0,7" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>`;
   }
 
   function outfit(where) {
@@ -120,31 +144,31 @@
   function stand(P, uid) {
     const H = P.head || {}, A = P.arms || {}, sit = P.sit || 0;
     if (sit > .01) return sitting(P, uid, sit);
-    const feet = [-30, 30].map(x => `<ellipse cx="${x}" cy="-12" rx="28" ry="15" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}"/>
-      <path d="M${x - 8},-10 l0,-8 M${x + 8},-10 l0,-8" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round"/>`).join('');
+    const body = 'M-46,-150 C-66,-110 -66,-50 -38,-30 Q0,-14 38,-30 C66,-50 66,-110 46,-150 Z';
+    const parts = [{ d: body }, ...[-1, 1].flatMap(s => [{ d: thru([22 * s, -48], [26 * s, -32], [29 * s, -16]), w: 30 }, { d: ell(31 * s, -12, 27, 14) }])];
+    const toes = [-30, 30].map(x => `<path d="M${x - 8},-6 l0,-7 M${x + 8},-6 l0,-7" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`).join('');
     return `${tail(42, -40, P.tail || [10, 60, 70])}
-      <path d="M-34,-60 L-36,-14 L-14,-14 L-10,-50 Z M34,-60 L36,-14 L14,-14 L10,-50 Z" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round"/>
-      ${feet}
-      <path d="M-46,-150 C-66,-110 -66,-50 -38,-30 Q0,-14 38,-30 C66,-50 66,-110 46,-150 Z" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round"/>
+      ${uni(parts, C.fur)}${toes}
       <path d="M-26,-128 C-42,-96 -38,-52 -18,-38 Q0,-32 18,-38 C38,-52 42,-96 26,-128 Z" fill="${C.cream}"/>
       ${outfit('stand')}
-      ${arm(-1, A.l || 0)}${arm(1, A.r || 0)}
+      ${arm(-1, A.l || 0, uid)}${arm(1, A.r || 0, uid)}
       ${(LOOK.outfit || 'scarf') === 'scarf' ? scarf(0, -150, 0, P.knot) : ''}
       <g transform="translate(0,-148)">${head(H, uid)}</g>`;
   }
 
-  // جلوس: الجسم ينخفض، فخذان مستديران، القائمتان الأماميتان بين الركبتين
+  // جلوس: الجذع والفخذان والقدمان كتلة واحدة؛ القائمتان الأماميتان تخرجان من الصدر بلا خط فاصل
   function sitting(P, uid, k) {
     const H = P.head || {}, dy = 46 * k;
+    const body = `M-46,${f(-150 + dy)} C-70,${f(-110 + dy)} -74,${f(-60 + dy)} -52,${f(-46 + dy)} Q0,${f(-30 + dy)} 52,${f(-46 + dy)} C74,${f(-60 + dy)} 70,${f(-110 + dy)} 46,${f(-150 + dy)} Z`;
+    const parts = [{ d: body }, ...[-1, 1].flatMap(s => [{ d: ell(46 * s, -30, 26 + 10 * k, 30) }, { d: ell(58 * s, -10, 24, 13) }])];
+    const fl = [-1, 1].map(s => { const id = uid + 'fl' + s, top = [16 * s, -112 + dy];
+      return `${fade(id, top[0], top[1], 30)}${uni([{ d: thru(top, [17 * s, (top[1] - 18) / 2 - 4], [16 * s, -18]), w: 24 }], C.fur, id)}
+        <path d="M${16 * s - 4},-12 l0,-7 M${16 * s + 4},-12 l0,-7" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`; }).join('');
     return `${tail(36, -16, P.tail || [-10, 30, 70])}
-      <g transform="translate(0,${f(dy)})">
-      <path d="M-46,-150 C-70,-110 -74,-60 -52,-46 Q0,-30 52,-46 C74,-60 70,-110 46,-150 Z" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round"/>
-      <path d="M-26,-128 C-42,-96 -38,-62 -18,-52 Q0,-48 18,-52 C38,-62 42,-96 26,-128 Z" fill="${C.cream}"/>
+      ${uni(parts, C.fur)}
+      <g transform="translate(0,${f(dy)})"><path d="M-26,-128 C-42,-96 -38,-62 -18,-52 Q0,-48 18,-52 C38,-62 42,-96 26,-128 Z" fill="${C.cream}"/>
       ${outfit('stand')}</g>
-      ${[-1, 1].map(s => `<ellipse cx="${46 * s}" cy="-30" rx="${f(26 + 10 * k)}" ry="${f(30)}" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}"/>
-        <ellipse cx="${58 * s}" cy="-10" rx="24" ry="13" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}"/>`).join('')}
-      ${[-1, 1].map(s => `<path d="M${16 * s - 11},${f(-118 + dy)} L${16 * s - 12},-14 Q${16 * s},-4 ${16 * s + 12},-14 L${16 * s + 11},${f(-118 + dy)}Z" fill="${C.fur}" stroke="${C.line}" stroke-width="${SW}" stroke-linejoin="round"/>
-        <path d="M${16 * s - 4},-16 l0,-7 M${16 * s + 4},-16 l0,-7" stroke="${C.line}" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
+      ${fl}
       <g transform="translate(0,${f(dy)})">${(LOOK.outfit || 'scarf') === 'scarf' ? scarf(0, -150, 0, P.knot) : ''}
       <g transform="translate(0,-148)">${head(H, uid)}</g></g>`;
   }
@@ -157,12 +181,10 @@
     const k = [h[0] + L1 * Math.sin(a + b), h[1] + L1 * Math.cos(a + b)];
     return [k, [h[0] + dx, h[1] + dy]];
   }
-  function leg(h, ft, knee, far) {
+  function leg(h, ft, knee, far, id) {
     const [k, e] = ik(h, ft, 36, 38, knee), col = far ? C.furD : C.fur;
-    const d = `M${f(h[0])},${f(h[1])}L${f(k[0])},${f(k[1])}L${f(e[0])},${f(e[1])}`;
-    return `<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${26 + SW * 2}" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${d}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="${f(e[0] + 8)}" cy="${f(e[1] - 2)}" rx="20" ry="12" fill="${col}" stroke="${C.line}" stroke-width="${SW}"/>`;
+    const d = thru(h, k, e) + `L${f(e[0] + 14)},${f(e[1] - 1)}`;
+    return `${id ? fade(id, h[0], h[1], 30) : ''}${uni([{ d, w: 26 }], col, id)}`;
   }
 
   function quad(P, uid) {
@@ -179,7 +201,7 @@
         <path d="M-40,34 Q10,54 70,24 Q40,40 -40,34 Z" fill="${C.cream}"/>
         <path d="M-30,-48 q6,18 2,30 M-6,-50 q6,18 2,30 M18,-48 q6,16 2,26" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/></g>
       <g transform="translate(0,${f(by)}) rotate(${f(Q.rot || 0)})">${outfit('quad')}</g>
-      ${leg(hb, F('nb', [hb[0] - 6, gy]), -1, 0)}${leg(hf, F('nf', [hf[0] - 6, gy]), 1, 0)}
+      ${leg(hb, F('nb', [hb[0] - 6, gy]), -1, 0, uid + 'nb')}${leg(hf, F('nf', [hf[0] - 6, gy]), 1, 0, uid + 'nf')}
       ${(LOOK.outfit || 'scarf') === 'scarf' ? scarf(sc[0], sc[1], (Q.rot || 0) - 8, P.knot) : ''}
       <g transform="translate(${f(hp[0])},${f(hp[1])}) scale(.92)">${head(H, uid)}</g>`;
   }

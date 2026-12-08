@@ -1,0 +1,242 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f6ecd8;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- عرض أطفال المدرسة: علي (كرة + هتاف)، عمر (عدسة + وجدتُها)، مريم (طائرة ورقية + تصفيق)، نور (سقي النبتة + شرح النمو)، ثم احتفال جماعي.
+     «ورقٌ ونور» للخلفية، والأطفال بلا إطار ملصق أبيض. بلا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset=".55" stop-color="#f6ecd8"/><stop offset="1" stop-color="#f3dcb4"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".25"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#2b1d14" opacity=".12"/></pattern>
+  <pattern id="bricks" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0,15 H60 M30,0 V15 M0,15 V30 M60,15 V30" stroke="#c97c5a" stroke-width="2" opacity=".35" fill="none"/></pattern>
+  <filter id="paper" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="9" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .07  0 0 0 .08 0"/></filter>
+</defs>
+<g id="cam">
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="880" cy="300" r="360" fill="url(#sun)"/><circle cx="880" cy="300" r="84" fill="#ffd98f" stroke="#e9b25a" stroke-width="4"/>
+  <g id="clouds"></g>
+  <!-- المدرسة: ورق مقصوص -->
+  <g filter="url(#paper)">
+    <path d="M120,1300 V760 L540,560 L960,760 V1300 Z" fill="#f2b48c" stroke="#2b1d14" stroke-width="3"/>
+    <rect x="120" y="760" width="840" height="540" fill="url(#bricks)"/>
+    <path d="M90,780 L540,540 L990,780 L960,800 L540,580 L120,800 Z" fill="#c4553f" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="540" cy="700" r="56" fill="#fffaf0" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M540,700 L540,662 M540,700 L568,712" stroke="#2b1d14" stroke-width="5" stroke-linecap="round"/>
+    <g id="wins"></g>
+    <path d="M470,1300 V1120 Q540,1060 610,1120 V1300 Z" fill="#7a4e33" stroke="#2b1d14" stroke-width="3"/>
+    <circle cx="590" cy="1210" r="6" fill="#ffd27a"/>
+    <path d="M540,560 V470" stroke="#2b1d14" stroke-width="5"/><path id="flag" d="M540,470 Q580,460 610,478 Q640,494 670,480 L670,530 Q640,544 610,528 Q580,512 540,522 Z" fill="#00a88f" stroke="#2b1d14" stroke-width="3"/>
+  </g>
+  <g id="trees" filter="url(#paper)"></g>
+  <g filter="url(#paper)">
+    <path d="M-60,1300 C200,1270 760,1280 1140,1300 L1140,1920 L-60,1920 Z" fill="#7fc97f" stroke="#2b1d14" stroke-width="3"/>
+    <rect x="-60" y="1330" width="1200" height="110" fill="url(#dots)"/>
+  </g>
+  <g id="fence"></g>
+  <g filter="url(#paper)">
+    <path d="M-60,1480 C300,1460 760,1475 1140,1470 L1140,1920 L-60,1920 Z" fill="#f2c77a" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M-60,1680 C300,1660 760,1690 1140,1670 L1140,1920 L-60,1920 Z" fill="#d9a95a"/>
+    <rect x="-60" y="1720" width="1200" height="200" fill="url(#dots)"/>
+  </g>
+</g>
+<ellipse cx="540" cy="1450" rx="640" ry="520" fill="url(#spot)"/>
+<g id="back"></g>
+<g id="kids"></g>
+<g id="front"></g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect width="1080" height="1920" filter="url(#grain)" opacity=".6"/>
+</svg>
+<script src="../characters/school-kids.js"></script>
+<script>
+const DUR = 18, GY = 1720, S = 1.12, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+$('defs').insertAdjacentHTML('beforeend', Kids.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], seg(t, ks[i - 1][0], ks[i][0])); return ks[ks.length - 1][1]; }
+const KA = (t, ks) => [K(t, ks.map(k => [k[0], k[1][0]])), K(t, ks.map(k => [k[0], k[1][1]]))]; // مفاتيح زوج زوايا
+
+// ---- المشهد ----
+$('wins').innerHTML = [[200, 860], [330, 860], [690, 860], [820, 860], [200, 1020], [330, 1020], [690, 1020], [820, 1020]].map(([x, y]) =>
+  `<rect x="${x}" y="${y}" width="70" height="90" rx="6" fill="#bfe3f2" stroke="#2b1d14" stroke-width="3"/><path d="M${x + 35},${y} V${y + 90} M${x},${y + 45} H${x + 70}" stroke="#2b1d14" stroke-width="3"/><rect x="${x - 6}" y="${y + 88}" width="82" height="10" fill="#fffaf0" stroke="#2b1d14" stroke-width="2"/>`).join('');
+$('trees').innerHTML = [[40, 1310, 1], [1040, 1310, .9]].map(([x, y, k]) => `<g transform="translate(${x},${y}) scale(${k})"><path d="M-14,0 C-10,-120 -14,-200 -8,-300 L12,-300 C16,-200 12,-120 16,0Z" fill="#a8744a" stroke="#2b1d14" stroke-width="3"/>
+  ${[[0, -380, 120], [-80, -300, 90], [80, -300, 90], [-40, -460, 90], [50, -450, 80]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+  ${[[-20, -400, 70], [-60, -320, 50], [20, -470, 50]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#7fc97f"/>`).join('')}</g>`).join('');
+$('fence').innerHTML = `<g filter="url(#paper)">${Array.from({ length: 19 }, (_, i) => { const x = -20 + i * 60; return `<path d="M${x},1470 V1390 l14,-16 l14,16 V1470 Z" fill="#fffaf0" stroke="#2b1d14" stroke-width="2.5"/>`; }).join('')}<rect x="-40" y="1408" width="1160" height="12" fill="#fffaf0" stroke="#2b1d14" stroke-width="2.5"/><rect x="-40" y="1444" width="1160" height="12" fill="#fffaf0" stroke="#2b1d14" stroke-width="2.5"/></g>`;
+const CL = [[150, 260, 1], [520, 190, .8], [760, 470, .7]];
+$('clouds').innerHTML = CL.map(([x, y, k], i) => `<g id="cl${i}" filter="url(#paper)"><path transform="scale(${k})" d="M-110,30 Q-120,-20 -60,-24 Q-40,-70 10,-56 Q60,-80 90,-30 Q140,-24 120,30 Z" fill="#fffaf0" stroke="#2b1d14" stroke-width="3"/></g>`).join('');
+
+// ---- الأطفال ----
+const X = { ali: 130, omar: 375, maryam: 625, noor: 865 };
+const POT = [1000, GY];
+function idle(name, t, ph) { // خمول دائم: تنفّس، رمش متباعد، التفات خفيف
+  const w = TAU * t / 4 + ph, bl = ((t + ph * 1.3) % 3.9);
+  return { x: X[name], y: GY, s: S, bob: 2.2 * Math.sin(w * 2), head: { tilt: 2 * Math.sin(w), lid: bump(bl, 1.6, 1.8), lx: .2 * Math.sin(w * .7), smile: .5 },
+    arms: { L: [6 + 1.5 * Math.sin(w * 2), 6], R: [6 + 1.5 * Math.sin(w * 2 + .5), 6] }, braid: .6 * Math.sin(w - .8) };
+}
+// الآخرون ينظرون إلى من يؤدّي دوره
+function watch(P, name, t) {
+  const who = t > 2.5 && t < 5.8 ? 'ali' : t < 9 && t > 5.8 ? 'omar' : t < 12.2 && t > 9 ? 'maryam' : t < 15.6 && t > 12.2 ? 'noor' : null;
+  if (!who || who === name) return P;
+  const tgt = who === 'maryam' && t > 9.9 ? plane(t)[0] : X[who];
+  P.head.lx = lerp(P.head.lx, Math.sign(tgt - X[name]) * .9, seg(t, (who === 'ali' ? 2.5 : who === 'omar' ? 5.8 : who === 'maryam' ? 9 : 12.2), (who === 'ali' ? 2.9 : who === 'omar' ? 6.2 : who === 'maryam' ? 9.4 : 12.6)) * (1 - seg(t, 15.3, 15.7)));
+  if (who === 'maryam' && t > 9.9) P.head.ly = -.8 * seg(t, 9.9, 10.3) * (1 - seg(t, 11.2, 11.6));
+  P.head.tilt += 4 * Math.sign(X[who] - X[name]) * seg(t, 2.8, 3.2);
+  return P;
+}
+function ali(t) {
+  const P = idle('ali', t, 0);
+  if (t > 2.4 && t < 5.9) {
+    // ali_ball_bounce: الكرة في يمناه، يدفعها مرتين مع ثني الركبتين، ثم يمسكها باليدين عند الخصر
+    P.props = { R: 'ball' };
+    P.arms.R = KA(t, [[2.4, [6, 6]], [2.6, [22, 60]], [2.72, [24, 30]], [3.05, [24, 30]], [3.3, [22, 60]], [3.42, [24, 30]], [3.8, [24, 30]], [4.05, [22, 60]], [4.3, [18, 95]], [5.9, [18, 95]]]);
+    P.arms.L = KA(t, [[4.0, [6, 6]], [4.3, [18, 95]], [4.75, [18, 95]], [4.95, [10, 150]], [5.5, [10, 150]], [5.9, [6, 6]]]);
+    const d1 = bump(t, 2.72, 3.3), d2 = bump(t, 3.42, 4.05);
+    P.propDy = 225 * (Math.max(d1, d2) ** .6);
+    P.crouch = 14 * (bump(t, 2.65, 3.2) + bump(t, 3.38, 3.95));
+    P.head.ly = .8 * Math.max(d1, d2); P.head.smile = .9;
+    if (t > 4.3) { P.propDy = 0; P.extraBall = true; }
+    // ali_cheer: قبضتان عند الكتفين، هزّتان، ثم يخفضهما
+    if (t > 4.75) { P.props = {}; const sh = 8 * Math.sin((t - 4.95) * TAU * 3) * seg(t, 4.95, 5.05) * (1 - seg(t, 5.4, 5.6));
+      P.arms.R = KA(t, [[4.75, [18, 95]], [4.95, [10, 150]], [5.5, [10, 150]], [5.9, [6, 6]]]); P.arms.L[0] += sh; P.arms.R[0] += sh;
+      P.head.smile = 1; P.head.brow = 1 * seg(t, 4.85, 5) * (1 - seg(t, 5.5, 5.8)); P.bob += 4 * Math.sin((t - 4.95) * TAU * 3) * seg(t, 4.95, 5.05) * (1 - seg(t, 5.4, 5.6)); }
+  }
+  if (t > 15.6 && t < 17.5) { // احتفال: قفزة صغيرة وهتاف
+    P.crouch = 22 * bump(t, 15.6, 15.9) + 18 * bump(t, 16.35, 16.6); P.air = 70 * bump(t, 15.9, 16.35);
+    P.arms.L = KA(t, [[15.6, [6, 6]], [15.85, [30, 10]], [16.0, [160, 5]], [17.1, [160, 5]], [17.5, [6, 6]]]); P.arms.R = [...P.arms.L];
+    P.arms.L[0] += 8 * Math.sin(t * 20) * seg(t, 16.4, 16.5) * (1 - seg(t, 16.9, 17.1)); P.arms.R[0] = P.arms.L[0];
+    P.head.smile = 1; P.head.mouth = t > 15.9 && t < 16.9 ? 'o' : null; P.head.ly = -.5 * bump(t, 15.9, 16.9);
+  }
+  return P;
+}
+function omar(t) {
+  const P = idle('omar', t, 1.7);
+  if (t > 5.7 && t < 9.1) {
+    // omar_magnify: يرفع العدسة إلى عينه، يميل نحو الدعسوقة ويثبّت نظره، ثم يخفضها
+    P.props = { R: 'magnifier' }; P.armFront = 'R';
+    P.arms.R = KA(t, [[5.8, [6, 6]], [6.0, [40, 90]], [6.3, [95, 220]], [7.3, [95, 220]], [7.55, [40, 90]], [7.8, [12, 8]]]);
+    P.lean = K(t, [[6.1, 0], [6.5, 6], [7.3, 6], [7.6, 0]]); P.crouch = K(t, [[6.1, 0], [6.5, 14], [7.3, 14], [7.6, 0]]);
+    P.head.tilt = K(t, [[6.1, 0], [6.5, 12], [7.3, 12], [7.6, 0]]); P.head.ly = K(t, [[6.0, 0], [6.3, 1], [7.3, 1], [7.6, 0]]); P.head.lx = K(t, [[5.9, 0], [6.15, .8], [7.3, .8], [7.6, 0]]);
+    P.head.brow = bump(t, 6.5, 7.3) * .6;
+    if (t > 7.75) P.props = {};
+    // omar_found_it: تتسع عيناه، يرفع سبابته قرب الكتف ويومئ
+    P.arms.R = t > 7.8 ? KA(t, [[7.8, [12, 8]], [8.05, [40, 200]], [8.6, [40, 200]], [9.0, [6, 6]]]) : P.arms.R;
+    if (t > 7.8) { P.head.brow = bump(t, 7.85, 8.7); P.head.mouth = t < 8.3 ? 'o' : null; P.head.smile = 1; P.head.tilt = -6 * bump(t, 8.25, 8.55); P.bob += -6 * bump(t, 8.25, 8.55); P.armFront = 'R'; }
+  }
+  if (t > 15.6 && t < 17.5) { // omar_adjust_glasses + ابتسامة
+    P.armFront = 'R'; P.arms.R = KA(t, [[15.7, [6, 6]], [15.9, [50, 120]], [16.1, [100, 240]], [16.6, [100, 240]], [16.8, [50, 120]], [17.0, [6, 6]]]);
+    P.head.lid = bump(t, 16.25, 16.4); P.head.smile = 1; P.head.tilt = 5 * bump(t, 16.3, 17);
+  }
+  return P;
+}
+function plane(t) { // مسار الطائرة الورقية (بعد الإطلاق)
+  const k = cl((t - 9.9) / 2.1), x = lerp(X.maryam + 80, 1250, k) - 120 * Math.sin(k * Math.PI * 1.2), y = lerp(GY - 380, 420, k) - 140 * Math.sin(k * Math.PI);
+  const k2 = cl((t - 9.92) / 2.1), x2 = lerp(X.maryam + 80, 1250, k2) - 120 * Math.sin(k2 * Math.PI * 1.2), y2 = lerp(GY - 380, 420, k2) - 140 * Math.sin(k2 * Math.PI);
+  return [x, y, Math.atan2(y2 - y, x2 - x) * 180 / Math.PI];
+}
+function maryam(t) {
+  const P = idle('maryam', t, 3.1);
+  if (t > 8.9 && t < 12.3) {
+    // maryam_paper_plane: تستعد والطائرة في يمناها، ترسلها نحو اليمين، تتابعها بعينيها
+    P.props = t < 9.9 ? { R: 'plane' } : {}; P.armFront = 'R';
+    P.arms.R = KA(t, [[9.0, [6, 6]], [9.35, [70, 100]], [9.65, [96, 120]], [9.85, [118, 10]], [10.05, [100, 0]], [10.6, [60, 10]], [11.0, [6, 6]]]);
+    P.lean = K(t, [[9.3, 0], [9.6, -6], [9.85, 7], [10.4, 0]]);
+    P.head.lx = K(t, [[9.3, 0], [9.6, .6], [9.95, 1], [11.0, 1], [11.3, .2]]); P.head.ly = K(t, [[9.9, 0], [10.3, -1], [11.0, -1], [11.3, 0]]);
+    P.head.smile = .9; P.braid = K(t, [[9.5, -1], [9.95, 1.4], [10.4, -.6], [10.8, .3]]);
+    // maryam_clap: كفّان قرب الصدر، تصفيقتان
+    if (t > 11.0) { const c = Math.abs(Math.sin((t - 11.25) * Math.PI * 4)) * seg(t, 11.2, 11.3) * (1 - seg(t, 11.75, 11.85));
+      const up = seg(t, 11.0, 11.25) * (1 - seg(t, 11.85, 12.2));
+      P.arms.L = [6 + 18 * up, 6 + up * (44 + 52 * (1 - c))];
+      P.arms.R = [...P.arms.L]; P.head.smile = 1; P.head.lx = 0; P.head.ly = 0; P.armFront = null; }
+  }
+  if (t > 15.6 && t < 17.5) { // تصفيق احتفالي
+    const c = Math.abs(Math.sin((t - 15.9) * Math.PI * 4)) * seg(t, 15.85, 15.95) * (1 - seg(t, 16.9, 17.0));
+    const up = seg(t, 15.6, 15.85) * (1 - seg(t, 17.1, 17.5));
+    P.arms.L = [6 + 20 * up, 6 + up * (44 + 52 * (1 - c))]; P.arms.R = [...P.arms.L]; P.head.smile = 1; P.braid = .8 * Math.sin(t * 12) * up;
+  }
+  return P;
+}
+function noor(t) {
+  const P = idle('noor', t, 4.6);
+  if (t > 12.1 && t < 15.7) {
+    // noor_water_plant: تميل الإبريق نحو الأصيص، تستقر بينما ينزل الماء، ثم تعيده
+    P.props = t < 14.3 ? { R: 'can' } : {};
+    P.arms.R = KA(t, [[12.2, [6, 6]], [12.6, [62, 26]], [14.0, [62, 26]], [14.3, [20, 10]], [14.45, [10, 30]]]);
+    P.propTip = K(t, [[12.6, 0], [12.9, 32], [13.9, 32], [14.1, 0]]);
+    P.head.lx = K(t, [[12.2, 0], [12.5, 1], [14.3, 1], [14.6, .3]]); P.head.ly = K(t, [[12.3, 0], [12.6, .7], [14.1, .7], [14.4, 0]]); P.head.tilt = K(t, [[12.4, 0], [12.7, 8], [14.1, 8], [14.4, 0]]);
+    // noor_explain_growth: كفّها من الخصر إلى الكتف بمحاذاة النبتة، تثبتها، ثم تخفضها
+    if (t > 14.3) { P.arms.R = KA(t, [[14.3, [10, 30]], [14.5, [40, 40]], [15.1, [82, 24]], [15.4, [82, 24]], [15.7, [6, 6]]]); P.head.smile = 1; P.head.lx = K(t, [[14.4, .3], [14.8, 0]]); P.bob += -5 * bump(t, 15.1, 15.4); }
+  }
+  if (t > 15.6 && t < 17.5) { P.head.tilt = 8 * bump(t, 15.8, 16.5) - 6 * bump(t, 16.5, 17.2); P.bob += -6 * bump(t, 16.0, 16.3) - 6 * bump(t, 16.6, 16.9); P.head.smile = 1;
+    P.arms.L = KA(t, [[15.7, [6, 6]], [16.0, [30, 60]], [17.0, [30, 60]], [17.4, [6, 6]]]); P.arms.R = [...P.arms.L]; }
+  return P;
+}
+
+// ---- عناصر مستقلة ----
+function ballFree(t) { // الكرة بين اليدين بعد الإمساك (4.3 → 4.75)
+  if (t < 4.3 || t > 4.78) return '';
+  return `<g transform="translate(${X.ali + 0},${GY - 248 * S}) scale(${S})"><circle r="30" fill="#ff8a3d" stroke="#3b2418" stroke-width="4"/><path d="M-30,0 H30 M0,-30 V30 M-21,-21 Q0,0 -21,21 M21,-21 Q0,0 21,21" fill="none" stroke="#3b2418" stroke-width="2.5"/></g>`;
+}
+function ballDown(t) { // بعد الهتاف تبقى الكرة عند قدمي علي
+  if (t < 4.75 || t > 17.9) return '';
+  const k = seg(t, 4.75, 5.05), y = lerp(GY - 248 * S, GY - 30, k) - 40 * bump(t, 5.05, 5.3);
+  return `<g transform="translate(${X.ali + 70 * k},${y.toFixed(1)}) rotate(${(k * 200).toFixed(0)}) scale(${S})"><circle r="30" fill="#ff8a3d" stroke="#3b2418" stroke-width="4"/><path d="M-30,0 H30 M0,-30 V30 M-21,-21 Q0,0 -21,21 M21,-21 Q0,0 21,21" fill="none" stroke="#3b2418" stroke-width="2.5"/></g>`;
+}
+function ladybug(t) { // الدعسوقة أمام عمر
+  const x = X.omar + 95 + 10 * Math.sin(t * 1.3), y = GY + 18, w = Math.abs(Math.sin(t * 30)) * bump(t, 8.0, 8.6);
+  return `<g transform="translate(${x.toFixed(1)},${y})"><ellipse cx="0" cy="0" rx="18" ry="14" fill="#d63a2f" stroke="#2b1d14" stroke-width="3"/><path d="M0,-14 V14" stroke="#2b1d14" stroke-width="2.5"/><circle cx="-7" cy="-3" r="3.2" fill="#2b1d14"/><circle cx="8" cy="4" r="3.2" fill="#2b1d14"/><circle cx="17" cy="-4" r="7" fill="#2b1d14"/>${w ? `<ellipse cx="-6" cy="-14" rx="${(12 * w).toFixed(1)}" ry="6" fill="#fffaf0" opacity=".7"/>` : ''}</g>`;
+}
+function planeFree(t) {
+  if (t < 9.9 || t > 12.1) return '';
+  const [x, y, a] = plane(t);
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(1.1)"><path d="M-40,0 L40,-14 L-10,14 Z" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><path d="M-10,14 L-4,2 L40,-14" fill="#e9e1cf" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/></g>
+    ${[1, 2, 3].map(i => { const [px, py] = plane(t - i * .07); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${5 - i}" fill="#fffaf0" opacity="${(.8 - i * .2).toFixed(2)}"/>`; }).join('')}`;
+}
+function pot(t) { // الأصيص والنبتة تنمو مع السقي
+  const g = .45 + .55 * seg(t, 13.0, 14.3), [x, y] = POT;
+  const leaves = `<g transform="translate(${x},${y - 70}) scale(${g.toFixed(3)})"><path d="M0,0 Q-4,-60 2,-120" stroke="#3f8a3f" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M0,-40 Q-46,-56 -54,-92 Q-14,-84 0,-48Z M2,-70 Q44,-88 54,-124 Q14,-116 2,-78Z M2,-118 Q-20,-150 0,-168 Q20,-150 2,-118Z" fill="#5aa95a" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/>
+    ${seg(t, 14.0, 14.4) > 0 ? `<g transform="translate(2,-170) scale(${seg(t, 14.0, 14.4).toFixed(3)})">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-14" rx="9" ry="14" transform="rotate(${a})" fill="#ff8fa3" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}<circle r="7" fill="#ffcf7a" stroke="#2b1d14" stroke-width="2.5"/></g>` : ''}</g>`;
+  return `${leaves}<path d="M${x - 46},${y - 76} L${x + 46},${y - 76} L${x + 36},${y} L${x - 36},${y} Z" fill="#d9734a" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><rect x="${x - 52}" y="${y - 88}" width="104" height="18" rx="6" fill="#e98a5f" stroke="#2b1d14" stroke-width="3"/>`;
+}
+function water(t) { // قطرات من فوهة الإبريق
+  if (t < 12.9 || t > 14.05) return '';
+  let o = ''; for (let i = 0; i < 9; i++) { const k = ((t * 2.6 + i / 9) % 1), x = 1050 - 30 * k + (i % 3 - 1) * 6, y = GY - 400 + 300 * k * k;
+    o += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="8" fill="#7fd0f0" stroke="#2b6f8f" stroke-width="2" opacity="${(1 - k * .3).toFixed(2)}"/>`; }
+  return o;
+}
+// الحركة التوقيعية لـ«ورقٌ ونور»: الكوكبة الذهبية — نجمة ترسم نفسها في السماء عند الاحتفال
+function constellation(t) {
+  const k = seg(t, 15.9, 16.9), out = 1 - seg(t, 17.2, 17.7); if (k <= 0 || out <= 0) return '';
+  const cx = 540, cy = 330, R = 170, r = 72, P = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; P.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
+  const n = k * 10; let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for (let i = 1; i <= Math.floor(n); i++) d += `L${P[i % 10][0].toFixed(1)},${P[i % 10][1].toFixed(1)}`;
+  const fr = n - Math.floor(n), a = P[Math.floor(n) % 10], b = P[(Math.floor(n) + 1) % 10]; if (k < 1) d += `L${lerp(a[0], b[0], fr).toFixed(1)},${lerp(a[1], b[1], fr).toFixed(1)}`;
+  return `<g opacity="${out.toFixed(2)}"><circle cx="${cx}" cy="${cy}" r="${(260 * k).toFixed(0)}" fill="url(#glow)" opacity=".5"/><path d="${d}" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linejoin="round" stroke-dasharray="2 16" stroke-linecap="round"/>
+    ${P.slice(0, Math.floor(n) + 1).map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="13" fill="url(#glow)"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#fff6d8"/>`).join('')}</g>`;
+}
+function sparks(t) { // شرارات مربعة حول الأطفال في الاحتفال
+  const k = cl((t - 16.0) / .8); if (k <= 0 || k >= 1) return '';
+  let o = ''; for (let i = 0; i < 22; i++) { const a = i * 2.4, cx = [X.ali, X.omar, X.maryam, X.noor][i % 4], r = 120 + 160 * k, sz = 16 * (1 - k);
+    const x = cx + r * Math.cos(a), y = GY - 380 + r * .6 * Math.sin(a);
+    o += `<rect x="${(x - sz / 2).toFixed(1)}" y="${(y - sz / 2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" transform="rotate(${(k * 200 + i * 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#ffd27a', '#ff8fa3', '#7fd0f0', '#b7a2e0'][i % 4]}" stroke="#2b1d14" stroke-width="2"/>`; }
+  return o;
+}
+
+function seek(t) {
+  $('cam').setAttribute('transform', `translate(${(5 * Math.sin(t * .4)).toFixed(1)},${(3 * Math.sin(t * .3)).toFixed(1)})`);
+  CL.forEach((c, i) => $('cl' + i).setAttribute('transform', `translate(${(((c[0] + t * (7 + i * 4) + 200) % 1400) - 200).toFixed(1)},${c[1]})`));
+  $('flag').setAttribute('d', `M540,470 Q580,${(460 + 6 * Math.sin(t * 5)).toFixed(1)} 610,478 Q640,${(494 - 6 * Math.sin(t * 5 + 1)).toFixed(1)} 670,480 L670,530 Q640,${(544 - 6 * Math.sin(t * 5 + 1)).toFixed(1)} 610,528 Q580,${(512 + 6 * Math.sin(t * 5)).toFixed(1)} 540,522 Z`);
+  const ps = { ali: watch(ali(t), 'ali', t), omar: watch(omar(t), 'omar', t), maryam: watch(maryam(t), 'maryam', t), noor: watch(noor(t), 'noor', t) };
+  $('kids').innerHTML = ['ali', 'omar', 'maryam', 'noor'].map(n => Kids.draw(n, ps[n])).join('');
+  $('back').innerHTML = ladybug(t) + pot(t);
+  $('front').innerHTML = ballFree(t) + ballDown(t) + water(t) + planeFree(t) + constellation(t) + sparks(t);
+}
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>
