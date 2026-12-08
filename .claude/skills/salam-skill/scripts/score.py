@@ -478,6 +478,20 @@ def section(buf, s, bpm, key):
             if k % 4 == 0:
                 for dd in (0, 2, 4): add(buf, brass(hz(sc[(deg + dd) % 7]), beat * 0.4), t, 0.14 * g)
             if k % 8 == 6: tq2 = tt(0.12); add(buf, np.sin(2 * np.pi * 2800 * tq2 * (1 + 0.04 * np.sin(2 * np.pi * 30 * tq2))) * 0.15 * np.minimum(1, tq2 / 0.01), t, g)
+    if st == 'toyband':   # فرقة ألعاب: بيانو ألعاب (نغمات معدنية قصيرة) + غلوكنشبيل + يوكوليلي ضرب + تصفيق صغير؛ soft=هادئ
+        soft = s.get('soft', 0); n = int((b - a) / beat); mel = [0, 2, 4, 2, 4, 5, 4, None, 2, 4, 5, 7, 5, 4, 2, None]
+        def toyp(f, d=0.35):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.6 * np.sin(2 * np.pi * f * 2.76 * tq) * np.exp(-tq * 18) + 0.3 * np.sin(2 * np.pi * f * 5.4 * tq) * np.exp(-tq * 40)) * np.exp(-tq * 7) * np.minimum(1, tq / 0.002) * 0.22
+        for k in range(n):
+            t = a + k * beat; deg = [0, 3, 4, 0][(k // 4) % 4]
+            for h in range(2):
+                m = mel[(k * 2 + h) % 16]
+                if m is not None: add(buf, toyp(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + h * beat / 2, (0.6 if soft else 0.9) * g)
+            if not soft:
+                for dd in (0, 2, 4): add(buf, pluck(hz(sc[(deg + dd) % 7] - 12 + (12 if deg + dd >= 7 else 0)), 0.18), t + dd * 0.008, 0.14 * g)
+                if k % 2 == 1: add(buf, clap(0.5), t, 0.5 * g)
+                if k % 4 == 0: add(buf, bell(hz(sc[deg] + 24), 0.8), t, 0.1 * g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.35), t, (0.2 if soft else 0.35) * g)
     if st == 'roll':   # قرع يتسارع ويعلو
         t = a
         while t < b:
@@ -546,6 +560,8 @@ def sfx(buf, name, t0, d=1.0, extra=None, ev=None):
             tc = tt(0.012); add(buf, hp(noise(0.012), 0.6) * np.exp(-tc * 400) * 0.35, t0 + t); t += 1 / 22; k += 1
     elif name == 'bounce':
         t = tt(0.18); add(buf, np.sin(2 * np.pi * 120 * t) * np.exp(-t * 28) * 0.45, t0)
+    elif name == 'xylo':   # ["xylo", t, نصف_درجة_من_A4]: نغمة إكسيليفون واحدة (للعدّ التصاعدي)
+        f = hz(d); tq = tt(0.6); add(buf, (np.sin(2 * np.pi * f * tq) + 0.4 * np.sin(2 * np.pi * f * 3.93 * tq) * np.exp(-tq * 25)) * np.exp(-tq * 6) * np.minimum(1, tq / 0.001) * 0.5, t0)
     elif name == 'ding':
         add(buf, bell(hz(15), 1.6), t0, 1.6); add(buf, bell(hz(22), 1.6), t0 + 0.08, 1.0)
     elif name == 'pop':
