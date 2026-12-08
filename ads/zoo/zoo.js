@@ -61,10 +61,10 @@ function giraffeB() {
   const spots = [[780, 1160, 26], [850, 1210, 30], [920, 1150, 22], [960, 1220, 20], [740, 1220, 18], [870, 1120, 18]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d9902f"/>`).join('');
   return `${tree(1010, 1480, 1.3, '#7fd09a', '#5cb47e')}<ellipse cx="840" cy="${GY + 4}" rx="230" ry="26" fill="url(#clShadow)"/>
   <g filter="url(#clay)">${legs}</g><g id="gTail"><path d="M1030 1170 Q 1070 1230 1060 1300" stroke="#d9902f" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="1060" cy="1305" rx="14" ry="22" fill="#6b4528"/></g>
-  <g filter="url(#clay)"><ellipse cx="850" cy="1180" rx="195" ry="112" fill="#f6c453"/></g><g clip-path="none">${spots}</g>`;
+  <g filter="url(#clay)"><ellipse cx="850" cy="1180" rx="195" ry="112" fill="#f6c453"/></g><g clip-path="none">${spots}</g><g id="gNeck" filter="url(#clay)"><path id="gN1" d="" stroke="#f6c453" stroke-width="80" fill="none" stroke-linecap="round"/></g><path id="gN2" d="" stroke="#d9902f" stroke-width="30" fill="none" stroke-linecap="round" stroke-dasharray="2 62" opacity=".95"/>`;
 }
 function giraffeF() {
-  return `<g id="gNeck" filter="url(#clay)"><path id="gN1" d="" stroke="#f6c453" stroke-width="80" fill="none" stroke-linecap="round"/></g><path id="gN2" d="" stroke="#d9902f" stroke-width="30" fill="none" stroke-linecap="round" stroke-dasharray="2 62" opacity=".95"/>
+  return `
   <g id="gHead"><g filter="url(#clay)"><ellipse cx="-70" cy="0" rx="86" ry="58" fill="#f6c453"/><ellipse cx="-145" cy="22" rx="54" ry="40" fill="#fbdc8e"/>
     <path d="M-40 -46 L-32 -110 M-6 -42 L6 -104" stroke="#d9902f" stroke-width="14" stroke-linecap="round"/><circle cx="-32" cy="-114" r="15" fill="#6b4528"/><circle cx="6" cy="-108" r="15" fill="#6b4528"/>
     <ellipse cx="6" cy="-26" rx="36" ry="15" transform="rotate(25 6 -26)" fill="#f6c453"/></g>
@@ -90,11 +90,11 @@ function elephantB() {
   <path d="M560 1138 q 22 -14 44 -2" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
   <ellipse cx="625" cy="1250" rx="22" ry="12" fill="#ff9ec7" opacity=".6"/>
   <path d="M598 1300 q 26 18 52 4" stroke="#7d87a0" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/><g id="eRain"></g>`;
+  <path d="M560 1306 q -20 16 -34 36 q 20 -6 40 -24" fill="#fffdf8" filter="url(#claySm)"/><g id="eRain"></g><g filter="url(#clay)"><path id="eT1" d="" stroke="#c3cde0" stroke-width="64" fill="none" stroke-linecap="round"/></g><path id="eT2" d="" stroke="#a5b0c6" stroke-width="58" fill="none" stroke-dasharray="3 30" opacity=".55"/>
+  <ellipse id="eTip" rx="22" ry="14" fill="#8e98b0"/>`;
 }
 function elephantF() {
-  return `<g filter="url(#clay)"><path id="eT1" d="" stroke="#c3cde0" stroke-width="64" fill="none" stroke-linecap="round"/></g><path id="eT2" d="" stroke="#a5b0c6" stroke-width="58" fill="none" stroke-dasharray="3 30" opacity=".55"/>
-  <ellipse id="eTip" rx="22" ry="14" fill="#8e98b0"/><g id="eSpray"></g>
+  return `<g id="eSpray"></g>
   <g id="frog"><g filter="url(#claySm)"><ellipse cx="0" cy="-22" rx="34" ry="24" fill="#6fd06a"/><circle cx="-16" cy="-44" r="13" fill="#6fd06a"/><circle cx="16" cy="-44" r="13" fill="#6fd06a"/><ellipse cx="-26" cy="-4" rx="14" ry="7" fill="#5cbf58"/><ellipse cx="26" cy="-4" rx="14" ry="7" fill="#5cbf58"/></g>
     <circle cx="-16" cy="-45" r="7" fill="#fff"/><circle cx="16" cy="-45" r="7" fill="#fff"/><circle cx="-15" cy="-44" r="4" fill="#2b1d14"/><circle cx="17" cy="-44" r="4" fill="#2b1d14"/>
     <path d="M-12 -20 Q 0 -12 12 -20" stroke="#2b6a2a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse id="frogS" cx="0" cy="-12" rx="0" ry="0" fill="#ffd0e0" opacity=".85"/></g>`;
