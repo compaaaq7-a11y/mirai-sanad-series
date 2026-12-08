@@ -163,29 +163,29 @@ function lionB() {
   </g>`;
 }
 // ---------- أداء الطفلين بإطارات مفتاحية ----------
-const N0 = { x: 0, j: 0, lean: 0, sq: 0, aL: 8, aR: -8, tilt: 0, lx: 0, ly: 0, mo: .15, mf: 0, mO: 0, eye: 1, lg: 0, wd: 0, clap: 0, shk: 0, tip: 0, chew: 0 };
+const N0 = { x: 0, j: 0, lean: 0, sq: 0, aL: 8, aR: -8, tilt: 0, lx: 0, ly: 0, mo: .15, mf: 0, mO: 0, eye: 1, lg: 0, wd: 0, clap: 0, shk: 0, tip: 0, chew: 0, rL: 1, rR: 1 };
 function keys(list) { const out = []; let cur = { ...N0 }; for (const [t, o] of list) { cur = o === 'N' ? { ...N0 } : { ...cur, ...o }; out.push([t, { ...cur }]); } return out; }
 const SK = keys([[0, {}], [.22, { sq: .12, mo: .3 }], [.42, { sq: 0, j: 70, aL: 150, aR: -150, mo: .8 }], [.72, { j: 0, sq: .08 }], [.95, { sq: 0, aL: 40, aR: -40, mo: .6 }], [2.2, { aL: 8, aR: -8, mo: .3 }],
   [5.0, 'N'], [5.5, { ly: -1, mO: 1, mo: .5, tilt: -3 }], [6.6, { lean: -4, mo: .7 }], [7.4, { mo: .4 }], [7.65, { eye: .1, sq: .06, mO: 0, mo: .2, lean: 0 }], [8.5, {}],
-  [8.8, { eye: 1, mO: 1, mo: .6, aL: 165, tilt: 4 }], [9.6, { mO: 0, mo: .5, ly: 0 }], [10.0, { eye: .35, mo: .85, lg: 1, aL: 60, tilt: 0 }], [10.8, { eye: 1, mo: .3, lg: 0, aL: 8 }],
+  [8.8, { eye: 1, mO: 1, mo: .6, aL: 158, tilt: 4 }], [9.6, { mO: 0, mo: .5, ly: 0 }], [10.0, { eye: .35, mo: .85, lg: 1, aL: 60, tilt: 0 }], [10.8, { eye: 1, mo: .3, lg: 0, aL: 8 }],
   [13.4, { lx: 1, mo: .25 }], [14.6, { ly: -.4, mo: .4 }], [15.3, { mO: 1, mo: .5 }], [15.75, { eye: .1, mo: .7, sq: .05, aL: 60, aR: -60, lean: -6 }], [16.6, { mo: .5 }], [16.7, { shk: 1 }], [17.3, { shk: 0, eye: 1, lean: 0, sq: 0, aL: 8, aR: -8 }],
   [17.6, { ly: -1, lx: 0, mO: 1, mo: .8, aL: 150, aR: -150 }], [19.2, { mO: 0, mo: .75, aL: 140, aR: -140, eye: .35, lg: .6 }], [20.0, 'N'],
-  [22.4, { lx: 1, mo: .3 }], [22.8, { aR: -70, mo: .5 }], [23.15, {}], [23.45, { aR: -20, lx: 0, mo: .3 }], [23.95, { aR: 145, mo: 1 }], [24.25, {}], [24.4, { aR: 138, mo: .05, sq: .05 }],
-  [24.65, { aR: 115, lx: .7, ly: .7, mo: .1, tilt: 6, sq: 0 }], [25.2, { ly: -1, lx: -.3, aR: 50, tilt: -2, mo: .35, mO: 1 }], [25.55, { mf: 1, mO: 0, mo: .2, ly: .3, lx: 0, tilt: 7, aR: -8 }], [26.2, { lx: 1 }],
-  [26.55, { aR: -70, mf: 0, mo: .5, tilt: 0 }], [27.0, { aR: -20, mo: .6, eye: .35 }], [27.3, { aR: 145, mo: .7, eye: 1, lx: 0 }], [27.55, { aR: 140, mo: .1, chew: 1 }], [28.1, { aR: 8, chew: 0, mo: .3 }],
+  [22.4, { lx: 1, mo: .3 }], [22.8, { aR: -70, mo: .5 }], [23.15, {}], [23.45, { aR: -20, lx: 0, mo: .3 }], [23.95, { aR: 145, rR: .8, mo: 1 }], [24.25, {}], [24.4, { aR: 138, mo: .05, sq: .05 }],
+  [24.65, { aR: 115, rR: .9, lx: .7, ly: .7, mo: .1, tilt: 6, sq: 0 }], [25.2, { ly: -1, lx: -.3, aR: 50, rR: 1, tilt: -2, mo: .35, mO: 1 }], [25.55, { mf: 1, mO: 0, mo: .2, ly: .3, lx: 0, tilt: 7, aR: -8 }], [26.2, { lx: 1 }],
+  [26.55, { aR: -70, mf: 0, mo: .5, tilt: 0 }], [27.0, { aR: -20, mo: .6, eye: .35 }], [27.3, { aR: 145, rR: .8, mo: .7, eye: 1, lx: 0 }], [27.55, { aR: 140, mo: .1, chew: 1 }], [28.1, { aR: 8, rR: 1, chew: 0, mo: .3 }],
   [30.2, { lx: 1 }], [30.45, { wd: 1, aL: 22, aR: -22, mo: .5, lx: 0 }], [33.0, { wd: 0, aL: 8, aR: -8, lx: 1, mO: 1, mo: .6 }], [33.55, { clap: 1, mO: 0, mo: .8, eye: .35, lg: .5 }], [34.5, 'N'],
-  [34.7, { tip: 1, mo: .1 }], [36.0, { tip: 0, lean: 6, lx: 1, mo: .1 }], [36.8, { mO: 1, mo: .3 }], [37.25, {}], [37.45, { x: 36, j: 55, aL: 150, aR: 100, eye: 1, mo: .9, lean: 8 }], [37.75, { j: 0 }],
-  [38.1, { mO: 0, mo: .5 }], [38.45, { x: 0, lean: 0, aL: 8, aR: -8, lg: .8, eye: .35, mo: .8 }], [38.9, 'N'], [40, 'N']]);
+  [34.7, { tip: 1, mo: .1 }], [36.0, { tip: 0, lean: 6, lx: 1, mo: .1 }], [36.8, { mO: 1, mo: .3 }], [37.25, {}], [37.45, { x: 36, j: 55, aL: 150, aR: 100, rR: .85, eye: 1, mo: .9, lean: 8 }], [37.75, { j: 0 }],
+  [38.1, { mO: 0, mo: .5 }], [38.45, { x: 0, lean: 0, aL: 8, aR: -8, rR: 1, lg: .8, eye: .35, mo: .8 }], [38.9, 'N'], [40, 'N']]);
 const MK = keys([[0, {}], [.22, { sq: .12, mo: .3 }], [.45, { sq: 0, j: 82, aL: 150, aR: -150, mo: .8 }], [.75, { j: 0, sq: .08 }], [.98, { sq: 0, aL: 40, aR: -40, mo: .6 }], [2.2, { aL: 8, aR: -8, mo: .3 }],
-  [5.0, 'N'], [5.35, { aR: -160, ly: -1, mo: .6 }], [6.4, { aR: -10, mO: 1, mo: .5, lx: -.5 }], [7.6, { lx: -1, ly: 0, mO: 0, mo: .3 }], [8.35, { aR: 149, eye: .35, mo: .7, lg: 1 }], [10.3, { aR: 60, lg: .6 }], [10.9, 'N'],
-  [13.4, { lx: 1 }], [14.6, { ly: -.5, mO: 1, mo: .4 }], [15.2, { mo: .6 }], [15.42, { sq: .32, aL: 160, aR: -160, eye: .1, mO: 0, mo: .2 }], [16.6, {}], [17.0, { sq: 0, aL: 8, aR: -8, eye: 1, lx: -1, ly: 0, mo: .5 }],
+  [5.0, 'N'], [5.35, { aR: -160, ly: -1, mo: .6 }], [6.4, { aR: -10, mO: 1, mo: .5, lx: -.5 }], [7.6, { lx: -1, ly: 0, mO: 0, mo: .3 }], [8.35, { aR: 149, rR: .8, eye: .35, mo: .7, lg: 1 }], [10.3, { aR: 60, rR: 1, lg: .6 }], [10.9, 'N'],
+  [13.4, { lx: 1 }], [14.6, { ly: -.5, mO: 1, mo: .4 }], [15.2, { mo: .6 }], [15.42, { sq: .32, aL: 160, aR: -160, rL: .72, rR: .72, eye: .1, mO: 0, mo: .2 }], [16.6, {}], [17.0, { sq: 0, aL: 8, aR: -8, rL: 1, rR: 1, eye: 1, lx: -1, ly: 0, mo: .5 }],
   [17.6, { ly: -1, lx: 0, mO: 1, mo: .8, aL: 150, aR: -150 }], [19.2, { eye: .35, lg: .5, mO: 0, mo: .7, aL: 140, aR: -140 }], [20.0, 'N'],
   [22.4, {}], [22.55, { aL: 30, aR: -30, mo: .5, lx: -1 }], [22.85, { aL: 70 }], [23.15, {}], [23.45, { aL: 8, lx: 0 }], [23.9, { lx: -1, ly: -.5, mO: 1, mo: .5 }], [24.3, { mo: .8, aL: 60, aR: -60 }],
   [24.8, { ly: -1, lx: -.6, mo: .5, aL: 8, aR: -8 }], [25.5, { lx: -1, ly: 0, mO: 0, mf: .6, mo: .2 }], [25.85, { aL: -40, aR: 40, lx: 0, ly: .6, mo: .3, mf: 0 }], [26.15, {}],
-  [26.45, { aL: 70, aR: -10, lx: -1, ly: 0, mo: .5 }], [26.75, {}], [27.05, { aL: 8, eye: .35, mo: .7 }], [27.4, { aR: 149, eye: 1, mo: .6, lx: 0 }], [27.65, { aR: 140, mo: .1, chew: 1 }], [28.1, { aR: -8, chew: 0, mo: .3 }],
+  [26.45, { aL: 70, aR: -10, lx: -1, ly: 0, mo: .5 }], [26.75, {}], [27.05, { aL: 8, eye: .35, mo: .7 }], [27.4, { aR: 149, rR: .8, eye: 1, mo: .6, lx: 0 }], [27.65, { aR: 140, mo: .1, chew: 1 }], [28.1, { aR: -8, rR: 1, chew: 0, mo: .3 }],
   [30.2, { lx: 1 }], [30.45, { wd: 1, aL: 22, aR: -22, mo: .5, lx: 0 }], [33.0, { wd: 0, aL: 8, aR: -8, mO: 1, mo: .7, lx: 1 }], [33.55, { clap: 1, lg: .5, eye: .35, mo: .8, mO: 0 }], [34.5, 'N'],
-  [34.8, { tip: 1, aR: 149, mo: .1 }], [36.0, { tip: 0, lean: 6, lx: 1 }], [36.8, { mO: 1, mo: .3 }], [37.25, {}], [37.45, { x: -36, j: 62, aL: -100, aR: -150, eye: 1, mo: .9, lean: -8 }], [37.75, { j: 0 }],
-  [38.1, { mO: 0, mo: .5 }], [38.45, { x: 0, lean: 0, aL: 8, aR: -8, lg: .8, eye: .35, mo: .8 }], [38.9, 'N'], [40, 'N']]);
+  [34.8, { tip: 1, aR: 149, rR: .8, mo: .1 }], [36.0, { tip: 0, lean: 6, lx: 1 }], [36.8, { mO: 1, mo: .3 }], [37.25, {}], [37.45, { x: -36, j: 62, aL: -100, aR: -150, rL: .85, rR: 1, eye: 1, mo: .9, lean: -8 }], [37.75, { j: 0 }],
+  [38.1, { mO: 0, mo: .5 }], [38.45, { x: 0, lean: 0, aL: 8, aR: -8, rL: 1, lg: .8, eye: .35, mo: .8 }], [38.9, 'N'], [40, 'N']]);
 const SNAP = new Set(['mO', 'wd', 'clap', 'tip', 'chew', 'shk']);
 function poseAt(KS, t) {
   let i = 0; while (i < KS.length - 2 && KS[i + 1][0] <= t) i++;
@@ -220,16 +220,71 @@ function kid(who, t) {
   if (P.lg) { j += Math.abs(Math.sin(t * 16)) * 8 * P.lg; tilt += Math.sin(t * 16) * 3 * P.lg; }
   if (P.shk) { const k = seg(t, 16.7, 17.3); lean += Math.sin(k * Math.PI * 10) * 9 * (1 - k); tilt += Math.sin(k * Math.PI * 10 + 1) * 10 * (1 - k); }
   if (P.chew) mo = .08 + Math.abs(Math.sin(t * 12)) * .25;
-  const X = (who === 'S' ? SX : MX) + x, sy = 1 - sq, sx = 1 + sq * .6;
-  $('w' + who).setAttribute('transform', `translate(${f1(X)} ${f1(GY - j)}) rotate(${f1(lean)}) scale(${(K * sx).toFixed(4)} ${(K * sy).toFixed(4)}) translate(${-cx} -1712)`);
-  $('sh' + who).setAttribute('cx', f1(X)); $('sh' + who).setAttribute('rx', f1((who === 'S' ? 78 : 80) * (1 - Math.min(.5, j / 220))));
-  $(who + 'aL').setAttribute('transform', `rotate(${f1(aL)} ${SHO[who].L[0]} ${SHO[who].L[1]})`);
-  $(who + 'aR').setAttribute('transform', `rotate(${f1(aR)} ${SHO[who].R[0]} ${SHO[who].R[1]})`);
+  const X = (who === 'S' ? SX : MX) + x, RG = RIG[who], s = 1 / K;
+  // ---- الهيكل: جذع يحمله الورك فوق قدمين ثابتتين، وركبتان وكوعان بحركية عكسية ----
+  let drop = Math.min(clamp(sq, 0, 1) * 650, 125), sy = 1 - Math.max(0, sq - .2) * .6, bx = 0, liftL = 0, liftR = 0, fxL = 0, fxR = 0, rotL = 0, rotR = 0, rL = P.rL, rR = P.rR;
+  if (w) { const ph = (t - w[0]) * (P.tip ? 2.6 : 4.4) * Math.PI + off * Math.PI, ramp = sm(seg(t, w[0], w[0] + .25)) * sm(seg(t, w[1], w[1] - .25)), H = P.tip ? 70 : 46, sn = Math.sin(ph);
+    liftL = Math.max(0, sn) * H * ramp; liftR = Math.max(0, -sn) * H * ramp; rotL = Math.max(0, sn) * -14 * ramp; rotR = Math.max(0, -sn) * 14 * ramp;
+    drop += (1 - Math.abs(sn)) * 16 * ramp; bx += sn * 9 * ramp; j -= Math.abs(sn) * (P.tip ? 30 : 16) * ramp;
+    const lag = Math.sin(ph - .5); rL = rL - (1 - Math.abs(lag)) * .04 * ramp; rR = rR - Math.abs(lag) * .05 * ramp; }
+  if (P.wd) { const ph = (t - 30.45) / BEAT * Math.PI, sn = Math.sin(ph); liftL = Math.max(0, -sn) * 30; liftR = Math.max(0, sn) * 30; drop += (1 - Math.abs(sn)) * 14; j -= Math.abs(sn) * 10; }
+  if (P.lg) { j -= Math.abs(Math.sin(t * 16)) * 8 * P.lg; drop += Math.abs(Math.sin(t * 16)) * 14 * P.lg; }
+  if (j > 6) { const tk = clamp(j / 50) * 34; liftL += tk; liftR += tk; rotL -= tk * .3; rotR += tk * .3; }
+  const jj = Math.max(0, j);
+  $('w' + who).setAttribute('transform', `translate(${f1(X)} ${f1(GY - jj)}) scale(${K}) translate(${-cx} -1712)`);
+  $('sh' + who).setAttribute('cx', f1(X)); $('sh' + who).setAttribute('rx', f1((who === 'S' ? 78 : 80) * (1 - Math.min(.5, jj / 220))));
+  // الجذع: يهبط ويميل حول الورك
+  const PV = [cx, RG.hipY], bodyT = p => { const dx = p[0] - PV[0], dy = (p[1] - PV[1]) * sy, c = Math.cos(lean * Math.PI / 180), sn2 = Math.sin(lean * Math.PI / 180); return [PV[0] + dx * c - dy * sn2 + bx, PV[1] + dx * sn2 + dy * c + drop]; };
+  $(who + 'body').setAttribute('transform', `translate(${f1(bx)} ${f1(drop)}) rotate(${f1(lean)} ${PV[0]} ${PV[1]}) translate(${PV[0]} ${PV[1]}) scale(1 ${sy.toFixed(3)}) translate(${-PV[0]} ${-PV[1]})`);
+  // الساقان
+  for (const [L, lift, fx, rot, side] of [['L', liftL, fxL, rotL, -1], ['R', liftR, fxR, rotR, 1]]) {
+    const hip = bodyT(RG['hip' + L]), an = [RG['ank' + L][0] + fx, RG['ank' + L][1] - lift], kn = ik(hip, an, RG.thigh, RG.shin, side, cx, .55);
+    const d = `M${f1(hip[0])} ${f1(hip[1])} L${f1(kn[0])} ${f1(kn[1])} L${f1(an[0])} ${f1(an[1])}`;
+    $(who + 'lg' + L + '0').setAttribute('d', d); $(who + 'lg' + L + '1').setAttribute('d', d);
+    if (RG.cuff) { const ux = an[0] - kn[0], uy = an[1] - kn[1], ul = Math.hypot(ux, uy) || 1, c = [an[0] - ux / ul * 18, an[1] - uy / ul * 18], px = -uy / ul * 34, py = ux / ul * 34;
+      $(who + 'cf' + L).setAttribute('d', `M${f1(c[0] - px)} ${f1(c[1] - py)} L${f1(c[0] + px)} ${f1(c[1] + py)}`); }
+    $(who + 'ft' + L).setAttribute('transform', `translate(${f1(an[0] - RG['ank' + L][0])} ${f1(an[1] - RG['ank' + L][1])}) rotate(${f1(rot)} ${RG['ank' + L][0]} ${RG['ank' + L][1]})`); }
+  // الذراعان: اتجاه الكتف←اليد + مدى المدّ، والكوع ينثني للخارج
+  for (const [L, ang, reach, side] of [['L', aL, rL, -1], ['R', aR, rR, 1]]) {
+    const A = RG.arm[L], sh = A.sh, c = Math.cos(ang * Math.PI / 180), sn2 = Math.sin(ang * Math.PI / 180), v = [A.hand[0] - sh[0], A.hand[1] - sh[1]];
+    const hand = [sh[0] + (v[0] * c - v[1] * sn2) * reach, sh[1] + (v[0] * sn2 + v[1] * c) * reach], el = ik(sh, hand, A.up, A.fore, side, cx, 1);
+    const fl = Math.hypot(hand[0] - el[0], hand[1] - el[1]) || 1, wr = [hand[0] - (hand[0] - el[0]) / fl * 15, hand[1] - (hand[1] - el[1]) / fl * 15];
+    const d = `M${sh[0]} ${sh[1]} L${f1(el[0])} ${f1(el[1])} L${f1(wr[0])} ${f1(wr[1])}`;
+    A.p0.setAttribute('d', d); A.p1.setAttribute('d', d); A.hd.setAttribute('cx', f1(hand[0])); A.hd.setAttribute('cy', f1(hand[1]));
+    const fa = Math.atan2(hand[1] - el[1], hand[0] - el[0]) * 180 / Math.PI - A.fa0;
+    if (A.prop) A.prop.setAttribute('transform', `translate(${f1(hand[0])} ${f1(hand[1])}) rotate(${f1(fa)}) translate(${-A.hand[0]} ${-A.hand[1]})`); }
   $(who + 'H').setAttribute('transform', `rotate(${f1(tilt)} ${NECK[who][0]} ${NECK[who][1]})`);
   const bl = ((t + 1.6 + off * 3) % 3.3) < .12 ? .1 : 1, ey = who === 'S' ? 905 : 918, e = Math.min(P.eye, bl);
   $(who + 'E').setAttribute('transform', `translate(0 ${ey}) scale(1 ${e.toFixed(2)}) translate(0 ${-ey})`);
   $(who + 'P').setAttribute('transform', `translate(${f1(P.lx * 13)} ${f1(P.ly * 14)})`);
   mouth(who, { ...P, mo });
+}
+// حركية عكسية بعظمتين: المفصل الأوسط (ركبة/كوع) على الجهة البعيدة عن مركز الجسم، و«عمق» يقصّر الانثناء الأمامي
+function ik(a, b, u, f, side, cx, depth) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], D = Math.hypot(dx, dy) || 1, d = Math.min(D, u + f - .01), m = (u * u - f * f + d * d) / (2 * d), h = Math.sqrt(Math.max(0, u * u - m * m));
+  const ux = dx / D, uy = dy / D, P = [a[0] + ux * m, a[1] + uy * m], k1 = [P[0] - uy * h, P[1] + ux * h], k2 = [P[0] + uy * h, P[1] - ux * h];
+  const k = (k1[0] - cx) * side > (k2[0] - cx) * side ? k1 : k2; return [P[0] + (k[0] - P[0]) * depth, P[1] + (k[1] - P[1]) * depth];
+}
+const RIG = {
+  S: { hipY: 1462, hipL: [316, 1462], hipR: [424, 1462], ankL: [316, 1655], ankR: [424, 1655], thigh: 99, shin: 99, cuff: true,
+    arm: { L: { sh: [282, 1205], hand: [258, 1400], up: 100, fore: 100 }, R: { sh: [462, 1205], hand: [488, 1400], up: 100, fore: 100 } } },
+  M: { hipY: 1452, hipL: [680, 1452], hipR: [760, 1452], ankL: [677, 1668], ankR: [764, 1668], thigh: 110, shin: 110, cuff: false,
+    arm: { L: { sh: [642, 1212], hand: [614, 1385], up: 90, fore: 90 }, R: { sh: [798, 1212], hand: [826, 1385], up: 90, fore: 90 } } } };
+function rigKid(who) {
+  const NS = 'http://www.w3.org/2000/svg', g = $(who), kids = [...g.children], aL = $(who + 'aL'), cut = kids.indexOf(aL), pre = kids.slice(0, cut), RG = RIG[who];
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const legs = document.createElementNS(NS, 'g'); legs.id = who + 'legs'; const body = document.createElementNS(NS, 'g'); body.id = who + 'body';
+  const shoes = who === 'S' ? [pre[0], pre[1]] : [pre[2], pre[3]];
+  pre.forEach(e => e.remove()); kids.slice(cut).forEach(e => body.appendChild(e)); g.appendChild(legs); g.appendChild(body);
+  if (who === 'S') { const pv = mk('path', { d: 'M285 1380 H455 L458 1492 Q 370 1512 282 1492 Z', fill: 'url(#cord)' }, body); body.insertBefore(pv, body.firstChild); }
+  for (const [L, i] of [['L', 0], ['R', 1]]) {
+    if (who === 'S') { mk('path', { id: 'Slg' + L + '0', fill: 'none', stroke: '#3a2416', 'stroke-width': 80 }, legs); mk('path', { id: 'Slg' + L + '1', fill: 'none', stroke: 'url(#cord)', 'stroke-width': 66 }, legs); mk('path', { id: 'Scf' + L, stroke: '#4a2e18', 'stroke-width': 6 }, legs); }
+    else { mk('path', { id: 'Mlg' + L + '0', fill: 'none', stroke: '#3a2416', 'stroke-width': 54 }, legs); mk('path', { id: 'Mlg' + L + '1', fill: 'none', stroke: '#4a4a52', 'stroke-width': 40 }, legs); }
+    const ft = mk('g', { id: who + 'ft' + L }, legs); ft.appendChild(shoes[i]);
+    mk('path', { d: who === 'S' ? ['M268 1702 H340', 'M408 1702 H480'][i] : ['M634 1700 H700', 'M748 1700 H812'][i], stroke: who === 'S' ? '#8a6a50' : '#ff8fb0', 'stroke-width': 6 }, ft); }
+  body.appendChild($(who + 'aL')); body.appendChild($(who + 'aR'));   // الذراعان فوق الرأس لتصل اليد إلى الفم والشعر
+  for (const L of ['L', 'R']) { const A = RG.arm[L], grp = $(who + 'a' + L), ch = [...grp.children]; A.p0 = ch[0]; A.p1 = ch[1]; A.hd = ch[2]; A.p0.setAttribute('stroke-linejoin', 'round'); A.p1.setAttribute('stroke-linejoin', 'round');
+    const el = ik(A.sh, A.hand, A.up, A.fore, L === 'L' ? -1 : 1, who === 'S' ? 370 : 720, 1); A.fa0 = Math.atan2(A.hand[1] - el[1], A.hand[0] - el[0]) * 180 / Math.PI; }
 }
 // إكسسوارات الطفلين: موز في الأيدي، وشعر سند المنفوش بعد لحسة الزرافة، وقطرات الماء
 function props(t) {
@@ -382,7 +437,8 @@ function setupKids() {
   const headIn = $('SH').firstElementChild;
   add(headIn, 'sHair', `<path d="M232 790 l-26 -62 l46 34 l-2 -78 l44 58 l22 -74 l28 70 l34 -66 l12 74 l46 -52 l-8 70 l52 -30 l-30 70 Z" fill="url(#hairS)" stroke="#3a2416" stroke-width="6" stroke-linejoin="round"/>`);
   add($('S'), 'sWet');
-  add($('SaR'), 'banS'); add($('MaL'), 'banML'); add($('MaR'), 'banMR');
+  RIG.S.arm.R.prop = add($('SaR'), 'banS'); RIG.M.arm.L.prop = add($('MaL'), 'banML'); RIG.M.arm.R.prop = add($('MaR'), 'banMR');
+  rigKid('S'); rigKid('M');
 }
 buildWorld(); setupKids();
 window.seek = seek; window.DURATION = DUR; window.engineReady = Promise.resolve(true); seek(0);
