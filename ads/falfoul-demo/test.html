@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body>
+<svg id="v" width="1600" height="800" viewBox="0 0 1600 800"><rect width="1600" height="800" fill="#fff6e8"/><g id="g"></g></svg>
+<script src="../characters/falfoul.js"></script>
+<script>
+window.seek = t => { document.getElementById('g').innerHTML =
+  Falfoul.draw({ x: 330, y: 740, s: 1, mode: 'front', head: { tilt: 6 * Math.sin(t * 3), mo: t > 1 ? .7 : 0 }, front: { pawR: t > 1 ? 150 : 0 } })
+  + Falfoul.draw({ x: 950, y: 740, s: 1.05, face: 1, mode: 'side', head: { lx: 1 } })
+  + Falfoul.draw({ x: 1380, y: 740, s: .7, face: -1, mode: 'side', head: { mo: .8, lid: .3 }, tail: [30, 20, 10] }); };
+seek(0); window.engineReady = true;
+</script></body></html>
