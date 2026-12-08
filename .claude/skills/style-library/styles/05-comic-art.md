@@ -6,3 +6,4 @@
 - **Motion:** Speed lines behind the hero; buildings scroll at 3 px/frame.
 - **Signature move:** A starburst WHOOSH! that springs in on the spoken word.
 - **Prompt line:** "Style: Comic Art. Follow styles/05-comic-art.md exactly; draw at 1080x1920 in SVG; one signature move on its word."
+- **في حلقات سند وميراي («كوميكس الطقس»، `ads/weather-button/`):** بلا كلمات داخل الانفجار — أيقونة الطقس الجديد (ثلج/شمس/نجمة) بدل WHOOSH، وإطار لوحة كوميكس حول الإطار كله.

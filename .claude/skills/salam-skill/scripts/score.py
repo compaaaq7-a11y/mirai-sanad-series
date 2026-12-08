@@ -422,6 +422,62 @@ def section(buf, s, bpm, key):
             for h, off in ((0, 0), (1, 2 / 3)):
                 m = mel[(k * 2 + h) % 16]
                 if m is not None: add(buf, vib(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + off * beat, 0.9 * g)
+    if st == 'comicstep':   # بداية كوميكس مشمسة: باسون مرح بنغمات قصيرة متقطعة (staccato) + نقرة خشب + باص «أوم-با»
+        n = int((b - a) / beat); mel = [0, None, 4, None, 2, 4, 7, None, 5, None, 4, 2, 4, None, 0, None]
+        def bsn(f, d=0.22):
+            tq = tt(d); x = sum(np.sin(2 * np.pi * f * h * tq) / h ** 1.3 for h in (1, 2, 3, 4, 5)); return lp(x, 0.25) * np.minimum(1, tq / 0.01) * np.exp(-tq * 9) * 0.3
+        for k in range(n):
+            t = a + k * beat; deg = [0, 4][(k // 2) % 2]
+            for h in range(2):
+                m = mel[(k * 2 + h) % 16]
+                if m is not None: add(buf, bsn(hz(sc[(deg + m) % 7] - 12 + (12 if deg + m >= 7 else 0))), t + h * beat / 2, 0.8 * g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.35), t, 0.35 * g) if k % 2 == 0 else add(buf, pluck(hz(sc[(deg + 4) % 7] - 12), 0.15), t, 0.2 * g)
+            tq = tt(0.06); add(buf, np.sin(2 * np.pi * 1200 * tq) * np.exp(-tq * 90) * 0.25, t + beat / 2, g)
+    if st == 'frostbells':   # برد وثلج: أجراس زلّاجة (شيكر معدني) + سيليستا مرتجفة (tremolo) + نقر أوتار منخفض يرتعش
+        n = int((b - a) / beat); mel = [4, 2, 0, 2, 4, 4, 4, None, 2, 2, 2, None, 4, 7, 7, None]
+        for k in range(n):
+            t = a + k * beat; deg = [5, 3, 4, 0][(k // 4) % 4]
+            for h in range(4):   # أجراس الزلّاجة
+                tq = tt(0.09); jb = hp(noise(0.09), 0.95) * np.exp(-tq * 45) * (1 + np.sin(2 * np.pi * 5200 * tq)); add(buf, jb, t + h * beat / 4, (0.14 if h % 2 else 0.22) * g)
+            m = mel[k % 16]
+            if m is not None:
+                tq = tt(beat * 0.9); f = hz(sc[(m) % 7] + 24 + (12 if m >= 7 else 0))
+                cel = np.sin(2 * np.pi * f * tq) * np.exp(-tq * 3) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * tq)) * np.minimum(1, tq / 0.003) * 0.2
+                add(buf, cel, t, g)
+            for j in range(3): add(buf, pluck(hz(sc[deg] - 12 + (0.3 if j % 2 else 0)), 0.1), t + j * beat / 6, 0.12 * g)   # رعشة
+    if st == 'calypso':   # حرّ الصيف: طبلة معدنية (steel pan) بلحن كاليبسو + بونغو + باص متقافز
+        n = int((b - a) / beat); mel = [0, 2, 4, None, 4, 5, 4, 2, 0, None, 2, 4, 2, 0, None, None]
+        def pan(f, d=0.6):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.5 * np.sin(2 * np.pi * f * 2.01 * tq) * np.exp(-tq * 6) + 0.25 * np.sin(2 * np.pi * f * 3.98 * tq) * np.exp(-tq * 10)) * np.exp(-tq * 4.5) * np.minimum(1, tq / 0.002) * 0.22
+        def bongo(hi=True):
+            tq = tt(0.15); f0 = 420 if hi else 300; return np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.3 * np.exp(-tq * 50))) / SR) * np.exp(-tq * 28) * 0.5
+        for k in range(n):
+            t = a + k * beat; deg = [0, 4, 0, 4][(k // 4) % 4]
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.3), t, 0.45 * g); add(buf, bass(hz(sc[(deg + 4) % 7] - 24), beat * 0.25), t + beat * 0.75, 0.3 * g)
+            add(buf, bongo(True), t + beat / 2, 0.35 * g); add(buf, bongo(False), t + beat * 0.75, 0.25 * g)
+            for h in range(2):
+                m = mel[(k * 2 + h) % 16]
+                if m is not None: add(buf, pan(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + h * beat / 2, 0.9 * g)
+    if st == 'tugwar':   # شدّ وجذب: ضربتا نحاس متعاكستان (صعود/هبوط) تتسارعان + تيمباني
+        t, k = a, 0
+        while t < b:
+            p = (t - a) / max(0.01, b - a); deg = 0 if k % 2 == 0 else 4
+            add(buf, brass(hz(sc[deg] - 12), 0.18), t, 0.4 * g); tq = tt(0.3)
+            add(buf, np.sin(2 * np.pi * (70 if k % 2 == 0 else 98) * tq) * np.exp(-tq * 9) * 0.6, t, g)
+            t += beat * (1 - 0.55 * p); k += 1
+    if st == 'samba':   # احتفال كرنفال: سوردو (طبل عميق) + تامبورين ١/١٦ + أغوغو (جرسان) + صفّارة + نحاسيات
+        n = int((b - a) / beat); ago = [1, 0, 1, 1, 0, 1, 0, 1]
+        for k in range(n):
+            t = a + k * beat; deg = [0, 3, 4, 0][(k // 4) % 4]; tq = tt(0.5)
+            add(buf, np.sin(2 * np.pi * (60 if k % 2 else 52) * tq) * np.exp(-tq * (5 if k % 2 else 9)) * 0.7, t, g)
+            for h in range(4): add(buf, hp(noise(0.04), 0.8) * np.exp(-tt(0.04) * 80) * (0.25 if h == 3 else 0.12), t + h * beat / 4, g)
+            for h in range(2):
+                if ago[(k * 2 + h) % 8]: add(buf, bell(hz(sc[0] + (19 if (k + h) % 2 else 24)), 0.15), t + h * beat / 2, 0.12 * g)
+            add(buf, bass(hz(sc[deg] - 24), beat * 0.4), t, 0.4 * g)
+            if k % 4 == 3: add(buf, brass(hz(sc[deg] + 7), beat * 0.25), t + beat / 2, 0.3 * g)
+            if k % 4 == 0:
+                for dd in (0, 2, 4): add(buf, brass(hz(sc[(deg + dd) % 7]), beat * 0.4), t, 0.14 * g)
+            if k % 8 == 6: tq2 = tt(0.12); add(buf, np.sin(2 * np.pi * 2800 * tq2 * (1 + 0.04 * np.sin(2 * np.pi * 30 * tq2))) * 0.15 * np.minimum(1, tq2 / 0.01), t, g)
     if st == 'roll':   # قرع يتسارع ويعلو
         t = a
         while t < b:

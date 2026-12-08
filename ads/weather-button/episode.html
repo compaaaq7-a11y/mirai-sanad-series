@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- حلقة «زرّ الطقس العجيب» — سند وميراي (ريغ v3) ولوزة. أسلوب «كوميكس الطقس»: حدود سوداء سميكة، نقاط شبكية مائلة،
+     ألوان أساسية، خطوط سرعة، وحركة توقيع: «انفجار النجمة» عند كل ضغطة (بأيقونة الطقس لا بكلمة). بلا كتابة وبلا تعليق. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <pattern id="ht" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="8" cy="8" r="3.2" fill="#111" opacity=".13"/></pattern>
+  <pattern id="htW" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="8" cy="8" r="3.6" fill="#fff" opacity=".35"/></pattern>
+  <pattern id="htR" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="3" fill="#E63946" opacity=".5"/></pattern>
+  <radialGradient id="sunGl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#F6C90E" stop-opacity=".7"/><stop offset="1" stop-color="#F6C90E" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".78"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .07 0"/></filter>
+</defs>
+<g id="cam">
+  <!-- السماوات الأربع تتلاشى بينها -->
+  <g id="sk_sun"><rect width="1080" height="1920" fill="#7CC6F2"/><rect width="1080" height="1920" fill="url(#htW)"/></g>
+  <g id="sk_snow"><rect width="1080" height="1920" fill="#b9c9e6"/><rect width="1080" height="1920" fill="url(#htW)"/></g>
+  <g id="sk_hot"><rect width="1080" height="1920" fill="#ff9a3c"/><rect width="1080" height="1920" fill="url(#htR)" opacity=".45"/></g>
+  <g id="sk_party"><rect width="1080" height="1920" fill="#9fe3ff"/><g id="rainbow"></g><rect width="1080" height="1920" fill="url(#htW)" opacity=".6"/></g>
+  <g id="sunG"></g>
+  <g id="clouds"></g>
+  <!-- تلال وأرض بحدود كوميكس -->
+  <path d="M-40,1250 C160,1130 330,1150 470,1220 C640,1110 860,1110 1120,1230 L1120,1920 L-40,1920Z" fill="#5cc46b" stroke="#111" stroke-width="7"/>
+  <path d="M-40,1250 C160,1130 330,1150 470,1220 C640,1110 860,1110 1120,1230 L1120,1920 L-40,1920Z" fill="url(#ht)"/>
+  <g id="house"></g>
+  <path d="M-40,1470 C300,1440 760,1460 1120,1450 L1120,1920 L-40,1920Z" fill="#F6C90E" stroke="#111" stroke-width="7"/>
+  <path d="M-40,1470 C300,1440 760,1460 1120,1450 L1120,1920 L-40,1920Z" fill="url(#ht)"/>
+  <g id="gr_snow"><path d="M-40,1470 C300,1440 760,1460 1120,1450 L1120,1540 C760,1560 300,1530 -40,1555Z" fill="#fff" stroke="#111" stroke-width="6"/><path d="M-40,1250 C160,1130 330,1150 470,1220 C640,1110 860,1110 1120,1230 L1120,1280 C860,1170 640,1170 470,1270 C330,1200 160,1180 -40,1300Z" fill="#fff" stroke="#111" stroke-width="5"/></g>
+  <g id="gr_hot"></g>
+  <g id="flowers"></g>
+</g>
+<g id="speed"></g>
+<g id="back"></g>
+<g id="chars"></g>
+<g id="fx"></g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect width="1080" height="1920" filter="url(#grain)"/>
+<!-- إطار لوحة الكوميكس -->
+<path d="M0,0H1080V1920H0Z M26,26V1894H1054V26Z" fill="#fffaf0" fill-rule="evenodd"/><rect x="26" y="26" width="1028" height="1868" rx="6" fill="none" stroke="#111" stroke-width="10"/>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script src="../characters/lawza.js"></script>
+<script>
+const DUR = 29, GY = 1610, S = .40, TAU = Math.PI * 2, INK = '#111';
+const $ = id => document.getElementById(id), f1 = v => v.toFixed(1);
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS + Lawza.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], seg(t, ks[i - 1][0], ks[i][0])); return ks[ks.length - 1][1]; }
+const KA = (t, ks) => [K(t, ks.map(k => [k[0], k[1][0]])), K(t, ks.map(k => [k[0], k[1][1]]))];
+const jit = (t, a, hz = 31) => a * Math.sin(t * hz * TAU * .5) * Math.cos(t * hz * 1.7);
+
+// ===== القصة على الزمن =====
+const MX = 540, BTN = [540, GY - 236];                     // الآلة وزرّها
+// ضغطات: [الزمن، من يضغط، الطقس الجديد، طقم الملابس]
+const PRESS = [[.45, 'S', 'snow', 'A'], [4.75, 'S', 'hot', 'B'], [10.35, 'M', 'snow', 'A'], [14.9, 'S', 'hot', 'B'], [15.45, 'M', 'snow', 'A'], [16.0, 'S', 'hot', 'B'], [16.55, 'M', 'snow', 'A'],
+  [17.1, 'S', 'hot', 'B'], [18.05, 'L', 'party', 'P'], [27.75, 'L', 'snow', 'A']];
+const WEAR = { O: { S: {}, M: {} },
+  A: { S: { outfit: 'tee', tee: '#F6C90E' }, M: { outfit: 'coat', coat: '#E63946', hat: 'beanie', hatC: '#1D6FD8', scarf: 1, scarfC: '#F6C90E' } },   // سند بقميص في الثلج (خطأ!)
+  B: { S: { outfit: 'coat', coat: '#1D6FD8', hat: 'beanie', hatC: '#E63946', scarf: 1, scarfC: '#F6C90E' }, M: { outfit: 'tee', tee: '#ff8fb0' } },  // سند بمعطف في الحرّ
+  P: { S: { hat: 'party', hatC: '#E63946', glasses: '#111' }, M: { hat: 'party', hatC: '#1D6FD8' } } };
+function stateAt(t) { let w = 'sun', set = 'O', i = -1, t0 = -9, prevW = 'sun'; PRESS.forEach((p, j) => { if (t >= p[0] + .12) { prevW = w; w = p[2]; set = p[3]; i = j; t0 = p[0] + .12; } }); return { w, set, i, t0, prevW }; }
+function wWeights(t) { const s = stateAt(t), k = seg(t, s.t0, s.t0 + .3), W = { sun: 0, snow: 0, hot: 0, party: 0 }; W[s.w] += k; W[s.prevW] += 1 - k; return W; }
+
+// ===== المشهد =====
+$('clouds').innerHTML = [[200, 330, 1], [760, 250, .8], [520, 520, .65]].map((c, i) => `<g id="cl${i}"><path transform="scale(${c[2]})" d="M-120,30 Q-130,-20 -66,-26 Q-44,-76 10,-60 Q66,-86 98,-32 Q150,-26 130,30 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g>`).join('');
+$('house').innerHTML = `<g transform="translate(870,1300)"><rect x="-120" y="-170" width="240" height="190" fill="#fffaf0" stroke="${INK}" stroke-width="7"/><path d="M-150,-160 L0,-290 L150,-160Z" fill="#E63946" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="-80" y="-120" width="64" height="60" fill="#9fe3ff" stroke="${INK}" stroke-width="6"/><rect x="24" y="-90" width="56" height="110" fill="#1D6FD8" stroke="${INK}" stroke-width="6"/><circle cx="68" cy="-34" r="6" fill="#F6C90E"/></g>
+  <g transform="translate(170,1330)"><path d="M-12,0 C-8,-90 -12,-150 -6,-230 L10,-230 C14,-150 10,-90 14,0Z" fill="#a8744a" stroke="${INK}" stroke-width="6"/>${[[0, -290, 100], [-70, -220, 70], [70, -220, 70]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2fa84f" stroke="${INK}" stroke-width="7"/>`).join('')}<circle cx="0" cy="-260" r="120" fill="url(#ht)"/></g>`;
+$('flowers').innerHTML = [[120, 1560, '#E63946'], [330, 1800, '#1D6FD8'], [700, 1820, '#E63946'], [960, 1560, '#1D6FD8'], [900, 1790, '#fff']].map(([x, y, c]) =>
+  `<g transform="translate(${x},${y})"><path d="M0,0 Q4,-40 0,-66" stroke="${INK}" stroke-width="8" fill="none"/><path d="M0,0 Q4,-40 0,-66" stroke="#2fa84f" stroke-width="4" fill="none"/><g transform="translate(0,-70)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-15" rx="11" ry="16" transform="rotate(${a})" fill="${c}" stroke="${INK}" stroke-width="4"/>`).join('')}<circle r="9" fill="#F6C90E" stroke="${INK}" stroke-width="4"/></g></g>`).join('');
+$('rainbow').innerHTML = ['#E63946', '#ff9a3c', '#F6C90E', '#2fa84f', '#1D6FD8', '#7a4fd0'].map((c, i) => `<path d="M-60,1250 A600,600 0 0 1 1140,1250" transform="translate(0,${i * 44})" fill="none" stroke="${c}" stroke-width="44"/>`).join('') + `<path d="M-60,1250 A600,600 0 0 1 1140,1250" fill="none" stroke="${INK}" stroke-width="6"/>`;
+$('gr_hot').innerHTML = `<g stroke="${INK}" stroke-width="5" fill="none" opacity=".55"><path d="M150,1600 l40,30 l-20,40 l50,20"/><path d="M820,1640 l-30,40 l40,30"/><path d="M480,1800 l30,-30 l40,10 l20,-40"/></g>`;
+
+// ===== الآلة: صندوق ورقي بقرص (شمس/ثلج) وزرّ أحمر كبير وهوائي بمصباح =====
+function machine(t) {
+  const s = stateAt(t), pk = PRESS.findIndex(p => t >= p[0] - .05 && t < p[0] + .25), push = pk >= 0 ? bump(t, PRESS[pk][0] - .05, PRESS[pk][0] + .25) : 0;
+  const shake = t > 14.6 && t < 17.4 ? jit(t, 6) : 0, dial = { sun: 0, snow: -60, hot: 60, party: 0 }[s.w] + (t > 14.6 && t < 17.4 ? 40 * Math.sin(t * 20) : 0);
+  const bulb = t - s.t0 < .5 ? '#F6C90E' : '#fffaf0', x = MX + shake, top = GY - 210, sq = 1 + .05 * push;
+  return `<g transform="translate(${f1(x)},${GY}) scale(${f1(1 / sq * 100) / 100},${f1(sq * 100) / 100}) translate(${-x},${-GY})">
+    <ellipse cx="${x}" cy="${GY + 4}" rx="130" ry="18" fill="#000" opacity=".2"/>
+    <path d="M${x},${top} L${x + 10},${top - 120}" stroke="${INK}" stroke-width="8"/><circle cx="${x + 10}" cy="${top - 128}" r="18" fill="${bulb}" stroke="${INK}" stroke-width="6"/>
+    ${t - s.t0 < .5 && s.i >= 0 ? `<g stroke="${INK}" stroke-width="5">${[0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * TAU; return `<path d="M${f1(x + 10 + 30 * Math.cos(a))},${f1(top - 128 + 30 * Math.sin(a))} L${f1(x + 10 + 48 * Math.cos(a))},${f1(top - 128 + 48 * Math.sin(a))}"/>`; }).join('')}</g>` : ''}
+    <rect x="${x - 110}" y="${top}" width="220" height="${GY - top}" rx="18" fill="#1D6FD8" stroke="${INK}" stroke-width="8"/><rect x="${x - 110}" y="${top}" width="220" height="${GY - top}" rx="18" fill="url(#ht)"/>
+    <rect x="${x - 80}" y="${top + 34}" width="160" height="104" rx="14" fill="#fffaf0" stroke="${INK}" stroke-width="6"/>
+    <path d="M${x - 64},${top + 120} A64,64 0 0 1 ${x + 64},${top + 120}" fill="none" stroke="${INK}" stroke-width="5"/>
+    ${icon('snow', x - 50, top + 78, .42)}${icon('sun', x, top + 58, .42)}${icon('hot', x + 50, top + 78, .42)}
+    <path d="M${x},${top + 120} L${f1(x + 56 * Math.sin(dial * Math.PI / 180))},${f1(top + 120 - 56 * Math.cos(dial * Math.PI / 180))}" stroke="#E63946" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="${top + 120}" r="9" fill="${INK}"/>
+    <rect x="${x - 70}" y="${top - 12}" width="140" height="22" rx="8" fill="#F6C90E" stroke="${INK}" stroke-width="6"/>
+    <path d="M${x - 46},${top - 10 + 10 * push} Q${x - 48},${top - 62 + 30 * push} ${x},${top - 64 + 30 * push} Q${x + 48},${top - 62 + 30 * push} ${x + 46},${top - 10 + 10 * push} Z" fill="#E63946" stroke="${INK}" stroke-width="7"/>
+    <path d="M${x - 24},${top - 44 + 26 * push} Q${x - 10},${top - 56 + 28 * push} ${x + 6},${top - 54 + 28 * push}" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>`;
+}
+function icon(k, x, y, sc = 1) {
+  const g = c => `<g transform="translate(${f1(x)},${f1(y)}) scale(${sc})">${c}</g>`;
+  if (k === 'snow') return g(`<g stroke="${INK}" stroke-width="14" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M0,-58 V58" transform="rotate(${a})"/>`).join('')}</g><g stroke="#9fe3ff" stroke-width="7" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M0,-58 V58 M-16,-44 L0,-30 L16,-44 M-16,44 L0,30 L16,44" fill="none" transform="rotate(${a})"/>`).join('')}</g>`);
+  if (k === 'sun' || k === 'hot') return g(`${[...Array(8)].map((_, i) => `<path d="M0,-50 L12,-74 L-12,-74Z" transform="rotate(${i * 45})" fill="${k === 'hot' ? '#E63946' : '#F6C90E'}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`).join('')}<circle r="40" fill="${k === 'hot' ? '#ff9a3c' : '#F6C90E'}" stroke="${INK}" stroke-width="7"/>`);
+  return g(`${[0, 1, 2, 3, 4].map(i => `<path d="M0,-60 L14,-20 L56,-18 L22,8 L36,50 L0,26 L-36,50 L-22,8 L-56,-18 L-14,-20Z" transform="rotate(${i * 0})" fill="#F6C90E" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`).slice(0, 1).join('')}`);
+}
+// حركة التوقيع: انفجار نجمة كوميكس مسنّن بإزاحة حمراء، في داخله أيقونة الطقس الجديد، وخطوط سرعة شعاعية
+function starburst(t) {
+  let o = '', sp = '';
+  PRESS.forEach(p => { const k = (t - p[0]) / .75; if (k < 0 || k > 1) return; const big = p[2] === 'party' ? 1.5 : 1, cx = 540, cy = 760;
+    const sc = big * (k < .25 ? 1.25 * Math.sin(k / .25 * Math.PI / 2) : 1.25 - .25 * ss((k - .25) / .2)) * (1 - ss((k - .8) / .2) * .3), op = 1 - ss((k - .75) / .25);
+    const pts = [...Array(28)].map((_, i) => { const a = i / 28 * TAU, r = (i % 2 ? 150 : 250) * (1 + .08 * Math.sin(i * 7)); return f1(r * Math.cos(a)) + ',' + f1(r * Math.sin(a)); }).join(' ');
+    o += `<g opacity="${op.toFixed(2)}" transform="translate(${cx},${cy}) rotate(${f1(-4 + 8 * k)}) scale(${f1(sc * 100) / 100})"><polygon points="${pts}" transform="translate(14,12)" fill="#E63946" stroke="${INK}" stroke-width="7"/><polygon points="${pts}" fill="#F6C90E" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><polygon points="${pts}" fill="url(#ht)"/>
+      ${icon(p[2] === 'party' ? 'star' : p[2], 0, 0, 1.25)}</g>`;
+    for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + i, r0 = 300 + 140 * k + (i * 53) % 90, r1 = r0 + 140 + (i * 37) % 120; sp += `<path d="M${f1(cx + r0 * Math.cos(a))},${f1(cy + r0 * Math.sin(a))} L${f1(cx + r1 * Math.cos(a))},${f1(cy + r1 * Math.sin(a))}" stroke="${INK}" stroke-width="${(8 * (1 - k) + 2).toFixed(1)}" stroke-linecap="round" opacity="${op.toFixed(2)}"/>`; } });
+  return [o, sp];
+}
+// نفخة تبديل الملابس فوق الطفلين
+function puffs(t, xs) {
+  let o = ''; PRESS.forEach(p => { if (p[3] === stateAt(p[0] - .01).set && p[0] > .5) return; const k = (t - p[0] - .02) / .42; if (k < 0 || k > 1) return;
+    xs.forEach(([x, y]) => { for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + .3, r = 120 * Math.sqrt(k); o += `<circle cx="${f1(x + r * Math.cos(a))}" cy="${f1(y + r * .8 * Math.sin(a))}" r="${f1(62 * (1 - k) + 16)}" fill="#fff" stroke="${INK}" stroke-width="5" opacity="${(.95 * (1 - k)).toFixed(2)}"/>`; } }); });
+  return o;
+}
+
+// ===== الطفلان =====
+const HOME = { S: 300, M: 790 }, AT = { S: MX - 120, M: MX + 112 };
+const POSX = { S: [[0, AT.S], [.9, AT.S], [1.6, 330], [3.6, 330], [4.2, AT.S], [5.3, AT.S], [5.9, 330], [12.6, 330], [13.6, AT.S], [17.6, AT.S], [18.6, HOME.S], [27, HOME.S], [27.2, HOME.S], [28.5, HOME.S]],
+  M: [[0, HOME.M], [9.3, HOME.M], [10.1, AT.M], [11, AT.M], [11.8, 760], [13.4, 760], [14.2, AT.M], [17.6, AT.M], [18.6, HOME.M], [29, HOME.M]] };
+const lookOf = (w, t) => WEAR[stateAt(t).set][w];
+function base(w, t) {
+  const o = w === 'S' ? 0 : 1.3, ph = TAU * t / 4 + o, bl = (t + o * 1.7) % 3.3;
+  return { x: K(t, POSX[w]), y: GY, s: S, look: lookOf(w, t), sq: 1 + .008 * Math.sin(ph * 2),
+    head: { tilt: 2 * Math.sin(ph), lx: w === 'S' ? .4 : -.4, eye: 1 - .92 * bump(bl, 1.4, 1.55), mo: .3 }, arms: { L: [7 + 2 * Math.sin(ph * 2), 6], R: [7 + 2 * Math.sin(ph * 2 + .4), 6] }, legs: {} };
+}
+function walk(P, t, a, b, hz = 2.4) { if (t <= a || t >= b) return; const r = seg(t, a, a + .2) * (1 - seg(t, b - .2, b)), sn = Math.sin(TAU * hz * (t - a)), d = Math.sign(K(b, P._k) - K(a, P._k)) || 0;
+  P.legs.L = [0, Math.max(0, sn) * 44 * r]; P.legs.R = [0, Math.max(0, -sn) * 44 * r]; P.crouch = (P.crouch || 0) + (1 - Math.abs(sn)) * 12 * r; P.lean = (P.lean || 0) + (sn * 3 + d * 3) * r;
+  P.arms.L[0] += sn * 18 * r; P.arms.R[0] -= sn * 18 * r; P.head.lx = d * .9; }
+function pressArm(P, t, tp, side) { const r = seg(t, tp - .35, tp - .05) * (1 - seg(t, tp + .3, tp + .6)); if (r <= 0) return; P.arms[side] = [lerp(P.arms[side][0], 78, r), lerp(P.arms[side][1], -6 + 14 * bump(t, tp - .1, tp + .2), r)]; P.lean = (P.lean || 0) + (side === 'R' ? -1 : 1) * 7 * r; P.head.lx = side === 'R' ? 1 : -1; P.head.ly = .6 * r; }
+function shiver(P, t, r, w) { if (r <= 0) return; P.x += jit(t, 4 * r); P.arms.L = [lerp(P.arms.L[0], 18, r), lerp(P.arms.L[1], 128, r)]; P.arms.R = [lerp(P.arms.R[0], 18, r), lerp(P.arms.R[1], 128, r)];
+  P.crouch = (P.crouch || 0) + 14 * r; P.head.mo = .15 + .25 * Math.abs(Math.sin(t * 40)) * r; P.head.tilt += jit(t + 1, 3 * r); P.head.ly = .3 * r; P.head.eye = Math.min(P.head.eye, 1 - .35 * r); }
+function sweat(P, t, r) { if (r <= 0) return; P.head.mo = .75; P.head.tilt += 5 * r; P.arms.R = [lerp(P.arms.R[0], 50, r), lerp(P.arms.R[1], 150 + 18 * Math.sin(t * 22), r)]; P.lean = (P.lean || 0) + 3 * Math.sin(t * 3) * r; P.crouch = (P.crouch || 0) + 10 * r; P.head.eye = Math.min(P.head.eye, .55); }
+function laugh(P, t, r, side) { if (r <= 0) return; P.head.mo = .95; P.head.eye = Math.min(P.head.eye, .15); P.head.tilt += (side === 'L' ? -1 : 1) * -10 * r; P.crouch = (P.crouch || 0) + 10 * Math.abs(Math.sin(t * 14)) * r;
+  P.arms[side] = [lerp(P.arms[side][0], 30, r), lerp(P.arms[side][1], 150, r)]; P.arms[side === 'L' ? 'R' : 'L'] = [lerp(7, 25, r), lerp(6, 95, r)]; }
+function dance(P, t, a, b, ph0 = 0) { const r = seg(t, a, a + .3) * (1 - seg(t, b - .3, b)); if (r <= 0) return; const bt = (t - a) * TAU * 1.083 + ph0, sn = Math.sin(bt), up = Math.floor((t - a) * 1.083) % 2 === 0;
+  P.lean = 11 * sn * r; P.crouch = 18 * Math.abs(Math.cos(bt)) * r; P.head.tilt = -8 * sn * r; P.head.mo = .75; P.head.lx = 0;
+  P.arms.L = [lerp(7, up ? 150 : 60, r) + 15 * sn * r, lerp(6, up ? 10 : 90, r)]; P.arms.R = [lerp(7, up ? 60 : 150, r) - 15 * sn * r, lerp(6, up ? 90 : 10, r)]; P.legs.L = [0, Math.max(0, sn) * 30 * r]; P.legs.R = [0, Math.max(0, -sn) * 30 * r]; }
+function sanad(t) {
+  const P = base('S', t); P._k = POSX.S;
+  [[.9, 1.6], [3.6, 4.2], [5.3, 5.9], [12.6, 13.6], [17.6, 18.6]].forEach(([a, b]) => walk(P, t, a, b));
+  [.45, 4.75, 14.9, 16.0, 17.1].forEach(tp => pressArm(P, t, tp, 'R'));
+  const W = wWeights(t), cold = (stateAt(t).set === 'A' ? W.snow : 0) * (1 - seg(t, 13.4, 13.6) * (t < 14.6)), hot = stateAt(t).set === 'B' ? W.hot : 0;
+  if (t > .5 && t < 4.6 || t > 10.4 && t < 13.5) shiver(P, t, cold * (1 - bump(t, 11.4, 12.95)), 'S');
+  if (t > 2.9 && t < 3.6) { const r = bump(t, 2.9, 3.55); P.head.tilt -= 14 * r; P.head.mO = r > .3 ? 1 : 0; P.head.eye = .1; P.crouch = (P.crouch || 0) - 10 * r + 25 * bump(t, 3.2, 3.55); }   // عطسة
+  if (t > 5 && t < 10.4) { sweat(P, t, hot * (1 - bump(t, 8.6, 9.4) * .0)); if (t > 7.2 && t < 9) { const r = bump(t, 7.2, 9); P.head.mf = 1; P.head.lx = 1; P.arms.L = [lerp(7, 20, r), lerp(6, 60, r)]; } }   // ينزعج من ضحك ميراي
+  if (t > 11.3 && t < 13.1) { P.head.mO = 1; P.head.mo = .3; P.head.eye = 1; }                                   // مجمّد
+  if (t > 13.6 && t < 17.6) { const tug = Math.sin((t - 13.6) * 6), r = seg(t, 13.6, 13.9); P.arms.R = [lerp(P.arms.R[0], 80 + 8 * tug, r), lerp(P.arms.R[1], -4, r)]; P.lean = (P.lean || 0) - (5 + 5 * tug) * r; P.head.mf = 1; P.head.lx = 1; P.head.mo = .5;
+    if (stateAt(t).set === 'A') shiver(P, t, .6); else sweat(P, t, .4); }
+  dance(P, t, 18.7, 25.2);
+  if (t > 25.2 && t < 27.75) { const r = seg(t, 25.2, 25.6); P.head.lx = r; P.head.ly = -.3 * r; P.head.mo = .4; }
+  if (t > 27.2 && t < 28.1) { const r = bump(t, 27.2, 28.3); P.arms.L = [lerp(7, 150, r), 10]; P.arms.R = [lerp(7, 150, r), 10]; P.head.mO = 1; P.head.mo = .9; }     // «لا يا لوزة!»
+  if (t > 28.15) shiver(P, t, seg(t, 28.15, 28.4));
+  return P;
+}
+function mirai(t) {
+  const P = base('M', t); P._k = POSX.M;
+  [[9.3, 10.1], [11, 11.8], [13.4, 14.2], [17.6, 18.6]].forEach(([a, b]) => walk(P, t, a, b));
+  [10.35, 15.45, 16.55].forEach(tp => pressArm(P, t, tp, 'L'));
+  const W = wWeights(t), set = stateAt(t).set;
+  if (t > 1.2 && t < 3.6) laugh(P, t, bump(t, 1.2, 3.6) ** .4, 'L');
+  if (t > 5.1 && t < 7) { const r = bump(t, 5.1, 7); P.head.mo = .8; P.arms.L = [lerp(7, 140, r), lerp(6, 30, r)]; P.arms.R = [lerp(7, 140, r), lerp(6, 30, r)]; P.head.lx = 0; }   // تحب الشمس
+  if (t > 7.2 && t < 9.1) laugh(P, t, bump(t, 7.2, 9.1) ** .4, 'L');
+  if (t > 9.1 && t < 9.4) { P.head.lx = -1; P.head.mo = .5; }
+  if (t > 11.1 && t < 13.4) { const r = bump(t, 11.1, 13.4) ** .5; P.arms.L = [lerp(7, 28, r), lerp(6, 155, r)]; P.arms.R = [lerp(7, 28, r), lerp(6, 155, r)]; P.head.mO = 1; P.head.mo = .3; P.head.lx = -1; P.head.tilt = 6 * r; }  // يا إلهي!
+  if (t > 14.2 && t < 17.6) { const tug = Math.sin((t - 14.2) * 6 + Math.PI), r = seg(t, 14.2, 14.5); P.arms.L = [lerp(P.arms.L[0], 80 + 8 * tug, r), lerp(P.arms.L[1], -4, r)]; P.lean = (P.lean || 0) + (5 + 5 * tug) * r; P.head.mf = 1; P.head.lx = -1; P.head.mo = .5;
+    if (set === 'B') shiver(P, t, 0); if (set === 'A' && false) shiver(P, t, .5); }
+  dance(P, t, 18.7, 25.2, .6);
+  if (t > 25.2 && t < 27.75) { const r = seg(t, 25.2, 25.6); P.head.lx = -r; P.head.ly = -.3 * r; P.head.mo = .4; }
+  if (t > 27.2 && t < 28.1) { const r = bump(t, 27.2, 28.3); P.arms.L = [lerp(7, 150, r), 10]; P.arms.R = [lerp(7, 150, r), 10]; P.head.mO = 1; P.head.mo = .9; }
+  if (t > 28.2) laugh(P, t, seg(t, 28.25, 28.6), 'L');
+  return P;
+}
+// ===== لوزة: تركض، تقفز فوق الآلة، تجلس على الزرّ، ترقص، ثم تضغطه بمخلبها =====
+function lawza(t) {
+  if (t < 16.3) return '';
+  const top = GY - 240, look = t > 18.1 ? { acc: { hat: 'party', hatColor: '#F6C90E', glasses: '#111' } } : {};
+  if (t < 17.45) { const k = seg(t, 16.3, 17.45), ph = TAU * 3.4 * (t - 16.3), ft = (hx, p) => [hx + 44 * Math.cos(ph + p), -34 * Math.max(0, Math.sin(ph + p))];
+    return Lawza.draw({ x: lerp(1160, 760, k), y: GY + 30, s: .62, face: -1, mode: 'quad', sticker: false, quad: { by: -82 - 9 * Math.abs(Math.sin(ph)), rot: 3 * Math.sin(ph * 2), feet: { fb: ft(-50, .4), nb: ft(-64, 0), ff: ft(66, Math.PI + .4), nf: ft(52, Math.PI) } }, head: { mouth: 'o', earL: -16, earR: -16 }, tail: [168, -14, -10] }); }
+  if (t < 18.05) { const k = seg(t, 17.45, 18.05), x = lerp(760, MX, k), y = lerp(GY + 30, top, k) - 220 * Math.sin(Math.PI * k);
+    return Lawza.draw({ x, y, s: .62, face: -1, mode: 'quad', sticker: false, quad: { by: -82, rot: lerp(-20, 15, k), feet: { ff: [110, -22], nf: [118, -28], fb: [-100, -26], nb: [-110, -30] } }, head: { mouth: 'o', lx: 1, ly: .5 }, tail: [175, -10, -15] }); }
+  const w = TAU * t / 3, land = bump(t, 18.05, 18.35), groove = seg(t, 18.6, 18.9) * (1 - seg(t, 25, 25.3)), paw = bump(t, 27.4, 28.0);
+  const P = { x: MX, y: top + 14 * land, s: .62, face: 1, mode: 'stand', sit: 1, sticker: false, look, sq: 1 - .12 * land,
+    head: { lid: 0, lx: .3 * Math.sin(w), tilt: 10 * Math.sin(t * TAU * 1.083) * groove, mouth: groove > .5 ? 'o' : undefined },
+    arms: { l: 50 * groove * Math.max(0, Math.sin(t * TAU * 1.083)), r: 50 * groove * Math.max(0, -Math.sin(t * TAU * 1.083)) },
+    tail: [-10, 30 + 25 * Math.sin(w * 3), 60 + 35 * Math.sin(w * 3 - .9)], knot: 4 * Math.sin(w) };
+  if (t > 25.3) { const r = seg(t, 25.3, 25.7); P.head.ly = .9 * r; P.head.lx = -.4 * r; P.head.lid = .35 * r * (1 - paw); P.head.tilt = 8 * r; P.head.earR = 10 * r; P.arms.r = 95 * paw; }   // نظرة ماكرة… ثم ضغطة!
+  return Lawza.draw(P);
+}
+// ===== مؤثرات الطقس =====
+function snow(t, a) { if (a <= .01) return ''; let o = ''; for (let i = 0; i < 60; i++) { const x = ((i * 233) % 1100) + 40 * Math.sin(t * 1.3 + i) - 30 * t % 60, y = ((i * 397 + t * (130 + (i % 5) * 30)) % 1900), r = 6 + (i % 4) * 3;
+  o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3" opacity="${a.toFixed(2)}"/>`; }
+  for (let i = 0; i < 6; i++) { const y = 300 + i * 230 + 40 * Math.sin(i), x = ((t * 900 + i * 400) % 1600) - 300; o += `<path d="M${f1(x)},${f1(y)} q60,-18 120,0 t120,0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${(a * .8).toFixed(2)}"/>`; }
+  return o; }
+function heat(t, a) { if (a <= .01) return ''; let o = ''; for (let i = 0; i < 7; i++) { const x = 90 + i * 150, y = 1380 - ((t * 120 + i * 90) % 500); o += `<path d="M${x},${f1(y)} q14,-24 0,-48 t0,-48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${(a * .6 * (1 - ((t * 120 + i * 90) % 500) / 500)).toFixed(2)}"/>`; } return o; }
+function sweatDrops(t, x, a) { if (a <= .01) return ''; let o = ''; for (let i = 0; i < 3; i++) { const k = ((t * 1.6 + i / 3) % 1), s = i % 2 ? 1 : -1, hx = x + s * (60 + 50 * k), hy = GY - 370 + 160 * k * k - 40 * k;
+  o += `<path d="M${f1(hx)},${f1(hy - 16)} Q${f1(hx + 11)},${f1(hy + 2)} ${f1(hx)},${f1(hy + 8)} Q${f1(hx - 11)},${f1(hy + 2)} ${f1(hx)},${f1(hy - 16)}Z" fill="#9fe3ff" stroke="${INK}" stroke-width="3.5" opacity="${(a * (1 - k)).toFixed(2)}"/>`; } return o; }
+function snowCap(x, y, a) { return a > .02 ? `<path d="M${x - 70},${y} Q${x - 60},${y - 46} ${x},${y - 50} Q${x + 62},${y - 46} ${x + 72},${y} Q${x + 40},${y + 14} ${x + 20},${y - 4} Q${x},${y + 16} ${x - 24},${y - 2} Q${x - 46},${y + 14} ${x - 70},${y}Z" fill="#fff" stroke="${INK}" stroke-width="5" opacity="${a.toFixed(2)}"/>` : ''; }
+function iceBlock(t, x) {   // سند يتجمّد في مكعّب ثلج ثم يتحطّم
+  if (t < 11.25 || t > 13.6) return ''; const grow = seg(t, 11.25, 11.6), brk = (t - 12.95) / .6, cx = x, top = GY - 470, w = 290, h = 480;
+  if (brk < 0) return `<g opacity="${(.85 * grow).toFixed(2)}"><rect x="${cx - w / 2}" y="${top + h * (1 - grow)}" width="${w}" height="${h * grow}" rx="26" fill="#bfeaff" fill-opacity=".55" stroke="${INK}" stroke-width="7"/><path d="M${cx - 110},${top + 40} L${cx - 70},${top + 40} M${cx - 110},${top + 70} L${cx - 90},${top + 70}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    ${t > 12.6 ? `<path d="M${cx - 20},${top} L${cx + 10},${top + 90} L${cx - 30},${top + 160} L${cx + 20},${top + 260}" fill="none" stroke="${INK}" stroke-width="5"/>` : ''}</g>`;
+  let o = ''; for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * .38, d = 380 * brk, px = cx + d * Math.cos(a) * 1.3, py = top + 200 + d * Math.sin(a) + 900 * brk * brk; o += `<rect x="${f1(px - 34)}" y="${f1(py - 30)}" width="68" height="60" rx="10" transform="rotate(${f1(brk * 300 + i * 40)} ${f1(px)} ${f1(py)})" fill="#bfeaff" stroke="${INK}" stroke-width="5" opacity="${(1 - brk).toFixed(2)}"/>`; }
+  return o;
+}
+function confetti(t) { const a = seg(t, 18.1, 18.4) * (1 - seg(t, 27.7, 28)); if (a <= 0) return ''; let o = ''; for (let i = 0; i < 50; i++) { const x = ((i * 211) % 1080) + 30 * Math.sin(t * 2 + i), y = ((i * 307 + (t - 18) * (200 + (i % 4) * 50)) % 1900) - 40, c = ['#E63946', '#1D6FD8', '#F6C90E', '#2fa84f', '#fff'][i % 5];
+  o += `<rect x="${f1(x)}" y="${f1(y)}" width="18" height="11" transform="rotate(${f1(t * 200 + i * 40)} ${f1(x + 9)} ${f1(y + 5)})" fill="${c}" stroke="${INK}" stroke-width="2.5" opacity="${a.toFixed(2)}"/>`; } return o; }
+function constellation(t) {   // كوكبة ذهبية في الذروة: قلب من نجوم فوق الثلاثة
+  const k = seg(t, 21.2, 22.6), out = 1 - seg(t, 24.6, 25.2); if (k <= 0 || out <= 0) return '';
+  const cx = 540, cy = 700, P = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * TAU, x = 16 * Math.sin(a) ** 3, y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); P.push([cx + x * 13, cy + y * 13]); }
+  const n = Math.floor(k * 26);
+  return `<g opacity="${out.toFixed(2)}"><circle cx="${cx}" cy="${cy}" r="${f1(260 * k)}" fill="url(#glowG)" opacity=".55"/><path d="M${P.slice(0, n + 1).map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}" fill="none" stroke="#F6C90E" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round"/>
+    ${P.slice(0, n + 1).filter((_, i) => i % 2 === 0).map(p => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="15" fill="url(#glowG)"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="6" fill="#fff"/>`).join('')}</g>`;
+}
+
+function seek(t) {
+  const W = wWeights(t);
+  ['sun', 'snow', 'hot', 'party'].forEach(k => $('sk_' + k).setAttribute('opacity', (k === 'sun' ? 1 : W[k]).toFixed(3)));
+  $('gr_snow').setAttribute('opacity', W.snow.toFixed(3)); $('gr_hot').setAttribute('opacity', W.hot.toFixed(3));
+  const sx = 860, sy = 300, sr = 80 + 70 * W.hot, rot = t * 20;
+  $('sunG').innerHTML = `<g opacity="${(1 - W.snow * .85).toFixed(2)}"><circle cx="${sx}" cy="${sy}" r="${f1(sr * 2.6)}" fill="url(#sunGl)"/><g transform="translate(${sx},${sy}) rotate(${f1(rot)})">${[...Array(12)].map((_, i) => `<path d="M0,${f1(-sr - 14)} L${f1(16 + 6 * W.hot)},${f1(-sr - 60 - 50 * W.hot)} L${f1(-16 - 6 * W.hot)},${f1(-sr - 60 - 50 * W.hot)}Z" transform="rotate(${i * 30})" fill="${W.hot > .5 ? '#E63946' : '#F6C90E'}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`).join('')}</g>
+    <circle cx="${sx}" cy="${sy}" r="${f1(sr)}" fill="${W.hot > .5 ? '#ff9a3c' : '#F6C90E'}" stroke="${INK}" stroke-width="8"/><circle cx="${sx}" cy="${sy}" r="${f1(sr)}" fill="url(#ht)"/></g>`;
+  [[200, 330, 1], [760, 250, .8], [520, 520, .65]].forEach((c, i) => $('cl' + i).setAttribute('transform', `translate(${f1(((c[0] + t * (10 + i * 5) + 200) % 1400) - 200)},${c[1]})`));
+  $('cam').setAttribute('transform', `translate(${f1(4 * Math.sin(t * .4))},${f1(3 * Math.sin(t * .3))})`);
+  const [burst, speed] = starburst(t); $('speed').innerHTML = speed;
+  const Sp = sanad(t), Mp = mirai(t), set = stateAt(t).set, sAbove = t > 18.05;
+  $('back').innerHTML = machine(t) + (sAbove ? '' : '');
+  $('chars').innerHTML = SM.draw('S', Sp) + SM.draw('M', Mp) + lawza(t) + iceBlock(t, Sp.x)
+    + snowCap(Sp.x, GY - 386 + (Sp.crouch || 0) * S, (set === 'A' ? W.snow : 0) * seg(t % 30 > 10.4 ? t : t + 99, t > 10.4 ? 10.9 : 1.2, t > 10.4 ? 11.2 : 1.6) * (1 - seg(t, 12.95, 13.1) * (t < 14)))
+    + sweatDrops(t, Sp.x, set === 'B' ? W.hot : 0);
+  $('fx').innerHTML = snow(t, W.snow) + heat(t, W.hot) + confetti(t) + constellation(t) + puffs(t, [[Sp.x, GY - 260], [Mp.x, GY - 270]]) + burst;
+}
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>
