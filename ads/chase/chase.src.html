@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f4ecdc;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- «مطاردة عربة الآيس كريم» — أسلوب «حبر الريزو» (styles/08-hibr-alriso.md). يُبنى بـ build.py. بلا كلام ولا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!--DEFS-->
+  <!-- أحبار الريزو: وردي فلوري، أزرق، أصفر، فيروزي — نقاط شبكية (halftone) بدل التظليل -->
+  <pattern id="htB" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="7" cy="7" r="3.4" fill="#2f6fd6"/></pattern>
+  <pattern id="htBs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="5" cy="5" r="1.8" fill="#2f6fd6"/></pattern>
+  <pattern id="htP" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="7" cy="7" r="3.6" fill="#ff4fa0"/></pattern>
+  <pattern id="htPs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="5" cy="5" r="2" fill="#ff4fa0"/></pattern>
+  <pattern id="htY" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="8" cy="8" r="5" fill="#ffd60a"/></pattern>
+  <pattern id="htT" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="3" fill="#00a88f"/></pattern>
+  <pattern id="htN" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="4.5" cy="4.5" r="2.4" fill="#23306b"/></pattern>
+  <!-- «ريزو»: حواف حبر خشنة + نسخة وردية مزاحة خلف كل شكل (سوء التسجيل في الطباعة) -->
+  <filter id="riso" x="-4%" y="-6%" width="108%" height="112%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feOffset class="misO" in="SourceAlpha" dx="6" dy="4" result="o"/>
+    <feFlood flood-color="#ff4fa0" flood-opacity=".42"/><feComposite in2="o" operator="in" result="mis"/>
+    <feBlend in="rough" in2="mis" mode="multiply"/>
+  </filter>
+  <filter id="risoKid" x="-10%" y="-6%" width="120%" height="112%" color-interpolation-filters="sRGB">
+    <feOffset class="misO" in="SourceAlpha" dx="6" dy="4" result="o"/>
+    <feFlood flood-color="#ff4fa0" flood-opacity=".38"/><feComposite in2="o" operator="in" result="mis"/>
+    <feBlend in="SourceGraphic" in2="mis" mode="multiply"/>
+  </filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" id="grainSeed"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .6 0"/></filter>
+  <filter id="blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .3  0 0 0 0 .6  0 0 0 .5 -.18"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="#f4ecdc"/>
+<g id="camZ">
+  <g id="sky"></g>
+  <g id="far"></g>
+  <g id="mid"></g>
+  <g id="ground"></g>
+  <g id="dyn"></g>
+  <g id="truckL" filter="url(#riso)"></g>
+  <ellipse id="shS" cx="330" cy="1645" rx="78" ry="13" fill="url(#htN)" opacity=".55"/>
+  <ellipse id="shM" cx="510" cy="1645" rx="80" ry="13" fill="url(#htN)" opacity=".55"/>
+  <g id="boardG" filter="url(#riso)"></g>
+  <g id="wS" filter="url(#risoKid)"><!--S--></g>
+  <g id="wM" filter="url(#risoKid)"><!--M--></g>
+  <g id="front"></g>
+  <g id="near"></g>
+  <g id="fx"></g>
+</g>
+<rect width="1080" height="1920" filter="url(#blot)" opacity=".10" style="mix-blend-mode:multiply"/>
+<rect width="1080" height="1920" filter="url(#paper)" opacity=".16" style="mix-blend-mode:multiply"/>
+<g id="wipe"></g>
+</svg>
+<script src="chase.js"></script>
+</body></html>

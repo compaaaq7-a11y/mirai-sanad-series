@@ -378,6 +378,50 @@ def section(buf, s, bpm, key):
                     tp = tt(beat * 4); f = hz(sc[(deg + dd) % 7] + (12 if deg + dd >= 7 else 0))
                     add(buf, np.sin(2 * np.pi * f * tp) * np.minimum(1, tp / 0.4) * np.minimum(1, (beat * 4 - tp) / 0.4) * 0.07, t, g)
             for j in range(4): add(buf, bell(hz(sc[(deg + [0, 2, 4, 7][j]) % 7] + 24), 0.5), t + j * beat / 4, 0.11 * g)
+    if st == 'icetruck':   # لحن عربة الآيس كريم (أصلي): جرس معدني «بيبي» من سمّاعة صغيرة + باص «أوم-با» خفيف؛ far=بعيد
+        mel = [4, 4, 5, 4, 2, 0, 2, 4, 7, 7, 5, 4, 2, 4, 0, None]
+        far = s.get('far', 0); n = int((b - a) / (beat / 2))
+        for k in range(n):
+            t = a + k * beat / 2; m = mel[k % 16]
+            if m is not None:
+                tq = tt(beat * 0.45); f = hz(sc[m % 7] + 24 + (12 if m >= 7 else 0)) * (1 + 0.006 * np.sin(2 * np.pi * 6 * tq))
+                tone = (np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.3) * np.exp(-tq * 5) * np.minimum(1, tq / 0.004)
+                tone = hp(lp(tone, 0.35), 0.9)   # سمّاعة صغيرة: بلا باص ولا لمعة زائدة
+                add(buf, tone, t, (0.35 if not far else 0.16) * g); add(buf, bell(hz(sc[m % 7] + 36), 0.4), t, (0.06 if not far else 0.02) * g)
+            if not far and k % 2 == 0:
+                deg = [0, 4][(k // 4) % 2]
+                add(buf, bass(hz(sc[deg] - 24), beat * 0.4), t, 0.3 * g) if (k // 2) % 2 == 0 else add(buf, pluck(hz(sc[(deg + 2) % 7] - 12), 0.2), t, 0.15 * g)
+    if st == 'surfchase':   # مطاردة «سيرف»: غيتار نقر بتكرار سريع (tremolo) + باص راكض + طبل 2/4 + هاي هات؛ hot=ذروة اللوح
+        hot = s.get('hot', 0); riff = [0, 0, 4, 0, 5, 4, 2, 0, 0, 0, 4, 0, 7, 5, 4, 2]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 0, 3, 4][(k // 4) % 4]
+            add(buf, kickdrum(0.7), t, g) if k % 2 == 0 else add(buf, snare(0.55), t, g)
+            for h in range(4 if hot else 2): add(buf, hat(0.6), t + h * beat / (4 if hot else 2), 0.8 * g)
+            for h in range(2): add(buf, bass(hz(sc[(deg + (4 if h else 0)) % 7] - 24), beat * 0.4), t + h * beat / 2, 0.42 * g)
+            for h in range(4):
+                m = riff[(k * 4 + h) % 16]; f = hz(sc[(deg + m) % 7] + (12 if hot else 0) + (12 if deg + m >= 7 else 0))
+                add(buf, pluck(f, 0.16), t + h * beat / 4, (0.2 if h % 2 == 0 else 0.13) * g)
+            if k % 8 == 0: add(buf, brass(hz(sc[deg] + (12 if hot else 0)), beat * 0.6), t, 0.3 * g)
+    if st == 'bluesy':   # حزن مضحك: «بوق مكتوم» ينزل نغمة نغمة + وسادة منخفضة
+        n = int((b - a) / beat); line = [4, 3, 2, 1, 0, None, None, None]
+        for k in range(n):
+            t = a + k * beat; m = line[(k // 2) % 8]
+            if k % 2 == 0 and m is not None: add(buf, lp(brass(hz(sc[m % 7] - 1), beat * 1.8), 0.12), t, 0.5 * g)
+            if k % 4 == 0:
+                tp = tt(beat * 4); add(buf, np.sin(2 * np.pi * hz(sc[5] - 24) * tp) * np.minimum(1, tp / 0.3) * np.minimum(1, (beat * 4 - tp) / 0.4) * 0.12, t, g)
+    if st == 'vibeswing':   # سوينغ دافئ للمقاسمة: فايبرافون مرتجف + باص ماشٍ + فرشاة طبل
+        n = int((b - a) / beat); mel = [2, 4, 7, 4, 5, 4, 2, None, 0, 2, 4, 2, 1, 2, 0, None]
+        def vib(f, d=0.9):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.2 * np.sin(2 * np.pi * f * 4 * tq)) * np.exp(-tq * 2.2) * (1 + 0.35 * np.sin(2 * np.pi * 5.5 * tq)) * np.minimum(1, tq / 0.003) * 0.22
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 1, 4][(k // 4) % 4]
+            add(buf, bass(hz(sc[(deg + [0, 2, 4, 5][k % 4]) % 7] - 24), beat * 0.9), t, 0.42 * g)
+            if k % 2 == 1: add(buf, lp(noise(0.18), 0.5) * np.exp(-tt(0.18) * 18) * 0.5, t, g)
+            add(buf, hp(noise(0.06), 0.8) * np.exp(-tt(0.06) * 50) * 0.18, t + beat * 2 / 3, g)
+            for h, off in ((0, 0), (1, 2 / 3)):
+                m = mel[(k * 2 + h) % 16]
+                if m is not None: add(buf, vib(hz(sc[(deg + m) % 7] + 12 + (12 if deg + m >= 7 else 0))), t + off * beat, 0.9 * g)
     if st == 'roll':   # قرع يتسارع ويعلو
         t = a
         while t < b:
