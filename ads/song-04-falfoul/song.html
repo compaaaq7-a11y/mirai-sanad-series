@@ -84,6 +84,13 @@ const FLIP = .7;
 const X = { ali: 250, omar: 450, S: 660, F: 880, M: 1100, maryam: 1300, noor: 1490, L: 1040 };
 if (VERT) for (const k in X) X[k] = Math.round(880 + (X[k] - 880) * .8);
 const ORDER = ['ali', 'omar', 'S', 'M', 'maryam', 'noor'];
+// كل مكان له شخصياته ومواضعه؛ لوزة وفلفول يتنقّلان بين الأماكن
+const PLACE = {
+  g: { S: 520, M: 740, members: ['S', 'M'] },                   // البيت والحديقة: سند وميراي
+  o: { ali: 360, omar: 600, members: ['ali', 'omar'] },          // بستان التفاح: علي وعمر
+  f: { maryam: 480, noor: 720, members: ['maryam', 'noor'] },    // مرج الاحتفال: مريم ونور
+};
+const KIDS = ['ali', 'omar', 'maryam', 'noor'];
 const KS = .66, SMS = .37;
 
 // ===== المشاهد (ثابتة، تُبنى مرة) =====
@@ -316,10 +323,12 @@ function seek(t) {
   else $('cam').setAttribute('transform', `translate(${f1(4 * Math.sin(t * .4))},${f1(3 * Math.sin(t * .3))})`);
   CLD.forEach((c, i) => $('cl' + i).setAttribute('transform', `translate(${f1(((c[0] + t * (10 + i * 5) + 300) % 2600) - 300)},${c[1]})`));
   $('sun').innerHTML = `<circle cx="1660" cy="${set === 'f' ? 260 : 120}" r="170" fill="url(#glow)" opacity=".7"/><circle cx="1660" cy="${set === 'f' ? 260 : 120}" r="80" fill="url(#sunG)"/>`;
+  const PL = PLACE[set]; Object.assign(X, PL);
+  const here = n => PL.members.includes(n);
   const F = falfoulState(t), L = lawzaP(t);
   const chars = [];
-  ['ali', 'omar', 'maryam', 'noor'].forEach(n => { const P = kidP(n, t), tw = twirlK(t, n); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${Kids.draw(n, P)}</g>`]); });
-  ['S', 'M'].forEach(w => { const P = smP(w, t), tw = twirlK(t, w); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${SM.draw(w, P)}</g>`]); });
+  KIDS.forEach(n => { if (!here(n)) return; const P = kidP(n, t), tw = twirlK(t, n); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${Kids.draw(n, P)}</g>`]); });
+  ['S', 'M'].forEach(w => { if (!here(w)) return; const P = smP(w, t), tw = twirlK(t, w); chars.push([P.y, `<g transform="translate(${P.x},0) scale(${f1(tw * 1000) / 1000},1) translate(${-P.x},0)">${SM.draw(w, P)}</g>`]); });
   chars.push([L.y + 1, Lawza.draw(L)]);
   let fsvg = Falfoul.draw(F);
   if (F.clip) fsvg = `<g clip-path="url(#bushClip)">${fsvg}</g>`;
@@ -327,7 +336,7 @@ function seek(t) {
   // لوزة وفلفول في الصف الأمامي
   $('chars').innerHTML = chars.sort((a, b) => a[0] - b[0]).map(c => c[1]).join('');
   const shadow = (x, r, y = GY + 4) => `<ellipse cx="${f1(x)}" cy="${y}" rx="${r}" ry="22" fill="#1f4a1f" opacity=".3"/>`;
-  $('shadows').innerHTML = ORDER.map(n => shadow(X[n], 95)).join('') + shadow(L.x, 70, GY + 62) + (F.clip ? '' : shadow(F.x, 100, GY + 42));
+  $('shadows').innerHTML = PL.members.map(n => shadow(X[n], 95)).join('') + shadow(L.x, 70, GY + 62) + (F.clip ? '' : shadow(F.x, 100, GY + 42));
   // شجيرة الإطلالة أمام فلفول (في الحديقة)
   $('front').innerHTML = set === 'g' ? `<g transform="translate(0,${GY}) scale(1,${k.toFixed(4)}) translate(0,${-GY})">${bushS(1730, GY + 60, 1.05)}</g>` : '';
   $('fx').innerHTML = pageFx(t) + apples(t) + tailRings(t, F) + notes(t, set) + hearts(t, F) + confetti(t) + constellation(t);
