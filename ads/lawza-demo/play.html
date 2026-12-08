@@ -1,0 +1,247 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملعب لوزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2b1d14; --paper:#f6ecd8; --card:#fffaf0; --acc:#7560A8; }
+  * { box-sizing:border-box }
+  body { margin:0; background:#efe2c8; color:var(--ink); font-family:'Scheherazade New', 'Noto Naskh Arabic', serif; font-size:18px }
+  .wrap { display:flex; flex-wrap:wrap; gap:14px; padding:12px; justify-content:center; align-items:flex-start }
+  .stage { flex:1 1 560px; max-width:760px; position:relative }
+  .stage svg { width:100%; height:auto; display:block; border-radius:18px; box-shadow:0 6px 0 #d9c49b, 0 10px 24px rgba(60,35,10,.18); touch-action:manipulation; cursor:pointer; background:var(--paper) }
+  .panel { flex:1 1 300px; max-width:400px; background:var(--card); border:2px solid var(--ink); border-radius:18px; padding:12px 14px; box-shadow:0 5px 0 #d9c49b }
+  h1 { font-size:24px; margin:0 0 4px } .hint { font-size:15px; opacity:.75; margin:0 0 8px }
+  fieldset { border:1.5px dashed #c9b28a; border-radius:12px; margin:0 0 10px; padding:8px 10px }
+  legend { font-weight:700; padding:0 6px }
+  .btns { display:flex; flex-wrap:wrap; gap:6px }
+  button { font:inherit; font-size:16px; border:2px solid var(--ink); background:#ffe7b3; border-radius:12px; padding:6px 10px; cursor:pointer; box-shadow:0 3px 0 var(--ink) }
+  button:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink) } button.on { background:#c9f0c0 }
+  .cmd { display:flex; gap:6px } .cmd input { flex:1; font:inherit; font-size:17px; padding:6px 10px; border:2px solid var(--ink); border-radius:12px; background:#fff }
+  .grid { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:center; font-size:16px }
+  select, input[type=color] { font:inherit; font-size:15px; border:1.5px solid var(--ink); border-radius:8px; background:#fff; padding:2px 6px; min-height:32px }
+  input[type=color] { width:56px; padding:0 2px } input[type=range] { width:100% }
+  .pad { display:grid; grid-template-columns:repeat(3,48px); gap:4px; justify-content:center; direction:ltr; margin-top:6px }
+  .pad button { padding:6px 0 } .state { font-size:15px; margin-top:6px; text-align:center; opacity:.8 }
+</style></head><body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="v" viewBox="0 0 1080 1400" xmlns="http://www.w3.org/2000/svg">
+      <defs id="defs">
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e6c4"/><stop offset=".6" stop-color="#f6ecd8"/><stop offset="1" stop-color="#f3dcb4"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+        <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#2b1d14" opacity=".12"/></pattern>
+        <filter id="paper" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="9" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="bub" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".25"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="world">
+        <rect width="1080" height="1400" fill="url(#sky)"/>
+        <circle cx="830" cy="200" r="340" fill="url(#sun)"/><circle cx="830" cy="200" r="80" fill="#ffd98f" stroke="#e9b25a" stroke-width="4"/>
+        <g filter="url(#paper)"><path d="M-60,610 L120,430 L250,530 L420,370 L600,540 L760,420 L900,510 L1140,390 L1140,1400 L-60,1400Z" fill="#d8cbe9" stroke="#2b1d14" stroke-width="3"/></g>
+        <g filter="url(#paper)"><path d="M-60,730 C120,560 300,590 440,670 C590,540 790,530 1140,680 L1140,1400 L-60,1400 Z" fill="#a8d69a" stroke="#2b1d14" stroke-width="3"/></g>
+        <g filter="url(#paper)"><path d="M-60,880 C200,780 420,820 620,850 C820,800 960,790 1140,840 L1140,1400 L-60,1400 Z" fill="#7fc97f" stroke="#2b1d14" stroke-width="3"/><rect x="-60" y="950" width="1200" height="100" fill="url(#dots)"/></g>
+        <g filter="url(#paper)"><path d="M-60,1030 C260,1010 700,1020 1140,1035 L1140,1400 L-60,1400 Z" fill="#f2c77a" stroke="#2b1d14" stroke-width="3"/><rect x="-60" y="1250" width="1200" height="150" fill="url(#dots)"/></g>
+        <g id="tree" filter="url(#paper)"></g>
+        <g id="flowers"></g>
+      </g>
+      <g id="sorted"></g>
+      <g id="fx"></g>
+      <g id="bubble"></g>
+    </svg>
+  </div>
+  <div class="panel">
+    <h1>ملعب لوزة 🐾</h1>
+    <p class="hint">انقر على المشهد لتذهب لوزة إليه، أو استعمل الأسهم / WASD (مع Shift للركض)، أو اكتب أمراً.</p>
+    <fieldset><legend>الحركات</legend><div class="btns">
+      <button data-a="stand">وقوف</button><button data-a="walk">مشي</button><button data-a="run">ركض إلى الشجرة</button>
+      <button data-a="sit">جلوس</button><button data-a="pounce">انقضاض</button><button data-a="talk">تكلّمي</button></div>
+      <div class="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button id="runT" title="ركض عند النقر">🐾</button><button data-k="right">▶</button><span></span><button data-k="down">▼</button><span></span></div>
+      <div class="state" id="state"></div></fieldset>
+    <fieldset><legend>أمر نصي</legend><div class="cmd"><input id="cmd" placeholder="مثال: اركضي إلى الشجرة ثم اجلسي"><button id="go">نفّذ</button></div></fieldset>
+    <fieldset><legend>الشكل</legend><div class="grid">
+      <label>الطول</label><input type="range" id="h" min=".8" max="1.25" step=".01" value="1">
+      <label>العرض</label><input type="range" id="w" min=".8" max="1.25" step=".01" value="1">
+      <label>لون الفرو</label><input type="color" id="fur" value="#d9a36c">
+      <label>لون البطن</label><input type="color" id="cream" value="#fff0d7">
+      <label>العينان</label><span><input type="color" id="eye" value="#7c8e50"> <select id="eyeShape"><option value="round">مستديرة</option><option value="big">واسعة</option><option value="almond">لوزية</option></select></span>
+      <label>التعبير</label><select id="expr"><option value="calm">هادئة</option><option value="happy">سعيدة</option><option value="angry">غاضبة</option><option value="surprised">متفاجئة</option><option value="sleepy">ناعسة</option></select>
+      <label>اللباس</label><span><select id="outfit"><option value="scarf">منديل</option><option value="shirt">قميص</option><option value="none">بلا</option></select> <input type="color" id="cloth" value="#7560a8"></span>
+      <label>القبعة</label><span><select id="hat"><option value="">بلا</option><option value="beret">بيريه</option><option value="party">قبعة حفلة</option><option value="beanie">قبعة صوف</option></select> <input type="color" id="hatColor" value="#d64545"></span>
+      <label>إكسسوار</label><span><label><input type="checkbox" id="glasses"> نظارة</label> <label><input type="checkbox" id="bow"> فيونكة</label></span>
+    </div><div class="btns" style="margin-top:8px"><button id="rand">شكل عشوائي 🎲</button><button id="reset">الأصل</button></div></fieldset>
+  </div>
+</div>
+<script src="../characters/lawza.js"></script>
+<script>
+// ===== ملعب لوزة: آلة حالات + حوار + تخصيص (مهارة character-controller) =====
+const $ = id => document.getElementById(id), TAU = Math.PI * 2;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+$('defs').insertAdjacentHTML('beforeend', Lawza.DEFS);
+const FLOOR = { x0: 70, x1: 1010, y0: 1090, y1: 1360 };            // أرضية المشي (العمق بين y0 وy1)
+const PLACES = { tree: [300, 1120], bush: [800, 1130], flower: [560, 1300], center: [540, 1230] };
+const SPEED = { walk: 230, run: 520 };
+
+// ---- المشهد الثابت ----
+$('tree').innerHTML = `<path d="M110,1110 C120,850 100,650 130,450 L190,450 C200,650 190,850 210,1110Z" fill="#a8744a" stroke="#2b1d14" stroke-width="3"/>
+  ${[[160, 280, 200], [40, 390, 140], [300, 400, 150], [180, 110, 140], [290, 220, 110], [30, 200, 110]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+  ${[[130, 230, 110], [10, 350, 70], [270, 360, 80], [150, 80, 70]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7fc97f"/>`).join('')}
+  ${[[90, 330], [230, 180], [300, 470], [20, 240], [170, 430]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#ff8fa3" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}`;
+$('flowers').innerHTML = [[90, 1060, '#ff8fa3'], [420, 1050, '#ffd27a'], [640, 1060, '#b7a2e0'], [560, 1330, '#ff8fa3'], [1000, 1070, '#ffd27a'], [200, 1360, '#b7a2e0']].map(([x, y, c]) =>
+  `<g transform="translate(${x},${y})"><path d="M0,0 Q4,-40 0,-70" stroke="#3f8a3f" stroke-width="6" fill="none"/><g transform="translate(0,-74)" filter="url(#paper)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-16" rx="11" ry="17" transform="rotate(${a})" fill="${c}" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}<circle r="9" fill="#ffcf7a" stroke="#2b1d14" stroke-width="2.5"/></g></g>`).join('');
+const BUSH = `<g filter="url(#paper)">${[[760, 1000, 100], [860, 980, 90], [800, 1080, 90], [900, 1060, 80]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+  ${[[740, 970, 55], [845, 950, 50], [790, 1050, 45]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7fc97f"/>`).join('')}<circle cx="820" cy="990" r="10" fill="#ff8fa3" stroke="#2b1d14" stroke-width="2"/></g>`;
+
+// ---- الحالة ----
+const cat = { x: 540, y: 1230, face: 1, state: 'idle', target: null, run: false, then: null, sitK: 0, phase: 0, pounceT: -1, pounceX: 0,
+  talk: { text: '', t0: 0, until: 0 }, mode: 'stand', puffT: -9, look: {} };
+const keys = {}; let runOnClick = false, now = 0;
+
+// ---- واجهة الأوامر البرمجية ----
+function move(x, y, opt = {}) {
+  cat.target = [cl(x, FLOOR.x0, FLOOR.x1), cl(y, FLOOR.y0, FLOOR.y1)]; cat.run = !!opt.run; cat.then = opt.then || null;
+  cat.state = cat.run ? 'run' : 'walk'; cat.talk.until = 0;
+}
+function sit() { cat.target = null; cat.state = 'sit'; }
+function stand() { cat.target = null; cat.state = 'idle'; }
+function pounce() { cat.target = null; cat.state = 'pounce'; cat.pounceT = now; cat.pounceX = cat.x; }
+function speak(text) {
+  if (cat.state === 'walk' || cat.state === 'run' || cat.state === 'pounce') { cat.target = null; }
+  if (cat.state !== 'sit') cat.state = 'idle';
+  cat.talk = { text, t0: now, until: now + 1.1 + text.length * .085 };
+}
+function customizeAppearance(look) { cat.look = Object.assign({}, cat.look, look); }
+const LINES = ['مرحباً! أنا لوزة، قطّة الحيّ 🐾', 'هل رأيتَ الفراشة الصفراء؟', 'أحبّ اللعب تحت الشجرة!', 'مياو… هيّا نلعب معاً!', 'منديلي البنفسجي هديّة من ميراي 💜'];
+let lineI = 0;
+// أوامر نصية عربية — تُقسَم على «ثم» و«و» وتُنفَّذ بالتتابع
+function command(text) {
+  const steps = text.split(/\s*(?:ثم|ثمّ|،|,|\.)\s*/).filter(Boolean); runSteps(steps);
+}
+function placeIn(s) { if (/شجيرة|الشجيره|الشجيرة/.test(s)) return 'bush'; if (/شجر/.test(s)) return 'tree'; if (/زهر|وردة/.test(s)) return 'flower'; if (/وسط|منتصف|هنا/.test(s)) return 'center'; return null; }
+function runSteps(steps) {
+  if (!steps.length) return; const s = steps[0], rest = steps.slice(1), next = () => runSteps(rest);
+  const quoted = s.match(/["«“](.+?)["»”]/), place = placeIn(s);
+  if (/اركض|اركضي|أسرع|اسرع|ركض/.test(s)) { const p = PLACES[place || 'tree']; move(p[0], p[1], { run: true, then: next }); }
+  else if (/امش|امشي|تعال|تعالي|اذهب|اذهبي|روحي|مشي/.test(s)) { const p = PLACES[place || 'center']; move(p[0], p[1], { then: next }); }
+  else if (/اجلس|اجلسي|جلوس|اقعد|اقعدي/.test(s)) { if (place && place !== 'center') { const p = PLACES[place]; move(p[0], p[1], { then: () => { sit(); later(next, 1.2); } }); } else { sit(); later(next, 1.2); } }
+  else if (/قف|قفي|انهض|انهضي|وقوف/.test(s)) { stand(); later(next, .6); }
+  else if (/اقفز|اقفزي|انقض|انقضي|انقضاض|قفز/.test(s)) { pounce(); later(next, 1.6); }
+  else if (quoted) { speak(quoted[1]); later(next, 1.2 + quoted[1].length * .085); }
+  else if (/تكلم|تكلمي|تحدث|تحدثي|قولي|سلم|سلمي|مرحبا|كلام/.test(s)) { const l = LINES[lineI++ % LINES.length]; speak(l); later(next, 1.2 + l.length * .085); }
+  else { speak('لم أفهم… جرّب: «اجلسي» أو «اركضي إلى الشجرة» 🙂'); }
+}
+const timers = []; function later(fn, sec) { timers.push([now + sec, fn]); }
+
+// ---- الإدخال ----
+const svg = $('v');
+svg.addEventListener('pointerdown', e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const y = p.y < FLOOR.y0 ? FLOOR.y0 : p.y; move(p.x, y, { run: runOnClick || e.shiftKey }); });
+const KM = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (KM[e.code]) { keys[KM[e.code]] = true; keys.shift = e.shiftKey; e.preventDefault(); } });
+addEventListener('keyup', e => { if (KM[e.code]) keys[KM[e.code]] = false; keys.shift = e.shiftKey; });
+document.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k; const on = v => e => { keys[k] = v; e.preventDefault(); };
+  b.addEventListener('pointerdown', on(true)); b.addEventListener('pointerup', on(false)); b.addEventListener('pointerleave', on(false)); });
+$('runT').onclick = () => { runOnClick = !runOnClick; $('runT').classList.toggle('on', runOnClick); };
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => ({
+  stand, sit, pounce, talk: () => command('تكلمي'), run: () => command('اركضي إلى الشجرة'),
+  walk: () => { const p = cat.x < 540 ? PLACES.bush : PLACES.flower; move(p[0], p[1]); } })[b.dataset.a]());
+$('go').onclick = () => { command($('cmd').value.trim() || 'تكلمي'); };
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').onclick(); });
+// التخصيص
+const LOOK_IDS = ['h', 'w', 'fur', 'cream', 'eye', 'eyeShape', 'expr', 'outfit', 'cloth', 'hat', 'hatColor', 'glasses', 'bow'];
+const DEF = {}; LOOK_IDS.forEach(id => DEF[id] = $(id).type === 'checkbox' ? $(id).checked : $(id).value);
+function readLook() {
+  const v = id => $(id).value, o = v('outfit');
+  customizeAppearance({ h: +v('h'), w: +v('w'), fur: v('fur'), cream: v('cream'), eye: v('eye'), eyeShape: v('eyeShape'), expr: v('expr'), outfit: o,
+    scarf: o === 'scarf' ? v('cloth') : undefined, shirt: v('cloth'),
+    acc: { hat: v('hat'), hatColor: v('hatColor'), glasses: $('glasses').checked ? '#2b1d14' : '', bow: $('bow').checked ? '#ff6fa0' : '' } });
+}
+LOOK_IDS.forEach(id => $(id).addEventListener('input', readLook));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+$('rand').onclick = () => {
+  $('fur').value = pick(['#d9a36c', '#9a9a9a', '#f2efe8', '#3b3330', '#e8b07a', '#c27b4a']); $('cream').value = pick(['#fff0d7', '#ffffff', '#f3e3c8']);
+  $('eye').value = pick(['#7c8e50', '#3f8fd0', '#d4a020', '#8a5a3a']); $('eyeShape').value = pick(['round', 'big', 'almond']);
+  $('expr').value = pick(['calm', 'happy', 'surprised', 'calm']); $('outfit').value = pick(['scarf', 'shirt', 'none']);
+  $('cloth').value = pick(['#7560a8', '#ff8f5a', '#2f6fd6', '#00a88f', '#ff4fa0']); $('hat').value = pick(['', '', 'beret', 'party', 'beanie']);
+  $('hatColor').value = pick(['#d64545', '#ffcf3a', '#2f6fd6']); $('glasses').checked = Math.random() < .3; $('bow').checked = Math.random() < .3;
+  $('h').value = (.9 + Math.random() * .25).toFixed(2); $('w').value = (.9 + Math.random() * .25).toFixed(2); readLook(); speak(pick(['ما رأيك بشكلي الجديد؟', 'واو! أبدو رائعة!', 'هل يليق بي هذا؟']));
+};
+$('reset').onclick = () => { LOOK_IDS.forEach(id => $(id).type === 'checkbox' ? $(id).checked = DEF[id] : $(id).value = DEF[id]); readLook(); };
+
+// ---- التحديث ----
+function update(dt) {
+  for (let i = timers.length - 1; i >= 0; i--) if (now >= timers[i][0]) { const f = timers[i][1]; timers.splice(i, 1); f(); }
+  let kx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), ky = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+  if (kx || ky) { const L = Math.hypot(kx, ky); cat.target = [cl(cat.x + kx / L * 60, FLOOR.x0, FLOOR.x1), cl(cat.y + ky / L * 60, FLOOR.y0, FLOOR.y1)]; cat.run = !!keys.shift; cat.then = null; cat.state = cat.run ? 'run' : 'walk'; }
+  if ((cat.state === 'walk' || cat.state === 'run') && cat.target) {
+    const dx = cat.target[0] - cat.x, dy = cat.target[1] - cat.y, d = Math.hypot(dx, dy), sp = SPEED[cat.state] * dt;
+    if (Math.abs(dx) > 4) cat.face = Math.sign(dx);
+    if (d <= sp) { cat.x = cat.target[0]; cat.y = cat.target[1]; cat.target = null;
+      if (!(kx || ky)) { cat.state = 'idle'; const t = cat.then; cat.then = null; if (t) t(); } }
+    else { cat.x += dx / d * sp; cat.y += dy / d * sp; cat.phase += sp / (cat.state === 'run' ? 150 : 95); }
+  }
+  if (cat.state === 'pounce') { const k = (now - cat.pounceT) / 1.5; cat.x = cl(cat.pounceX + cat.face * 240 * cl((k - .45) / .35), FLOOR.x0, FLOOR.x1); if (k >= 1) cat.state = 'idle'; }
+  cat.sitK += ((cat.state === 'sit' ? 1 : 0) - cat.sitK) * Math.min(1, dt * 7);
+  const mode = (cat.state === 'walk' || cat.state === 'run' || cat.state === 'pounce') ? 'quad' : 'stand';
+  if (mode !== cat.mode) { cat.mode = mode; cat.puffT = now; }
+}
+
+// ---- الوضعيات ----
+function pose() {
+  const t = now, s = .78 + .42 * (cat.y - FLOOR.y0) / (FLOOR.y1 - FLOOR.y0), w = TAU * t / 4;
+  const talking = now < cat.talk.until, tk = talking ? Math.max(0, Math.sin((now - cat.talk.t0) * 15)) * (.55 + .45 * Math.abs(Math.sin((now - cat.talk.t0) * 3.3))) : 0;
+  const q = talking && /[؟?]/.test(cat.talk.text), ex = talking && /!/.test(cat.talk.text);
+  if (cat.mode === 'stand') {
+    const blink = Math.max(0, Math.sin(TAU * ((t % 3.7) / 3.7) * 1) ** 80);
+    return { x: cat.x, y: cat.y, s, face: cat.face, mode: 'stand', sit: cat.sitK, look: cat.look, sq: 1 + .014 * Math.sin(w * 2),
+      tail: cat.sitK > .5 ? [-10, 30 + 10 * Math.sin(w), 60 + 20 * Math.sin(w - .9)] : [10, 58 + 14 * Math.sin(w), 64 + 26 * Math.sin(w - .9)], knot: 4 * Math.sin(w - .5),
+      head: { lid: blink, lx: .3 * Math.sin(w * .7), tilt: (q ? 10 : 2.5 * Math.sin(w)) + 3 * tk, turn: .15 * Math.sin(w * .5), talk: tk, brow: q || ex ? 1 : 0, earL: 3 * Math.sin(w * 3) ** 8, earR: q ? 15 : 0 },
+      arms: { l: 2 * Math.sin(w * 2), r: (talking ? 25 + 20 * Math.sin((now - cat.talk.t0) * 4) : 2 * Math.sin(w * 2)) } };
+  }
+  if (cat.state === 'pounce') {
+    const k = (now - cat.pounceT) / 1.5, crouch = cl(k / .3) * (1 - cl((k - .4) / .05)), air = cl((k - .45) / .35), land = cl((k - .8) / .08) * (1 - cl((k - .9) / .1));
+    const P = { x: cat.x, y: cat.y - 140 * s * Math.sin(Math.PI * air), s, face: cat.face, mode: 'quad', look: cat.look,
+      quad: { by: -82 + 24 * crouch + 10 * land, rot: 8 * crouch + (air > 0 && air < 1 ? lerp(-14, 12, air) : 0) + 14 * land },
+      head: { lx: 1, ly: -.4, mouth: air > 0 ? 'o' : 's', earL: -10 * crouch, earR: -10 * crouch }, tail: [150, -40 + 40 * Math.sin(k * 40) * crouch, -40] };
+    if (air > 0 && air < 1) { const by = P.quad.by; P.quad.feet = { ff: [110, by + 60], nf: [118, by + 54], fb: [-100, by + 56], nb: [-110, by + 52] }; P.tail = [175, -10, -15]; }
+    return P;
+  }
+  const run = cat.state === 'run', ph = cat.phase * TAU, st = run ? 44 : 26, lift = run ? 34 : 20;
+  const ft = (hx, p) => [hx + st * Math.cos(ph + p), -lift * Math.max(0, Math.sin(ph + p))];
+  return { x: cat.x, y: cat.y, s, face: cat.face, mode: 'quad', look: cat.look,
+    quad: { by: -82 - (run ? 9 : 4) * Math.abs(Math.sin(ph)), rot: (run ? 4 : 1) + (run ? 3 : 1) * Math.sin(ph * 2), feet: { fb: ft(-50, .4), nb: ft(-64, 0), ff: ft(66, Math.PI + .4), nf: ft(52, Math.PI) } },
+    knot: 20 * Math.sin(ph * 2), tail: run ? [168, -14 + 10 * Math.sin(ph), -10 + 14 * Math.sin(ph - 1)] : [150, -50 + 8 * Math.sin(ph), -40 + 12 * Math.sin(ph - 1)],
+    head: { lx: 1, earL: run ? -16 : 0, earR: run ? -16 : 0, mouth: run ? 'o' : 's', tilt: 2 * Math.sin(ph * 2), talk: talking ? Math.max(0, Math.sin((now - cat.talk.t0) * 15)) : 0 } };
+}
+
+// ---- الرسم: ترتيب بالعمق (الشجيرة أمام لوزة إن كانت خلفها) ----
+function bubble(P) {
+  const g = $('bubble'); if (now >= cat.talk.until) { g.innerHTML = ''; return; }
+  const s = P.s * ((cat.look.h) || 1), hx = cat.x, hy = cat.y - (cat.mode === 'stand' ? 470 - 46 * cat.sitK : 330) * s;
+  const pop = Math.min(1, (now - cat.talk.t0) / .18), sc = .6 + .4 * pop + .08 * Math.sin(Math.min(1, (now - cat.talk.t0) / .3) * Math.PI);
+  g.innerHTML = `<g filter="url(#bub)"><rect id="bR" rx="26" fill="#fffaf0" stroke="#2b1d14" stroke-width="4"/><path id="bT" fill="#fffaf0" stroke="#2b1d14" stroke-width="4" stroke-linejoin="round"/>
+    <text id="bX" font-family="Scheherazade New, Noto Naskh Arabic, serif" font-size="40" font-weight="700" fill="#2b1d14" text-anchor="middle" direction="rtl">${cat.talk.text.replace(/</g, '&lt;')}</text></g>`;
+  const tw = Math.min(900, $('bX').getComputedTextLength() + 56), bw = tw, bh = 78;
+  const bx = cl(hx - bw / 2, 20, 1060 - bw), by = Math.max(20, hy - bh);
+  $('bR').setAttribute('x', bx); $('bR').setAttribute('y', by); $('bR').setAttribute('width', bw); $('bR').setAttribute('height', bh);
+  const tx = cl(hx, bx + 40, bx + bw - 40); $('bT').setAttribute('d', `M${tx - 18},${by + bh - 2} L${tx},${by + bh + 26} L${tx + 18},${by + bh - 2}`);
+  $('bX').setAttribute('x', bx + bw / 2); $('bX').setAttribute('y', by + 52);
+  g.setAttribute('transform', `translate(${hx},${by + bh}) scale(${sc.toFixed(3)}) translate(${-hx},${-(by + bh)})`);
+}
+function puff() {
+  const k = (now - cat.puffT) / .4; if (k < 0 || k > 1) return '';
+  const s = .78 + .42 * (cat.y - FLOOR.y0) / (FLOOR.y1 - FLOOR.y0), cx = cat.x, cy = cat.y - 110 * s;
+  return [0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * TAU, r = 100 * s * Math.sqrt(k); return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * .6 * Math.sin(a)).toFixed(1)}" r="${((55 * (1 - k) + 15) * s).toFixed(1)}" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" opacity="${(1 - k * .9).toFixed(2)}"/>`; }).join('');
+}
+function render() {
+  const P = pose(), catSvg = Lawza.draw(P);
+  $('sorted').innerHTML = cat.y < 1120 ? catSvg + BUSH : BUSH + catSvg;
+  $('fx').innerHTML = puff();
+  bubble(P);
+  const names = { idle: 'وقوف', walk: 'مشي', run: 'ركض', sit: 'جلوس', pounce: 'انقضاض' };
+  $('state').textContent = 'الحالة: ' + names[cat.state] + (now < cat.talk.until ? ' + كلام' : '');
+}
+let last = performance.now();
+function loop(ts) { const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt; update(dt); render(); requestAnimationFrame(loop); }
+readLook(); requestAnimationFrame(loop);
+setTimeout(() => speak('مرحباً! أنا لوزة 🐾 انقر لأمشي إليك'), 500);
+// للاختبار الآلي
+window.Play = { move, sit, stand, pounce, speak, command, customizeAppearance, cat, step: (sec) => { for (let i = 0; i < sec * 60; i++) { now += 1 / 60; update(1 / 60); } render(); } };
+</script></body></html>

@@ -1,0 +1,205 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f6ecd8;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- عرض لوزة — الحركات الخمس من motion-characters: idle، listen، pounce، peek، run_left. أسلوب «ورقٌ ونور»، بلا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e6c4"/><stop offset=".55" stop-color="#f6ecd8"/><stop offset="1" stop-color="#f3dcb4"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".28"/></radialGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#2b1d14" opacity=".12"/></pattern>
+  <filter id="paper" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="9" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .07  0 0 0 .09 0"/></filter>
+</defs>
+<g id="cam">
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="830" cy="430" r="380" fill="url(#sun)"/><circle cx="830" cy="430" r="92" fill="#ffd98f" stroke="#e9b25a" stroke-width="4"/>
+  <g id="clouds"></g>
+  <g filter="url(#paper)"><path d="M-60,1060 L120,880 L250,980 L420,820 L600,990 L760,870 L900,960 L1140,840 L1140,1920 L-60,1920Z" fill="#d8cbe9" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M420,820 L470,866 L440,880 L400,860Z M760,870 L800,900 L770,910 L740,895Z M120,880 L160,918 L130,925 L100,905Z" fill="#fffaf0"/></g>
+  <g filter="url(#paper)">
+    <path d="M-60,1180 C120,1010 300,1040 440,1120 C590,990 790,980 1140,1130 L1140,1920 L-60,1920 Z" fill="#a8d69a" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M-60,1180 C120,1010 300,1040 440,1120 L440,1920 L-60,1920Z" fill="#94c986" opacity=".6"/>
+  </g>
+  <g filter="url(#paper)">
+    <path d="M-60,1330 C200,1230 420,1270 620,1300 C820,1250 960,1240 1140,1290 L1140,1920 L-60,1920 Z" fill="#7fc97f" stroke="#2b1d14" stroke-width="3"/>
+    <rect x="-60" y="1420" width="1200" height="120" fill="url(#dots)"/>
+  </g>
+  <g filter="url(#paper)">
+    <path d="M-60,1500 C260,1480 700,1490 1140,1505 L1140,1920 L-60,1920 Z" fill="#f2c77a" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M-60,1640 C300,1620 760,1640 1140,1630 L1140,1920 L-60,1920 Z" fill="#d9a95a"/>
+    <rect x="-60" y="1700" width="1200" height="220" fill="url(#dots)"/>
+  </g>
+  <g id="trees"></g>
+  <g id="flowers"></g>
+</g>
+<ellipse id="spotE" cx="540" cy="1400" rx="420" ry="520" fill="url(#spot)"/>
+<g id="cat"></g>
+<g id="bush"></g>
+<g id="fx"></g>
+<g id="bfly"></g>
+<path id="iris" fill="#f6ecd8" fill-rule="evenodd" d=""/>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect width="1080" height="1920" filter="url(#grain)" opacity=".6"/>
+</svg>
+<script src="../characters/lawza.js"></script>
+<script>
+const DUR = 16, GY = 1520, S = 1.25;
+const $ = id => document.getElementById(id);
+$('defs').insertAdjacentHTML('beforeend', Lawza.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const backOut = x => { x = cl(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// مفاتيح: [[t, v], ...] بانسياب smoothstep بين كل مفتاحين
+function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], seg(t, ks[i - 1][0], ks[i][0])); return ks[ks.length - 1][1]; }
+const bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+const TAU = Math.PI * 2;
+
+// ---- الخلفية: غيوم وزهور ورقية ----
+$('clouds').innerHTML = [[160, 300, 1], [520, 210, .8], [930, 720, .7]].map(([x, y, k], i) => `<g id="cl${i}" transform="translate(${x},${y}) scale(${k})" filter="url(#paper)"><path d="M-110,30 Q-120,-20 -60,-24 Q-40,-70 10,-56 Q60,-80 90,-30 Q140,-24 120,30 Z" fill="#fffaf0" stroke="#2b1d14" stroke-width="3"/></g>`).join('');
+const FL = [[90, 1530, '#ff8fa3'], [250, 1560, '#ffd27a'], [470, 1545, '#b7a2e0'], [700, 1505, '#ff8fa3'], [640, 1580, '#ffd27a'], [990, 1560, '#b7a2e0'], [170, 1680, '#ffd27a'], [880, 1700, '#ff8fa3']];
+$('flowers').innerHTML = FL.map(([x, y, c], i) => `<g transform="translate(${x},${y})"><path d="M0,0 Q4,-40 0,-70" stroke="#3f8a3f" stroke-width="6" fill="none"/><path d="M0,-30 q22,-10 28,-28 q-22,4 -28,20z" fill="#5aa95a" stroke="#2b1d14" stroke-width="2"/>
+  <g transform="translate(0,-74)" filter="url(#paper)">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-16" rx="11" ry="17" transform="rotate(${a})" fill="${c}" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}<circle r="9" fill="#ffcf7a" stroke="#2b1d14" stroke-width="2.5"/></g></g>`).join('');
+
+$('trees').innerHTML = `  <g id="tree" filter="url(#paper)"><path d="M110,1560 C120,1300 100,1100 130,900 L190,900 C200,1100 190,1300 210,1560Z" fill="#a8744a" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M150,1150 Q220,1080 270,1060" stroke="#a8744a" stroke-width="22" fill="none" stroke-linecap="round"/>
+    ${[[160, 700, 210], [40, 820, 150], [300, 840, 160], [180, 520, 150], [290, 640, 120], [30, 620, 120]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+    ${[[130, 650, 120], [10, 780, 80], [270, 790, 90], [150, 480, 80]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7fc97f"/>`).join('')}
+    ${[[90, 760], [230, 600], [300, 900], [20, 660], [170, 860]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#ff8fa3" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}</g>
+`;
+// شجيرة التلصّص (أمام لوزة) — تهتزّ حين تمرّ خلفها
+function bush(t) {
+  const sh = 6 * bump(t, 10.2, 10.6) * Math.sin(t * 40) + 5 * bump(t, 12.2, 12.6) * Math.sin(t * 38) + 8 * bump(t, 12.75, 13.15) * Math.sin(t * 44);
+  const blobs = [[930, 1180, 120], [1040, 1150, 110], [880, 1320, 110], [1010, 1290, 130], [900, 1460, 100], [1030, 1440, 120], [858, 1445, 95]];
+  return `<g transform="translate(${sh},0)" filter="url(#paper)">${blobs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+    ${blobs.map(([x, y, r]) => `<circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .55}" fill="#7fc97f"/>`).join('')}
+    <rect x="820" y="1240" width="260" height="120" fill="url(#dots)" opacity=".8"/>
+    ${[[905, 1230], [1000, 1360], [960, 1120]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#ff8fa3" stroke="#2b1d14" stroke-width="2"/>`).join('')}</g>`;
+}
+
+// فراشة ورقية
+function bfly(t) {
+  let x, y, vis = 1;
+  if (t < 3.8 || t > 9.4) vis = 0;
+  if (t < 4.4) { const k = seg(t, 3.8, 4.4); x = lerp(1180, 860, k); y = lerp(640, 820, k) + 30 * Math.sin(t * 6); }
+  else if (t < 6.6) { x = 860 + 50 * Math.sin((t - 4.4) * 2.2); y = 830 + 35 * Math.sin((t - 4.4) * 4.4); }
+  else if (t < 7.6) { const k = seg(t, 6.6, 7.6); x = lerp(860, 700, k); y = lerp(830, 1405, k); }
+  else if (t < 8.05) { x = 700; y = 1405; }
+  else { const k = seg(t, 8.05, 9.4); x = lerp(700, 1150, k); y = lerp(1405, 520, k) - 120 * Math.sin(k * Math.PI); }
+  if (!vis) return '';
+  const rest = t > 7.6 && t < 8.05, fl = rest ? .55 + .2 * Math.sin(t * 9) : Math.abs(Math.cos(t * TAU * 7));
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(1.35)" filter="url(#lzStk)">
+    <g transform="scale(${(.15 + .85 * fl).toFixed(3)},1)"><path d="M0,0 Q-60,-70 -78,-20 Q-70,10 0,0 Z M0,0 Q-52,22 -40,52 Q-14,50 0,0Z" fill="#ffcf7a" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M0,0 Q60,-70 78,-20 Q70,10 0,0 Z M0,0 Q52,22 40,52 Q14,50 0,0Z" fill="#ffcf7a" stroke="#2b1d14" stroke-width="3"/>
+    <circle cx="-44" cy="-22" r="9" fill="#7560A8"/><circle cx="44" cy="-22" r="9" fill="#7560A8"/></g>
+    <ellipse rx="6" ry="24" fill="#2b1d14"/><path d="M-2,-22 q-10,-20 -18,-22 M2,-22 q10,-20 18,-22" stroke="#2b1d14" stroke-width="3" fill="none"/></g>`;
+}
+
+// شرارات ورقية مربّعة (تمييز الأسلوب) — انفجار عند تبديل الوضعية وعند الهبوط
+function sparks(t, t0, cx, cy, n, R, col) {
+  const k = (t - t0) / .6; if (k < 0 || k > 1) return '';
+  let o = ''; for (let i = 0; i < n; i++) { const a = i / n * TAU + i * .7, r = R * backOut(k) * (.6 + .4 * ((i * 37) % 10) / 10), sz = 16 * (1 - k);
+    o += `<rect x="${(cx + r * Math.cos(a) - sz / 2).toFixed(1)}" y="${(cy + r * Math.sin(a) - sz / 2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" transform="rotate(${(k * 180 + i * 30).toFixed(0)} ${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)})" fill="${col[i % col.length]}" stroke="#2b1d14" stroke-width="2"/>`; }
+  return o;
+}
+function puff(t, t0, cx, cy) {
+  const k = (t - t0) / .5; if (k < 0 || k > 1) return '';
+  return [0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * TAU, r = 120 * ss(k); return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * .6 * Math.sin(a)).toFixed(1)}" r="${(70 * (1 - k) + 20).toFixed(1)}" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" opacity="${(1 - k * .9).toFixed(2)}"/>`; }).join('');
+}
+
+// ---- الحركات ----
+function idleP(t) { // lawza_idle — حلقة 4 ث
+  const u = ((t % 4) + 4) % 4, w = TAU * u / 4;
+  return { x: 540, y: GY, s: S, mode: 'stand', sq: 1 + .014 * Math.sin(w * 2),
+    tail: [10, 58 + 14 * Math.sin(w), 64 + 26 * Math.sin(w - .9)], knot: 4 * Math.sin(w - .5),
+    head: { lid: bump(u, 1.85, 2.15), lx: .25 * Math.sin(w), tilt: 2.5 * Math.sin(w), earL: 3 * bump(u, 3, 3.25) }, arms: { l: 2 * Math.sin(w * 2), r: 2 * Math.sin(w * 2) } };
+}
+function listenP(t) { // lawza_listen 4 → 6.6
+  const P = idleP(t), H = P.head;
+  H.earR = K(t, [[4.15, 0], [4.35, 30], [5.9, 30], [6.2, 8], [6.35, 22]]);     // الأذن قبل الرأس
+  H.earL = K(t, [[4.3, 0], [4.5, 12], [5.9, 12], [6.2, 0]]);
+  H.turn = K(t, [[4.35, 0], [4.8, .7], [5.85, .7], [6.2, .1], [6.4, .8]]);
+  H.tilt = K(t, [[4.4, 0], [4.85, 13], [5.85, 13], [6.2, 0], [6.4, 6]]);
+  H.lx = K(t, [[4.35, 0], [4.7, 1], [5.9, 1], [6.15, .2], [6.35, 1]]); H.ly = K(t, [[4.4, 0], [4.8, -.6], [5.9, -.6], [6.2, 0]]);
+  if (t > 4.6 && t < 5.7) H.mouth = 'o';
+  H.lid = bump(t, 5.15, 5.4);
+  P.sq = K(t, [[6.2, 1], [6.5, .93]]); // تمهيد قبل الانقضاض
+  P.tail = [10, K(t, [[4.4, 60], [4.9, 85], [5.9, 85], [6.3, 60]]) + 10 * Math.sin(t * 5), 70 + 30 * Math.sin(t * 5 - 1)];
+  return P;
+}
+function pounceP(t) { // lawza_pounce 6.6 → 9.6 (على الأربع، نحو اليمين)
+  const crouch = seg(t, 6.6, 7.25) * (1 - seg(t, 7.95, 8.05));
+  const air = cl((t - 8.0) / .5), inAir = t > 8.0 && t < 8.5;
+  const land = seg(t, 8.5, 8.62) * (1 - seg(t, 8.75, 9.25));
+  const wig = t > 7.3 && t < 8.0 ? Math.sin((t - 7.3) * TAU * 4) * seg(t, 7.3, 7.45) : 0;
+  let x = 250 + 270 * air, y = GY - 190 * Math.sin(Math.PI * air);
+  let rot = 8 * crouch + (inAir ? lerp(-16, 14, air) : 0) + 16 * land;
+  let by = -82 + 24 * crouch + 12 * land;
+  const sq = inAir ? 1.06 : 1 - .08 * land - .04 * crouch;
+  const P = { x, y, s: S, mode: 'quad', sq, face: 1,
+    head: { lx: 1, ly: lerp(.2, -.8, seg(t, 8.1, 8.6)), earL: -10 * crouch, earR: -10 * crouch, lid: t > 9.0 ? bump(t, 9.2, 9.4) : 0, mouth: t > 8.6 && t < 9.2 ? 'o' : 's', tilt: -6 * crouch },
+    quad: { by, rot }, knot: 10 * Math.sin(t * 12) * (inAir ? 1 : .3),
+    tail: [150 + 10 * crouch, -40 + 30 * wig, -40 + 50 * wig] };
+  if (wig) { P.x += 0; P.quad.rot += 2 * wig; }
+  if (inAir) {
+    const r = P.quad.rot * Math.PI / 180, R = (lx, ly) => [lx * Math.cos(r) - ly * Math.sin(r), by + lx * Math.sin(r) + ly * Math.cos(r)];
+    const hb = R(-58, 12), hf = R(56, 12), st = Math.sin(Math.PI * air);
+    P.quad.feet = { ff: [hf[0] + 40 + 30 * air, hf[1] + 50], nf: [hf[0] + 50 + 30 * air, hf[1] + 44], fb: [hb[0] - 50 * st - 10, hb[1] + 48], nb: [hb[0] - 60 * st - 4, hb[1] + 44] };
+    P.tail = [175, -10, -15];
+  } else if (t >= 8.5 && t < 8.8) {
+    const k = seg(t, 8.5, 8.8); P.quad.feet = { fb: [-40, -40 * (1 - k)], nb: [-52, -30 * (1 - k)] };
+  }
+  return P;
+}
+function trotP(t, x0, x1, t0, t1, face, hz) { // مشي/ركض على الأربع
+  const k = cl((t - t0) / (t1 - t0)), x = lerp(x0, x1, k), ph = TAU * hz * (t - t0);
+  const run = hz > 3, st = run ? 44 : 26, lift = run ? 34 : 20;
+  const ft = (hx, p) => [hx + st * Math.cos(ph + p), -lift * Math.max(0, Math.sin(ph + p))];
+  const by = -82 - (run ? 9 : 4) * Math.abs(Math.sin(ph));
+  return { x, y: GY, s: S, mode: 'quad', face,
+    quad: { by, rot: (run ? 3 : 1) * Math.sin(ph * 2), feet: { fb: ft(-50, .4), nb: ft(-64, 0), ff: ft(66, Math.PI + .4), nf: ft(52, Math.PI) } },
+    knot: 20 * Math.sin(ph * 2), tail: run ? [168, -14 + 10 * Math.sin(ph), -10 + 14 * Math.sin(ph - 1)] : [150, -50 + 8 * Math.sin(ph), -40 + 12 * Math.sin(ph - 1)],
+    head: { lx: 1, ly: 0, earL: run ? -16 : 0, earR: run ? -16 : 0, mouth: run ? 'o' : 's', tilt: 2 * Math.sin(ph * 2) } };
+}
+function peekP(t) { // lawza_peek 10.7 → 12.6 من خلف الشجيرة (تنظر يساراً)
+  const x = K(t, [[10.6, 1020], [11.05, 960], [11.5, 885], [12.2, 885], [12.6, 1020]]);
+  const rot = K(t, [[10.6, -30], [11.05, -26], [11.5, -10], [12.2, -10], [12.6, -28]]);
+  return { x, y: GY + 10, s: S, mode: 'stand', face: -1, rot,
+    head: { turn: .35, lx: K(t, [[11.5, .3], [11.75, 1], [11.95, 1], [12.1, .2]]), ly: -.2, lid: bump(t, 11.8, 12.0),
+      earL: K(t, [[10.7, -15], [10.95, 10], [11.1, 0]]), earR: 5 * bump(t, 11.0, 11.3), tilt: K(t, [[11.4, 0], [11.7, -8], [12.2, -8], [12.5, 0]]) },
+    arms: { l: 0, r: 0 }, tail: [10, 60, 70] };
+}
+
+function catAt(t) {
+  if (t < 4) return idleP(t);
+  if (t < 6.6) return listenP(t);
+  if (t < 9.6) return pounceP(t);
+  if (t < 10.45) { const P = trotP(t, 520, 1000, 9.6, 10.45, 1, 2.6); P.head.ly = -.5; return P; }
+  if (t < 10.6) return null;
+  if (t < 12.6) return peekP(t);
+  if (t < 12.8) return null;
+  if (t < 15.0) return trotP(t, 1060, -260, 12.8, 14.9, -1, 3.6);
+  if (t < 15.5) return null;
+  return idleP(t);
+}
+
+function seek(t) {
+  // كاميرا تنزلق ببطء دائماً (ورقٌ ونور) — بلا زوم
+  $('cam').setAttribute('transform', `translate(${(6 * Math.sin(t * .4)).toFixed(1)},${(4 * Math.sin(t * .3)).toFixed(1)})`);
+  [0, 1, 2].forEach(i => { const e = $('cl' + i), b = [[160, 300, 1], [520, 210, .8], [930, 720, .7]][i]; e.setAttribute('transform', `translate(${(((b[0] + t * (8 + i * 4) + 200) % 1400) - 200).toFixed(1)},${b[1]}) scale(${b[2]})`); });
+  const P = catAt(t);
+  $('cat').innerHTML = P ? Lawza.draw(P) : '';
+  $('spotE').setAttribute('cx', P ? Math.max(200, Math.min(880, P.x)).toFixed(0) : 540);
+  $('bush').innerHTML = bush(t);
+  $('bfly').innerHTML = bfly(t);
+  $('fx').innerHTML = puff(t, 6.5, 420, 1350) + sparks(t, 6.52, 420, 1300, 14, 230, ['#ffd27a', '#ff8fa3', '#b7a2e0']) +
+    sparks(t, 8.52, 650, 1470, 10, 150, ['#ffd27a', '#fffaf0']) + puff(t, 8.5, 650, 1510).replace(/r="[\d.]+"/g, m => `r="${(parseFloat(m.slice(3)) * .45).toFixed(1)}"`) +
+    puff(t, 12.75, 860, 1450);
+  // ستارة دائرية دافئة تعيد البداية (حلقة)
+  const r = t < 15 ? 0 : (t < 15.45 ? 1500 * (1 - ss((t - 15) / .45)) : t < 15.55 ? 1 : 1500 * ss((t - 15.55) / .45));
+  const on = t >= 15 && t < 16;
+  $('iris').setAttribute('d', on ? `M-20,-20H1100V1940H-20Z M540,1300 m-${r},0 a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 -${2 * r},0` : '');
+}
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>
