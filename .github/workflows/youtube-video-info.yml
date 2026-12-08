@@ -1,0 +1,35 @@
+name: بيانات فيديوهات يوتيوب (قراءة فقط)
+
+# قراءة فقط عبر googleapis.com: لا ينشر ولا يعدّل شيئاً. النتيجة في سجل التشغيل.
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "روابط أو أرقام فيديوهات مفصولة بمسافة (حتى 50)"
+        required: true
+  push:
+    paths:
+      - publish/video-info-request.txt
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      VIDEOS: ${{ inputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: جلب البيانات
+        # المدخل يُمرَّر عبر متغير بيئة لا داخل الأمر (منع حقن الأوامر)
+        run: |
+          if [ -z "$VIDEOS" ]; then VIDEOS=$(grep -v '^#' publish/video-info-request.txt | tr '\n' ' '); fi
+          read -ra ARGS <<< "$VIDEOS"
+          python .github/scripts/youtube_video_info.py video-info.json "${ARGS[@]}"
