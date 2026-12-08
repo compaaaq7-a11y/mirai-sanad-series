@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f6ecd8;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- سند وميراي بريغ v3 (seamless-rigging + character-controller): خمول ← تلويح ← مشي ← كفّ بكفّ ← قفزة وتبديل الملابس للشتاء
+     ← رقصة ← جلوس مع لوزة ← تصفيق ← عودة للبداية. «ورقٌ ونور»، بلا إطار أبيض وبلا كتابة. -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ee"/><stop offset=".6" stop-color="#f6ecd8"/><stop offset="1" stop-color="#f3dcb4"/></linearGradient>
+  <linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd6ea"/><stop offset=".6" stop-color="#eef0f4"/><stop offset="1" stop-color="#e6e2da"/></linearGradient>
+  <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".3"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="spotG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vigG" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".25"/></radialGradient>
+  <radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <pattern id="dotsP" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#2b1d14" opacity=".12"/></pattern>
+  <filter id="paperF" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="9" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .07  0 0 0 .08 0"/></filter>
+</defs>
+<g id="cam">
+  <rect width="1080" height="1920" fill="url(#skyA)"/><rect id="skyWin" width="1080" height="1920" fill="url(#skyW)" opacity="0"/>
+  <circle cx="860" cy="330" r="360" fill="url(#sunG)"/><circle cx="860" cy="330" r="86" fill="#ffd98f" stroke="#e9b25a" stroke-width="4"/>
+  <g id="clouds"></g>
+  <g filter="url(#paperF)"><path d="M-60,1060 L140,860 L300,980 L470,800 L650,990 L820,880 L1140,1000 L1140,1920 L-60,1920Z" fill="#d8cbe9" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M470,800 L520,846 L490,860 L450,840Z M140,860 L180,898 L150,905 L120,885Z" fill="#fffaf0"/></g>
+  <g filter="url(#paperF)"><path d="M-60,1180 C140,1040 330,1060 470,1140 C640,1020 840,1010 1140,1150 L1140,1920 L-60,1920 Z" fill="#a8d69a" stroke="#2b1d14" stroke-width="3"/></g>
+  <g id="trees" filter="url(#paperF)"></g>
+  <g filter="url(#paperF)"><path d="M-60,1360 C220,1280 460,1310 640,1340 C840,1290 980,1290 1140,1330 L1140,1920 L-60,1920 Z" fill="#7fc97f" stroke="#2b1d14" stroke-width="3"/><rect x="-60" y="1420" width="1200" height="120" fill="url(#dotsP)"/></g>
+  <g filter="url(#paperF)"><path d="M-60,1540 C300,1520 760,1535 1140,1530 L1140,1920 L-60,1920 Z" fill="#f2c77a" stroke="#2b1d14" stroke-width="3"/><path d="M-60,1740 C300,1720 760,1750 1140,1730 L1140,1920 L-60,1920 Z" fill="#d9a95a"/><rect x="-60" y="1770" width="1200" height="150" fill="url(#dotsP)"/></g>
+  <path id="snowGround" d="M-60,1540 C300,1520 760,1535 1140,1530 L1140,1600 C760,1610 300,1590 -60,1610Z" fill="#fbfbff" opacity="0"/>
+  <g id="flowers"></g>
+</g>
+<ellipse cx="540" cy="1450" rx="620" ry="520" fill="url(#spotG)"/>
+<g id="chars"></g>
+<g id="fx"></g>
+<rect width="1080" height="1920" fill="url(#vigG)"/>
+<rect width="1080" height="1920" filter="url(#grainF)" opacity=".6"/>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script src="../characters/lawza.js"></script>
+<script>
+const DUR = 16, GY = 1660, S = .44, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS + Lawza.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], seg(t, ks[i - 1][0], ks[i][0])); return ks[ks.length - 1][1]; }
+const KA = (t, ks) => [K(t, ks.map(k => [k[0], k[1][0]])), K(t, ks.map(k => [k[0], k[1][1]]))];
+
+// ---- المشهد ----
+const CL = [[170, 250, 1], [560, 170, .8], [800, 520, .7]];
+$('clouds').innerHTML = CL.map((c, i) => `<g id="cl${i}" filter="url(#paperF)"><path transform="scale(${c[2]})" d="M-110,30 Q-120,-20 -60,-24 Q-40,-70 10,-56 Q60,-80 90,-30 Q140,-24 120,30 Z" fill="#fffaf0" stroke="#2b1d14" stroke-width="3"/></g>`).join('');
+$('trees').innerHTML = [[60, 1360, 1.1], [1010, 1350, 1]].map(([x, y, k]) => `<g transform="translate(${x},${y}) scale(${k})"><path d="M-16,0 C-10,-120 -14,-200 -8,-300 L12,-300 C16,-200 12,-120 18,0Z" fill="#a8744a" stroke="#2b1d14" stroke-width="3"/>
+  ${[[0, -380, 120], [-80, -300, 90], [80, -300, 90], [-40, -460, 90], [50, -450, 80]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+  ${[[-20, -400, 70], [-60, -320, 50], [20, -470, 50]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#7fc97f"/>`).join('')}</g>`).join('');
+$('flowers').innerHTML = [[150, 1600, '#ff8fa3'], [330, 1830, '#ffd27a'], [600, 1590, '#b7a2e0'], [900, 1610, '#ff8fa3'], [760, 1840, '#ffd27a'], [990, 1800, '#b7a2e0']].map(([x, y, c]) =>
+  `<g transform="translate(${x},${y})"><path d="M0,0 Q4,-40 0,-70" stroke="#3f8a3f" stroke-width="6" fill="none"/><g transform="translate(0,-74)" filter="url(#paperF)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-16" rx="11" ry="17" transform="rotate(${a})" fill="${c}" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}<circle r="9" fill="#ffcf7a" stroke="#2b1d14" stroke-width="2.5"/></g></g>`).join('');
+
+// ---- آلة الحالات المسجّلة على الزمن ----
+// idle 0–2 | wave 2–3.8 | walk 3.8–5.8 | highfive 5.8–7 | jump 7–8.4 (تبديل الملابس 7.7) | dance 8.6–11.2 | sit 11.4–13.6 (لوزة) | clap 13.8–15.2 | idle → 16
+const WINTER = [7.72, 15.3];
+const lookOf = (w, t) => t > WINTER[0] && t < WINTER[1]
+  ? (w === 'S' ? { outfit: 'coat', coat: '#2f6fd6', hat: 'beanie', hatC: '#ffd60a', scarf: 1, scarfC: '#ff4fa0' } : { outfit: 'coat', coat: '#ff4fa0', hat: 'beanie', hatC: '#00a88f', scarf: 1, scarfC: '#ffd60a' })
+  : {};
+function idle(w, t) {
+  const o = w === 'S' ? 0 : 1.3, ph = TAU * t / 4 + o, bl = (t + o * 1.7) % 3.4;
+  return { y: GY, s: S, sq: 1 + .008 * Math.sin(ph * 2), head: { tilt: 2 * Math.sin(ph), lx: (w === 'S' ? .25 : -.25) + .15 * Math.sin(ph * .7), eye: 1 - .92 * bump(bl, 1.4, 1.55), mo: .3 },
+    arms: { L: [7 + 2 * Math.sin(ph * 2), 6], R: [7 + 2 * Math.sin(ph * 2 + .4), 6] }, legs: {} };
+}
+function walkAdd(P, t, a, b, dir, hz = 2.2) { // مشي أمامي: رفع القدمين بالتناوب، اهتزاز الجسم، أرجحة الذراعين
+  if (t < a || t > b) return; const r = seg(t, a, a + .25) * (1 - seg(t, b - .25, b)), ph = TAU * hz * (t - a), sn = Math.sin(ph);
+  P.legs.L = [0, Math.max(0, sn) * 46 * r]; P.legs.R = [0, Math.max(0, -sn) * 46 * r];
+  P.crouch = (P.crouch || 0) + (1 - Math.abs(sn)) * 12 * r; P.lean = (P.lean || 0) + sn * 3 * r + dir * 2 * r;
+  P.arms.L[0] += sn * 20 * r; P.arms.R[0] -= sn * 20 * r; P.head.mo = .45; P.head.lx = dir * .8;
+}
+function jumpAdd(P, t, t0) { // تمهيد ← قفزة ← هبوط بمطّ وانضغاط
+  const c1 = bump(t, t0, t0 + .35), air = bump(t, t0 + .35, t0 + .95), land = bump(t, t0 + .95, t0 + 1.25);
+  P.crouch = (P.crouch || 0) + 70 * c1 + 60 * land; P.air = 230 * Math.sqrt(air);
+  P.sq = (P.sq || 1) * (1 - .06 * c1 + .06 * air - .07 * land);
+  P.arms.L = KA(t, [[t0, [7, 6]], [t0 + .3, [-20, 10]], [t0 + .5, [150, 0]], [t0 + .9, [150, 0]], [t0 + 1.3, [7, 6]]]); P.arms.R = [...P.arms.L];
+  P.legs.L = [0, 40 * air]; P.legs.R = [0, 40 * air]; if (air > .2) { P.head.mO = 1; P.head.mo = .7; }
+}
+const POS = { S: [[0, 320], [3.8, 320], [5.8, 425], [12.2, 425], [13, 400], [16, 320]], M: [[0, 760], [3.8, 760], [5.8, 655], [12.2, 655], [13, 680], [16, 760]] };
+function pose(w, t) {
+  const P = idle(w, t), s = w === 'S' ? 1 : -1; P.x = K(t, POS[w]); P.look = lookOf(w, t);
+  if (t > 1.9 && t < 3.9) { // تلويح: سند أولاً ثم ميراي (تأخّر 0.2 ث)
+    const d = w === 'S' ? 0 : .25, side = w === 'S' ? 'R' : 'L';
+    P.arms[side] = KA(t, [[2 + d, [7, 6]], [2.3 + d, [140, 40]], [3.4 + d, [140, 40]], [3.75 + d, [7, 6]]]);
+    P.arms[side][1] += 30 * Math.sin((t - 2.3 - d) * TAU * 2.2) * seg(t, 2.3 + d, 2.4 + d) * (1 - seg(t, 3.3 + d, 3.4 + d));
+    P.head.mo = .8; P.head.tilt = s * 6 * bump(t, 2 + d, 3.7 + d); P.head.lx = 0;
+  }
+  walkAdd(P, t, 3.8, 5.8, s);
+  if (t > 5.8 && t < 7.1) { // كفّ بكفّ
+    const side = w === 'S' ? 'R' : 'L';
+    P.arms[side] = KA(t, [[5.85, [7, 6]], [6.2, [108, -16]], [6.35, [116, -22]], [6.75, [116, -22]], [7.05, [7, 6]]]);
+    P.lean = s * 6 * bump(t, 6.0, 6.8); P.head.mo = .9; P.head.lx = s; P.head.ly = -.4;
+  }
+  if (t > 7 && t < 8.4) jumpAdd(P, t, 7.05 + (w === 'S' ? 0 : .06));
+  if (t > 8.6 && t < 11.3) { // رقصة: ميل وأرجحة على النبض (2 ضربة/ث)
+    const r = seg(t, 8.6, 8.85) * (1 - seg(t, 11.0, 11.3)), b = (t - 8.6) * 2 * Math.PI, sn = Math.sin(b);
+    P.lean = 11 * sn * r; P.crouch = 18 * Math.abs(Math.cos(b)) * r; P.head.tilt = -8 * sn * r; P.head.mo = .7;
+    const up = (t - 8.6) % 2 < 1;
+    P.arms.L = [lerp(7, up ? 150 : 60, r) + 15 * sn * r, lerp(6, up ? 10 : 90, r)]; P.arms.R = [lerp(7, up ? 60 : 150, r) - 15 * sn * r, lerp(6, up ? 90 : 10, r)];
+    P.legs.L = [0, Math.max(0, sn) * 30 * r]; P.legs.R = [0, Math.max(0, -sn) * 30 * r];
+  }
+  if (t > 11.3 && t < 13.8) { // جلوس على الأرض، ولوزة تجلس بينهما
+    P.sit = seg(t, 11.4, 11.8) * (1 - seg(t, 13.3, 13.7)); P.head.lx = -s * .9 * seg(t, 11.9, 12.2); P.head.ly = .5 * seg(t, 12.2, 12.5);
+    P.head.tilt = -s * 8 * seg(t, 12.3, 12.6) * (1 - seg(t, 13.2, 13.5)); P.head.mo = .6;
+    P.arms.L = [7 + 20 * P.sit, 6 + 70 * P.sit]; P.arms.R = [...P.arms.L];
+    if (t > 12.5 && t < 13.1 && w === 'M') P.arms.R = KA(t, [[12.5, P.arms.R], [12.7, [40, 140]], [12.9, [44, 130]], [13.1, P.arms.R]]); // تربّت على لوزة
+  }
+  if (t > 13.4 && t < 15.3) walkAdd(P, t, 13.4, 14.4, -s);
+  if (t > 14.3 && t < 15.5) { // تصفيق
+    const c = Math.abs(Math.sin((t - 14.5) * Math.PI * 4)) * seg(t, 14.45, 14.55) * (1 - seg(t, 15.1, 15.2)), up = seg(t, 14.3, 14.5) * (1 - seg(t, 15.2, 15.5));
+    P.arms.L = [7 + 22 * up, 6 + up * (40 + 50 * (1 - c))]; P.arms.R = [...P.arms.L]; P.head.mo = .9; P.head.lx = 0;
+  }
+  return P;
+}
+function lawza(t) {
+  if (t < 11.6 || t > 13.85) return '';
+  if (t < 12.25) { const k = seg(t, 11.6, 12.25); const ph = TAU * 3.4 * (t - 11.6), ft = (hx, p) => [hx + 44 * Math.cos(ph + p), -34 * Math.max(0, Math.sin(ph + p))];
+    return Lawza.draw({ x: lerp(1180, 560, k), y: GY + 10, s: .72, face: -1, mode: 'quad', sticker: false, quad: { by: -82 - 9 * Math.abs(Math.sin(ph)), rot: 3 * Math.sin(ph * 2), feet: { fb: ft(-50, .4), nb: ft(-64, 0), ff: ft(66, Math.PI + .4), nf: ft(52, Math.PI) } }, head: { mouth: 'o', earL: -16, earR: -16 }, tail: [168, -14, -10] }); }
+  const w = TAU * t / 3, out = seg(t, 13.35, 13.85);
+  return Lawza.draw({ x: lerp(540, 1200, out), y: GY + 10, s: .72, face: out > 0 ? -1 : 1, mode: out > 0 ? 'quad' : 'stand', sit: 1 - seg(t, 13.2, 13.35), sticker: false,
+    head: { lid: t > 12.65 && t < 13.05 ? .6 : 0, lx: .3 * Math.sin(w), tilt: 6 * bump(t, 12.6, 13.1) }, tail: [-10, 30 + 15 * Math.sin(w), 60 + 25 * Math.sin(w - .9)], knot: 4 * Math.sin(w) });
+}
+function puff(t, t0, cx, cy) {
+  const k = (t - t0) / .5; if (k < 0 || k > 1) return '';
+  return [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i / 8 * TAU, r = 150 * ss(k); return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * .7 * Math.sin(a)).toFixed(1)}" r="${(80 * (1 - k) + 20).toFixed(1)}" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" opacity="${(.85 * (1 - k)).toFixed(2)}"/>`; }).join('');
+}
+function sparks(t, t0, cx, cy) {
+  const k = (t - t0) / .6; if (k < 0 || k > 1) return '';
+  let o = ''; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + i * .7, r = 150 * Math.sqrt(k) * (.6 + .4 * ((i * 37) % 10) / 10), sz = 18 * (1 - k), x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    o += `<rect x="${(x - sz / 2).toFixed(1)}" y="${(y - sz / 2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" transform="rotate(${(k * 180 + i * 30).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#ffd27a', '#ff8fa3', '#7fd0f0'][i % 3]}" stroke="#2b1d14" stroke-width="2"/>`; }
+  return o;
+}
+function snow(t) {
+  const a = seg(t, WINTER[0], WINTER[0] + .5) * (1 - seg(t, WINTER[1] - .4, WINTER[1])); if (a <= 0) return '';
+  let o = ''; for (let i = 0; i < 46; i++) { const x = ((i * 233) % 1100) + 30 * Math.sin(t * 1.2 + i), y = ((i * 397 + t * (90 + (i % 5) * 20)) % 1900);
+    o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${4 + (i % 4) * 2}" fill="#fff" stroke="#9fb0c8" stroke-width="1.5" opacity="${(a * .9).toFixed(2)}"/>`; }
+  return o;
+}
+function constellation(t) { // الكوكبة الذهبية فوق الطفلين عند الكفّ بالكفّ
+  const k = seg(t, 6.3, 7.0), out = 1 - seg(t, 7.3, 7.7); if (k <= 0 || out <= 0) return '';
+  const cx = 540, cy = 760, P = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU, x = 16 * Math.sin(a) ** 3, y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); P.push([cx + x * 11, cy + y * 11]); }
+  const n = Math.floor(k * 24);
+  return `<g opacity="${out.toFixed(2)}"><circle cx="${cx}" cy="${cy}" r="${(240 * k).toFixed(0)}" fill="url(#glowG)" opacity=".5"/>
+    <path d="M${P.slice(0, n + 1).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}" fill="none" stroke="#ffd27a" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+    ${P.slice(0, n + 1).filter((_, i) => i % 2 === 0).map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="13" fill="url(#glowG)"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#fff6d8"/>`).join('')}</g>`;
+}
+
+function seek(t) {
+  $('cam').setAttribute('transform', `translate(${(5 * Math.sin(t * .4)).toFixed(1)},${(3 * Math.sin(t * .3)).toFixed(1)})`);
+  CL.forEach((c, i) => $('cl' + i).setAttribute('transform', `translate(${(((c[0] + t * (7 + i * 4) + 200) % 1400) - 200).toFixed(1)},${c[1]})`));
+  const win = seg(t, WINTER[0], WINTER[0] + .4) * (1 - seg(t, WINTER[1] - .3, WINTER[1]));
+  $('skyWin').setAttribute('opacity', (win * .8).toFixed(2)); $('snowGround').setAttribute('opacity', (win * seg(t, 8, 9.5)).toFixed(2));
+  $('chars').innerHTML = SM.draw('S', pose('S', t)) + SM.draw('M', pose('M', t)) + lawza(t);
+  $('fx').innerHTML = snow(t) + constellation(t) + sparks(t, 6.3, 540, 1180) + puff(t, 7.5, 320 + 130, 1420) + puff(t, 7.55, 630, 1420) + puff(t, 15.05, 380, 1450) + puff(t, 15.1, 700, 1450);
+}
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>

@@ -1,0 +1,254 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملعب سند وميراي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2b1d14; --paper:#f6ecd8; --card:#fffaf0; --acc:#7560A8; }
+  * { box-sizing:border-box }
+  body { margin:0; background:#efe2c8; color:var(--ink); font-family:'Scheherazade New', 'Noto Naskh Arabic', serif; font-size:18px }
+  .wrap { display:flex; flex-wrap:wrap; gap:14px; padding:12px; justify-content:center; align-items:flex-start }
+  .stage { flex:1 1 560px; max-width:760px; position:relative }
+  .stage svg { width:100%; height:auto; display:block; border-radius:18px; box-shadow:0 6px 0 #d9c49b, 0 10px 24px rgba(60,35,10,.18); touch-action:manipulation; cursor:pointer; background:var(--paper) }
+  .panel { flex:1 1 300px; max-width:400px; background:var(--card); border:2px solid var(--ink); border-radius:18px; padding:12px 14px; box-shadow:0 5px 0 #d9c49b }
+  h1 { font-size:24px; margin:0 0 4px } .hint { font-size:15px; opacity:.75; margin:0 0 8px }
+  fieldset { border:1.5px dashed #c9b28a; border-radius:12px; margin:0 0 10px; padding:8px 10px }
+  legend { font-weight:700; padding:0 6px }
+  .btns { display:flex; flex-wrap:wrap; gap:6px }
+  button { font:inherit; font-size:16px; border:2px solid var(--ink); background:#ffe7b3; border-radius:12px; padding:6px 10px; cursor:pointer; box-shadow:0 3px 0 var(--ink) }
+  button:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink) } button.on { background:#c9f0c0 }
+  .cmd { display:flex; gap:6px } .cmd input { flex:1; font:inherit; font-size:17px; padding:6px 10px; border:2px solid var(--ink); border-radius:12px; background:#fff }
+  .grid { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:center; font-size:16px }
+  select, input[type=color] { font:inherit; font-size:15px; border:1.5px solid var(--ink); border-radius:8px; background:#fff; padding:2px 6px; min-height:32px }
+  input[type=color] { width:56px; padding:0 2px } input[type=range] { width:100% }
+  .pad { display:grid; grid-template-columns:repeat(3,48px); gap:4px; justify-content:center; direction:ltr; margin-top:6px }
+  .pad button { padding:6px 0 } .state { font-size:15px; margin-top:6px; text-align:center; opacity:.8 }
+</style></head><body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="v" viewBox="0 0 1080 1400" xmlns="http://www.w3.org/2000/svg">
+      <defs id="defs">
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ee"/><stop offset=".6" stop-color="#f6ecd8"/><stop offset="1" stop-color="#f3dcb4"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+        <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#2b1d14" opacity=".12"/></pattern>
+        <filter id="paper" x="-5%" y="-5%" width="110%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="9" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="bub" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6" result="o"/><feFlood flood-color="#5a3a1a" flood-opacity=".25"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="world">
+        <rect width="1080" height="1400" fill="url(#sky)"/>
+        <circle cx="830" cy="200" r="340" fill="url(#sun)"/><circle cx="830" cy="200" r="80" fill="#ffd98f" stroke="#e9b25a" stroke-width="4"/>
+        <g filter="url(#paper)"><path d="M-60,610 L120,430 L250,530 L420,370 L600,540 L760,420 L900,510 L1140,390 L1140,1400 L-60,1400Z" fill="#d8cbe9" stroke="#2b1d14" stroke-width="3"/></g>
+        <g filter="url(#paper)"><path d="M-60,730 C120,560 300,590 440,670 C590,540 790,530 1140,680 L1140,1400 L-60,1400 Z" fill="#a8d69a" stroke="#2b1d14" stroke-width="3"/></g>
+        <g filter="url(#paper)"><path d="M-60,880 C200,780 420,820 620,850 C820,800 960,790 1140,840 L1140,1400 L-60,1400 Z" fill="#7fc97f" stroke="#2b1d14" stroke-width="3"/><rect x="-60" y="950" width="1200" height="100" fill="url(#dots)"/></g>
+        <g filter="url(#paper)"><path d="M-60,1030 C260,1010 700,1020 1140,1035 L1140,1400 L-60,1400 Z" fill="#f2c77a" stroke="#2b1d14" stroke-width="3"/><rect x="-60" y="1250" width="1200" height="150" fill="url(#dots)"/></g>
+        <g id="tree" filter="url(#paper)"></g>
+        <g id="flowers"></g>
+      </g>
+      <g id="sorted"></g>
+      <g id="fx"></g>
+      <g id="bubble"></g>
+    </svg>
+  </div>
+  <div class="panel">
+    <h1>ملعب سند وميراي ✨</h1>
+    <p class="hint">اختر الطفل، ثم انقر على المشهد ليمشي إليه، أو استعمل الأسهم / WASD (مع Shift للركض)، أو اكتب أمراً. الآخر يتابعه بعينيه.</p>
+    <fieldset><legend>من تحرّك؟</legend><div class="btns"><button id="pickS" class="on">سند</button><button id="pickM">ميراي</button></div></fieldset>
+    <fieldset><legend>الحركات</legend><div class="btns">
+      <button data-a="idle">وقوف</button><button data-a="walk">مشي</button><button data-a="run">ركض إلى الشجرة</button><button data-a="sit">جلوس</button>
+      <button data-a="wave">تلويح</button><button data-a="jump">قفزة</button><button data-a="dance">رقص</button><button data-a="clap">تصفيق</button>
+      <button data-a="five">كفّ بكفّ 🙌</button><button data-a="talk">تكلّم</button></div>
+      <div class="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button id="runT" title="ركض عند النقر">🏃</button><button data-k="right">▶</button><span></span><button data-k="down">▼</button><span></span></div>
+      <div class="state" id="state"></div></fieldset>
+    <fieldset><legend>أمر نصي</legend><div class="cmd"><input id="cmd" placeholder="مثال: ميراي اركضي إلى الشجرة ثم ارقصي"><button id="go">نفّذ</button></div></fieldset>
+    <fieldset><legend>الشكل (للطفل المختار)</legend><div class="grid">
+      <label>الحجم</label><input type="range" id="size" min=".85" max="1.15" step=".01" value="1">
+      <label>الملابس</label><span><select id="outfit"><option value="">الأصلية</option><option value="coat">معطف شتوي</option><option value="tee">قميص صيفي</option></select> <input type="color" id="cloth" value="#2f6fd6"></span>
+      <label>القبعة</label><span><select id="hat"><option value="">بلا</option><option value="beanie">صوف</option><option value="cap">كاب</option><option value="party">حفلة</option></select> <input type="color" id="hatC" value="#ffd60a"></span>
+      <label>الوشاح</label><span><label><input type="checkbox" id="scarf"> وشاح</label> <input type="color" id="scarfC" value="#ff4fa0"></span>
+      <label>نظارة</label><input type="checkbox" id="glasses">
+      <label>التعبير</label><select id="expr"><option value="happy">سعيد</option><option value="calm">هادئ</option><option value="surprised">متفاجئ</option><option value="sad">حزين</option><option value="sleepy">ناعس</option></select>
+    </div><div class="btns" style="margin-top:8px"><button id="rand">شكل عشوائي 🎲</button><button id="reset">الأصل</button></div></fieldset>
+  </div>
+</div>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script>
+// ===== ملعب سند وميراي: ريغ v3 انسيابي (seamless-rigging) + آلة حالات وحوار وتخصيص (character-controller) =====
+const $ = id => document.getElementById(id), TAU = Math.PI * 2;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const bump = k => Math.sin(Math.PI * cl(k));
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS);
+const FLOOR = { x0: 90, x1: 990, y0: 1090, y1: 1360 };
+const PLACES = { tree: [320, 1110], flower: [560, 1300], center: [540, 1230], right: [860, 1220], left: [220, 1260] };
+const SPEED = { walk: 210, run: 470 }, ACT = { wave: 1.8, jump: 1.3, dance: 4, clap: 1.8, five: 1.4 };
+
+$('tree').innerHTML = `<path d="M110,1110 C120,850 100,650 130,450 L190,450 C200,650 190,850 210,1110Z" fill="#a8744a" stroke="#2b1d14" stroke-width="3"/>
+  ${[[160, 280, 200], [40, 390, 140], [300, 400, 150], [180, 110, 140], [290, 220, 110], [30, 200, 110]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa95a" stroke="#2b1d14" stroke-width="3"/>`).join('')}
+  ${[[130, 230, 110], [10, 350, 70], [270, 360, 80], [150, 80, 70]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7fc97f"/>`).join('')}
+  ${[[90, 330], [230, 180], [300, 470], [20, 240], [170, 430]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#ffd27a" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}`;
+$('flowers').innerHTML = [[420, 1050, '#ffd27a'], [640, 1060, '#b7a2e0'], [1000, 1070, '#ff8fa3'], [200, 1360, '#b7a2e0'], [960, 1350, '#ffd27a']].map(([x, y, c]) =>
+  `<g transform="translate(${x},${y})"><path d="M0,0 Q4,-40 0,-70" stroke="#3f8a3f" stroke-width="6" fill="none"/><g transform="translate(0,-74)" filter="url(#paper)">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-16" rx="11" ry="17" transform="rotate(${a})" fill="${c}" stroke="#2b1d14" stroke-width="2.5"/>`).join('')}<circle r="9" fill="#ffcf7a" stroke="#2b1d14" stroke-width="2.5"/></g></g>`).join('');
+
+// ---- الحالة ----
+const mk = (w, x, y) => ({ w, x, y, face: 1, state: 'idle', target: null, run: false, then: null, sitK: 0, phase: 0, actT: 0, talk: { text: '', t0: 0, until: 0 }, look: {}, size: 1, expr: 'happy', puffT: -9 });
+const KIDS = { S: mk('S', 400, 1220), M: mk('M', 680, 1220) }; let cur = 'S';
+const keys = {}; let runOnClick = false, now = 0; const timers = []; const later = (fn, sec) => timers.push([now + sec, fn]);
+const who = w => KIDS[w || cur], other = k => KIDS[k.w === 'S' ? 'M' : 'S'];
+
+// ---- واجهة الأوامر البرمجية ----
+function move(x, y, opt = {}, k = who()) { k.target = [cl(x, FLOOR.x0, FLOOR.x1), cl(y, FLOOR.y0, FLOOR.y1)]; k.run = !!opt.run; k.then = opt.then || null; k.state = k.run ? 'run' : 'walk'; }
+function stand(k = who()) { k.target = null; k.state = 'idle'; }
+function sit(k = who()) { k.target = null; k.state = 'sit'; }
+function act(name, k = who()) { k.target = null; k.state = name; k.actT = now; }
+function highFive(k = who()) { // يمشي الطفل إلى صاحبه ثم كفّ بكفّ معاً
+  const o = other(k), side = k.x < o.x ? -1 : 1; o.target = null; o.state = 'idle';
+  move(o.x + side * 210, o.y, { then: () => { k.face = 1; o.face = 1; act('five', k); act('five', o); } }, k);
+}
+function speak(text, k = who()) { if (k.state === 'walk' || k.state === 'run') { k.target = null; k.state = 'idle'; } k.talk = { text, t0: now, until: now + 1.1 + text.length * .085 }; }
+function customizeAppearance(look, k = who()) { k.look = Object.assign({}, k.look, look); k.puffT = now; }
+const LINES = { S: ['مرحباً! أنا سند 👋', 'هيّا نلعب الكرة!', 'من يسبقني إلى الشجرة؟', 'أحبّ دبدوبي البنيّ 🧸'], M: ['أهلاً! أنا ميراي 🌼', 'انظر إلى الزهرة الجميلة!', 'هيّا نرقص معاً!', 'سند، انتظرني!'] }; const li = { S: 0, M: 0 };
+
+// أوامر نصية عربية: تُقسَم على «ثم» والفواصل، وتبدأ اختيارياً باسم الطفل
+function command(text) { runSteps(text.split(/\s*(?:ثم|ثمّ|،|,|\.)\s*/).filter(Boolean)); }
+function placeIn(s) { if (/شجر/.test(s)) return 'tree'; if (/زهر|وردة/.test(s)) return 'flower'; if (/يمين/.test(s)) return 'right'; if (/يسار/.test(s)) return 'left'; if (/وسط|منتصف|هنا/.test(s)) return 'center'; return null; }
+function runSteps(steps) {
+  if (!steps.length) return; let s = steps[0]; const rest = steps.slice(1), next = () => runSteps(rest);
+  if (/ميراي/.test(s)) choose('M'); else if (/سند/.test(s)) choose('S');
+  const k = who(), quoted = s.match(/["«“](.+?)["»”]/), place = placeIn(s), wait = sec => later(next, sec);
+  if (quoted) { speak(quoted[1]); wait(1.2 + quoted[1].length * .085); }
+  else if (/اركض|ركض|أسرع|اسرع/.test(s)) { const p = PLACES[place || 'tree']; move(p[0], p[1], { run: true, then: next }); }
+  else if (/امش|تعال|اذهب|روح|مشي/.test(s)) { const p = PLACES[place || 'center']; move(p[0], p[1], { then: next }); }
+  else if (/اجلس|جلوس|اقعد/.test(s)) { if (place && place !== 'center') { const p = PLACES[place]; move(p[0], p[1], { then: () => { sit(); wait(1.2); } }); } else { sit(); wait(1.2); } }
+  else if (/قف|انهض|وقوف/.test(s)) { stand(); wait(.6); }
+  else if (/لوّح|لوح|تلويح|ودّع|ودع/.test(s)) { act('wave'); wait(ACT.wave); }
+  else if (/اقفز|قفز|نط/.test(s)) { act('jump'); wait(ACT.jump); }
+  else if (/ارقص|رقص/.test(s)) { act('dance'); wait(ACT.dance); }
+  else if (/صفّق|صفق|تصفيق/.test(s)) { act('clap'); wait(ACT.clap); }
+  else if (/كف|كفّ|خمسة|سلّم على|سلم على/.test(s)) { highFive(); wait(4); }
+  else if (/تكلم|تحدث|قل|سلم|مرحبا|كلام/.test(s)) { const l = LINES[k.w][li[k.w]++ % LINES[k.w].length]; speak(l); wait(1.2 + l.length * .085); }
+  else speak('لم أفهم… جرّب: «ارقص» أو «اركض إلى الشجرة» 🙂');
+}
+
+// ---- الإدخال ----
+const svg = $('v');
+svg.addEventListener('pointerdown', e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  move(p.x, Math.max(FLOOR.y0, p.y), { run: runOnClick || e.shiftKey }); });
+const KM = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (KM[e.code]) { keys[KM[e.code]] = true; keys.shift = e.shiftKey; e.preventDefault(); } });
+addEventListener('keyup', e => { if (KM[e.code]) keys[KM[e.code]] = false; keys.shift = e.shiftKey; });
+document.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k, on = v => e => { keys[k] = v; e.preventDefault(); };
+  b.addEventListener('pointerdown', on(true)); b.addEventListener('pointerup', on(false)); b.addEventListener('pointerleave', on(false)); });
+$('runT').onclick = () => { runOnClick = !runOnClick; $('runT').classList.toggle('on', runOnClick); };
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+  const a = b.dataset.a, k = who();
+  if (a === 'idle') stand(); else if (a === 'sit') sit(); else if (a === 'five') highFive(); else if (a === 'talk') command('تكلم');
+  else if (a === 'run') command('اركض إلى الشجرة'); else if (a === 'walk') { const p = k.x < 540 ? PLACES.right : PLACES.left; move(p[0], p[1]); } else act(a);
+});
+$('go').onclick = () => command($('cmd').value.trim() || 'تكلم');
+$('cmd').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').onclick(); });
+
+// ---- التخصيص (لكل طفل شكله) ----
+const IDS = ['size', 'outfit', 'cloth', 'hat', 'hatC', 'scarf', 'scarfC', 'glasses', 'expr'];
+const UI = { S: {}, M: {} }, val = id => $(id).type === 'checkbox' ? $(id).checked : $(id).value;
+const DEF = { S: { size: '1', outfit: '', cloth: '#2f6fd6', hat: '', hatC: '#ffd60a', scarf: false, scarfC: '#ff4fa0', glasses: false, expr: 'happy' },
+              M: { size: '1', outfit: '', cloth: '#ff4fa0', hat: '', hatC: '#00a88f', scarf: false, scarfC: '#ffd60a', glasses: false, expr: 'happy' } };
+function setUI(u) { IDS.forEach(id => $(id).type === 'checkbox' ? $(id).checked = !!u[id] : $(id).value = u[id]); }
+function readLook() {
+  const u = UI[cur]; IDS.forEach(id => u[id] = val(id)); const k = who();
+  k.size = +u.size; k.expr = u.expr;
+  customizeAppearance({ outfit: u.outfit, coat: u.cloth, tee: u.cloth, hat: u.hat, hatC: u.hatC, scarf: u.scarf ? 1 : 0, scarfC: u.scarfC, glasses: u.glasses ? '#2b1d14' : '' });
+}
+IDS.forEach(id => $(id).addEventListener('input', readLook)); IDS.forEach(id => $(id).addEventListener('change', readLook));
+function choose(w) { cur = w; $('pickS').classList.toggle('on', w === 'S'); $('pickM').classList.toggle('on', w === 'M'); setUI(UI[w]); }
+$('pickS').onclick = () => choose('S'); $('pickM').onclick = () => choose('M');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+$('rand').onclick = () => { setUI({ size: (.92 + Math.random() * .16).toFixed(2), outfit: pick(['', 'coat', 'tee']), cloth: pick(['#2f6fd6', '#ff4fa0', '#00a88f', '#ff8f5a', '#7560a8']),
+  hat: pick(['', 'beanie', 'cap', 'party']), hatC: pick(['#ffd60a', '#d64545', '#00a88f', '#2f6fd6']), scarf: Math.random() < .4, scarfC: pick(['#ff4fa0', '#ffd60a', '#7fd0f0']),
+  glasses: Math.random() < .3, expr: pick(['happy', 'happy', 'surprised', 'calm']) }); readLook(); speak(pick(['ما رأيك بشكلي الجديد؟', 'واو! أبدو رائعاً!', 'هل يليق بي هذا؟'])); };
+$('reset').onclick = () => { setUI(DEF[cur]); readLook(); };
+
+// ---- التحديث ----
+function update(dt) {
+  for (let i = timers.length - 1; i >= 0; i--) if (now >= timers[i][0]) { const f = timers[i][1]; timers.splice(i, 1); f(); }
+  const kx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), ky = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), A = who();
+  if (kx || ky) { const L = Math.hypot(kx, ky); A.target = [cl(A.x + kx / L * 60, FLOOR.x0, FLOOR.x1), cl(A.y + ky / L * 60, FLOOR.y0, FLOOR.y1)]; A.run = !!keys.shift; A.then = null; A.state = A.run ? 'run' : 'walk'; }
+  for (const k of Object.values(KIDS)) {
+    if ((k.state === 'walk' || k.state === 'run') && k.target) {
+      const dx = k.target[0] - k.x, dy = k.target[1] - k.y, d = Math.hypot(dx, dy), sp = SPEED[k.state] * dt;
+      if (d <= sp) { k.x = k.target[0]; k.y = k.target[1]; k.target = null; if (!(k === A && (kx || ky))) { k.state = 'idle'; const t = k.then; k.then = null; if (t) t(); } }
+      else { k.x += dx / d * sp; k.y += dy / d * sp; k.phase += sp / (k.state === 'run' ? 260 : 190); k.dir = Math.abs(dx) > 4 ? Math.sign(dx) : 0; }
+    }
+    if (ACT[k.state] && now - k.actT > ACT[k.state]) k.state = 'idle';
+    k.sitK += ((k.state === 'sit' ? 1 : 0) - k.sitK) * Math.min(1, dt * 6);
+  }
+}
+
+// ---- الوضعيات ----
+function pose(k) {
+  const t = now, o = other(k), w = TAU * t / 4 + (k.w === 'M' ? 1.3 : 0), sc = (.42 + .16 * (k.y - FLOOR.y0) / (FLOOR.y1 - FLOOR.y0)) * k.size;
+  const talking = now < k.talk.until, tt = now - k.talk.t0, tk = talking ? Math.max(0, Math.sin(tt * 15)) * (.5 + .5 * Math.abs(Math.sin(tt * 3.3))) : 0;
+  const bl = (t + (k.w === 'M' ? 1.7 : 0)) % 3.6, blink = bl > 1.4 && bl < 1.56 ? .08 : 1;
+  const E = { happy: { mo: .35 }, calm: { mo: .05 }, surprised: { mO: 1, mo: .4 }, sad: { mf: 1, ly: .4 }, sleepy: { mo: 0, eye: .45 } }[k.expr] || {};
+  const look = (o.x - k.x) / 300, toward = Math.sign(o.x - k.x) || 1;
+  const P = { x: k.x, y: k.y, s: sc, look: k.look, sq: 1 + .008 * Math.sin(w * 2), sit: ss(k.sitK),
+    head: { tilt: 2 * Math.sin(w), lx: cl(look, -1, 1) * .8, ly: E.ly || 0, eye: Math.min(blink, E.eye ?? 1), mo: talking ? .25 + .7 * tk : (E.mo ?? .35), mO: talking ? 0 : E.mO, mf: talking ? 0 : E.mf },
+    arms: { L: [7 + 2 * Math.sin(w * 2), 6], R: [7 + 2 * Math.sin(w * 2 + .4), 6] }, legs: {} };
+  if (talking) { P.head.tilt += 4 * Math.sin(tt * 2.2); P.arms[k.w === 'S' ? 'R' : 'L'] = [30 + 12 * Math.sin(tt * 4), 70]; if (/[؟?]/.test(k.talk.text)) P.head.tilt += 8; }
+  if (k.sitK > .02) { const s = P.sit; P.arms.L = [7 + 20 * s, 6 + 70 * s]; P.arms.R = [...P.arms.L]; }
+  if (k.state === 'walk' || k.state === 'run') { // مشي أمامي بالتناوب: رفع القدم، اهتزاز، أرجحة الذراعين بتأخّر بسيط
+    const run = k.state === 'run', ph = k.phase * TAU, sn = Math.sin(ph), L = run ? 70 : 44;
+    P.legs.L = [0, Math.max(0, sn) * L]; P.legs.R = [0, Math.max(0, -sn) * L]; P.crouch = (1 - Math.abs(sn)) * (run ? 26 : 12) + (run ? 14 : 0);
+    P.lean = sn * 3 + (k.dir || 0) * (run ? 7 : 3); P.air = run ? 30 * Math.abs(Math.sin(ph)) : 0;
+    P.arms.L = [7 + Math.sin(ph - .3) * (run ? 34 : 20), run ? 60 : 8]; P.arms.R = [7 - Math.sin(ph - .3) * (run ? 34 : 20), run ? 60 : 8];
+    P.head.lx = (k.dir || 0) * .9; P.head.mo = run ? .7 : .45; P.head.mO = 0; P.head.mf = 0;
+  }
+  const a = (now - k.actT) / (ACT[k.state] || 1), side = k.x < o.x ? 'R' : 'L';
+  if (k.state === 'wave') { const r = ss(a / .15) * (1 - ss((a - .85) / .15)); P.arms[side] = [lerp(7, 140, r), lerp(6, 40, r) + 30 * Math.sin(a * TAU * 4) * r]; P.head.mo = .8; P.head.tilt = -toward * 6 * r; P.head.lx = 0; }
+  if (k.state === 'jump') { const c1 = bump(a / .27), air = bump((a - .27) / .46), land = bump((a - .73) / .27);
+    P.crouch = 70 * c1 + 60 * land; P.air = 230 * Math.sqrt(air); P.sq *= 1 - .06 * c1 + .06 * air - .07 * land; const up = ss((a - .2) / .15) * (1 - ss((a - .7) / .25));
+    P.arms.L = [lerp(7, 150, up) - 25 * c1, lerp(6, 0, up)]; P.arms.R = [...P.arms.L]; P.legs.L = [0, 40 * air]; P.legs.R = [0, 40 * air]; if (air > .2) { P.head.mO = 1; P.head.mo = .7; } }
+  if (k.state === 'dance') { const r = ss(a / .06) * (1 - ss((a - .94) / .06)), b = (now - k.actT) * TAU, sn = Math.sin(b), up = (now - k.actT) % 2 < 1;
+    P.lean = 11 * sn * r; P.crouch = 18 * Math.abs(Math.cos(b)) * r; P.head.tilt = -8 * sn * r; P.head.mo = .7;
+    P.arms.L = [lerp(7, up ? 150 : 60, r) + 15 * sn * r, lerp(6, up ? 10 : 90, r)]; P.arms.R = [lerp(7, up ? 60 : 150, r) - 15 * sn * r, lerp(6, up ? 90 : 10, r)];
+    P.legs.L = [0, Math.max(0, sn) * 30 * r]; P.legs.R = [0, Math.max(0, -sn) * 30 * r]; }
+  if (k.state === 'clap') { const c = Math.abs(Math.sin(a * Math.PI * 7)) * ss(a / .1) * (1 - ss((a - .85) / .1)), up = ss(a / .1) * (1 - ss((a - .85) / .15));
+    P.arms.L = [7 + 22 * up, 6 + up * (40 + 50 * (1 - c))]; P.arms.R = [...P.arms.L]; P.head.mo = .9; P.head.lx = 0; }
+  if (k.state === 'five') { const r = ss(a / .25) * (1 - ss((a - .7) / .3)); P.arms[side] = [lerp(7, 116, r), lerp(6, -22, r)]; P.lean = -toward * 6 * bump(a); P.head.mo = .9; P.head.lx = toward; P.head.ly = -.4; }
+  return P;
+}
+
+// ---- الرسم ----
+function bubble() {
+  const g = $('bubble'), k = Object.values(KIDS).filter(k => now < k.talk.until).sort((a, b) => b.talk.t0 - a.talk.t0)[0];
+  if (!k) { g.innerHTML = ''; return; }
+  const sc = (.42 + .16 * (k.y - FLOOR.y0) / (FLOOR.y1 - FLOOR.y0)) * k.size, hx = k.x, hy = k.y - (1000 - 150 * k.sitK) * sc;
+  const pop = Math.min(1, (now - k.talk.t0) / .18), s = .6 + .4 * pop + .08 * Math.sin(Math.min(1, (now - k.talk.t0) / .3) * Math.PI);
+  g.innerHTML = `<g filter="url(#bub)"><rect id="bR" rx="26" fill="#fffaf0" stroke="#2b1d14" stroke-width="4"/><path id="bT" fill="#fffaf0" stroke="#2b1d14" stroke-width="4" stroke-linejoin="round"/>
+    <text id="bX" font-family="Scheherazade New, Noto Naskh Arabic, serif" font-size="40" font-weight="700" fill="#2b1d14" text-anchor="middle" direction="rtl">${k.talk.text.replace(/</g, '&lt;')}</text></g>`;
+  const bw = Math.min(900, $('bX').getComputedTextLength() + 56), bh = 78, bx = cl(hx - bw / 2, 20, 1060 - bw), by = Math.max(20, hy - bh);
+  $('bR').setAttribute('x', bx); $('bR').setAttribute('y', by); $('bR').setAttribute('width', bw); $('bR').setAttribute('height', bh);
+  const tx = cl(hx, bx + 40, bx + bw - 40); $('bT').setAttribute('d', `M${tx - 18},${by + bh - 2} L${tx},${by + bh + 26} L${tx + 18},${by + bh - 2}`);
+  $('bX').setAttribute('x', bx + bw / 2); $('bX').setAttribute('y', by + 52);
+  g.setAttribute('transform', `translate(${hx},${by + bh}) scale(${s.toFixed(3)}) translate(${-hx},${-(by + bh)})`);
+}
+function fx() {
+  let o = '';
+  for (const k of Object.values(KIDS)) { const q = (now - k.puffT) / .4; if (q < 0 || q > 1) continue; const sc = .4 * k.size, cx = k.x, cy = k.y - 480 * sc;
+    o += [0, 1, 2, 3, 4, 5].map(i => { const a = i / 6 * TAU, r = 300 * sc * Math.sqrt(q); return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * .9 * Math.sin(a)).toFixed(1)}" r="${((150 * (1 - q) + 40) * sc).toFixed(1)}" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" opacity="${(.85 * (1 - q)).toFixed(2)}"/>`; }).join(''); }
+  const S = KIDS.S, M = KIDS.M; // شرارات مربّعة لحظة الكفّ بالكفّ
+  if (S.state === 'five' && M.state === 'five') { const a = (now - S.actT) / ACT.five, q = (a - .25) / .4; if (q > 0 && q < 1) { const cx = (S.x + M.x) / 2, cy = Math.min(S.y, M.y) - 620 * .42;
+    for (let i = 0; i < 14; i++) { const an = i / 14 * TAU + i * .7, r = 130 * Math.sqrt(q) * (.6 + .4 * ((i * 37) % 10) / 10), z = 16 * (1 - q), x = cx + r * Math.cos(an), y = cy + r * Math.sin(an);
+      o += `<rect x="${(x - z / 2).toFixed(1)}" y="${(y - z / 2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" transform="rotate(${(q * 180 + i * 30).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#ffd27a', '#ff8fa3', '#7fd0f0'][i % 3]}" stroke="#2b1d14" stroke-width="2"/>`; } } }
+  return o;
+}
+const NAMES = { idle: 'وقوف', walk: 'مشي', run: 'ركض', sit: 'جلوس', wave: 'تلويح', jump: 'قفزة', dance: 'رقص', clap: 'تصفيق', five: 'كفّ بكفّ' };
+function render() {
+  $('sorted').innerHTML = Object.values(KIDS).sort((a, b) => a.y - b.y).map(k => SM.draw(k.w, pose(k))).join('');
+  $('fx').innerHTML = fx(); bubble();
+  const k = who(); $('state').textContent = (k.w === 'S' ? 'سند' : 'ميراي') + ': ' + NAMES[k.state] + (now < k.talk.until ? ' + كلام' : '');
+}
+let last = performance.now();
+function loop(ts) { const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt; update(dt); render(); requestAnimationFrame(loop); }
+UI.S = { ...DEF.S }; UI.M = { ...DEF.M }; choose('S'); requestAnimationFrame(loop);
+setTimeout(() => speak('مرحباً! أنا سند 👋 انقر لأمشي إليك', KIDS.S), 500);
+setTimeout(() => speak('وأنا ميراي! جرّب «ارقصي» 🌼', KIDS.M), 3200);
+window.Play = { move, stand, sit, act, highFive, speak, command, customizeAppearance, choose, KIDS, step: sec => { for (let i = 0; i < sec * 60; i++) { now += 1 / 60; update(1 / 60); } render(); } };
+</script></body></html>

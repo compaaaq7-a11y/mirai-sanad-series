@@ -29,4 +29,4 @@ description: محرّك الشخصية التفاعلية — آلة حالات 
 ## 4. قواعد الكود
 - دوال واضحة: `move(x,y,{run})`، `sit()`، `stand()`، `speak(text)`، `pounce()`، `customizeAppearance(look)`، `command(text)`، وحلقة `update(dt)` + `render()`.
 - لوحة تحكم بسيطة بجانب الشخصية (أزرار الحالات، حقل أمر، منزلقات وألوان)، وتعمل على الجوال (أزرار كبيرة، لمس).
-- مثال كامل: `ads/lawza-demo/play.html` (لوزة). وطبّق `seamless-rigging` على كل ريغ.
+- أمثلة كاملة: `ads/lawza-demo/play.html` (لوزة) و`ads/sanad-mirai-v3/play.html` (سند وميراي معاً: اختيار الطفل، الآخر يتابعه بعينيه، كفّ بكفّ). وطبّق `seamless-rigging` على كل ريغ.

@@ -221,7 +221,7 @@
     if (LOOK.scarf) { C.scarf = LOOK.scarf; C.scarfD = shade(LOOK.scarf, .75); }
     const s = P.s || 1, fx = (P.face || 1) * s * (LOOK.w || 1), sq = P.sq || 1, sy = s * (LOOK.h || 1);
     const body = P.mode === 'quad' ? quad(P, uid) : stand(P, uid);
-    return `<g transform="translate(${f(P.x)},${f(P.y)}) rotate(${f(P.rot || 0)}) scale(${f(fx / Math.sqrt(sq) * 1000) / 1000},${f(sy * sq * 1000) / 1000})" filter="url(#lzStk)"${P.clip ? ` clip-path="url(#${P.clip})"` : ''}>${body}</g>`;
+    return `<g transform="translate(${f(P.x)},${f(P.y)}) rotate(${f(P.rot || 0)}) scale(${f(fx / Math.sqrt(sq) * 1000) / 1000},${f(sy * sq * 1000) / 1000})" ${P.sticker === false ? '' : 'filter="url(#lzStk)"'}${P.clip ? ` clip-path="url(#${P.clip})"` : ''}>${body}</g>`;
   }
   window.Lawza = { draw, DEFS, C };
 })();
