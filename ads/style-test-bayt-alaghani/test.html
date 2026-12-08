@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#ffe9d2;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<!-- اختبار أسلوب «بيت الأغاني» (نوع أغاني الحضانة ثلاثية الأبعاد، بشخصياتنا فقط): غرفة جلوس دافئة، ضوء نافذة ناعم،
+     تظليل حجمي على الشخصيات (فلتر إضاءة يحاكي الرندر ثلاثي الأبعاد)، تمايل جماعي على النبض؛ توقيعه «قوس النغمات». -->
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6c4"/><stop offset="1" stop-color="#ffd3a6"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a86a"/><stop offset="1" stop-color="#c98247"/></linearGradient>
+  <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#3f93e0"/></linearGradient>
+  <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d8f2ff"/></linearGradient>
+  <radialGradient id="rug" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffb347"/><stop offset="1" stop-color="#ff8a3d"/></radialGradient>
+  <radialGradient id="sun" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset=".5" stop-color="#fff2c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c92a2a"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".8"><stop offset=".7" stop-color="#5a2e10" stop-opacity="0"/><stop offset="1" stop-color="#5a2e10" stop-opacity=".2"/></radialGradient>
+  <!-- التظليل الحجمي: انتفاخ من حواف الشكل + ضوء منتشر من أعلى اليسار + لمعة -->
+  <filter id="vol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#fff4e0" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+    <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="lit"/>
+    <feSpecularLighting in="b" surfaceScale="9" specularConstant=".55" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="lit" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".45" k4="0" result="o"/>
+    <feComposite in="o" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="shadow"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12" result="o"/><feFlood flood-color="#8a4a1a" flood-opacity=".25"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g id="cam">
+  <rect width="1080" height="1920" fill="url(#wall)"/>
+  <!-- نافذة بإطار أبيض مستدير -->
+  <g filter="url(#soft)"><rect x="140" y="330" width="420" height="500" rx="60" fill="#fff"/><rect x="170" y="360" width="360" height="440" rx="40" fill="url(#winSky)"/>
+    <path d="M350,360 V800 M170,580 H530" stroke="#fff" stroke-width="18"/><circle cx="250" cy="450" r="36" fill="#ffe066"/>
+    <path d="M380,470 q20,-30 50,-12 q25,-22 48,6 q24,4 18,28 h-112 q-20,-6 -4,-22z" fill="#fff"/></g>
+  <!-- رفّ ألعاب -->
+  <g filter="url(#soft)"><rect x="660" y="520" width="320" height="26" rx="13" fill="#fff"/>
+    <rect x="690" y="440" width="70" height="80" rx="14" fill="#ff6b6b"/><rect x="770" y="460" width="60" height="60" rx="12" fill="#51cf66"/><circle cx="880" cy="482" r="38" fill="#ffd43b"/>
+    <rect x="660" y="700" width="320" height="26" rx="13" fill="#fff"/><path d="M700,700 l40,-80 l40,80z" fill="#845ef7"/><rect x="800" y="630" width="140" height="70" rx="18" fill="#4dabf7"/></g>
+  <rect y="1180" width="1080" height="740" fill="url(#floor)"/>
+  <path d="M0,1180 H1080" stroke="#fff" stroke-width="22" opacity=".85"/>
+  <!-- كنبة -->
+  <g filter="url(#soft)"><rect x="80" y="900" width="920" height="300" rx="80" fill="url(#sofa)"/><rect x="50" y="1010" width="140" height="240" rx="60" fill="#3f93e0"/><rect x="890" y="1010" width="140" height="240" rx="60" fill="#3f93e0"/>
+    <rect x="180" y="1060" width="720" height="140" rx="50" fill="#6bb9fa"/><path d="M140,930 q300,-50 800,0" stroke="#fff" stroke-width="14" fill="none" opacity=".45" stroke-linecap="round"/></g>
+  <ellipse cx="540" cy="1640" rx="500" ry="170" fill="url(#rug)"/><ellipse cx="540" cy="1640" rx="420" ry="130" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="4 30" stroke-linecap="round" opacity=".8"/>
+  <g id="shadows" filter="url(#shadow)"></g>
+  <g id="toys"></g>
+  <rect width="1080" height="1920" fill="url(#sun)"/>
+</g>
+<g id="notes"></g>
+<g id="chars" filter="url(#vol)"></g>
+<rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script src="../characters/lawza.js"></script>
+<script>
+const DUR = 8, BPM = 120, BT = 60 / BPM, GY = 1660, S = .46, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id), f1 = v => (+v).toFixed(1);
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS + Lawza.DEFS);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), bump = (t, a, b) => Math.sin(Math.PI * cl((t - a) / (b - a)));
+function base(w, t, x) { return { x, y: GY, s: S, head: { tilt: 0, lx: 0, ly: 0, mo: .4 }, arms: { L: [7, 6], R: [7, 6] }, legs: { L: [0, 0], R: [0, 0] }, crouch: 0, lean: 0, air: 0 }; }
+// تمايل الحضانة: انحناء ركبة على كل نبضة، ميل يمين/يسار كل نبضتين، تصفيق على النبضة الثانية
+function groove(P, t, ph, dir) {
+  const b = (t / BT + ph) % 1, bar = Math.floor(t / BT + ph), side = bar % 2 ? 1 : -1, dip = Math.pow(Math.sin(Math.PI * b), 2);
+  P.crouch = 18 * dip; P.y += 0; P.lean = 6 * side * dir; P.head.tilt = 9 * side; P.head.lx = .4 * side; P.head.mo = .45 + .45 * dip;
+  const clap = bar % 2 ? bump(b, 0, .5) : 0; P.arms.L = [20 + 25 * clap, 40 + 70 * clap]; P.arms.R = [...P.arms.L];
+  if (bar % 4 === 3) { P.arms.L = [150, 10]; P.arms.R = [150, 10]; P.air = 60 * bump(b, 0, .8); P.head.mo = .95; }
+  return P;
+}
+function notes(t) { let o = ''; const C = ['#ff6b6b', '#ffd43b', '#51cf66', '#4dabf7', '#845ef7'];
+  for (let i = 0; i < 5; i++) { const a = Math.PI * (.15 + .7 * i / 4), x = 540 - 430 * Math.cos(a), y = 820 - 300 * Math.sin(a), beat = Math.floor(t / BT) % 5 === i, k = (t / BT) % 1, pop = beat ? Math.sin(Math.PI * Math.min(1, k * 2)) : 0;
+    const sc = 1 + .45 * pop, yy = y - 30 * pop; o += `<g transform="translate(${f1(x)},${f1(yy)}) scale(${f1(sc)}) rotate(${f1(10 * Math.sin(t * 3 + i))})" filter="url(#vol)"><ellipse cx="0" cy="34" rx="30" ry="24" fill="${C[i]}"/><rect x="22" y="-60" width="12" height="96" rx="6" fill="${C[i]}"/><path d="M28,-60 q40,10 34,46 q-10,-22 -34,-20z" fill="${C[i]}"/><ellipse cx="-8" cy="26" rx="10" ry="6" fill="#fff" opacity=".8"/></g>`; }
+  return o; }
+function seek(t) {
+  const Sx = 300, Mx = 760;
+  const SP = groove(base('S', t, Sx), t, 0, 1), MP = groove(base('M', t, Mx), t, 0, -1);
+  const b = (t / BT) % 1, dip = Math.pow(Math.sin(Math.PI * b), 2), w = TAU * t / BT / 2;
+  const lz = Lawza.draw({ x: 540, y: GY + 40, s: .62, face: 1, mode: 'stand', sticker: false, head: { tilt: 10 * Math.sin(w), lx: .3 * Math.sin(w) }, arms: { l: 40 * dip, r: 40 * dip }, tail: [-10, 30 + 25 * Math.sin(w), 60 + 30 * Math.sin(w - .9)], knot: 4 * Math.sin(w) });
+  $('shadows').innerHTML = [[Sx, 150], [Mx, 140], [540, 120]].map(([x, r]) => `<ellipse cx="${x}" cy="${GY + 40}" rx="${r}" ry="34" fill="#7a3d10" opacity=".35"/>`).join('');
+  $('toys').innerHTML = `<g transform="translate(940,${f1(1700 - 20 * dip)})"><circle r="60" fill="url(#ball)"/><path d="M-60,0 q60,-30 120,0" stroke="#fff" stroke-width="10" fill="none"/></g>`;
+  $('chars').innerHTML = SM.draw('S', SP) + SM.draw('M', MP) + lz;
+  $('notes').innerHTML = notes(t);
+}
+window.seek = seek; seek(0); window.engineReady = true;
+</script></body></html>
