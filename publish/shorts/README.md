@@ -14,4 +14,5 @@
 | رقصة «ورقٌ ونور» تحت النجوم | https://youtu.be/lizbB_Hg5dg |
 | رقصة «نَطّة الأرنب» في حديقة اللبّاد | https://youtu.be/wK8cOcFqM0w |
 | وجع الأسنان — سند وميراي عند الدكتور | https://youtu.be/ShnHi12HUF4 |
+| جرو عالق في السياج (لبّاد، إنقاذ) | https://youtu.be/IvbvXJYu-5o |
 - اللغة: `"lang": "en", "audioLang": "en"` للعناوين الإنجليزية (يوتيوب يرفض `zxx`).
