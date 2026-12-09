@@ -144,3 +144,13 @@ Intricate layered paper-cutout motion graphics animation of a child jumping with
 - **الاستعمال:** حلقات وإعلانات بأسلوبنا الخاص «ورقٌ ونور»، أو قصة خيالية في الغابة، أو ملصق متحرك.
 - **ميزته:** قريب جداً من هويتنا الافتراضية «ورقٌ ونور» (`style-library/styles/06-waraq-wa-noor.md`): طبقات ورق وظلال ناعمة وضوء دافئ. فهو أقرب برومبت في الملف لشكل قناتنا.
 - **ملاحظة:** هذا الأسلوب نصنعه بالكود مجاناً وبشكل سند وميراي الرسمي. استعمل البرومبت لتوليد خلفيات أو لقطات إضافية تتناسق مع حلقاتنا الورقية. أضف `vertical 9:16` للشورتس.
+
+## 15) طفل واقف على تلّ عشبي يتأمّل غيوماً ركامية عملاقة، والريح تحرّك شعره وثيابه (أنمي مرسوم يدوياً)
+
+```
+Masterpiece hand-drawn 2D anime style animation, a child standing on a grassy hill looking at giant cumulus clouds in a vibrant blue sky, wind blowing through hair and clothes, viewed strictly from behind, lush painted background, nostalgic lighting, fluid traditional animation, high emotional impact.
+```
+
+- **الاستعمال:** لحظة تأمّل أو حلم في قصة، أو خاتمة عاطفية، أو خلفية لاقتباس أو أنشودة هادئة، أو افتتاحية مقطع عن الصيف والعطلة.
+- **ميزته:** حركة الريح في الشعر والثياب تجعل لقطة شبه ثابتة حيّة (مبدأ «الحركة الثانوية» في `disney-principles`)، والغيوم العملاقة تعطي إحساساً بالاتساع والحنين.
+- **ملاحظة:** عندنا مهارات `html-anime-*` لصنع لقطات أنمي بالكود مجاناً (لون مسطّح وظل واحد)، لكن الخلفية المرسومة الغنية هنا أفضل بأداة توليد. أضف `vertical 9:16` للشورتس.
