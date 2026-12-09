@@ -12,7 +12,7 @@ score.json:
               ["swish",21.7], ["crowd",21.8,4], ["whistle",22.0], ["wah",5.2], ["rise",7.1,1.5], ["steps",8.6,1.3,0.16] ] }
 
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
-party (احتفال: تصفيق + باص + تآلفات نحاسية)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
+party (احتفال: تصفيق + باص + تآلفات نحاسية)، kalimba (ورقي سحري 6/8: كاليمبا + جرس + باص خشبي)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
 """
 import argparse, json, wave
@@ -261,6 +261,22 @@ def section(buf, s, bpm, key):
             if s.get('melody', True):
                 m = mel[k % 16]
                 if m is not None: add(buf, flute(hz(sc[m % 7] + 12 + (12 if m >= 7 else 0)), beat * 0.9), t, 0.75 * g)
+    if st == 'kalimba':   # ورقي سحري: كاليمبا (بيانو الإبهام) بأرپيجيو 6/8 متمايل + جرس ورقي لامع + باص خشبي ناعم + همسة شيكر ورقي
+        def kal(f, d):
+            tq = tt(d); return (np.sin(2 * np.pi * f * tq) + 0.4 * np.sin(2 * np.pi * f * 3.01 * tq) * np.exp(-tq * 18) + 0.12 * np.sin(2 * np.pi * f * 5.4 * tq) * np.exp(-tq * 40)) * np.minimum(1, tq / 0.002) * np.exp(-tq * 4.5) * 0.22
+        pat = [0, 2, 4, 7, 4, 2]   # 6/8: ست نقرات لكل مازورة (نبضتان)
+        mel = [7, None, 9, 7, None, 4, 5, None, 4, 2, None, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 5, 3, 4][(k // 2) % 4]
+            for j in range(3):
+                dd = pat[(k % 2) * 3 + j]; i = deg + dd
+                add(buf, kal(hz(sc[i % 7] + 12 * (i // 7)), 0.9), t + j * beat / 3, 0.55 * g)
+            if k % 2 == 0: add(buf, bass(hz(sc[deg] - 24), beat * 1.2) * np.exp(-tt(beat * 1.2) * 3), t, 0.4 * g)
+            add(buf, lp(hp(noise(0.09), 0.6), 0.5) * np.exp(-tt(0.09) * 45) * 0.1, t + beat * 2 / 3, g)
+            if s.get('melody', True):
+                m = mel[k % 12]
+                if m is not None: add(buf, bell(hz(sc[m % 7] + 12 + 12 * (m // 7)), 1.4), t, 0.45 * g)
     if st == 'lament':   # حزن رقيق: وسادة صغرى (vi) + ناي ينزل ببطء + نقرات قيثارة متباعدة
         mel = [5, 4, 2, None, 4, 2, 1, None, 2, 1, 0, None, 1, 2, 5, None]
         n = int((b - a) / beat)
