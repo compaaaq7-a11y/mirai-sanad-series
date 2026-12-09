@@ -38,6 +38,7 @@
 | ستيك مان / شرح | `stickman-comedy`، `stickman-explainer` |
 | إعلانات خمسات وريلز | `shorts-pack`، `salam-skill`، `effects` (فيديو متكلم)، `pixel-art`، `logo-design` |
 | عنوان ووصف ووسوم | `yt-package` + `yt-seo` (انظر قائمة الرفع) |
+| قبل أي فكرة جديدة | **اقرأ `docs/growth/learnings.md`** (ما نجح وما فشل بالأرقام). الفائز: سلسلة «إنقاذ حيوان صغير» ثلاثية الأبعاد ≤ 35 ث (`blender/` و`blender/STYLE.md`) |
 | بعد النشر | `yt-comment` للردود، و`.github/scripts/youtube_stats.py` للأداء، و`yt-retention` لتحسين المقطع التالي |
 
 ## قائمة الرفع ليوتيوب (للانتشار) — طبّقها على كل رفع بلا سؤال
