@@ -72,10 +72,14 @@
     parts.push({ c: bagC, d: `M-104 ${-600 + bob} V${-686 + bob} Q-104 ${-748 + bob} -46 ${-752 + bob} H46 Q104 ${-748 + bob} 104 ${-686 + bob} V${-600 + bob} Z`, deco: [{ d: `M-96 ${-700 + bob} Q0 ${-724 + bob} 96 ${-700 + bob}`, c: '#000', w: 5, op: .22 }] });
     // الساقان
     const legC = S ? PAL.pants : PAL.legs, legW = S ? 92 : 64;
-    P.legs.forEach(([k, f], i) => { const hp = [(i ? 1 : -1) * hip, hipY]; parts.push({ c: legC, d: limb(hp, k, [f[0], f[1] - 36]), w: legW, stitch: false, deco: S ? [vl(-200, 200, -400, 0, 13, '#5c381f', 3)] : [] });
+    P.legs.forEach(([k, f], i) => { const hp = [(i ? 1 : -1) * hip, hipY]; parts.push({ c: legC, d: limb(hp, k, [f[0], f[1] - 56]), w: legW, stitch: false, deco: S ? [vl(-200, 200, -400, 0, 13, '#5c381f', 3)] : [] });
       const a = Math.atan2(f[1] - k[1], f[0] - k[0]) * 180 / Math.PI - 90, sx = (i ? 1 : -1);
-      const fx = f[0] + sx * 18, fy = f[1];
-      parts.push({ c: PAL.shoe, d: `M${fx - 56} ${fy} Q${fx - 60} ${fy - 40} ${fx - 26} ${fy - 44} Q${fx} ${fy - 50} ${fx + 26} ${fy - 44} Q${fx + 60} ${fy - 40} ${fx + 56} ${fy} Z`, deco: [{ d: `M${fx - 58} ${fy - 4} H${fx + 58}`, c: S ? '#bdb2a4' : PAL.pink, w: 10, op: 1 }, { d: `M${fx - 14} ${fy - 40} Q${fx} ${fy - 30} ${fx + 14} ${fy - 40}`, c: '#9c9488', w: 4, op: .8 }] }); });
+      const fx = f[0] + sx * 8, fy = f[1], hw = legW / 2;
+      // حذاء رياضي يلفّ الكاحل: الساق تدخل من فتحته العلوية
+      parts.push({ c: PAL.shoe, d: `M${fx - hw - 4} ${fy - 78} Q${fx - hw - 8} ${fy - 44} ${fx - hw - 22} ${fy - 30} Q${fx - hw - 34} ${fy - 4} ${fx - hw - 10} ${fy} H${fx + hw + 10} Q${fx + hw + 34} ${fy - 4} ${fx + hw + 22} ${fy - 30} Q${fx + hw + 8} ${fy - 44} ${fx + hw + 4} ${fy - 78} Q${fx} ${fy - 66} ${fx - hw - 4} ${fy - 78} Z`,
+        deco: [{ d: `M${fx - hw - 30} ${fy - 6} H${fx + hw + 30}`, c: S ? '#bdb2a4' : PAL.pink, w: 12, op: 1 },
+          { d: `M${fx - hw * .5} ${fy - 58} L${fx + hw * .5} ${fy - 46} M${fx + hw * .5} ${fy - 58} L${fx - hw * .5} ${fy - 46} M${fx - hw * .5} ${fy - 44} L${fx + hw * .5} ${fy - 32}`, c: '#a99f92', w: 4, op: .9 },
+          { d: `M${fx - hw - 4} ${fy - 78} Q${fx} ${fy - 66} ${fx + hw + 4} ${fy - 78}`, c: S ? '#4f86c6' : PAL.pink, w: 8, op: 1 }] }); });
     // الذراعان (خلف الجذع عند الكتف)
     const armC = S ? PAL.plaid : PAL.card;
     const armParts = P.arms.map(([e, h], i) => ({ c: armC, d: limb(sh[i], e, h), w: S ? 60 : 54, stitch: false, deco: S ? plaidDeco(-500, -1100, 500, -100) : [vl(-500, 500, -1100, -100, 14, '#d2c09c', 3)] }));
