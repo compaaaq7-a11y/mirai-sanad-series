@@ -1,0 +1,39 @@
+name: توليد جمل التعليق الصوتي (edge-tts)
+
+# يحوّل جمل ملف publish/tts/<name>.json إلى ملفات صوت، ويرفعها كـ artifact باسم الملف.
+# لا ينشر شيئاً ولا يحتاج أسراراً.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - publish/tts/*.json
+
+permissions:
+  contents: read
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install edge-tts
+      - name: توليد الجمل
+        run: |
+          python - <<'PY'
+          import asyncio, json, glob, os, edge_tts
+          async def main():
+              for f in glob.glob('publish/tts/*.json'):
+                  cfg = json.load(open(f, encoding='utf-8')); name = os.path.splitext(os.path.basename(f))[0]
+                  os.makedirs(f'tts-out/{name}', exist_ok=True)
+                  for i, text in enumerate(cfg['lines']):
+                      await edge_tts.Communicate(text, cfg.get('voice', 'ar-IQ-RanaNeural'), rate=cfg.get('rate', '-8%')).save(f'tts-out/{name}/line{i}.mp3')
+                  print(name, len(cfg['lines']))
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tts-lines
+          path: tts-out/
