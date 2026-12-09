@@ -189,12 +189,17 @@
       ${[[110, 1180, '#ff8fb0'], [230, 1230, '#ffd23f'], [880, 1190, '#c08aff'], [990, 1240, '#ff8fb0']].map(([x, y, c]) => `<g filter="url(#fxFeltBg)"><circle cx="${x}" cy="${y}" r="26" fill="${c}"/></g><g fill="#4a2c1a"><circle cx="${x - 6}" cy="${y}" r="4"/><circle cx="${x + 6}" cy="${y}" r="4"/></g>`).join('')}`,
   };
 
+  // بطاقة الرقم واسم الأسلوب (أعلى اليمين) لتحديد الأسلوب بسهولة
+  function label(name, title) { const n = Object.keys(STYLES).indexOf(name) + 1;
+    return `<g filter="url(#fxDrop)"><rect x="560" y="40" width="480" height="104" rx="52" fill="#fffaf0" opacity=".94"/><circle cx="988" cy="92" r="40" fill="#2b1d14"/></g>
+      <text x="988" y="108" text-anchor="middle" font-family="Sch, DejaVu Sans" font-weight="700" font-size="46" fill="#fffaf0">${n}</text>
+      <text x="930" y="108" text-anchor="start" direction="rtl" font-family="Sch, DejaVu Sans" font-weight="700" font-size="48" fill="#2b1d14">${title}</text>`; }
   window.render = name => {
     const S = STYLES[name], defs = [];
     const sanad = character(SANAD, SANAD_FACE, 'skinS', S, defs, 'translate(330 1250) scale(.98)', -5, [0, -700]);
     const mirai = character(MIRAI, MIRAI_FACE, 'skinM', S, defs, 'translate(745 1250) scale(.95)', 7, [0, -704]);
     const svg = document.getElementById('v');
-    svg.innerHTML = `<defs>${DEFS}${defs.join('')}</defs>${BG[name]()}${sanad}${mirai}${name === 'paper' ? BG.paperTop() : ''}`;
+    svg.innerHTML = `<defs>${DEFS}${defs.join('')}</defs>${BG[name]()}${sanad}${mirai}${name === 'paper' ? BG.paperTop() : ''}${label(name, S.name)}`;
     // غرز اللبّاد: خط متقطع داخل كل قطعة (يُقلَّص حول مركزها)
     svg.querySelectorAll('.stitch').forEach(g => { const el = g.firstElementChild, b = el.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, k = el.getAttribute('stroke-width') ? 1 : .9;
       if (b.width < 30) { g.remove(); return; }
