@@ -12,7 +12,7 @@ score.json:
               ["swish",21.7], ["crowd",21.8,4], ["whistle",22.0], ["wah",5.2], ["rise",7.1,1.5], ["steps",8.6,1.3,0.16] ] }
 
 الأنماط: pizz (أوتار نقر + باص + طبل خفيف)، glock (جرس تفكير هادئ)، roll (قرع طبل يتصاعد)، rest (صمت/هواء)،
-party (احتفال: تصفيق + باص + تآلفات نحاسية)، kalimba (ورقي سحري 6/8: كاليمبا + جرس + باص خشبي)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
+party (احتفال: تصفيق + باص + تآلفات نحاسية)، kalimba (ورقي سحري 6/8: كاليمبا + جرس + باص خشبي)، rainy (يوم ممطر حنون: بيانو مكتوم + سيليستا)، toybells (فرح لعبة: يوكوليلي + غلوكنشبيل + تصفيق)، march (مارش طبول)، lofi (بيانو كهربائي بطيء).
 المؤثرات: tap kick whoosh whoosh_up boing ding swish crowd whistle wah rise steps pop bounce.
 """
 import argparse, json, wave
@@ -277,6 +277,30 @@ def section(buf, s, bpm, key):
             if s.get('melody', True):
                 m = mel[k % 12]
                 if m is not None: add(buf, bell(hz(sc[m % 7] + 12 + 12 * (m // 7)), 1.4), t, 0.45 * g)
+    if st == 'rainy':   # يوم ممطر حنون: بيانو مكتوم بأرپيجيو vi-IV-I-V + جرس سيليستا ينزل متباعداً + فرشاة طبل خفيفة
+        mel = [9, None, 7, None, 5, None, 4, None, 7, None, 5, None, 4, 2, None, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [5, 3, 0, 4][(k // 4) % 4]
+            for j, dd in enumerate((0, 2, 4, 2)):
+                i = deg + dd; add(buf, lp(epiano(hz(sc[i % 7] + 12 * (i // 7) - 12), beat * 1.2), 0.35), t + j * beat / 4, 0.32 * g)
+            if k % 2 == 0: add(buf, bass(hz(sc[deg] - 24), beat * 1.6), t, 0.3 * g)
+            if k % 2 == 1: add(buf, lp(noise(0.18), 0.3) * np.exp(-tt(0.18) * 14) * 0.09, t, g)
+            if s.get('melody', True):
+                m = mel[k % 16]
+                if m is not None: add(buf, bell(hz(sc[m % 7] + 12 + 12 * (m // 7)), 1.6), t, 0.38 * g)
+    if st == 'toybells':   # فرح لعبة: نقر يوكوليلي بتآلف (ضربة + نصف) + غلوكنشبيل لامع + تصفيق 2/4 + باص قافز
+        mel = [4, 5, 7, None, 7, 9, 7, 4, 5, 4, 2, None, 4, 2, 0, None]
+        n = int((b - a) / beat)
+        for k in range(n):
+            t = a + k * beat; deg = [0, 3, 4, 0][(k // 4) % 4]
+            for off, gg in ((0, .5), (beat / 2, .35)):
+                for j, dd in enumerate((0, 2, 4)): i = deg + dd; add(buf, pluck(hz(sc[i % 7] + 12 * (i // 7))), t + off + j * 0.012, gg * g)
+            add(buf, bass(hz(sc[deg] - 24 + (12 if k % 2 else 0)), beat * 0.45), t, 0.4 * g)
+            if k % 2 == 1: add(buf, clap(0.5), t, g)
+            if s.get('melody', True):
+                m = mel[k % 16]
+                if m is not None: add(buf, bell(hz(sc[m % 7] + 24 + 12 * (m // 7)), 0.9), t, 0.4 * g)
     if st == 'lament':   # حزن رقيق: وسادة صغرى (vi) + ناي ينزل ببطء + نقرات قيثارة متباعدة
         mel = [5, 4, 2, None, 4, 2, 1, None, 2, 1, 0, None, 1, 2, 5, None]
         n = int((b - a) / beat)
