@@ -124,3 +124,13 @@ Studio-quality 3D character animation of a child leaping joyfully through colorf
 - **الاستعمال:** مقطع عن فصل الخريف، أو لحظة فرح بعد نجاح الإنقاذ في مشهد خارجي، أو خطّاف أول ثانية (الأوراق المتطايرة تشدّ النظر).
 - **ميزته:** الزاوية المنخفضة (`low-angle`) تجعل القفزة تبدو أعلى وأقوى، والإضاءة الدافئة على حواف الجسم (`rim lighting`) تفصل الطفل عن الخلفية. ومع صوت خشخشة أوراق من Openverse تصبح اللحظة حيّة.
 - **ملاحظة:** مثل البرومبت 11، كلمات الجودة (`Unreal Engine 5`، `60fps`) قد لا تتحقق فعلاً في الأدوات المجانية؛ احذفها إن لم تُفِد. أضف `vertical 9:16` للشورتس.
+
+## 13) شخصية طفل مبسّطة تصعد درجاً هندسياً طائراً نحو أفق مضيء (موشن جرافيك 2.5D، حلقة متكررة)
+
+```
+Sophisticated 2.5D motion graphics animation, a stylized child figure walking up floating geometric stairs toward a bright horizon, minimalist architectural background, soft matte textures, pastel and vibrant corporate color palette, seamless loop, Cinema 4D and Redshift style, back view, faceless character design.
+```
+
+- **الاستعمال:** إعلانات خمسات (خدمات التعليم، التطوير الذاتي، الشركات)، أو خلفية لفيديو «خطوة خطوة نحو هدفك»، أو مقدمة قناة أو عرض تقديمي.
+- **ميزته:** معنى واضح بلا كلام (الدرج = التقدّم، والأفق = الهدف)، وحلقة متكررة بلا قطع (`seamless loop`) تصلح خلفية لأي طول. الشخصية بلا وجه أصلاً (`faceless`).
+- **ملاحظة:** هذا النوع أستطيع صنعه بالكود مجاناً أيضاً (قريب من `/minimal` و`shorts-pack`)، فجرّبه هناك قبل استهلاك رصيد. أضف `vertical 9:16` للشورتس.
