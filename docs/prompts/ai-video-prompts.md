@@ -134,3 +134,13 @@ Sophisticated 2.5D motion graphics animation, a stylized child figure walking up
 - **الاستعمال:** إعلانات خمسات (خدمات التعليم، التطوير الذاتي، الشركات)، أو خلفية لفيديو «خطوة خطوة نحو هدفك»، أو مقدمة قناة أو عرض تقديمي.
 - **ميزته:** معنى واضح بلا كلام (الدرج = التقدّم، والأفق = الهدف)، وحلقة متكررة بلا قطع (`seamless loop`) تصلح خلفية لأي طول. الشخصية بلا وجه أصلاً (`faceless`).
 - **ملاحظة:** هذا النوع أستطيع صنعه بالكود مجاناً أيضاً (قريب من `/minimal` و`shorts-pack`)، فجرّبه هناك قبل استهلاك رصيد. أضف `vertical 9:16` للشورتس.
+
+## 14) طفل يقفز فرحاً في غابة ورقية سحرية (ورق مقصوص بطبقات، إحساس ستوب موشن)
+
+```
+Intricate layered paper-cutout motion graphics animation of a child jumping with joy in a magical paper forest, tactile paper grain textures, soft drop shadows between layers, warm stop-motion feel, frame-by-frame aesthetic, viewed from behind, artistic and clean composition.
+```
+
+- **الاستعمال:** حلقات وإعلانات بأسلوبنا الخاص «ورقٌ ونور»، أو قصة خيالية في الغابة، أو ملصق متحرك.
+- **ميزته:** قريب جداً من هويتنا الافتراضية «ورقٌ ونور» (`style-library/styles/06-waraq-wa-noor.md`): طبقات ورق وظلال ناعمة وضوء دافئ. فهو أقرب برومبت في الملف لشكل قناتنا.
+- **ملاحظة:** هذا الأسلوب نصنعه بالكود مجاناً وبشكل سند وميراي الرسمي. استعمل البرومبت لتوليد خلفيات أو لقطات إضافية تتناسق مع حلقاتنا الورقية. أضف `vertical 9:16` للشورتس.
