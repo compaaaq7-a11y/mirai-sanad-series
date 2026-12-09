@@ -154,3 +154,13 @@ Masterpiece hand-drawn 2D anime style animation, a child standing on a grassy hi
 - **الاستعمال:** لحظة تأمّل أو حلم في قصة، أو خاتمة عاطفية، أو خلفية لاقتباس أو أنشودة هادئة، أو افتتاحية مقطع عن الصيف والعطلة.
 - **ميزته:** حركة الريح في الشعر والثياب تجعل لقطة شبه ثابتة حيّة (مبدأ «الحركة الثانوية» في `disney-principles`)، والغيوم العملاقة تعطي إحساساً بالاتساع والحنين.
 - **ملاحظة:** عندنا مهارات `html-anime-*` لصنع لقطات أنمي بالكود مجاناً (لون مسطّح وظل واحد)، لكن الخلفية المرسومة الغنية هنا أفضل بأداة توليد. أضف `vertical 9:16` للشورتس.
+
+## 16) شخصية طفل متّجهية تركض وتترك خلفها أثراً من الأشكال والجزيئات المتوهّجة (موشن ديزاين تحريري راقٍ)
+
+```
+High-end editorial 2D motion design, sleek vector character of a child running playfully, leaving a trail of glowing abstract shapes and particles, subtle film grain texture, modern flat shading with dynamic lighting, side-back profile with zero facial details, smooth easing curves.
+```
+
+- **الاستعمال:** إعلانات خمسات العصرية، أو انتقال بين مشهدين (الطفل يركض ويمسح الشاشة)، أو مقدمة قناة، أو مقطع عن الطاقة والنشاط.
+- **ميزته:** أثر الجزيئات المتوهّجة يقود عين المشاهد مع الحركة، و`smooth easing curves` تعطي انسياباً احترافياً (مبدأ «التسارع والتباطؤ» في `disney-principles`).
+- **ملاحظة:** هذا من أقوى ما أصنعه بالكود مجاناً (رسم متّجهي + جزيئات + حبيبات فيلم، قريب من `/dots` و`motion-design`)، ويمكن بشكل سند أو ميراي. أضف `vertical 9:16` للشورتس.
