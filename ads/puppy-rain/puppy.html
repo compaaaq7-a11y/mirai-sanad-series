@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style></head><body>
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="fxFelt" x="-15%" y="-10%" width="130%" height="125%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="fz"/><feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#ffffff" result="lit"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="fz" in2="lit" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="tex"/><feComposite in="tex" in2="fz" operator="in" result="tx"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="ab"/><feOffset in="ab" dx="6" dy="11" result="ao"/><feFlood flood-color="#1e1a2a" flood-opacity=".38"/><feComposite in2="ao" operator="in" result="ash"/><feMerge><feMergeNode in="ash"/><feMergeNode in="tx"/></feMerge></filter>
+  <filter id="fxFeltBg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="21" result="n"/><feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.1" k2="0" k3="0" k4="0" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#101020" stop-opacity=".45"/></radialGradient>
+</defs>
+<defs id="defsDyn"></defs>
+<g id="bg"></g><g id="after"></g><g id="behind"></g><g id="bgf"></g><g id="mid"></g><g id="front"></g><g id="rain"></g>
+<rect id="vigR" width="1080" height="1920" fill="url(#vig)"/>
+</svg><script src="puppy.js"></script></body></html>
