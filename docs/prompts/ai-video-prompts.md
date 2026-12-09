@@ -104,3 +104,13 @@ Medium shot from the shoulders down of a child laughing heartily, hands on belly
 - **الاستعمال:** ردّ فعل كوميدي بعد موقف مضحك، أو خاتمة مقطع نكتة أو ستيك مان، أو لقطة «الضحك معدٍ» تشجّع على المشاركة.
 - **ميزته:** الضحك يُقرأ من الجسد وحده (اليدان على البطن واهتزاز الكتفين) بلا وجه، وهذا درس مفيد لتعابير سند وميراي أيضاً (مبدأ «المبالغة» في `disney-principles`).
 - **تنبيه:** الإطار يبدأ من الكتفين، فتأكّد في النتيجة أن الذقن والفم لا يظهران. أضف `face not visible, cropped below the chin` إن ظهر الوجه. واقعيّ، ويُستعمل متى استدعت الحاجة.
+
+## 11) طفل يستكشف مكتبة سحرية بكتب طائرة متوهّجة (ثلاثي الأبعاد بجودة الأفلام السينمائية، الكاميرا تتبعه من الخلف)
+
+```
+High-end 3D animation in the style of modern feature films, tracking shot from behind a young child exploring a whimsical library with floating glowing books, volumetric god rays, shallow depth of field, subsurface scattering, Octane render, 8k resolution, smooth cinematic camera movement, face completely hidden.
+```
+
+- **الاستعمال:** افتتاحية حلقة عن القراءة والمعرفة، أو مقطع «عودة إلى المدرسة»، أو مقدّمة قصة خيالية، أو خلفية فاخرة لإعلان مكتبة أو متجر كتب في خمسات.
+- **ميزته:** أغنى برومبت في الملف، فيه أشعة ضوء حجمية (`volumetric god rays`) وعمق ميدان ضحل ومكان سحري، فيبهر من أول ثانية.
+- **ملاحظة:** كلمات الجودة التقنية (`Octane render`، `8k`، `subsurface scattering`) ترفع الإتقان في أغلب الأدوات، لكن الأدوات المجانية لا تُخرج 8k فعلاً، وقد تزيد التكلفة في الأدوات المدفوعة. إن لم تُفِد فاحذفها. أضف `vertical 9:16` للشورتس.
