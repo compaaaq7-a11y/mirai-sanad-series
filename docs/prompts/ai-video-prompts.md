@@ -114,3 +114,13 @@ High-end 3D animation in the style of modern feature films, tracking shot from b
 - **الاستعمال:** افتتاحية حلقة عن القراءة والمعرفة، أو مقطع «عودة إلى المدرسة»، أو مقدّمة قصة خيالية، أو خلفية فاخرة لإعلان مكتبة أو متجر كتب في خمسات.
 - **ميزته:** أغنى برومبت في الملف، فيه أشعة ضوء حجمية (`volumetric god rays`) وعمق ميدان ضحل ومكان سحري، فيبهر من أول ثانية.
 - **ملاحظة:** كلمات الجودة التقنية (`Octane render`، `8k`، `subsurface scattering`) ترفع الإتقان في أغلب الأدوات، لكن الأدوات المجانية لا تُخرج 8k فعلاً، وقد تزيد التكلفة في الأدوات المدفوعة. إن لم تُفِد فاحذفها. أضف `vertical 9:16` للشورتس.
+
+## 12) طفل يقفز فرحاً بين أوراق الخريف الملوّنة (زاوية منخفضة من الخلف، جودة استوديو)
+
+```
+Studio-quality 3D character animation of a child leaping joyfully through colorful autumn leaves, viewed from a low-angle back perspective, dynamic motion blur, rich fabric textures, warm rim lighting, Unreal Engine 5 aesthetic, fluid 60fps animation, no facial features visible.
+```
+
+- **الاستعمال:** مقطع عن فصل الخريف، أو لحظة فرح بعد نجاح الإنقاذ في مشهد خارجي، أو خطّاف أول ثانية (الأوراق المتطايرة تشدّ النظر).
+- **ميزته:** الزاوية المنخفضة (`low-angle`) تجعل القفزة تبدو أعلى وأقوى، والإضاءة الدافئة على حواف الجسم (`rim lighting`) تفصل الطفل عن الخلفية. ومع صوت خشخشة أوراق من Openverse تصبح اللحظة حيّة.
+- **ملاحظة:** مثل البرومبت 11، كلمات الجودة (`Unreal Engine 5`، `60fps`) قد لا تتحقق فعلاً في الأدوات المجانية؛ احذفها إن لم تُفِد. أضف `vertical 9:16` للشورتس.
