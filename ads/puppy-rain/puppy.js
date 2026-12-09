@@ -63,7 +63,7 @@
   // P: {x,y,s, legs:[[knee,foot],[knee,foot]], arms:[[elbow,hand],[elbow,hand]], bob, tilt, eyes, mouth, look, blink, umb:{hand:0|1, ang, len}, flip}
   function kid(who, P) {
     const S = who === 'S', parts = [], sk = S ? PAL.skinS : PAL.skinM, bob = P.bob || 0;
-    const hip = S ? 52 : 40, sh = [[-108, -612 + bob], [108, -612 + bob]], hipY = S ? -330 : -330;
+    const hip = S ? 52 : 40, sh = [[-108, -612 + bob], [108, -612 + bob]], hipY = -330 + Math.max(0, bob);
     // الحقيبة خلف الجسم
     // الحقيبة: يظهر أعلاها المستدير ومقبضها بين الرقبة والكتفين، والباقي خلف الجسم
     const bagC = S ? PAL.bagS : PAL.bagM;
@@ -72,9 +72,10 @@
     parts.push({ c: bagC, d: `M-104 ${-600 + bob} V${-686 + bob} Q-104 ${-748 + bob} -46 ${-752 + bob} H46 Q104 ${-748 + bob} 104 ${-686 + bob} V${-600 + bob} Z`, deco: [{ d: `M-96 ${-700 + bob} Q0 ${-724 + bob} 96 ${-700 + bob}`, c: '#000', w: 5, op: .22 }] });
     // الساقان
     const legC = S ? PAL.pants : PAL.legs, legW = S ? 92 : 64;
-    P.legs.forEach(([k, f], i) => { const hp = [(i ? 1 : -1) * hip, hipY]; parts.push({ c: legC, d: limb(hp, k, f), w: legW, stitch: false, deco: S ? [vl(-200, 200, -400, 0, 13, '#5c381f', 3)] : [] });
+    P.legs.forEach(([k, f], i) => { const hp = [(i ? 1 : -1) * hip, hipY]; parts.push({ c: legC, d: limb(hp, k, [f[0], f[1] - 36]), w: legW, stitch: false, deco: S ? [vl(-200, 200, -400, 0, 13, '#5c381f', 3)] : [] });
       const a = Math.atan2(f[1] - k[1], f[0] - k[0]) * 180 / Math.PI - 90, sx = (i ? 1 : -1);
-      parts.push({ c: PAL.shoe, ell: [[f[0] + sx * 22, f[1] - 10, 50, 26, a * .3]], deco: [{ d: `M${f[0] + sx * 22 - 46} ${f[1] + 6} H${f[0] + sx * 22 + 46}`, c: S ? '#c9bfb2' : PAL.pink, w: 7, op: 1 }] }); });
+      const fx = f[0] + sx * 18, fy = f[1];
+      parts.push({ c: PAL.shoe, d: `M${fx - 56} ${fy} Q${fx - 60} ${fy - 40} ${fx - 26} ${fy - 44} Q${fx} ${fy - 50} ${fx + 26} ${fy - 44} Q${fx + 60} ${fy - 40} ${fx + 56} ${fy} Z`, deco: [{ d: `M${fx - 58} ${fy - 4} H${fx + 58}`, c: S ? '#bdb2a4' : PAL.pink, w: 10, op: 1 }, { d: `M${fx - 14} ${fy - 40} Q${fx} ${fy - 30} ${fx + 14} ${fy - 40}`, c: '#9c9488', w: 4, op: .8 }] }); });
     // الذراعان (خلف الجذع عند الكتف)
     const armC = S ? PAL.plaid : PAL.card;
     const armParts = P.arms.map(([e, h], i) => ({ c: armC, d: limb(sh[i], e, h), w: S ? 60 : 54, stitch: false, deco: S ? plaidDeco(-500, -1100, 500, -100) : [vl(-500, 500, -1100, -100, 14, '#d2c09c', 3)] }));
@@ -84,14 +85,14 @@
     parts.push({ c: sk, d: `M-38 ${-700 + bob} L-40 ${-628 + bob} Q0 ${-616 + bob} 40 ${-628 + bob} L38 ${-700 + bob} Z`, stitch: false, deco: [{ d: `M-40 ${-676 + bob} Q0 ${-660 + bob} 40 ${-676 + bob}`, c: '#000', w: 10, op: .12 }] });
     // الجذع
     if (S) {
-      parts.push({ c: PAL.pants, d: `M-104 ${-372 + bob * .5} Q0 ${-388 + bob * .5} 104 ${-372 + bob * .5} L100 -300 L-100 -300 Z` });
+      parts.push({ c: PAL.pants, d: `M-104 ${-372 + bob * .5} Q0 ${-388 + bob * .5} 104 ${-372 + bob * .5} L100 ${-300 + Math.max(0, bob)} L-100 ${-300 + Math.max(0, bob)} Z` });
       parts.push({ c: PAL.plaid, d: `M-114 ${-642 + bob} Q0 ${-676 + bob} 114 ${-642 + bob} L122 ${-362 + bob} Q0 ${-346 + bob} -122 ${-362 + bob} Z`, deco: plaidDeco(-130, -700, 130, -330) });
       parts.push({ c: PAL.vest, d: `M-118 ${-632 + bob} Q-70 ${-664 + bob} -34 ${-660 + bob} L0 ${-548 + bob} L34 ${-660 + bob} Q70 ${-664 + bob} 118 ${-632 + bob} L122 ${-398 + bob} Q0 ${-376 + bob} -122 ${-398 + bob} Z`, deco: [vl(-120, 120, -680, -380, 16, '#b89a6c', 3), { d: `M-122 ${-424 + bob} Q0 ${-402 + bob} 122 ${-424 + bob}`, c: '#a98a5c', w: 5 }] });
       // ياقة القميص المربّع فوق فتحة الصدرية
       parts.push({ c: PAL.plaid, d: `M-6 ${-650 + bob} L-58 ${-668 + bob} L-50 ${-622 + bob} Z M6 ${-650 + bob} L58 ${-668 + bob} L50 ${-622 + bob} Z`, stitch: false, deco: plaidDeco(-70, -680, 70, -610) });
       parts.push({ c: PAL.teddy, circ: [[58, -500 + bob, 30], [36, -526 + bob, 12], [80, -526 + bob, 12]], flat: 1 }, { c: PAL.teddyL, circ: [[58, -490 + bob, 13]], flat: 1 });
     } else {
-      parts.push({ c: PAL.card, d: `M-102 ${-640 + bob} Q0 ${-672 + bob} 102 ${-640 + bob} L136 ${-322 + bob * .5} Q0 ${-296 + bob * .5} -136 ${-322 + bob * .5} Z`, deco: [vl(-134, 134, -680, -290, 14, '#d2c09c', 3), { d: `M0 ${-640 + bob} V-300`, c: '#b9a27a', w: 4 }] });
+      parts.push({ c: PAL.card, d: `M-102 ${-640 + bob} Q0 ${-672 + bob} 102 ${-640 + bob} L136 ${-322 + bob} Q0 ${-296 + bob} -136 ${-322 + bob} Z`, deco: [vl(-134, 134, -680, -290, 14, '#d2c09c', 3), { d: `M0 ${-640 + bob} V${-300 + bob}`, c: '#b9a27a', w: 4 }] });
       parts.push({ c: PAL.btn, circ: [[0, -590 + bob, 10], [0, -500 + bob, 10], [0, -410 + bob, 10]], flat: 1 });
     }
     // أحزمة الحقيبة فوق الكتفين بإبزيم
@@ -270,8 +271,8 @@
       const free = t >= 31.6, plankRot = -lerp(0, 24, eob(seg(t, 31.0, 31.6)));
       const sx = lerp(-200, 640, sm(arrive)), mx = lerp(-420, 260, sm(arrive)), wph = (t - 22) * 10;
       const pullK = t > 28.8 && t < 31.6 ? Math.sin((t - 28.8) * 9) * .5 + .5 : 0;
-      const sP = arrive < 1 ? walkPose(wph, 1, .6) : { legs: STAND.legs.map(([k, f]) => [[k[0] * (1 + crouch * .9), k[1] + crouch * 60], f]), arms: STAND.arms, bob: crouch * 140 };
-      const mP = arrive < 1 ? walkPose(wph + Math.PI, 1, .6) : { legs: STAND.legs.map(([k, f]) => [[k[0] * (1 + crouch * .9), k[1] + crouch * 60], f]), arms: STAND.arms, bob: crouch * 140 };
+      const sP = arrive < 1 ? walkPose(wph, 1, .6) : { legs: STAND.legs.map(([k, f]) => [[k[0], k[1] + crouch * 36], f]), arms: STAND.arms, bob: crouch * 70 };
+      const mP = arrive < 1 ? walkPose(wph + Math.PI, 1, .6) : { legs: STAND.legs.map(([k, f]) => [[k[0], k[1] + crouch * 36], f]), arms: STAND.arms, bob: crouch * 70 };
       const sanad = { ...sP, x: sx, y: 1640, s: .5, eyes: t < 31.6 ? (t > 25 ? 'worried' : 'open') : (t > 35.4 && t < 37.6 ? 'happy' : 'open'), mouth: t < 31.6 ? (t > 25 ? 'worried' : 'o') : 'big', look: -1, tilt: -8 * crouch, blink: blinkAt(t, 0) };
       const mir = { ...mP, x: mx, y: 1650, s: .48, eyes: t < 31.6 ? 'worried' : (t > 35.6 && t < 37.6 ? 'happy' : 'open'), mouth: t < 31.6 ? 'worried' : 'smile', look: 1, tilt: 9 * crouch, blink: blinkAt(t, .12) };
       // ميراي تمدّ المظلّة فوق الجرو
