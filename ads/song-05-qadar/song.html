@@ -112,13 +112,17 @@ const potLid = t => t >= 45 && t < 49 ? 30 * bump(t, 45, 49) : 0;
 // ---------- الإطار ----------
 
 // ---------- الأم (بهيكل ميراي نفسه + حجاب تركوازي) ----------
-function momX(t) { if (t < 29) return 1180; if (t < 31.6) return lerp(1180, 920, seg(t, 29, 31.6)); if (t < 40) return 920; return lerp(920, 1300, seg(t, 40, 43)); }
+function momX(t) { if (t < 29) return 1180; if (t < 31.6) return lerp(1180, 870, seg(t, 29, 31.6)); if (t < 40) return 870; return lerp(870, 1300, seg(t, 40, 43)); }
 function momDraw(t) {
   const x = momX(t), reach = inR(t, 31, 36);
-  const P = base(x, { face: -1, look: { coat: '#c596e8' }, arms: { L: [22, 30], R: [reach ? 120 : 22, 30] }, head: { tilt: -3, lx: -1, ly: 0, mo: inR(t, 29, 34) ? .9 : .3, eye: 1 } });
+  const P = base(x, { face: -1, s: SMS_S * 1.2, look: { coat: '#c596e8' }, arms: { L: [22, 30], R: [reach ? 120 : 22, 30] }, head: { tilt: -3, lx: -1, ly: 0, mo: inR(t, 29, 34) ? .9 : .3, eye: 1 } });
   const body = SM.draw('M', P);
   const fx = P.face * P.s;
   const hijab = `<g transform="translate(${x.toFixed(1)},${GY}) scale(${fx.toFixed(3)},${P.s}) translate(-720,-1712)">
+    <path d="M600,1196 Q720,1160 840,1196 Q872,1420 904,1706 L536,1706 Q568,1420 600,1196 Z" fill="#8e2f5a" stroke="#3d2a22" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M536,1672 Q720,1700 904,1672 L904,1706 L536,1706 Z" fill="#f5c542" stroke="#3d2a22" stroke-width="5"/>
+    <path d="M660,1250 Q720,1276 780,1250" fill="none" stroke="#f5c542" stroke-width="8" stroke-linecap="round"/>
+    ${[1290, 1340, 1390].map(y => `<circle cx="720" cy="${y}" r="7" fill="#f5c542"/>`).join('')}
     <path fill-rule="evenodd" d="M604,930 Q590,748 720,736 Q850,748 836,930 Q858,1010 880,1076 Q800,1096 720,1096 Q640,1096 560,1076 Q582,1010 604,930 Z M720,822 Q822,828 824,932 Q820,1040 720,1046 Q620,1040 616,932 Q618,828 720,822 Z" fill="#3fc4b0" stroke="#3d2a22" stroke-width="7" stroke-linejoin="round"/>
   </g>`;
   return body + hijab;
