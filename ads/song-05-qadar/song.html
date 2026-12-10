@@ -119,7 +119,7 @@ function momDraw(t) {
   const body = SM.draw('M', P);
   const fx = P.face * P.s;
   const hijab = `<g transform="translate(${x.toFixed(1)},${GY}) scale(${fx.toFixed(3)},${P.s}) translate(-720,-1712)">
-    <path fill-rule="evenodd" d="M720,704 m-172,196 a172,196 0 1,0 344,0 a172,196 0 1,0 -344,0 Z M720,804 m-124,136 a124,136 0 1,0 248,0 a124,136 0 1,0 -248,0 Z" fill="#3fc4b0" stroke="#3d2a22" stroke-width="7"/>
+    <path fill-rule="evenodd" d="M604,930 Q590,748 720,736 Q850,748 836,930 Q858,1010 880,1076 Q800,1096 720,1096 Q640,1096 560,1076 Q582,1010 604,930 Z M720,822 Q822,828 824,932 Q820,1040 720,1046 Q620,1040 616,932 Q618,828 720,822 Z" fill="#3fc4b0" stroke="#3d2a22" stroke-width="7" stroke-linejoin="round"/>
   </g>`;
   return body + hijab;
 }
