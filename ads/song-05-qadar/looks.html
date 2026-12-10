@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body>
+<!-- معرض أشكال سند وميراي (1–6) للمراجعة — ملابس بيت ملوّنة. ليس جزءاً من الفيديو. -->
+<svg id="v" xmlns="http://www.w3.org/2000/svg" width="2400" height="1400" viewBox="0 0 2400 1400">
+<defs id="defs"></defs>
+<rect width="2400" height="1400" fill="#eef9ff"/>
+<g id="grid"></g>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('defs').insertAdjacentHTML('beforeend', SM.DEFS);
+// كل شكل: تي شيرت/كنزة + قبعة/وشاح/نظارة (ألوان بيتية)
+const LOOKS = {
+  S: [
+    { name: '1', outfit: 'tee', tee: '#3ddc84' },
+    { name: '2', outfit: 'tee', tee: '#ff8a3d', hat: 'beanie', hatC: '#ffd43b' },
+    { name: '3', outfit: 'coat', coat: '#4da6ff', scarf: true, scarfC: '#ff3d7f' },
+    { name: '4', outfit: 'tee', tee: '#ffd43b', glasses: '#3a2622' },
+    { name: '5', outfit: 'tee', tee: '#5fd4f0', scarf: true, scarfC: '#ff4d4d' },
+    { name: '6', outfit: 'coat', coat: '#3b3f8f', hat: 'cap', hatC: '#ffd43b' },
+  ],
+  M: [
+    { name: '1', outfit: 'tee', tee: '#9b5de5' },
+    { name: '2', outfit: 'coat', coat: '#ff7eb6', hat: 'beanie', hatC: '#4da6ff' },
+    { name: '3', outfit: 'tee', tee: '#a7e36b', scarf: true, scarfC: '#ffd43b' },
+    { name: '4', outfit: 'coat', coat: '#ffd43b', glasses: '#3a2622' },
+    { name: '5', outfit: 'tee', tee: '#ff8a3d', scarf: true, scarfC: '#3ddc84' },
+    { name: '6', outfit: 'tee', tee: '#ffffff', hat: 'cap', hatC: '#ff3d7f' },
+  ],
+};
+const pose = (x, y, look, face) => ({ x, y, s: .3, face: face || 1, lean: 0, crouch: 0, air: 0, head: { tilt: 0, lx: 0, ly: 0, mo: .4, eye: 1 }, arms: { L: [18, 30], R: [18, 30] }, legs: { L: [0, 0], R: [0, 0] }, look });
+let out = '';
+['S', 'M'].forEach((w, row) => LOOKS[w].forEach((L, col) => {
+  const cx = 200 + col * 400, gy = 620 + row * 700;
+  out += `<text x="${cx}" y="${gy + 70}" font-size="44" text-anchor="middle" font-family="sans-serif" fill="#3a2622">${w === 'S' ? 'سند' : 'ميراي'} — ${L.name}</text>`;
+  out += SM.draw(w, pose(cx, gy, L, 1));
+}));
+$('grid').innerHTML = out;
+window.engineReady = true;
+</script></body></html>

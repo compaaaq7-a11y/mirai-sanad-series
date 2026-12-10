@@ -66,7 +66,7 @@ function bp(t) { return (t - PO) / PER; }
 function dip(t) { return 6 * Math.abs(Math.sin(Math.PI * bp(t))) * (inR(t, 0, 0) ? 0 : 1); }
 
 // ملابس البيت (تتغيّر في كل حلقة): تي شيرت ملوّن مريح
-const SAND_LOOK = { outfit: 'tee', tee: '#3ddc84' }, MIRA_LOOK = { outfit: 'tee', tee: '#9b5de5' };
+const SAND_LOOK = { outfit: 'tee', tee: '#5fd4f0', scarf: true, scarfC: '#ff4d4d' }, MIRA_LOOK = { outfit: 'tee', tee: '#ff8a3d', scarf: true, scarfC: '#3ddc84' }; // الشكل رقم 5 (معرض looks.html)
 // مواقع سند وميراي حسب المشهد
 function sandP(t) {
   let x = 270, arms = { L: [18, 30], R: [18, 30] }, head = { tilt: 0, lx: .3, ly: 0, mo: .3, eye: 1 }, lean = 0, air = 0;
