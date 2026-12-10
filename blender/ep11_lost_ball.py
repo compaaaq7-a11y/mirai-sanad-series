@@ -777,7 +777,7 @@ S_FB = (1.65, 2.3)
 S2 = (-2.95, 0.4)
 M_C = (-0.85, -0.15)                       # ميراي أمام الجرو تعلّمهم التنفّس
 S_H = (3.55, -0.35)
-M_H = (0.95, -2.0)                        # أمام المقعد من اليسار: تنحني وتنظر تحته
+M_H = (0.55, -2.25)                        # أمام المقعد من اليسار: تنحني وتنظر تحته
 P_H = (3.2, 0.9)
 S_F, M_F = (3.95, -2.1), (0.95, -2.1)
 P_F = (2.45, -2.3)
@@ -906,15 +906,17 @@ for i, tt in enumerate(frange(19.5, 20.3, 0.16)):                      # دوخ�
     pose(S, tt, spine=(0, 10 if i % 2 else -10, 0), head=(0, 12 if i % 2 else -12, 0), a=(-20, 40), b=(-20, -40))
 pose(S, 20.4, spine=(0, 0, 0), head=(0, 0, 0), a=(0, 0), b=(0, 0))
 EVENTS["dizzy"].append(19.5)
-hold(M, 13.3, M1, (M1[0], M1[1] - 1))
-pose(M, 13.5, head=(-8, 14, 0), b=(-128, -38), a=(-25, 25))            # يدها تحت ذقنها
+M_W = (2.5, 0.55)                                                       # تبتعد لتراقب سند من جانب الحديقة (مسافة بينهما)
+walk(M, 13.2, 14.4, [M1, (0.6, 0.6), M_W], step=0.3)
+hold(M, 14.45, M_W, (M_W[0] - 0.4, M_W[1] - 1))
+pose(M, 14.5, head=(-8, 14, 0), b=(-128, -38), a=(-25, 25))            # يدها تحت ذقنها
 pose(M, 15.5, head=(-8, -14, 0))
 pose(M, 17.5, head=(-8, 14, 0))
 p_pose(13.2, head=(-5, 0, -40))                                         # الجرو يتابع سند بعينيه
 p_pose(15.2, head=(-5, 0, 35))
 p_pose(17.3, head=(-12, 0, 50))
 p_pose(18.4, head=(-5, 0, -40))
-K(idea, 20.0, loc=(M1[0], M1[1] - 0.05, 2.05), s=0.001)
+K(idea, 20.0, loc=(M_W[0], M_W[1] - 0.05, 2.05), s=0.001)
 K(idea, 20.15, s=1.4)
 K(idea, 20.7, s=1.0)
 K(idea, 20.9, s=0.001)
@@ -922,9 +924,9 @@ EVENTS["idea"].append(20.05)
 pose(M, 20.1, head=(0, 0, 0), b=(-172, -5), a=(0, 0))                  # فكرة!
 
 # ---- 20.5–27: «اهدأ أولاً»: نفَسٌ عميق معاً ----
-walk(M, 20.9, 21.8, [M1, M_C], step=0.3)
-hold(M, 21.9, M_C, (M_C[0], M_C[1] - 1))
-rest(M, 21.9)
+walk(M, 20.7, 22.0, [M_W, (0.8, 0.05), M_C], step=0.34)
+hold(M, 22.05, M_C, (M_C[0], M_C[1] - 1))
+rest(M, 22.05)
 hold(S, 21.0, S2, (S2[0] + 0.3, S2[1] - 1))
 p_pose(21.5, head=(-10, 0, 0), ears=20, brows=-8, mouth=0.1)
 p_eyes(21.5, 1.0)
@@ -995,7 +997,7 @@ pose(M, 36.4, spine=(0, 0, 0), head=(0, 10, 0), a=(-120, 30), b=(0, 0))   # تض
 EVENTS["giggle"].append(36.5)
 pose(M, 37.0, a=(-150, 10))                                            # «شششش»
 pose(M, 37.5, **SNEAK)
-M_PATH2 = [M_PATH1[-1], (0.5, 0.3), (0.7, -0.5), (0.75, -1.4), M_H]
+M_PATH2 = [M_PATH1[-1], (0.3, 0.3), (0.4, -0.5), (0.45, -1.4), M_H]
 walk(M, 37.8, 46.0, M_PATH2, step=0.42, lift=0.1, swing=20, arms=False, ev="tiptoe")
 pose(M, 45.9, **SNEAK)
 pose(M, 46.2, spine=(0, 0, 0), a=(0, 0), b=(0, 0))
@@ -1004,13 +1006,13 @@ for tt in frange(38.0, 45.6, 0.84):
     pose(M, tt + 0.42, head=(0, 0, -22))
 pose(M, 46.2, head=(0, 0, 0))
 # سند: يتبع الأثر… ثم يرى الزحليقة فيتزحلق!
-S_PATH1 = [S2, (-1.9, -0.25), (-0.75, 0.05), (-0.6, 0.75)]
+S_PATH1 = [S2, (-2.0, -0.3), (-1.3, -0.3), (-0.9, -0.15)]
 walk(S, 32.0, 36.0, S_PATH1, step=0.42, lift=0.1, swing=20, arms=False, ev="tiptoe")
 pose(S, 32.0, **SNEAK)
 pose(S, 35.9, **SNEAK)
 pose(S, 36.4, spine=(0, 0, 0), head=(0, 0, 0), a=(-100, 30), b=(-100, -30))   # يقفز من العطسة
 EVENTS["boing"].append(36.35)
-walk(S, 37.0, 38.6, [S_PATH1[-1], (0.8, 0.6), (2.6, 0.95), (4.4, 1.45), (4.42, 2.2)], step=0.25)
+walk(S, 37.0, 38.6, [S_PATH1[-1], (0.6, -0.45), (2.7, 0.2), (3.7, 1.0), (4.42, 2.2)], step=0.25)
 LAD = (4.42, 2.2)
 rz_l = heading(LAD, (3.0, 2.2))
 place(S, 38.7, (LAD[0], LAD[1], 0), rz_l + 180)                        # يصعد السلّم
@@ -1086,11 +1088,11 @@ pose(M, 51.8, spine=(0, 0, 0), head=(0, 0, 0), a=(0, 0))
 hold(M, 53.2, M_H, (M_H[0] - 1, M_H[1] - 0.3))
 pose(M, 53.4, head=(-25, 0, 0))                                        # فوق؟ لا…
 pose(M, 54.2, head=(0, 0, 0))
-pose(M, 54.6, spine=(26, 0, 0), head=(38, 0, 0), a=(-20, 10), b=(-20, -10))   # تنحني…
+pose(M, 54.6, spine=(18, 0, 0), head=(30, 0, 0), a=(-20, 10), b=(-20, -10))   # تنحني…
 hold(M, 55.2, M_H, (M_H[0] - 1, M_H[1] + 0.2))
 hold(M, 55.9, M_H, (M_H[0] + 0.3, M_H[1] - 1))
 hold(M, 56.6, M_H, (BALL_HIDE.x, BALL_HIDE.y))
-pose(M, 56.7, spine=(30, 0, 0), head=(42, 0, 0))
+pose(M, 56.7, spine=(20, 0, 0), head=(34, 0, 0))
 pop_sparks(57.1, (BALL_HIDE.x, BALL_HIDE.y - 0.15, 0.3), radius=0.3, ev="spot")
 pose(M, 57.3, a=(-60, 0))
 pose(M, 57.7, spine=(10, 0, 0), head=(0, 0, 0), a=(-80, 0))
@@ -1246,8 +1248,8 @@ p_eyes(79.6, 1.0, 0.28)
 wag(79.4, 82.0, amp=45, rate=0.08)
 EVENTS["bark"].append(79.7)
 pose(M, 79.8, spine=(0, 0, 0), b=(0, 0))
-walk(S, 74.4, 78.6, [S_F, (3.5, -0.6), (1.8, 0.95), (0.6, 1.05), (0.3, 0.9)], step=0.3)
-hold(S, 78.7, (0.3, 0.9), PB)
+walk(S, 74.4, 78.6, [S_F, (3.5, -0.6), (1.8, 0.95), (0.9, 0.95)], step=0.3)
+hold(S, 78.7, (0.9, 0.95), PB)
 rest(S, 78.7)
 pose(S, 80.0, a=(-40, 20), b=(-140, -10), head=(-10, 0, 0))
 EVENTS["laugh"].append(80.0)
@@ -1258,7 +1260,7 @@ pose(S, 81.2, a=(0, 0), b=(-30, -5), head=(0, 0, 0))
 FETCH_S = (-0.4, -0.25)
 FETCH_M = (-2.2, -0.3)
 P_HOME = (-0.9, -1.4)
-walk(S, 82.0, 83.0, [(0.3, 0.9), FETCH_S], step=0.3)
+walk(S, 82.0, 83.0, [(0.9, 0.95), FETCH_S], step=0.3)
 walk(M, 82.0, 83.0, [(-0.85, 0.4), (-1.2, -0.15), FETCH_M], step=0.3)
 hold(S, 83.05, FETCH_S, (1.5, -0.2))
 hold(M, 83.05, FETCH_M, (1.5, -1.6))
@@ -1347,8 +1349,8 @@ SHOTS = [
     (13.0, 20.5, (-0.9, -5.0, 1.9), (-0.9, -4.8, 1.85), (-0.9, 1.5, 0.95), (-0.9, 1.5, 0.95), 24),       # بحث مذعور
     (20.5, 26.4, (-1.75, -4.4, 1.35), (-1.75, -4.1, 1.3), (-1.8, 0.45, 0.8), (-1.8, 0.45, 0.8), 26),          # نفَس عميق
     (26.4, 31.2, (0.9, -5.2, 5.2), (1.0, -4.9, 4.9), (1.0, 1.2, 0.2), (1.0, 1.2, 0.2), 22),              # الأثر المضيء
-    (31.2, 37.6, (-0.8, -3.9, 1.45), (0.2, -3.7, 1.4), (-0.6, 1.4, 0.7), (0.6, 1.6, 0.7), 26),           # تسلّل + عطسة
-    (37.6, 42.8, (3.25, -2.6, 2.1), (3.15, -2.4, 1.95), (3.4, 2.0, 1.35), (2.2, 1.9, 0.85), 20),              # الزحليقة
+    (31.2, 37.1, (-0.8, -3.9, 1.45), (0.2, -3.7, 1.4), (-0.6, 1.4, 0.7), (0.6, 1.6, 0.7), 26),           # تسلّل + عطسة
+    (37.1, 42.8, (3.25, -2.6, 2.1), (3.15, -2.4, 1.95), (3.4, 2.0, 1.35), (2.2, 1.9, 0.85), 28),              # الزحليقة
     (42.8, 46.9, (1.2, -5.4, 2.3), (2.2, -5.2, 2.3), (1.6, 1.0, 0.8), (2.9, 0.0, 0.8), 22),
     (46.9, 53.0, (4.4, -4.6, 1.7), (4.3, -4.35, 1.65), (2.7, -0.85, 0.85), (2.7, -0.85, 0.85), 22),         # البطة
     (53.0, 58.2, (2.6, -4.8, 1.15), (2.5, -4.5, 1.1), (1.6, -1.6, 0.6), (1.6, -1.6, 0.6), 24),            # الأماكن المنخفضة
@@ -1477,6 +1479,11 @@ def check(step=3, out=None):
     def rd(p, r):
         dx = max(r[0] - p.x, 0, p.x - r[1]); dy = max(r[2] - p.y, 0, p.y - r[3]); return (dx * dx + dy * dy) ** 0.5
     issues = []
+    ARx = scene.render.resolution_y / scene.render.resolution_x
+    HOBJ = {k["name"]: [o for o in bpy.data.objects if o.get("who") == k["name"] and o.type == "MESH"
+                        and any(kk in o.name for kk in HEAD_KEYS) and "teddy" not in o.name] for k in KIDS}
+    HV = {o.name: [v.co.copy() for v in o.data.vertices][::max(1, len(o.data.vertices) // 40)] for L in HOBJ.values() for o in L}
+    BENCH_BOX = (BN[0] - 0.03, BN[1] + 0.03, BN[2] - 0.03, BN[3] + 0.05, 0.0, BN_Z + 0.68)
     for f in range(1, F(DURATION), step):
         scene.frame_set(f); t = round((f - 1) / FPS, 2)
         R = {k["name"]: k["root"].matrix_world.translation.copy() for k in KIDS}
@@ -1516,6 +1523,26 @@ def check(step=3, out=None):
             tb = w2c(scene, cam, Hp[b] + Vector((0, 0, hr[b]))); rb = abs(tb.y - cb.y) * 9 / 16
             sd = ((ca.x - cb.x) ** 2 + ((ca.y - cb.y) * 9 / 16) ** 2) ** 0.5
             if sd < (ra + rb) * 0.8: issues.append((t, "heads_overlap_on_screen", round(sd / (ra + rb), 2)))
+        # قاعدة المسافة: فجوة ظاهرة بين رأسَي الطفلين (مع الشعر) ورأس لا يدخل المقعد
+        bb = {}
+        for n in (a, b):
+            xs, ys = [], []
+            for o in HOBJ[n]:
+                mw = o.matrix_world
+                for v in HV[o.name]:
+                    w = mw @ v
+                    if n == b or n == a:
+                        if BENCH_BOX[0] < w.x < BENCH_BOX[1] and BENCH_BOX[2] < w.y < BENCH_BOX[3] and BENCH_BOX[4] < w.z < BENCH_BOX[5]:
+                            issues.append((t, n + "_head_in_bench", 0)); break
+                    q = w2c(scene, cam, w)
+                    if q.z > 0: xs.append(q.x); ys.append(q.y)
+            if xs: bb[n] = (min(xs), max(xs), min(ys), max(ys))
+        if len(bb) == 2:
+            A2, B2 = bb[a], bb[b]
+            ins = lambda r: r[1] > 0 and r[0] < 1 and r[3] > 0 and r[2] < 1
+            if ins(A2) and ins(B2):
+                gx = max(A2[0] - B2[1], B2[0] - A2[1]); gy = max(A2[2] - B2[3], B2[2] - A2[3]) * ARx
+                if max(gx, gy) < 0.035: issues.append((t, "heads_touch_on_screen", round(max(gx, gy), 3)))
     # تجميع المتتاليات
     from collections import defaultdict
     g = defaultdict(list)
