@@ -1,0 +1,42 @@
+{
+ "duration": 45.0,
+ "bpm": 100,
+ "key": "F major",
+ "time_sig": "4",
+ "base": "gentle children's cartoon score, instrumental only, no vocals, clean studio production, simple four-note marimba motif",
+ "crossfade": 0.8,
+ "ending": 2.5,
+ "seed": 5150,
+ "cues": [
+  {
+   "name": "باب الحديقة",
+   "from": 0,
+   "to": 9,
+   "mood": "playful light marimba motif, soft pizzicato, tiny shaker, curious and cheerful"
+  },
+  {
+   "name": "الوخزة",
+   "from": 9,
+   "to": 16,
+   "mood": "soft and sad, slow sparse marimba, gentle felt piano, quiet, tender"
+  },
+  {
+   "name": "ماما",
+   "from": 16,
+   "to": 27,
+   "mood": "warm comforting, soft strings pad, gentle celesta, calm and loving"
+  },
+  {
+   "name": "الحذاء",
+   "from": 27,
+   "to": 36,
+   "mood": "playful marimba motif returns, light ukulele, hopeful, brightening"
+  },
+  {
+   "name": "الختام",
+   "from": 36,
+   "to": 45,
+   "mood": "happy resolution, marimba motif, glockenspiel, soft hand claps, joyful ending"
+  }
+ ]
+}
