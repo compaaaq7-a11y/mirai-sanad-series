@@ -1,0 +1,563 @@
+{
+ "abandant-street": {
+  "file": "../core/images/characters/character_1/background/abandant-street/abandant-street.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "bar": {
+  "file": "../core/images/characters/character_1/background/bar/bar.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "bedroom-1": {
+  "file": "../core/images/characters/character_1/background/bedroom-1/bedroom-1.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "bedroom-2": {
+  "file": "../core/images/characters/character_1/background/bedroom-2/bedroom-2.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "black": {
+  "file": "../core/images/characters/character_1/background/black/black.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "classroom": {
+  "file": "../core/images/characters/character_1/background/classroom/classroom.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "dining-room": {
+  "file": "../core/images/characters/character_1/background/dining-room/dining-room.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "dream-forest": {
+  "file": "../core/images/characters/character_1/background/dream-forest/dream-forest.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "empty-classroom": {
+  "file": "../core/images/characters/character_1/background/empty-classroom/empty-classroom.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "explanation": {
+  "file": "../core/images/characters/character_1/background/explanation/explanation.png",
+  "stage": {
+   "at": [
+    20,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "forest": {
+  "file": "../core/images/characters/character_1/background/forest/forest.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "gardan": {
+  "file": "../core/images/characters/character_1/background/gardan/gardan.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "garden": {
+  "file": "../core/images/characters/character_1/background/garden/garden.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "green": {
+  "file": "../core/images/characters/character_1/background/green/green.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "green-backyard": {
+  "file": "../core/images/characters/character_1/background/green-backyard/green-backyard.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "indoor-living-room-and-study-area": {
+  "file": "../core/images/characters/character_1/background/indoor-living-room-and-study-area/indoor-living-room-and-study-area.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "kitchen": {
+  "file": "../core/images/characters/character_1/background/kitchen/kitchen.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "kitchen-and-dining-room": {
+  "file": "../core/images/characters/character_1/background/kitchen-and-dining-room/kitchen-and-dining-room.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "kitchen-dining": {
+  "file": "../core/images/characters/character_1/background/kitchen-dining/kitchen-dining.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "library-and-book-shop": {
+  "file": "../core/images/characters/character_1/background/library-and-book-shop/library-and-book-shop.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "living-room-1": {
+  "file": "../core/images/characters/character_1/background/living-room-1/living-room-1.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "living-room-2": {
+  "file": "../core/images/characters/character_1/background/living-room-2/living-room-2.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "office": {
+  "file": "../core/images/characters/character_1/background/office/office.png",
+  "stage": {
+   "at": [
+    690,
+    150
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   950,
+   370
+  ]
+ },
+ "orange": {
+  "file": "../core/images/characters/character_1/background/orange/orange.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "outdoor-cafe": {
+  "file": "../core/images/characters/character_1/background/outdoor-cafe/outdoor-cafe.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "park": {
+  "file": "../core/images/characters/character_1/background/park/park.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "plain": {
+  "file": "../core/images/characters/character_1/background/plain/plain.png",
+  "stage": {
+   "at": [
+    20,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   120,
+   216
+  ]
+ },
+ "sitting-area": {
+  "file": "../core/images/characters/character_1/background/sitting-area/sitting-area.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "store": {
+  "file": "../core/images/characters/character_1/background/store/store.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "street": {
+  "file": "../core/images/characters/character_1/background/street/street.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "train-station": {
+  "file": "../core/images/characters/character_1/background/train-station/train-station.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ },
+ "white": {
+  "file": "../core/images/characters/character_1/background/white/white.png",
+  "stage": {
+   "at": [
+    20,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   120,
+   216
+  ]
+ },
+ "yellow": {
+  "file": "../core/images/characters/character_1/background/yellow/yellow.png",
+  "stage": {
+   "at": [
+    250,
+    160
+   ],
+   "box": [
+    750,
+    1080
+   ]
+  },
+  "zoom_point": [
+   700,
+   400
+  ]
+ }
+}

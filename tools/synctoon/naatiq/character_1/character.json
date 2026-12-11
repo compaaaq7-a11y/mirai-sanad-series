@@ -1,0 +1,4008 @@
+{
+ "schema": "naatiq-rig/1",
+ "id": "character_1",
+ "source": "synctoon (GPL-3.0)",
+ "compose": "synctoon",
+ "root": "body",
+ "z_order": [
+  "body",
+  "head",
+  "eyes",
+  "mouth"
+ ],
+ "stage": {
+  "flip": true,
+  "box": [
+   750,
+   1080
+  ],
+  "at": [
+   585,
+   0
+  ]
+ },
+ "parts": {
+  "body": {
+   "assets": {
+    "achieve/body1": {
+     "file": "../../core/images/characters/character_1/body/achieve/body1.png",
+     "tags": {
+      "gesture": "achieve"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "answer/body9": {
+     "file": "../../core/images/characters/character_1/body/answer/body9.png",
+     "tags": {
+      "gesture": "answer"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "chilling/body56": {
+     "file": "../../core/images/characters/character_1/body/chilling/body56.png",
+     "tags": {
+      "gesture": "chilling"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        255,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "come/body55": {
+     "file": "../../core/images/characters/character_1/body/come/body55.png",
+     "tags": {
+      "gesture": "come"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        255,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "confuse/body22": {
+     "file": "../../core/images/characters/character_1/body/confuse/body22.png",
+     "tags": {
+      "gesture": "confuse"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        5,
+        160
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "crazy/body25": {
+     "file": "../../core/images/characters/character_1/body/crazy/body25.png",
+     "tags": {
+      "gesture": "crazy"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        200,
+        60
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "dancing/body18": {
+     "file": "../../core/images/characters/character_1/body/dancing/body18.png",
+     "tags": {
+      "gesture": "dancing"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "explain/body15": {
+     "file": "../../core/images/characters/character_1/body/explain/body15.png",
+     "tags": {
+      "gesture": "explain"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "feeling_down/body48": {
+     "file": "../../core/images/characters/character_1/body/feeling_down/body48.png",
+     "tags": {
+      "gesture": "feeling_down"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        250,
+        30
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "hi/body1": {
+     "file": "../../core/images/characters/character_1/body/hi/body1.png",
+     "tags": {
+      "gesture": "hi"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "i/body11": {
+     "file": "../../core/images/characters/character_1/body/i/body11.png",
+     "tags": {
+      "gesture": "i"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        220,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "idea/body28": {
+     "file": "../../core/images/characters/character_1/body/idea/body28.png",
+     "tags": {
+      "gesture": "idea"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        30
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "idk/body34": {
+     "file": "../../core/images/characters/character_1/body/idk/body34.png",
+     "tags": {
+      "gesture": "idk"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "joy/body30": {
+     "file": "../../core/images/characters/character_1/body/joy/body30.png",
+     "tags": {
+      "gesture": "joy"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "jumping/body30": {
+     "file": "../../core/images/characters/character_1/body/jumping/body30.png",
+     "tags": {
+      "gesture": "jumping"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "kung_fu/body25": {
+     "file": "../../core/images/characters/character_1/body/kung_fu/body25.png",
+     "tags": {
+      "gesture": "kung_fu"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        200,
+        60
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "love/body58": {
+     "file": "../../core/images/characters/character_1/body/love/body58.png",
+     "tags": {
+      "gesture": "love"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        255,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "me/body11": {
+     "file": "../../core/images/characters/character_1/body/me/body11.png",
+     "tags": {
+      "gesture": "me"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        220,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "meditation/body46": {
+     "file": "../../core/images/characters/character_1/body/meditation/body46.png",
+     "tags": {
+      "gesture": "meditation"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        250,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "model/body31": {
+     "file": "../../core/images/characters/character_1/body/model/body31.png",
+     "tags": {
+      "gesture": "model"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "not_me/body1": {
+     "file": "../../core/images/characters/character_1/body/not_me/body1.png",
+     "tags": {
+      "gesture": "not_me"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "paper/body21": {
+     "file": "../../core/images/characters/character_1/body/paper/body21.png",
+     "tags": {
+      "gesture": "paper"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        510,
+        55
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "praying/body64": {
+     "file": "../../core/images/characters/character_1/body/praying/body64.png",
+     "tags": {
+      "gesture": "praying"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        245,
+        30
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "question/body9": {
+     "file": "../../core/images/characters/character_1/body/question/body9.png",
+     "tags": {
+      "gesture": "question"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "running/body29": {
+     "file": "../../core/images/characters/character_1/body/running/body29.png",
+     "tags": {
+      "gesture": "running"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        10,
+        350
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "sad/body48": {
+     "file": "../../core/images/characters/character_1/body/sad/body48.png",
+     "tags": {
+      "gesture": "sad"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        250,
+        30
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "search/body65": {
+     "file": "../../core/images/characters/character_1/body/search/body65.png",
+     "tags": {
+      "gesture": "search"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        280,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "shy/body22": {
+     "file": "../../core/images/characters/character_1/body/shy/body22.png",
+     "tags": {
+      "gesture": "shy"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        5,
+        160
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "singing/body13": {
+     "file": "../../core/images/characters/character_1/body/singing/body13.png",
+     "tags": {
+      "gesture": "singing"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "sneaky/body36": {
+     "file": "../../core/images/characters/character_1/body/sneaky/body36.png",
+     "tags": {
+      "gesture": "sneaky"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        150,
+        125
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "standing/body33": {
+     "file": "../../core/images/characters/character_1/body/standing/body33.png",
+     "tags": {
+      "gesture": "standing"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "technical/body35": {
+     "file": "../../core/images/characters/character_1/body/technical/body35.png",
+     "tags": {
+      "gesture": "technical"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        230,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "that/body15": {
+     "file": "../../core/images/characters/character_1/body/that/body15.png",
+     "tags": {
+      "gesture": "that"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "thinking/body6": {
+     "file": "../../core/images/characters/character_1/body/thinking/body6.png",
+     "tags": {
+      "gesture": "thinking"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "this/body24": {
+     "file": "../../core/images/characters/character_1/body/this/body24.png",
+     "tags": {
+      "gesture": "this"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        500,
+        60
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "what/body3": {
+     "file": "../../core/images/characters/character_1/body/what/body3.png",
+     "tags": {
+      "gesture": "what"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        25
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "why/body1": {
+     "file": "../../core/images/characters/character_1/body/why/body1.png",
+     "tags": {
+      "gesture": "why"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "winner/body16": {
+     "file": "../../core/images/characters/character_1/body/winner/body16.png",
+     "tags": {
+      "gesture": "winner"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        240,
+        35
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "yeah/body52": {
+     "file": "../../core/images/characters/character_1/body/yeah/body52.png",
+     "tags": {
+      "gesture": "yeah"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        250,
+        30
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    },
+    "you/body24": {
+     "file": "../../core/images/characters/character_1/body/you/body24.png",
+     "tags": {
+      "gesture": "you"
+     },
+     "anchors": {
+      "head": {
+       "at": [
+        500,
+        60
+       ],
+       "box": [
+        285,
+        255
+       ]
+      }
+     }
+    }
+   }
+  },
+  "head": {
+   "parent": "body",
+   "attach": "head",
+   "assets": {
+    "L": {
+     "file": "../../core/images/characters/character_1/head/L/L.png",
+     "tags": {
+      "angle": "L"
+     },
+     "anchors": {
+      "eyes": [
+       0,
+       0
+      ],
+      "mouth": [
+       0,
+       0
+      ]
+     }
+    },
+    "M": {
+     "file": "../../core/images/characters/character_1/head/M/M.png",
+     "tags": {
+      "angle": "M"
+     },
+     "anchors": {
+      "eyes": [
+       0,
+       0
+      ],
+      "mouth": [
+       0,
+       0
+      ]
+     }
+    },
+    "R": {
+     "file": "../../core/images/characters/character_1/head/R/R.png",
+     "tags": {
+      "angle": "R"
+     },
+     "anchors": {
+      "eyes": [
+       0,
+       0
+      ],
+      "mouth": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "eyes": {
+   "parent": "head",
+   "attach": "eyes",
+   "assets": {
+    "angry_L": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "angry"
+     }
+    },
+    "angry_M": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "angry"
+     }
+    },
+    "angry_R": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "angry"
+     }
+    },
+    "angry_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "blink": 1,
+      "set": "angry"
+     }
+    },
+    "angry_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "blink": 2,
+      "set": "angry"
+     }
+    },
+    "angry_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/angry/angry_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 1,
+      "blink": 3,
+      "set": "angry"
+     }
+    },
+    "angry_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "angry_2"
+     }
+    },
+    "angry_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "angry_2"
+     }
+    },
+    "angry_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "angry_2"
+     }
+    },
+    "angry_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "blink": 1,
+      "set": "angry_2"
+     }
+    },
+    "angry_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "blink": 2,
+      "set": "angry_2"
+     }
+    },
+    "angry_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/angry_2/angry_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "angry",
+      "intensity": 2,
+      "blink": 3,
+      "set": "angry_2"
+     }
+    },
+    "bore_L": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "bore"
+     }
+    },
+    "bore_M": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "bore"
+     }
+    },
+    "bore_R": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "bore"
+     }
+    },
+    "bore_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "blink": 1,
+      "set": "bore"
+     }
+    },
+    "bore_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "blink": 2,
+      "set": "bore"
+     }
+    },
+    "bore_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/bore/bore_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 1,
+      "blink": 3,
+      "set": "bore"
+     }
+    },
+    "bore_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "bore_2"
+     }
+    },
+    "bore_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "bore_2"
+     }
+    },
+    "bore_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "bore_2"
+     }
+    },
+    "bore_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "blink": 1,
+      "set": "bore_2"
+     }
+    },
+    "bore_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "blink": 2,
+      "set": "bore_2"
+     }
+    },
+    "bore_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/bore_2/bore_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "bore",
+      "intensity": 2,
+      "blink": 3,
+      "set": "bore_2"
+     }
+    },
+    "content_L": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "content"
+     }
+    },
+    "content_M": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "content"
+     }
+    },
+    "content_R": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "content"
+     }
+    },
+    "content_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "blink": 1,
+      "set": "content"
+     }
+    },
+    "content_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "blink": 2,
+      "set": "content"
+     }
+    },
+    "content_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/content/content_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 1,
+      "blink": 3,
+      "set": "content"
+     }
+    },
+    "content_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "content_2"
+     }
+    },
+    "content_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "content_2"
+     }
+    },
+    "content_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "content_2"
+     }
+    },
+    "content_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "blink": 1,
+      "set": "content_2"
+     }
+    },
+    "content_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "blink": 2,
+      "set": "content_2"
+     }
+    },
+    "content_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/content_2/content_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "content",
+      "intensity": 2,
+      "blink": 3,
+      "set": "content_2"
+     }
+    },
+    "crazy_L": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "crazy"
+     }
+    },
+    "crazy_M": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "crazy"
+     }
+    },
+    "crazy_R": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "crazy"
+     }
+    },
+    "crazy_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "blink": 1,
+      "set": "crazy"
+     }
+    },
+    "crazy_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "blink": 2,
+      "set": "crazy"
+     }
+    },
+    "crazy_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/crazy/crazy_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 1,
+      "blink": 3,
+      "set": "crazy"
+     }
+    },
+    "crazy_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "crazy_2"
+     }
+    },
+    "crazy_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "crazy_2"
+     }
+    },
+    "crazy_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "crazy_2"
+     }
+    },
+    "crazy_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "blink": 1,
+      "set": "crazy_2"
+     }
+    },
+    "crazy_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "blink": 2,
+      "set": "crazy_2"
+     }
+    },
+    "crazy_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/crazy_2/crazy_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "crazy",
+      "intensity": 2,
+      "blink": 3,
+      "set": "crazy_2"
+     }
+    },
+    "evil_laugh_L": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_M": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_R": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "blink": 1,
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "blink": 2,
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh/evil_laugh_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 1,
+      "blink": 3,
+      "set": "evil_laugh"
+     }
+    },
+    "evil_laugh_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "evil_laugh_2"
+     }
+    },
+    "evil_laugh_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "evil_laugh_2"
+     }
+    },
+    "evil_laugh_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "evil_laugh_2"
+     }
+    },
+    "evil_laugh_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "blink": 1,
+      "set": "evil_laugh_2"
+     }
+    },
+    "evil_laugh_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "blink": 2,
+      "set": "evil_laugh_2"
+     }
+    },
+    "evil_laugh_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/evil_laugh_2/evil_laugh_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "evil_laugh",
+      "intensity": 2,
+      "blink": 3,
+      "set": "evil_laugh_2"
+     }
+    },
+    "glare_L": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "glare"
+     }
+    },
+    "glare_M": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "glare"
+     }
+    },
+    "glare_R": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "glare"
+     }
+    },
+    "glare_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "blink": 1,
+      "set": "glare"
+     }
+    },
+    "glare_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "blink": 2,
+      "set": "glare"
+     }
+    },
+    "glare_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/glare/glare_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 1,
+      "blink": 3,
+      "set": "glare"
+     }
+    },
+    "glare_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "glare_2"
+     }
+    },
+    "glare_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "glare_2"
+     }
+    },
+    "glare_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "glare_2"
+     }
+    },
+    "glare_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "blink": 1,
+      "set": "glare_2"
+     }
+    },
+    "glare_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "blink": 2,
+      "set": "glare_2"
+     }
+    },
+    "glare_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/glare_2/glare_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "glare",
+      "intensity": 2,
+      "blink": 3,
+      "set": "glare_2"
+     }
+    },
+    "happy_L": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "happy"
+     }
+    },
+    "happy_M": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "happy"
+     }
+    },
+    "happy_R": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "happy"
+     }
+    },
+    "happy_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "blink": 1,
+      "set": "happy"
+     }
+    },
+    "happy_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "blink": 2,
+      "set": "happy"
+     }
+    },
+    "happy_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/happy/happy_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 1,
+      "blink": 3,
+      "set": "happy"
+     }
+    },
+    "happy_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "happy_2"
+     }
+    },
+    "happy_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "happy_2"
+     }
+    },
+    "happy_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "happy_2"
+     }
+    },
+    "happy_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "blink": 1,
+      "set": "happy_2"
+     }
+    },
+    "happy_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "blink": 2,
+      "set": "happy_2"
+     }
+    },
+    "happy_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/happy_2/happy_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "happy",
+      "intensity": 2,
+      "blink": 3,
+      "set": "happy_2"
+     }
+    },
+    "lust_L": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "lust"
+     }
+    },
+    "lust_M": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "lust"
+     }
+    },
+    "lust_R": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "lust"
+     }
+    },
+    "lust_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "blink": 1,
+      "set": "lust"
+     }
+    },
+    "lust_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "blink": 2,
+      "set": "lust"
+     }
+    },
+    "lust_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/lust/lust_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 1,
+      "blink": 3,
+      "set": "lust"
+     }
+    },
+    "lust_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "lust_2"
+     }
+    },
+    "lust_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "lust_2"
+     }
+    },
+    "lust_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "lust_2"
+     }
+    },
+    "lust_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "blink": 1,
+      "set": "lust_2"
+     }
+    },
+    "lust_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "blink": 2,
+      "set": "lust_2"
+     }
+    },
+    "lust_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/lust_2/lust_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "lust",
+      "intensity": 2,
+      "blink": 3,
+      "set": "lust_2"
+     }
+    },
+    "sad_L": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "sad"
+     }
+    },
+    "sad_M": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "sad"
+     }
+    },
+    "sad_R": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "sad"
+     }
+    },
+    "sad_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "blink": 1,
+      "set": "sad"
+     }
+    },
+    "sad_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "blink": 2,
+      "set": "sad"
+     }
+    },
+    "sad_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/sad/sad_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 1,
+      "blink": 3,
+      "set": "sad"
+     }
+    },
+    "sad_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "sad_2"
+     }
+    },
+    "sad_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "sad_2"
+     }
+    },
+    "sad_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "sad_2"
+     }
+    },
+    "sad_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "blink": 1,
+      "set": "sad_2"
+     }
+    },
+    "sad_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "blink": 2,
+      "set": "sad_2"
+     }
+    },
+    "sad_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/sad_2/sad_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sad",
+      "intensity": 2,
+      "blink": 3,
+      "set": "sad_2"
+     }
+    },
+    "sarcasm_L": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_M": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_R": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "blink": 1,
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "blink": 2,
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm/sarcasm_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 1,
+      "blink": 3,
+      "set": "sarcasm"
+     }
+    },
+    "sarcasm_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "sarcasm_2"
+     }
+    },
+    "sarcasm_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "sarcasm_2"
+     }
+    },
+    "sarcasm_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "sarcasm_2"
+     }
+    },
+    "sarcasm_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "blink": 1,
+      "set": "sarcasm_2"
+     }
+    },
+    "sarcasm_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "blink": 2,
+      "set": "sarcasm_2"
+     }
+    },
+    "sarcasm_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/sarcasm_2/sarcasm_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "sarcasm",
+      "intensity": 2,
+      "blink": 3,
+      "set": "sarcasm_2"
+     }
+    },
+    "shock_L": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "shock"
+     }
+    },
+    "shock_M": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "shock"
+     }
+    },
+    "shock_R": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "shock"
+     }
+    },
+    "shock_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "blink": 1,
+      "set": "shock"
+     }
+    },
+    "shock_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "blink": 2,
+      "set": "shock"
+     }
+    },
+    "shock_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/shock/shock_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 1,
+      "blink": 3,
+      "set": "shock"
+     }
+    },
+    "shock_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "shock_2"
+     }
+    },
+    "shock_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "shock_2"
+     }
+    },
+    "shock_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "shock_2"
+     }
+    },
+    "shock_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "blink": 1,
+      "set": "shock_2"
+     }
+    },
+    "shock_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "blink": 2,
+      "set": "shock_2"
+     }
+    },
+    "shock_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/shock_2/shock_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "shock",
+      "intensity": 2,
+      "blink": 3,
+      "set": "shock_2"
+     }
+    },
+    "silly_L": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "silly"
+     }
+    },
+    "silly_M": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "silly"
+     }
+    },
+    "silly_R": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "silly"
+     }
+    },
+    "silly_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "blink": 1,
+      "set": "silly"
+     }
+    },
+    "silly_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "blink": 2,
+      "set": "silly"
+     }
+    },
+    "silly_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/silly/silly_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 1,
+      "blink": 3,
+      "set": "silly"
+     }
+    },
+    "silly_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "silly_2"
+     }
+    },
+    "silly_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "silly_2"
+     }
+    },
+    "silly_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "silly_2"
+     }
+    },
+    "silly_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "blink": 1,
+      "set": "silly_2"
+     }
+    },
+    "silly_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "blink": 2,
+      "set": "silly_2"
+     }
+    },
+    "silly_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/silly_2/silly_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "silly",
+      "intensity": 2,
+      "blink": 3,
+      "set": "silly_2"
+     }
+    },
+    "spoked_L": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_L.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "spoked"
+     }
+    },
+    "spoked_M": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_M.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "spoked"
+     }
+    },
+    "spoked_R": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_R.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "spoked"
+     }
+    },
+    "spoked_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_blink/02.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "blink": 1,
+      "set": "spoked"
+     }
+    },
+    "spoked_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_blink/03.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "blink": 2,
+      "set": "spoked"
+     }
+    },
+    "spoked_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/spoked/spoked_blink/04.png",
+     "box": [
+      250,
+      180
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 1,
+      "blink": 3,
+      "set": "spoked"
+     }
+    },
+    "spoked_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_L.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "spoked_2"
+     }
+    },
+    "spoked_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_M.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "spoked_2"
+     }
+    },
+    "spoked_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_R.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "spoked_2"
+     }
+    },
+    "spoked_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_blink/02.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "blink": 1,
+      "set": "spoked_2"
+     }
+    },
+    "spoked_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_blink/03.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "blink": 2,
+      "set": "spoked_2"
+     }
+    },
+    "spoked_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/spoked_2/spoked_2_blink/04.png",
+     "box": [
+      250,
+      110
+     ],
+     "pivot": [
+      -10,
+      0
+     ],
+     "tags": {
+      "emotion": "spoked",
+      "intensity": 2,
+      "blink": 3,
+      "set": "spoked_2"
+     }
+    },
+    "worried_L": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "gaze": "L",
+      "set": "worried"
+     }
+    },
+    "worried_M": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "gaze": "M",
+      "set": "worried"
+     }
+    },
+    "worried_R": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "gaze": "R",
+      "set": "worried"
+     }
+    },
+    "worried_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "blink": 1,
+      "set": "worried"
+     }
+    },
+    "worried_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "blink": 2,
+      "set": "worried"
+     }
+    },
+    "worried_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/worried/worried_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -10,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 1,
+      "blink": 3,
+      "set": "worried"
+     }
+    },
+    "worried_2_L": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_L.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "gaze": "L",
+      "set": "worried_2"
+     }
+    },
+    "worried_2_M": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_M.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "gaze": "M",
+      "set": "worried_2"
+     }
+    },
+    "worried_2_R": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_R.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "gaze": "R",
+      "set": "worried_2"
+     }
+    },
+    "worried_2_blink_1": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_blink/02.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "blink": 1,
+      "set": "worried_2"
+     }
+    },
+    "worried_2_blink_2": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_blink/03.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "blink": 2,
+      "set": "worried_2"
+     }
+    },
+    "worried_2_blink_3": {
+     "file": "../../core/images/characters/character_1/eyes/worried_2/worried_2_blink/04.png",
+     "box": [
+      250,
+      150
+     ],
+     "pivot": [
+      -5,
+      -30
+     ],
+     "tags": {
+      "emotion": "worried",
+      "intensity": 2,
+      "blink": 3,
+      "set": "worried_2"
+     }
+    }
+   }
+  },
+  "mouth": {
+   "parent": "head",
+   "attach": "mouth",
+   "flip": true,
+   "assets": {
+    "a_e_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/a_e_h.png",
+     "box": [
+      110,
+      55
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "C",
+      "emotion": "happy"
+     }
+    },
+    "d_j_ch_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/d_j_ch_h.png",
+     "box": [
+      110,
+      55
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "B",
+      "emotion": "happy"
+     }
+    },
+    "f_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/f_h.png",
+     "box": [
+      110,
+      55
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "G",
+      "emotion": "happy"
+     }
+    },
+    "l_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/l_h.png",
+     "box": [
+      110,
+      55
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "H",
+      "emotion": "happy"
+     }
+    },
+    "m_b_close_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/m_b_close_h.png",
+     "box": [
+      110,
+      15
+     ],
+     "pivot": [
+      -60,
+      -220
+     ],
+     "tags": {
+      "viseme": "A",
+      "emotion": "happy"
+     }
+    },
+    "o_big_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/o_big_h.png",
+     "box": [
+      50,
+      50
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "D",
+      "emotion": "happy"
+     }
+    },
+    "o_small_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/o_small_h.png",
+     "box": [
+      40,
+      40
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "F",
+      "emotion": "happy"
+     }
+    },
+    "oh_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/oh_h.png",
+     "box": [
+      50,
+      50
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "E",
+      "emotion": "happy"
+     }
+    },
+    "th_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/th_h.png",
+     "box": [
+      110,
+      55
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "B",
+      "emotion": "happy"
+     }
+    },
+    "trans_h": {
+     "file": "../../core/images/characters/character_1/mouth/happy/trans_h.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "X",
+      "emotion": "happy"
+     }
+    },
+    "a_e_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/a_e_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "C",
+      "emotion": "sad"
+     }
+    },
+    "d_j_ch_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/d_j_ch_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "B",
+      "emotion": "sad"
+     }
+    },
+    "f_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/f_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "G",
+      "emotion": "sad"
+     }
+    },
+    "l_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/l_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "H",
+      "emotion": "sad"
+     }
+    },
+    "m_b_close_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/m_b_close_s.png",
+     "box": [
+      110,
+      15
+     ],
+     "pivot": [
+      -60,
+      -220
+     ],
+     "tags": {
+      "viseme": "A",
+      "emotion": "sad"
+     }
+    },
+    "o_big_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/o_big_s.png",
+     "box": [
+      50,
+      50
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "D",
+      "emotion": "sad"
+     }
+    },
+    "o_small_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/o_small_s.png",
+     "box": [
+      40,
+      40
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "F",
+      "emotion": "sad"
+     }
+    },
+    "oh_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/oh_s.png",
+     "box": [
+      50,
+      50
+     ],
+     "pivot": [
+      -80,
+      -200
+     ],
+     "tags": {
+      "viseme": "E",
+      "emotion": "sad"
+     }
+    },
+    "th_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/th_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "B",
+      "emotion": "sad"
+     }
+    },
+    "trans_s": {
+     "file": "../../core/images/characters/character_1/mouth/sad/trans_s.png",
+     "box": [
+      110,
+      45
+     ],
+     "pivot": [
+      -60,
+      -200
+     ],
+     "tags": {
+      "viseme": "X",
+      "emotion": "sad"
+     }
+    }
+   }
+  }
+ },
+ "defaults": {
+  "body": "standing/body33",
+  "head": "M",
+  "emotion": "happy",
+  "gaze": "M",
+  "mouth_emotion": "happy"
+ },
+ "emotion_sets": {
+  "happy": [
+   "happy",
+   "content",
+   "sarcasm",
+   "crazy",
+   "evil_laugh",
+   "lust",
+   "silly",
+   "excited",
+   "idea"
+  ],
+  "sad": [
+   "sad",
+   "angry",
+   "bore",
+   "glare",
+   "worried",
+   "shock",
+   "spoked",
+   "confused",
+   "cry"
+  ]
+ },
+ "blink": {
+  "every_frames": 80,
+  "jitter": 20
+ }
+}
