@@ -282,11 +282,11 @@ def shot_shoes(F):
                 "M" if on else "R", "M" if on else "R")
     F.shadow(MOM_BX, 1000, 320)
     F.char("mama_kneel", MOM_BX, 1004, S2, "reach_r" if 30.6 < t < 33.6 else "standing", "R", "happy", "R")
-    mk = [(27, 2120), (29.4, 1460)]
+    mk = [(27, 2060), (29.4, 1460)]
     mx = kf(t, mk)
     mv = moving(t, mk)
     F.shadow(mx, 992, 190)
-    F.char("mirai", mx, 995 + bob(t, mv), S2, walk_g(t) if mv else ("offer" if t < 30.6 else "happy" if t > 34.4 else "standing"),
+    F.char("mirai", mx, 995 + bob(t, mv), S2, "offer" if t < 30.6 else "happy" if t > 34.4 else "standing",   # تمشي والحذاء بين يديها
            "L", "happy", "L", flip=True)
     if t < 30.6:
         F.obj("shoe", mx - 112, 770, 0.7, 0, "shoes")
