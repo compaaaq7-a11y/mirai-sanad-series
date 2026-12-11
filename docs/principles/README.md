@@ -6,3 +6,4 @@
 | # | المبدأ | التاريخ | الملف |
 |---|---|---|---|
 | 1 | احرس نافذة السياق (guard the context window) | 11 ديسمبر 2026 | [01-guard-the-context-window.md](01-guard-the-context-window.md) |
+| 2 | التنفيذ الموفّر (tao-token-efficient-execution) | 11 ديسمبر 2026 | [02-token-efficient-execution.md](02-token-efficient-execution.md) |
