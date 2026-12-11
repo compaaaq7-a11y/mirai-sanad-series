@@ -78,9 +78,11 @@ class Engine:
                                                offload_to_cpu=False, offload_dit_to_cpu=False)
         if not ok:
             raise SystemExit(status)
-        for v in vars(self.h).values():                   # دقة 32 ≈ 11 غ.ب لا تتّسع؛ نصف الدقة يتّسع في 15 غ.ب
+        for k, v in vars(self.h).items():                 # دقة 32 ≈ 11 غ.ب لا تتّسع؛ نصف الدقة يتّسع في 15 غ.ب
             if isinstance(v, torch.nn.Module):
                 v.to(torch.bfloat16)
+            elif isinstance(v, torch.Tensor) and v.is_floating_point():
+                setattr(self.h, k, v.to(torch.bfloat16))  # كمون الصمت أيضاً، وإلا فشل كل مقطع طوله غير مضاعف لنافذة التجميع
         self.h.dtype = torch.bfloat16
         print(f"تحميل النموذج {time.time() - t0:.0f} ث", flush=True)
 
