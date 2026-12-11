@@ -9,7 +9,7 @@ const T=(x,y,t,sz,a={})=>{const e=el2('text',Object.assign({x,y,'font-size':sz,'
 const key=new URLSearchParams(location.search).get('c')||'nabil';
 if(key==='lineup'){
  T(960,70,'شخصياتنا الأصلية — cast-v2 (أقرب للواقع)',40);
- ['salma','yusuf','nabil'].forEach((k,i)=>{const x=480+i*480;figure2(root,k,'happy',`translate(${x} 900) scale(.7)`);T(x,960,CAST2[k].name,34);
+ ['yusuf','nabil'].forEach((k,i)=>{const x=720+i*480;figure2(root,k,'happy',`translate(${x} 900) scale(.7)`);T(x,960,CAST2[k].name,34);
   const sil=figure2(root,k,'happy',`translate(${x+170} 1040) scale(.2)`);sil.setAttribute('filter','url(#c2sil)');});
  T(960,1060,'اختبار الظلّ: كل شخصية تُعرف من ظلّها وحده',22,{opacity:.7});
 }else{
@@ -19,7 +19,7 @@ if(key==='lineup'){
  const ex=[['happy','مبتسم'],['surprised','متفاجئ'],['sad','حزين'],['laugh','يضحك']];
  ex.forEach(([e,l],i)=>{const x=1000+(i%2)*600*0+ (i%4)*0;});
  ex.forEach(([e,l],i)=>{const x=900+i*200+(i>1?0:0),cx=1660-i*220,cy=360;
-  headOnly2(root,key,e,`translate(${cx} ${cy}) scale(${key==='salma'?.78:.9})`);T(cx,cy+(key==='salma'?200:150),l,26);});
+  headOnly2(root,key,e,`translate(${cx} ${cy}) scale(.9)`);T(cx,cy+150,l,26);});
  c.pal.forEach(([col,l],i)=>{const y=640+i*70;el2('rect',{x:1500,y:y-34,width:90,height:48,rx:10,fill:col,stroke:'#4a3a2c','stroke-width':2},root);T(1340,y,l,26);});
  T(1300,900,'ضوء من اليسار، تدرّجات وطيّات قماش، وخطوط ملوّنة بدل الأسود',22,{opacity:.65});
 }

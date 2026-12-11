@@ -1,4 +1,4 @@
-// شخصياتنا الأصلية (cast-v1): نبيل، يوسف، سلمى — رسم بالكود، أجزاء مسمّاة قابلة للتحريك.
+// شخصياتنا الأصلية (cast-v1): نبيل ويوسف — رسم بالكود، أجزاء مسمّاة قابلة للتحريك.
 // الأصل عند القدمين (0,0)، الرأس نصف قطره 50 تقريباً. view: front | side | back. expr: happy | surprised | sad | laugh
 const NS='http://www.w3.org/2000/svg';
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
@@ -15,9 +15,6 @@ const CAST={
  yusuf:{name:'يوسف',role:'فتى في الرابعة عشرة، فضوليّ يسأل ويتعلّم',skin:'#c98d62',skin2:'#b47750',hair:'#17120f',
   pal:[['#4a4f58','60٪ هودي فحمي'],['#9aa0a8','30٪ بنطال رياضي'],['#f0883a','10٪ خطّ برتقالي في الحذاء']],
   shape:'مثلّثات في الشعر المنفوش (طاقة)، ومستطيلات نحيلة طويلة (مراهق يكبر)',story:'يدان في جيب الهودي (خجول أولاً)، حاجبان كثيفان معبّران، حذاء رياضي بخطّ برتقالي (يحبّ الكرة)',heads:'4.7 رؤوس',H:470},
- salma:{name:'سلمى',role:'معلّمة وممرّضة وأمّ في الثلاثين، هادئة وواثقة',skin:'#efc3a0',skin2:'#e2a882',hair:'#d98a8f',
-  pal:[['#3f8f8a','60٪ معطف فيروزي'],['#d98a8f','30٪ حجاب وردي ترابي'],['#e6b441','10٪ دبّوس ذهبي ونظّارة']],
-  shape:'دوائر ومنحنيات (رعاية وطمأنينة)، وقبّة الحجاب تميّز ظلّها',story:'نظّارة مستديرة (معرفة)، دفتر بين يديها (تشرح)، دبّوس ذهبي على الحجاب (لمسة أناقة)',heads:'5 رؤوس',H:500},
 };
 
 // ---------- الوجه ----------
@@ -37,7 +34,7 @@ function face(p,c,expr,side){
  eyes.forEach(([x],k)=>{const s=side?1:(k?1:-1);
   const d=expr==='sad'?`M${x-12*s} ${by+2} L${x+12*s} ${by-6}`.replace(/M(\S+) (\S+) L(\S+) (\S+)/,(m,a,b,cc,dd)=>`M${a} ${(+b+4)} L${cc} ${(+dd-2)}`):
          expr==='laugh'?`M${x-12} ${by-2} Q${x} ${by-10} ${x+12} ${by-2}`:`M${x-12} ${by} Q${x} ${by-7} ${x+12} ${by}`;
-  L(g,expr==='sad'?(s<0?`M${x-12} ${by+3} L${x+11} ${by-5}`:`M${x-11} ${by-5} L${x+12} ${by+3}`):d,c.hair===CAST.salma.hair?'#5a3a2a':'#1f1a17',bw);});
+  L(g,expr==='sad'?(s<0?`M${x-12} ${by+3} L${x+11} ${by-5}`:`M${x-11} ${by-5} L${x+12} ${by+3}`):d,'#1f1a17',bw);});
  // الأنف
  const nx=side?44:0;
  if(c===CAST.nabil) E(g,nx,y0+12,13,11,c.skin2,{'stroke-width':3.5});
@@ -54,22 +51,12 @@ function face(p,c,expr,side){
  if(expr==='sad') L(g,side?`M${mx-4} ${my+4} Q${mx+4} ${my-3} ${mx+10} ${my+5}`:`M${-w+3} ${my+6} Q0 ${my-4} ${w-3} ${my+6}`);
  if(expr==='laugh'){P(g,side?`M${mx-6} ${my-2} Q${mx+4} ${my+20} ${mx+14} ${my-4} Z`:`M${-w-4} ${my-2} Q0 ${my+26} ${w+4} ${my-2} Z`,'#8a2a2a',{'stroke-width':3});
   el('path',{d:side?`M${mx-2} ${my+8} Q${mx+4} ${my+4} ${mx+9} ${my+9} Q${mx+4} ${my+14} ${mx-2} ${my+8}Z`:`M-9 ${my+12} Q0 ${my+6} 9 ${my+12} Q0 ${my+19} -9 ${my+12} Z`,fill:'#ff7c8c'},g);}
- // نظّارة سلمى
- if(c===CAST.salma){eyes.forEach(([x])=>el('circle',{cx:x,cy:y0-4,r:16,fill:'none',stroke:'#b8862a','stroke-width':4},g)); if(!side)L(g,`M-3 ${y0-6} Q0 ${y0-9} 3 ${y0-6}`,'#b8862a',4); else L(g,`M4 ${y0-6} L-24 ${y0-10}`,'#b8862a',4);}
  return g;
 }
 
 // ---------- الرأس ----------
 function head(p,c,view,expr){
  const g=G(p,'H'); const y0=-c.H+50, side=view==='side', back=view==='back';
- if(c===CAST.salma){ // حجاب: قبّة + طرف ينسدل
-  if(!back) P(g,side?`M-48 ${y0+60} Q-70 ${y0+10} -50 ${y0-30} Q-10 ${y0-70} 30 ${y0-45} Q48 ${y0-25} 42 ${y0+30} Q20 ${y0+70} -48 ${y0+60} Z`:`M-60 ${y0+80} Q-72 ${y0} -50 ${y0-36} Q0 ${y0-78} 50 ${y0-36} Q72 ${y0} 60 ${y0+80} Q0 ${y0+100} -60 ${y0+80} Z`,c.hair);
-  else P(g,`M-60 ${y0+95} Q-74 ${y0} -50 ${y0-36} Q0 ${y0-78} 50 ${y0-36} Q74 ${y0} 60 ${y0+95} Q0 ${y0+112} -60 ${y0+95} Z`,c.hair);
-  if(!back){ E(g,side?14:0,y0+4,side?34:38,44,c.skin); face(g,c,expr,side);
-   if(!side) el('circle',{cx:-44,cy:y0+52,r:8,fill:'#e6b441',stroke:INK,'stroke-width':3},g); else el('circle',{cx:-34,cy:y0+48,r:8,fill:'#e6b441',stroke:INK,'stroke-width':3},g);
-   L(g,side?`M-20 ${y0-40} Q10 ${y0-52} 36 ${y0-30}`:`M-36 ${y0-36} Q0 ${y0-52} 36 ${y0-36}`,'#c4757a',4);}
-  else L(g,`M-40 ${y0-20} Q0 ${y0-40} 40 ${y0-20} M-46 ${y0+40} Q0 ${y0+60} 46 ${y0+40}`,'#c4757a',4);
-  return g;}
  // أذنان
  const er=c===CAST.yusuf?13:11;
  if(!side){[-46,46].forEach(x=>E(g,x,y0+4,er,er+3,c.skin));} else E(g,-6,y0+4,er,er+3,c.skin);
@@ -145,22 +132,6 @@ function body(p,c,view){
   else{[-1,1].forEach(s=>{L(g,`M${s*52} ${shY+10} Q${s*68} ${shY+90} ${s*30} ${hipY-50}`,INK,34);L(g,`M${s*52} ${shY+10} Q${s*68} ${shY+90} ${s*30} ${hipY-50}`,'#4a4f58',26);});
    P(g,`M-44 ${hipY-36} L-34 ${hipY-84} L34 ${hipY-84} L44 ${hipY-36} Z`,'#43484f',{'stroke-width':3});}
  }
- if(c===CAST.salma){
-  // بنطال داكن وحذاء
-  if(!side){[-1,1].forEach(s=>{P(g,`M${s*6} ${hipY+40} L${s*36} ${hipY+40} L${s*34} -24 L${s*10} -24 Z`,'#3b3540');P(g,back?`M${s*6} -26 L${s*40} -26 Q${s*44} -2 ${s*36} 0 L${s*6} 0 Z`:`M${s*4} -26 L${s*40} -26 Q${s*52} -4 ${s*42} 0 L${s*4} 0 Z`,'#8a5a3c');});}
-  else{P(g,`M-18 ${hipY+40} L18 ${hipY+40} L20 -24 L-14 -24 Z`,'#3b3540');P(g,'M-16 -26 L26 -26 Q50 -20 46 0 L-18 0 Z','#8a5a3c');}
-  // المعطف الطويل الفيروزي
-  const coatB=-128;
-  if(side) P(g,`M-30 ${shY+8} L26 ${shY+8} L40 ${coatB} L-40 ${coatB} Z`,'#3f8f8a');
-  else{ P(g,`M-56 ${shY+20} Q-58 ${shY+4} -40 ${shY} L40 ${shY} Q58 ${shY+4} 56 ${shY+20} L76 ${coatB} L-76 ${coatB} Z`,'#3f8f8a');
-   if(!back){P(g,`M-14 ${shY+40} L14 ${shY+40} L18 ${coatB} L-18 ${coatB} Z`,'#f3e6cf',{'stroke-width':3});L(g,`M-16 ${shY+40} L-20 ${coatB} M16 ${shY+40} L20 ${coatB}`,'#2e6e6a',4);}
-   else L(g,`M0 ${shY+60} L0 ${coatB}`,'#2e6e6a',4);}
-  // ذراعان تمسكان دفتراً
-  if(side){L(g,`M0 ${shY+20} Q20 ${shY+80} 30 ${hipY-20}`,INK,30);L(g,`M0 ${shY+20} Q20 ${shY+80} 30 ${hipY-20}`,'#3f8f8a',22);P(g,`M28 ${hipY-64} h18 v62 h-18 Z`,'#f6e7c4',{'stroke-width':3});E(g,34,hipY-18,11,12,c.skin,{'stroke-width':3});}
-  else if(back)[-1,1].forEach(s=>{L(g,`M${s*48} ${shY+20} Q${s*66} ${shY+100} ${s*30} ${hipY-14}`,INK,32);L(g,`M${s*48} ${shY+20} Q${s*66} ${shY+100} ${s*30} ${hipY-14}`,'#3f8f8a',24);});
-  else{P(g,`M-34 ${hipY-66} h62 v76 h-62 Z`,'#f6e7c4',{'stroke-width':3.5});L(g,`M-26 ${hipY-48} h44 M-26 ${hipY-32} h36`,'#d9b77a',4);
-   [-1,1].forEach(s=>{L(g,`M${s*48} ${shY+20} Q${s*66} ${shY+100} ${s*26} ${hipY-14}`,INK,32);L(g,`M${s*48} ${shY+20} Q${s*66} ${shY+100} ${s*26} ${hipY-14}`,'#3f8f8a',24);E(g,s*24,hipY-12,12,13,c.skin,{'stroke-width':3.5});});}
- }
  return g;
 }
 
@@ -169,4 +140,4 @@ function figure(p,key,view='front',expr='happy',tr=''){
  const v=G(g,key); body(v,c,view); head(v,c,view,expr);
  if(view==='side'){} return g;}
 function headOnly(p,key,expr,tr){const c=CAST[key];const g=G(p,null,tr);const v=G(g,null,`translate(0 ${c.H-50})`);
- if(key==='salma'){} head(v,c,'front',expr);return g;}
+ head(v,c,'front',expr);return g;}

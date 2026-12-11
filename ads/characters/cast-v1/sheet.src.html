@@ -21,12 +21,12 @@ if(q==='lineup'){
  T('شخصياتنا: المقارنة بالطول والظلّ',1860,80,54,'start');T('الأصليّة الجديدة مع سند وميراي (للمقياس). كلّ واحد يُعرف من ظلّه وحده.',1860,128,30,'start','#6b4a32');
  const row=el('g',{id:'row'},root);
  const put=(k,x,s)=>{shadow(x,560,60*s);figure(row,k,'front','happy',`translate(${x} 560) scale(${s})`);};
- put('nabil',1620,0.82);put('salma',1330,0.82);put('yusuf',1050,0.82);
+ put('nabil',1560,0.82);put('yusuf',1180,0.82);
  // سند وميراي من الشكل الرسمي v2 (طفلان ≈ ثلثا طول المراهق)
  const kids=document.getElementById('kidsSrc'); const kg=el('g',{transform:'translate(560 560) scale(0.36) translate(-545 -1712)'},row);
  while(kids.firstChild) kg.appendChild(kids.firstChild); document.getElementById('S').setAttribute('transform','translate(-55 0)');document.getElementById('M').setAttribute('transform','translate(55 0)');
  shadow(560,560,110);
- [['نبيل',1620],['سلمى',1330],['يوسف',1050],['سند وميراي',560]].forEach(([n,x])=>T(n,x,600,34));
+ [['نبيل',1560],['يوسف',1180],['سند وميراي',560]].forEach(([n,x])=>T(n,x,600,34));
  el('use',{href:'#row',transform:'translate(0 495)',filter:'url(#black)'},root);
  T('اختبار الظلّ',1860,700,34,'start','#6b4a32');
 }else{
@@ -35,7 +35,7 @@ if(q==='lineup'){
  const views=[['front','أمام',1560],['side','جانب',1250],['back','خلف',960]];
  views.forEach(([v,lab,x])=>{shadow(x,930,70);figure(root,q,v,'happy',`translate(${x} 930) scale(1.22)`);T(lab,x,985,32,'middle','#6b4a32');});
  const ex=[['happy','فرح',560,330],['surprised','دهشة',250,330],['sad','حزن أو ألم',560,640],['laugh','ضحك',250,640]];
- ex.forEach(([e,lab,x,y])=>{const g=el('g',{filter:'url(#stk)'},root);headOnly(g,q,e,`translate(${x} ${y}) scale(${q==='salma'?1.45:1.75})`);T(lab,x,y+(q==='salma'?165:150),30,'middle','#6b4a32');});
+ ex.forEach(([e,lab,x,y])=>{const g=el('g',{filter:'url(#stk)'},root);headOnly(g,q,e,`translate(${x} ${y}) scale(${1.75})`);T(lab,x,y+(150),30,'middle','#6b4a32');});
  T('التعابير',405,150,40);
  // الألوان 60/30/10 والملاحظات
  c.pal.forEach(([col,lab],k)=>{const x=700-k*250;el('rect',{x,y:832,width:50,height:50,rx:12,fill:col,stroke:'#2b1d14','stroke-width':3},root);T(lab,x-10,866,23,'start');});
