@@ -98,4 +98,4 @@ jobs:
           cd vb
           git add ep12-hot-pot-3d.mp4
           git commit -q -m "3d ep12 from run $RUN_ID"
-          git push -q origin videos
+          for i in 1 2 3 4 5; do git push -q origin videos && break; git pull -q --rebase origin videos; sleep 5; done
