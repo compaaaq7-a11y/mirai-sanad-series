@@ -29,6 +29,14 @@ BEAT, PH = 0.441179, 0.2554
 STAGE = 0.62
 GROUND = 1062
 BG = os.path.join(HERE, "bg")
+SS = 1.0                    # رسم داخلي فائق الدقة (النسخة العمودية)
+OUTW, OUTH = W, H
+VERT = False
+
+
+def L(h, v):
+    """قيمة النسخة الأفقية أو العمودية (تخطيط يناسب إطار 9:16)."""
+    return v if VERT else h
 CH = os.path.join(HERE, "chars")
 
 # ------------------------------------------------------------------ أدوات زمنية
@@ -174,19 +182,19 @@ def comp(canvas, im, x, y):
 class Frame:
     def __init__(self, t, f):
         self.t, self.f = t, f
-        self.c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        self.c = Image.new("RGBA", (round(W * SS), round(H * SS)), (0, 0, 0, 255))
         self.cam = (1.0, W / 2, H / 2)
         self.shake = 0.0
         self.pos = {}
 
     def bg(self, name, x=0, y=0):
-        comp(self.c, bg(name), x, y)
+        comp(self.c, bg(name), x * SS, y * SS)
 
     def spr(self, name, x, y, scale=1.0, alpha=1.0, rot=0):
         if alpha <= 0.01 or scale <= 0.01:
             return
-        im = sprite(name, scale, alpha, rot)
-        comp(self.c, im, x - im.width / 2, y - im.height / 2)
+        im = sprite(name, scale * SS, alpha, rot)
+        comp(self.c, im, x * SS - im.width / 2, y * SS - im.height / 2)
 
     def char(self, cid, x, y=GROUND, s=1.0, g="standing", head="M", emo="happy", gaze="M", sing=False,
              mouth=None, flip=False, rot=0.0, eyes_closed=False, jitter=0.0, tag=None):
@@ -198,15 +206,15 @@ class Frame:
         if mouth is None:
             mouth = VIS[self.f] if sing else "X"
         blink = 2 if eyes_closed else blink_k(cid, t)
-        im = char_image(cid, g, head, emo, gaze, mouth, memo, blink, s, flip)
+        im = char_image(cid, g, head, emo, gaze, mouth, memo, blink, s * SS, flip)
         w, h = im.size
         if abs(rot) > 0.2:
             a = math.radians(rot)
             r = im.rotate(rot, resample=Image.BICUBIC, expand=True)
             fx, fy = h / 2 * math.sin(a), h / 2 * math.cos(a)
-            comp(self.c, r, x - (r.width / 2 + fx), y - (r.height / 2 + fy))
+            comp(self.c, r, x * SS - (r.width / 2 + fx), y * SS - (r.height / 2 + fy))
         else:
-            comp(self.c, im, x - w / 2, y - h)
+            comp(self.c, im, x * SS - w / 2, y * SS - h)
         self.pos[tag or cid] = (cid, x, y, s, flip)
 
     def pt(self, tag, px, py):
@@ -228,7 +236,7 @@ class Frame:
             sp, r, ph = rng.uniform(60, 160) * speed, rng.uniform(2.5, 7) * big, rng.uniform(0, 6.28)
             y = (y0 + sp * t) % (H + 40) - 20
             x = (x0 + 26 * math.sin(t * 1.3 + ph) + wind * (r / 5) * t) % (W + 40) - 20
-            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, alpha))
+            d.ellipse(((x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS), fill=(255, 255, 255, alpha))
 
     def puffs(self, src, direction, t0, t1, every=0.12, life=1.1, speed=900, size=0.9, seed=3, spread_deg=14):
         rng = random.Random(seed)
@@ -257,7 +265,7 @@ class Frame:
         self.spr("glow", x, y, size * (0.5 + 1.6 * u), alpha=(1 - u) * 0.95)
         d = ImageDraw.Draw(self.c, "RGBA")
         rr = 60 + 420 * size * smooth(u)
-        d.ellipse((x - rr, y - rr * 0.8, x + rr, y + rr * 0.8), outline=(255, 236, 160, int(220 * (1 - u))), width=int(10 * (1 - u)) + 2)
+        d.ellipse(((x - rr) * SS, (y - rr * 0.8) * SS, (x + rr) * SS, (y + rr * 0.8) * SS), outline=(255, 236, 160, int(220 * (1 - u))), width=int((10 * (1 - u) + 2) * SS))
         for i in range(n):
             a = 2 * math.pi * i / n + rng.uniform(-0.2, 0.2)
             dist = 380 * size * out_back(u, 1.2) * rng.uniform(0.7, 1.1)
@@ -294,7 +302,7 @@ class Frame:
             a = age * rng.uniform(4, 9) + i
             sx, sy = 12 * math.cos(a), 7
             col = cols[i % len(cols)]
-            d.polygon([(x - sx, y - sy), (x + sx, y - sy * 0.3), (x + sx, y + sy), (x - sx, y + sy * 0.3)], fill=col + (235,))
+            d.polygon([((x - sx) * SS, (y - sy) * SS), ((x + sx) * SS, (y - sy * 0.3) * SS), ((x + sx) * SS, (y + sy) * SS), ((x - sx) * SS, (y + sy * 0.3) * SS)], fill=col + (235,))
 
     def hearts(self, x0, x1, y, t0, n=8, seed=13):
         age = self.t - t0
@@ -319,13 +327,15 @@ class Frame:
         if self.shake:
             cx += self.shake * math.sin(self.t * 71)
             cy += self.shake * math.cos(self.t * 63)
-        img = self.c
-        if z > 1.001 or self.shake:
             z = max(z, 1.0 + self.shake / 300)
-            cw, chh = W / z, H / z
-            x0 = clamp(cx - cw / 2, 0, W - cw)
-            y0 = clamp(cy - chh / 2, 0, H - chh)
-            img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + chh))).resize((W, H), Image.BICUBIC)
+        chh = H / z
+        cw = min(W, chh * OUTW / OUTH)
+        x0 = clamp(cx - cw / 2, 0, W - cw)
+        y0 = clamp(cy - chh / 2, 0, H - chh)
+        box = (int(x0 * SS), int(y0 * SS), int((x0 + cw) * SS), int((y0 + chh) * SS))
+        img = self.c
+        if box != (0, 0) + img.size or img.size != (OUTW, OUTH):
+            img = img.crop(box).resize((OUTW, OUTH), Image.BICUBIC if SS == 1 else Image.LANCZOS)
         return img.convert("RGB")
 
 
@@ -342,15 +352,17 @@ def shot_hills(F):
     """المشهد 1 (0–11.6): الوحش يقفز من خلف الجبل وينفخ البرد؛ سند وميراي يتفاجآن ثم يقفان بشجاعة."""
     t = F.t
     F.cam = (kf(t, [(0, 1.0), (3.2, 1.07), (9.1, 1.07), (10.5, 1.13), (11.6, 1.2)]), 960, kf(t, [(0, 560), (9.1, 560), (10.5, 640)]))
+    if VERT:
+        F.cam = (kf(t, [(0, 1.22), (3.2, 1.25), (9.1, 1.25), (10.5, 1.32)]), 960, kf(t, [(0, 640), (9.1, 640), (10.5, 700)]))
     if within(t, 3.26, 3.75):
         F.shake = 10 * (1 - (t - 3.26) / 0.49)
     F.bg("hills_sky")
     # الوحش خلف الجبل
-    my = kf(t, [(3.12, 1900), (3.55, 960), (3.8, 1010)], ease=lambda u: out_back(u, 1.4))
-    ms = 1.3
+    my = kf(t, [(3.12, 1900), (3.55, L(960, 800)), (3.8, L(1010, 840))], ease=lambda u: out_back(u, 1.4))
+    ms = L(1.3, 0.95)
     if t > 11.0:
-        my = kf(t, [(11.0, 1010), (11.45, 800)])
-        ms = kf(t, [(11.0, 1.3), (11.6, 2.6)])
+        my = kf(t, [(11.0, L(1010, 840)), (11.45, L(800, 660))])
+        ms = kf(t, [(11.0, L(1.3, 0.95)), (11.6, L(2.6, 1.9))])
     if t > 3.1:
         if t < 5.56:
             g = "roar" if bidx(t) % 2 else "happy"
@@ -379,7 +391,7 @@ def shot_hills(F):
                 F.puffs((mx, my2), 180 if k == 0 else 0, tb, tb + 0.35, every=0.07, life=1.0, speed=1100, seed=30 + k)
                 F.puffs((mx, my2), 0 if k == 0 else 180, tb, tb + 0.35, every=0.07, life=1.0, speed=1100, seed=40 + k)
     # سند وميراي
-    for cid, x, side, k in (("sanad", 390, -1, 0), ("mirai", 1530, 1, 1)):
+    for cid, x, side, k in (("sanad", L(390, 838), -1, 0), ("mirai", L(1530, 1084), 1, 1)):
         y = GROUND + idle(t, k, 8)
         g, emo, gz, rot, jit, sing, mouth = "standing", "happy", ("R" if side < 0 else "L"), sway(t + k, 2), 0, False, None
         if t < 3.3:
@@ -387,7 +399,7 @@ def shot_hills(F):
             gz = "M" if (t * 0.7 + k) % 2 < 1 else gz
         elif t < 3.95:
             u = (t - 3.3) / 0.65
-            y = GROUND - 170 * math.sin(math.pi * u)
+            y = GROUND - L(170, 70) * math.sin(math.pi * u)
             g, emo, mouth = "jump", "surprised", "D"
         elif t < 9.1:
             g, emo = "worried", "worried"
@@ -400,7 +412,7 @@ def shot_hills(F):
             g = "run_a" if bidx(t * 2) % 2 else "run_b"
             x += side * 900 * smooth((t - 11.0) / 0.6)
             emo = "surprised"
-        F.char(cid, x, y, 1.0, g, emo=emo, gaze=gz, sing=sing, mouth=mouth, rot=rot, jitter=jit)
+        F.char(cid, x, y, L(1.0, 0.66), g, emo=emo, gaze=gz, sing=sing, mouth=mouth, rot=rot, jitter=jit)
     F.snow(70, 0.8, wind=0, seed=2)
 
 
@@ -411,22 +423,24 @@ def shot_forest(F):
     off = -min(1920, u * 240)
     F.bg("forest", off, 0)
     F.cam = (kf(t, [(11.6, 1.08), (15.0, 1.0), (16.2, 1.06), (17.1, 1.0)]), 960, 560)
+    if VERT:
+        F.cam = (kf(t, [(11.6, 1.08), (15.0, 1.02), (16.2, 1.06), (17.1, 1.02)]), 975, 640)
     blowing = within(t, 16.2, 17.1)
-    mx = kf(t, [(11.6, -450), (12.6, 420)]) + 40 * math.sin(t * 2)
+    mx = kf(t, [(11.6, L(-450, 400)), (12.6, L(420, 775))]) + L(40, 15) * math.sin(t * 2)
     g = ("run_a" if bidx(t * 2) % 2 else "run_b") if not blowing else "blow"
     if within(t, 17.1, 18.04):
         g = "roar"
-    F.char("monster", mx, GROUND + hop(t, 30, 2), 1.25, g, emo="angry", sing=within(t, 12.5, 19.66),
+    F.char("monster", mx, GROUND + hop(t, 30, 2), L(1.25, 0.55), g, emo="angry", sing=within(t, 12.5, 19.66),
            rot=sway(t, 5), tag="mon")
     if blowing:
         F.puffs(F.pt("mon", 450, 460), 0, 16.2, 17.0, every=0.08, life=1.0, speed=1300, seed=12)
-    for cid, x, k in (("mirai", 1130, 1), ("sanad", 1470, 0)):
+    for cid, x, k in (("mirai", L(1130, 1025), 1), ("sanad", L(1470, 1165), 0)):
         b = bidx(t)
         big = (b + k) % 4 == 0
         y = GROUND + (hop(t, 150) if big else hop(t, 45, 2))
         g = "jump" if big and bounce(t) > 0.3 else ("run_a" if (bidx(t * 2) + k) % 2 else "run_b")
         emo = "surprised" if blowing else "happy"
-        F.char(cid, x + (14 if blowing else 0) * math.sin(t * 40), y, 1.0, g, emo=emo, gaze="L",
+        F.char(cid, x + (14 if blowing else 0) * math.sin(t * 40), y, L(1.0, 0.55), g, emo=emo, gaze="L",
                mouth="D" if blowing else ("C" if bounce(t, 2) > 0.5 else "B"), rot=-5 + sway(t, 3))
     F.snow(80, 1.0, wind=(900 if blowing else -260), seed=3)
 
@@ -436,14 +450,14 @@ def shot_close(F):
     t = F.t
     F.bg("forest", -1920, 0)
     if t < 21.46:
-        F.cam = (kf(t, [(19.66, 1.6), (21.4, 1.85)]), 960, 590)
+        F.cam = (kf(t, [(19.66, L(1.6, 1.2)), (21.4, L(1.85, 1.3))]), 960, L(590, 650))
         head = "M"
         for i, tw in enumerate((20.74, 21.02, 21.26)):
             if t >= tw:
                 head = "L" if i % 2 == 0 else "R"
         F.char("sanad", 960, GROUND + hop(t, 12, 2), 1.0, "hello", head=head, emo="worried", sing=True, gaze="M")
     else:
-        F.cam = (kf(t, [(21.46, 1.85), (23.2, 1.6)]), 960, 590)
+        F.cam = (kf(t, [(21.46, L(1.85, 1.3)), (23.2, L(1.6, 1.2))]), 960, L(590, 650))
         laugh = t >= 22.42
         F.char("mirai", 960, GROUND + hop(t, 26 if laugh else 12, 2), 1.0, "happy", emo="happy", sing=True,
                eyes_closed=laugh and (F.f // 4) % 3 != 0, rot=sway(t * 2, 5) if laugh else 0)
@@ -458,11 +472,14 @@ def shot_magic(F):
     t = F.t
     F.bg("magic")
     F.cam = (kf(t, [(23.26, 1.12), (24.8, 1.02), (26.92, 1.0)]), 960, 590)
+    if VERT:
+        F.cam = (kf(t, [(23.26, 1.32), (24.8, 1.25)]), 960, 650)
     F.sparkles(100, 1820, 120, 700, n=18)
-    for cid, wid, x, tsw, k in (("sanad", "sanad_w", 690, SWAP_S, 0), ("mirai", "mirai_w", 1230, SWAP_M, 1)):
+    sc = L(1.05, 0.66)
+    for cid, wid, x, tsw, k in (("sanad", "sanad_w", L(690, 838), SWAP_S, 0), ("mirai", "mirai_w", L(1230, 1084), SWAP_M, 1)):
         dressed = t >= tsw
         if t > 25.0:
-            F.aura(x, GROUND - 330, 1.0, 0.9)
+            F.aura(x, GROUND - 330 * sc, sc, 0.9)
         if t < 25.04:
             g = "happy" if t < tsw - 0.25 else "jump"
             y = GROUND + idle(t, k, 12)
@@ -470,8 +487,8 @@ def shot_magic(F):
             g = "jump" if (bidx(t) + k) % 2 == 0 else "clap"
             y = GROUND + hop(t, 60)
         emo = "surprised" if within(t, tsw - 0.2, tsw + 0.35) else "happy"
-        F.char(wid if dressed else cid, x, y, 1.05, g, emo=emo, sing=True, gaze=("R" if k == 0 else "L"), rot=sway(t + k, 3))
-        F.burst(x, GROUND - 380, tsw - 0.15, 1.0, 1.1, seed=50 + k)
+        F.char(wid if dressed else cid, x, y, sc, g, emo=emo, sing=True, gaze=("R" if k == 0 else "L"), rot=sway(t + k, 3))
+        F.burst(x, GROUND - 380 * sc, tsw - 0.15, L(1.0, 0.6), 1.1, seed=50 + k)
     F.snow(45, 0.5, seed=5, alpha=200)
 
 
@@ -481,11 +498,13 @@ def shot_confront(F):
     F.bg("field")
     gust = within(t, 28.68, 30.48)
     F.cam = (kf(t, [(26.92, 1.12), (28.6, 1.02), (32.2, 1.0), (33.9, 1.05)]), 960, 560)
+    if VERT:
+        F.cam = (kf(t, [(26.92, 1.06), (28.6, 1.0), (33.9, 1.04)]), 960, 640)
     if gust:
         F.shake = 4
     # الوحش
-    mx = kf(t, [(30.48, 1460), (32.2, 1580), (33.9, 2500)], ease=lambda u: u * u)
-    ms = kf(t, [(30.48, 1.3), (32.2, 1.12)])
+    mx = kf(t, [(30.48, L(1460, 1150)), (32.2, L(1580, 1210)), (33.9, L(2500, 1900))], ease=lambda u: u * u)
+    ms = kf(t, [(30.48, L(1.3, 0.58)), (32.2, L(1.12, 0.52))])
     if t < 28.68:
         g, emo = ("grab" if bidx(t) % 2 else "roar"), "angry"
     elif t < 30.48:
@@ -497,8 +516,9 @@ def shot_confront(F):
     F.char("monster", mx, GROUND + hop(t, 20 if t < 32.2 else 40, 2 if t > 32.2 else 1), ms, g, emo=emo,
            mouth="D" if gust else ("E" if t > 30.48 else None), jitter=5 if within(t, 31.0, 32.2) else 0,
            rot=sway(t, 4), tag="mon", gaze="L")
-    for cid, x, k in (("sanad_w", 430, 0), ("mirai_w", 780, 1)):
-        F.aura(x, GROUND - 330, 1.0, 1.0 if gust else 0.45)
+    sc = L(1.0, 0.52)
+    for cid, x, k in (("sanad_w", L(430, 728), 0), ("mirai_w", L(780, 905), 1)):
+        F.aura(x, GROUND - 330 * sc, sc, 1.0 if gust else 0.45)
         if t < 28.68:
             g, flip, y = "pointing", True, GROUND + idle(t, k, 10)
         elif t < 30.48:
@@ -507,7 +527,7 @@ def shot_confront(F):
             g, flip, y = ("clap" if bidx(t) % 2 == 0 else "clap_open"), False, GROUND + hop(t, 20)
         else:
             g, flip, y = "jump", False, GROUND + hop(t, 90)
-        F.char(cid, x, y, 1.0, g, emo="happy", gaze="R", sing=True, flip=flip, rot=sway(t + k, 2))
+        F.char(cid, x, y, sc, g, emo="happy", gaze="R", sing=True, flip=flip, rot=sway(t + k, 2))
     if gust:
         F.puffs(F.pt("mon", 450, 460), 180, 28.7, 30.4, every=0.08, life=1.1, speed=1100, seed=13)
     F.snow(70, 0.9, wind=(-1200 if gust else 0), seed=6)
@@ -770,7 +790,7 @@ def shot_final(F):
     F.confetti(87.0)
     if t > 89.8:
         a = int(255 * smooth((t - 89.8) / 0.46))
-        ImageDraw.Draw(F.c, "RGBA").rectangle((0, 0, W, H), fill=(255, 236, 200, a // 3))
+        ImageDraw.Draw(F.c, "RGBA").rectangle((0, 0) + F.c.size, fill=(255, 236, 200, a // 3))
 
 
 SHOTS = [(0.0, 11.6, shot_hills), (11.6, 19.66, shot_forest), (19.66, 23.26, shot_close), (23.26, 26.92, shot_magic),
@@ -791,7 +811,7 @@ def render_at(t, f):
                 SHOTS[i + 1][2](F2)
                 u = smooth((t - (b - d)) / d)
                 img = Image.blend(img, F2.finish(), u)
-                glow = Image.new("RGB", (W, H), (255, 170, 90))
+                glow = Image.new("RGB", (OUTW, OUTH), (255, 170, 90))
                 img = Image.blend(img, glow, 0.35 * math.sin(math.pi * u))
             return img
     raise ValueError(t)
@@ -799,7 +819,7 @@ def render_at(t, f):
 
 def worker(args):
     f0, f1, out = args
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUTW}x{OUTH}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out],
                          stdin=subprocess.PIPE)
     for f in range(f0, f1):
@@ -814,10 +834,14 @@ def main():
     ap.add_argument("--still")
     ap.add_argument("--video")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--vertical", action="store_true", help="نسخة شورتس 1080x1920")
     ap.add_argument("--from", dest="t0", type=float, default=0)
     ap.add_argument("--to", dest="t1", type=float, default=DUR)
     ap.add_argument("out", nargs="?")
     a = ap.parse_args()
+    if a.vertical:
+        global SS, OUTW, OUTH, VERT, BG
+        SS, OUTW, OUTH, VERT, BG = 1.8, 1080, 1920, True, os.path.join(HERE, "bg_18")
     if a.still:
         os.makedirs(a.out, exist_ok=True)
         for s in a.still.split(","):
@@ -836,7 +860,8 @@ def main():
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ss", f"{a.t0}", "-t", f"{(f1 - f0) / FPS}",
-                    "-i", SONG, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                    "-i", SONG, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", f"afade=t=in:d=0.15,afade=t=out:st={max(0, (f1 - f0) / FPS - 0.5)}:d=0.5" if a.t0 > 0 or f1 < NF else "anull", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", a.video], check=True)
     print("done", a.video)
 

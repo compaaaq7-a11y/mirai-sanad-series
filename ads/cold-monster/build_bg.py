@@ -38,8 +38,11 @@ DEFS = """
 """
 
 
+SCALE = 1.0
+
+
 def svg(w, h, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{DEFS}</defs>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w * SCALE:.0f}" height="{h * SCALE:.0f}"><defs>{DEFS}</defs>'
             f'<g stroke="{INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
@@ -245,11 +248,17 @@ DEFS += """<radialGradient id="puffg" cx=".5" cy=".5" r=".5"><stop offset="0" st
 items.update({"spr_" + k: v for k, v in SPR.items()})
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:                       # python3 build_bg.py 1.8  → bg_18/ (للنسخة العمودية فائقة الدقة)
+        SCALE = float(sys.argv[1])
+        OUT = os.path.join(HERE, "bg_" + sys.argv[1].replace(".", ""))
+        TMP = os.path.join(OUT, "_svg")
+        os.makedirs(TMP, exist_ok=True)
     jobs = []
     for name, (w, h, body) in items.items():
         p = os.path.join(TMP, name + ".svg")
         open(p, "w", encoding="utf-8").write(svg(w, h, body))
-        jobs.append({"svg": p, "png": os.path.join(OUT, name + ".png"), "w": w, "h": h})
+        jobs.append({"svg": p, "png": os.path.join(OUT, name + ".png"), "w": round(w * SCALE), "h": round(h * SCALE)})
     man = os.path.join(TMP, "manifest.json")
     json.dump(jobs, open(man, "w"))
     subprocess.run(["node", os.path.join(HERE, "chars", "render_svgs.js"), man], check=True)
