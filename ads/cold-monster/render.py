@@ -370,7 +370,7 @@ def shot_hills(F):
     if within(t, 1.6, 3.4):
         F.puffs((960, 600), -90, 1.8, 3.3, every=0.25, life=0.9, speed=160, size=0.7, spread_deg=60, seed=21)
     if t > 3.26:
-        mx, my2 = F.pt("mon", 450, 500) if "mon" in F.pos else (960, 700)
+        mx, my2 = F.pt("mon", 450, 460) if "mon" in F.pos else (960, 700)
         if within(t, 5.5, 7.4):
             F.puffs((mx, my2), 180, 5.6, 7.3, every=0.1, life=1.2, speed=1000, seed=4)
             F.puffs((mx, my2), 0, 5.6, 7.3, every=0.1, life=1.2, speed=1000, seed=5)
@@ -419,7 +419,7 @@ def shot_forest(F):
     F.char("monster", mx, GROUND + hop(t, 30, 2), 1.25, g, emo="angry", sing=within(t, 12.5, 19.66),
            rot=sway(t, 5), tag="mon")
     if blowing:
-        F.puffs(F.pt("mon", 450, 500), 0, 16.2, 17.0, every=0.08, life=1.0, speed=1300, seed=12)
+        F.puffs(F.pt("mon", 450, 460), 0, 16.2, 17.0, every=0.08, life=1.0, speed=1300, seed=12)
     for cid, x, k in (("mirai", 1130, 1), ("sanad", 1470, 0)):
         b = bidx(t)
         big = (b + k) % 4 == 0
@@ -509,7 +509,7 @@ def shot_confront(F):
             g, flip, y = "jump", False, GROUND + hop(t, 90)
         F.char(cid, x, y, 1.0, g, emo="happy", gaze="R", sing=True, flip=flip, rot=sway(t + k, 2))
     if gust:
-        F.puffs(F.pt("mon", 450, 500), 180, 28.7, 30.4, every=0.08, life=1.1, speed=1100, seed=13)
+        F.puffs(F.pt("mon", 450, 460), 180, 28.7, 30.4, every=0.08, life=1.1, speed=1100, seed=13)
     F.snow(70, 0.9, wind=(-1200 if gust else 0), seed=6)
 
 
@@ -566,7 +566,7 @@ def shot_house_ext(F):
         g = "grab" if t < 52.9 else "shiver"
     F.char("monster", x, 1010 + jump + (hop(t, 18, 2) if walking else 0), 0.85, g, emo="sad" if t < 51.6 else "worried",
            gaze=gz, sing=True, jitter=5, rot=sway(t, 3) if walking else 0, tag="mon")
-    mx, my = F.pt("mon", 450, 520)
+    mx, my = F.pt("mon", 450, 470)
     if (F.f // 20) % 2 == 0:
         F.spr("puff", mx - 30, my + 10, 0.45, alpha=0.5)
     F.snow(150, 1.1, wind=-150, seed=8)
@@ -678,7 +678,7 @@ def shot_window(F):
     room_base(F, md)
     F.cam = (kf(t, [(65.96, 1.45), (69.5, 1.55), (70.5, 1.6), (73.0, 1.5)]), 1290, 470)
     if within(t, 70.42, 71.6):
-        mx, my = F.pt("mon", 470, 430)
+        mx, my = F.pt("mon", 470, 395)
         F.puffs((mx, my), 200, 70.42, 70.7, every=0.04, life=1.0, speed=700, size=0.8, seed=14, spread_deg=35)
     if within(t, 71.8, 72.9):
         mx, my = F.pt("mon", 450, 600)

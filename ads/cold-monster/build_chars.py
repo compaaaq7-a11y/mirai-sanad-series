@@ -208,8 +208,8 @@ MON_HEAD = """
 <path d="{headfur}" fill="url(#fur)"/>
 <path d="{headfur}" fill="url(#snowdots)" stroke="none"/>
 <g transform="translate({hx} 0)"><path d="M400 168 Q 420 120 446 150 Q 460 110 486 150 Q 510 126 512 176" fill="url(#fur)" stroke-width="6"/></g>
-<path d="M{nx} 404 Q {nx2} 390 {nx3} 428 Q {nx2} 446 {nx} 430 Z" fill="#f4845f" stroke-width="6"/>
-<ellipse cx="{c1}" cy="440" rx="40" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="{c2}" cy="440" rx="40" ry="22" fill="url(#cheek)" stroke="none"/>
+<path d="M{nx} 380 Q {nx2} 366 {nx3} 402 Q {nx2} 420 {nx} 406 Z" fill="#f4845f" stroke-width="6"/>
+<ellipse cx="{c1}" cy="420" rx="40" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="{c2}" cy="420" rx="40" ry="22" fill="url(#cheek)" stroke="none"/>
 """
 
 
@@ -249,7 +249,7 @@ CH["monster"] = {
     "head_args": lambda d: {"hx": d * 0.4, "headfur": hf, "nx": 450 + d, "nx2": 478 + d, "nx3": 500 + d, "c1": 330 + d, "c2": 570 + d},
     "body": monster_body, "g": mon_gestures(),
     "eyes": {"c": [(390, 318), (510, 318)], "rx": 52, "ry": 60, "ir": 32, "pr": 18, "iris": "#2b4a8a", "brow": "#2b4a8a", "bw": 10, "lash": False, "skin": "url(#fur)"},
-    "mouth": {"c": (450, 500), "w": 96, "lip": "#7a1f3d"},
+    "mouth": {"c": (450, 446), "w": 72, "lip": "#7a1f3d"},
 }
 
 if __name__ == "__main__":
