@@ -1,0 +1,626 @@
+{
+ "schema": "naatiq-rig/1",
+ "id": "mirai",
+ "display_name": "ميراي",
+ "source": "سند وميراي 2D — الوجوه من v2 الرسمي، الملابس جديدة (11 ديسمبر 2026)",
+ "root": "body",
+ "z_order": [
+  "body",
+  "head",
+  "eyes",
+  "mouth"
+ ],
+ "stage": {
+  "flip": false,
+  "box": [
+   322,
+   657
+  ],
+  "at": [
+   799,
+   405
+  ]
+ },
+ "parts": {
+  "body": {
+   "assets": {
+    "standing/1": {
+     "file": "body/standing.png",
+     "tags": {
+      "gesture": "standing"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "explain/1": {
+     "file": "body/explain.png",
+     "tags": {
+      "gesture": "explain"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "hello/1": {
+     "file": "body/hello.png",
+     "tags": {
+      "gesture": "hello"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "happy/1": {
+     "file": "body/happy.png",
+     "tags": {
+      "gesture": "happy"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "pointing/1": {
+     "file": "body/pointing.png",
+     "tags": {
+      "gesture": "pointing"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "worried/1": {
+     "file": "body/worried.png",
+     "tags": {
+      "gesture": "worried"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "clap/1": {
+     "file": "body/clap.png",
+     "tags": {
+      "gesture": "clap"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "clap_open/1": {
+     "file": "body/clap_open.png",
+     "tags": {
+      "gesture": "clap_open"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "run_a/1": {
+     "file": "body/run_a.png",
+     "tags": {
+      "gesture": "run_a"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "run_b/1": {
+     "file": "body/run_b.png",
+     "tags": {
+      "gesture": "run_b"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "hold/1": {
+     "file": "body/hold.png",
+     "tags": {
+      "gesture": "hold"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "hug/1": {
+     "file": "body/hug.png",
+     "tags": {
+      "gesture": "hug"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "wave_b/1": {
+     "file": "body/wave_b.png",
+     "tags": {
+      "gesture": "wave_b"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    },
+    "jump/1": {
+     "file": "body/jump.png",
+     "tags": {
+      "gesture": "jump"
+     },
+     "anchors": {
+      "head": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "head": {
+   "parent": "body",
+   "attach": "head",
+   "assets": {
+    "M": {
+     "file": "head/M.png",
+     "tags": {
+      "angle": "M"
+     },
+     "anchors": {
+      "eyes": [
+       0,
+       0
+      ],
+      "mouth": [
+       0,
+       0
+      ]
+     }
+    },
+    "L": {
+     "file": "head/L.png",
+     "tags": {
+      "angle": "L"
+     },
+     "anchors": {
+      "eyes": [
+       -14,
+       0
+      ],
+      "mouth": [
+       -14,
+       0
+      ]
+     }
+    },
+    "R": {
+     "file": "head/R.png",
+     "tags": {
+      "angle": "R"
+     },
+     "anchors": {
+      "eyes": [
+       14,
+       0
+      ],
+      "mouth": [
+       14,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "eyes": {
+   "parent": "head",
+   "attach": "eyes",
+   "assets": {
+    "happy_L": {
+     "file": "eyes/happy_L.png",
+     "tags": {
+      "emotion": "happy",
+      "gaze": "L"
+     }
+    },
+    "happy_M": {
+     "file": "eyes/happy_M.png",
+     "tags": {
+      "emotion": "happy",
+      "gaze": "M"
+     }
+    },
+    "happy_R": {
+     "file": "eyes/happy_R.png",
+     "tags": {
+      "emotion": "happy",
+      "gaze": "R"
+     }
+    },
+    "happy_blink_1": {
+     "file": "eyes/happy_blink_1.png",
+     "tags": {
+      "emotion": "happy",
+      "blink": 1
+     }
+    },
+    "happy_blink_2": {
+     "file": "eyes/happy_blink_2.png",
+     "tags": {
+      "emotion": "happy",
+      "blink": 2
+     }
+    },
+    "happy_blink_3": {
+     "file": "eyes/happy_blink_3.png",
+     "tags": {
+      "emotion": "happy",
+      "blink": 3
+     }
+    },
+    "sad_L": {
+     "file": "eyes/sad_L.png",
+     "tags": {
+      "emotion": "sad",
+      "gaze": "L"
+     }
+    },
+    "sad_M": {
+     "file": "eyes/sad_M.png",
+     "tags": {
+      "emotion": "sad",
+      "gaze": "M"
+     }
+    },
+    "sad_R": {
+     "file": "eyes/sad_R.png",
+     "tags": {
+      "emotion": "sad",
+      "gaze": "R"
+     }
+    },
+    "sad_blink_1": {
+     "file": "eyes/sad_blink_1.png",
+     "tags": {
+      "emotion": "sad",
+      "blink": 1
+     }
+    },
+    "sad_blink_2": {
+     "file": "eyes/sad_blink_2.png",
+     "tags": {
+      "emotion": "sad",
+      "blink": 2
+     }
+    },
+    "sad_blink_3": {
+     "file": "eyes/sad_blink_3.png",
+     "tags": {
+      "emotion": "sad",
+      "blink": 3
+     }
+    },
+    "worried_L": {
+     "file": "eyes/worried_L.png",
+     "tags": {
+      "emotion": "worried",
+      "gaze": "L"
+     }
+    },
+    "worried_M": {
+     "file": "eyes/worried_M.png",
+     "tags": {
+      "emotion": "worried",
+      "gaze": "M"
+     }
+    },
+    "worried_R": {
+     "file": "eyes/worried_R.png",
+     "tags": {
+      "emotion": "worried",
+      "gaze": "R"
+     }
+    },
+    "worried_blink_1": {
+     "file": "eyes/worried_blink_1.png",
+     "tags": {
+      "emotion": "worried",
+      "blink": 1
+     }
+    },
+    "worried_blink_2": {
+     "file": "eyes/worried_blink_2.png",
+     "tags": {
+      "emotion": "worried",
+      "blink": 2
+     }
+    },
+    "worried_blink_3": {
+     "file": "eyes/worried_blink_3.png",
+     "tags": {
+      "emotion": "worried",
+      "blink": 3
+     }
+    },
+    "angry_L": {
+     "file": "eyes/angry_L.png",
+     "tags": {
+      "emotion": "angry",
+      "gaze": "L"
+     }
+    },
+    "angry_M": {
+     "file": "eyes/angry_M.png",
+     "tags": {
+      "emotion": "angry",
+      "gaze": "M"
+     }
+    },
+    "angry_R": {
+     "file": "eyes/angry_R.png",
+     "tags": {
+      "emotion": "angry",
+      "gaze": "R"
+     }
+    },
+    "angry_blink_1": {
+     "file": "eyes/angry_blink_1.png",
+     "tags": {
+      "emotion": "angry",
+      "blink": 1
+     }
+    },
+    "angry_blink_2": {
+     "file": "eyes/angry_blink_2.png",
+     "tags": {
+      "emotion": "angry",
+      "blink": 2
+     }
+    },
+    "angry_blink_3": {
+     "file": "eyes/angry_blink_3.png",
+     "tags": {
+      "emotion": "angry",
+      "blink": 3
+     }
+    },
+    "surprised_L": {
+     "file": "eyes/surprised_L.png",
+     "tags": {
+      "emotion": "surprised",
+      "gaze": "L"
+     }
+    },
+    "surprised_M": {
+     "file": "eyes/surprised_M.png",
+     "tags": {
+      "emotion": "surprised",
+      "gaze": "M"
+     }
+    },
+    "surprised_R": {
+     "file": "eyes/surprised_R.png",
+     "tags": {
+      "emotion": "surprised",
+      "gaze": "R"
+     }
+    },
+    "surprised_blink_1": {
+     "file": "eyes/surprised_blink_1.png",
+     "tags": {
+      "emotion": "surprised",
+      "blink": 1
+     }
+    },
+    "surprised_blink_2": {
+     "file": "eyes/surprised_blink_2.png",
+     "tags": {
+      "emotion": "surprised",
+      "blink": 2
+     }
+    },
+    "surprised_blink_3": {
+     "file": "eyes/surprised_blink_3.png",
+     "tags": {
+      "emotion": "surprised",
+      "blink": 3
+     }
+    }
+   }
+  },
+  "mouth": {
+   "parent": "head",
+   "attach": "mouth",
+   "assets": {
+    "A_happy": {
+     "file": "mouth/A_happy.png",
+     "tags": {
+      "viseme": "A",
+      "emotion": "happy"
+     }
+    },
+    "A_sad": {
+     "file": "mouth/A_sad.png",
+     "tags": {
+      "viseme": "A",
+      "emotion": "sad"
+     }
+    },
+    "B_happy": {
+     "file": "mouth/B_happy.png",
+     "tags": {
+      "viseme": "B",
+      "emotion": "happy"
+     }
+    },
+    "B_sad": {
+     "file": "mouth/B_sad.png",
+     "tags": {
+      "viseme": "B",
+      "emotion": "sad"
+     }
+    },
+    "C_happy": {
+     "file": "mouth/C_happy.png",
+     "tags": {
+      "viseme": "C",
+      "emotion": "happy"
+     }
+    },
+    "C_sad": {
+     "file": "mouth/C_sad.png",
+     "tags": {
+      "viseme": "C",
+      "emotion": "sad"
+     }
+    },
+    "D_happy": {
+     "file": "mouth/D_happy.png",
+     "tags": {
+      "viseme": "D",
+      "emotion": "happy"
+     }
+    },
+    "D_sad": {
+     "file": "mouth/D_sad.png",
+     "tags": {
+      "viseme": "D",
+      "emotion": "sad"
+     }
+    },
+    "E_happy": {
+     "file": "mouth/E_happy.png",
+     "tags": {
+      "viseme": "E",
+      "emotion": "happy"
+     }
+    },
+    "E_sad": {
+     "file": "mouth/E_sad.png",
+     "tags": {
+      "viseme": "E",
+      "emotion": "sad"
+     }
+    },
+    "F_happy": {
+     "file": "mouth/F_happy.png",
+     "tags": {
+      "viseme": "F",
+      "emotion": "happy"
+     }
+    },
+    "F_sad": {
+     "file": "mouth/F_sad.png",
+     "tags": {
+      "viseme": "F",
+      "emotion": "sad"
+     }
+    },
+    "G_happy": {
+     "file": "mouth/G_happy.png",
+     "tags": {
+      "viseme": "G",
+      "emotion": "happy"
+     }
+    },
+    "G_sad": {
+     "file": "mouth/G_sad.png",
+     "tags": {
+      "viseme": "G",
+      "emotion": "sad"
+     }
+    },
+    "H_happy": {
+     "file": "mouth/H_happy.png",
+     "tags": {
+      "viseme": "H",
+      "emotion": "happy"
+     }
+    },
+    "H_sad": {
+     "file": "mouth/H_sad.png",
+     "tags": {
+      "viseme": "H",
+      "emotion": "sad"
+     }
+    },
+    "X_happy": {
+     "file": "mouth/X_happy.png",
+     "tags": {
+      "viseme": "X",
+      "emotion": "happy"
+     }
+    },
+    "X_sad": {
+     "file": "mouth/X_sad.png",
+     "tags": {
+      "viseme": "X",
+      "emotion": "sad"
+     }
+    }
+   }
+  }
+ },
+ "defaults": {
+  "body": "standing/1",
+  "head": "M",
+  "emotion": "happy",
+  "gaze": "M",
+  "mouth_emotion": "happy"
+ },
+ "emotion_sets": {
+  "happy": [
+   "happy",
+   "surprised"
+  ],
+  "sad": [
+   "sad",
+   "worried",
+   "angry"
+  ]
+ },
+ "blink": {
+  "every_frames": 84,
+  "jitter": 24
+ },
+ "size": [
+  520,
+  1060
+ ]
+}
