@@ -6,6 +6,7 @@
   eyes/<شعور>_<نظرة>.png          happy_M.png  sad_L.png
   eyes/<شعور>_blink_<1..3>.png    happy_blink_1.png
   mouth/<شكل>_<شعور>.png          A_happy.png ... H_happy.png X_happy.png (أقلّها A B C X)
+  mouth/<شكل>_<شعور>_2.png        بديل ثانٍ اختياري للشكل نفسه (C_happy_2.png) يتناوب معه تلقائياً
 
     python scaffold.py new  مجلد_الشخصية  [--id sanad2d]
     python scaffold.py sheet مجلد_الشخصية/character.json  out.png     # كل الأفواه والعيون على الرأس
@@ -41,6 +42,7 @@ def new(folder, cid=None):
     for png in sorted((d / "mouth").glob("*.png")):
         w, h = Image.open(png).size
         vis, _, emo = png.stem.partition("_")
+        emo = re.sub(r"_\d+$", "", emo)               # C_happy_2.png = بديل ثانٍ لشكل C
         mouth[png.stem] = {"file": str(png.relative_to(d)), "pivot": [w // 2, h // 2], "tags": {"viseme": vis.upper(), "emotion": emo or "happy"}}
     rig = {"schema": "naatiq-rig/1", "id": cid or d.name, "root": "body", "z_order": ["body", "head", "eyes", "mouth"],
            "stage": {"flip": False, "at": [585, 0]},

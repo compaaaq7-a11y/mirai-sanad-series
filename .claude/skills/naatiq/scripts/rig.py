@@ -13,6 +13,24 @@ from PIL import Image, ImageOps
 MOUTH_FALLBACK = {"D": "C", "E": "F", "G": "B", "H": "B", "X": "A", "F": "C", "B": "C", "C": "B", "A": "X"}
 
 
+def transform_piece(img, scale=1.0, rot=0.0, mirror=False, shift=(0, 0)):
+    """يكبّر/يدير/يعكس الجزء المرئي من صورة الابن حول مركزه هو (لا حول زاوية اللوحة)،
+    فيصلح للأفواه المقصوصة والأفواه المرسومة على لوحة الرأس كاملة. يعيد (الصورة، إزاحة الزاوية العليا)."""
+    bb = img.getchannel("A").getbbox()
+    if not bb:
+        return img, (0, 0)
+    piece = img.crop(bb)
+    cx, cy = (bb[0] + bb[2]) / 2 + shift[0], (bb[1] + bb[3]) / 2 + shift[1]
+    if mirror:
+        piece = ImageOps.mirror(piece)
+    sx, sy = (scale, scale) if isinstance(scale, (int, float)) else scale
+    if (sx, sy) != (1, 1):
+        piece = piece.resize((max(1, round(piece.width * sx)), max(1, round(piece.height * sy))), Image.LANCZOS)
+    if rot:
+        piece = piece.rotate(rot, resample=Image.BICUBIC, expand=True)
+    return piece, (round(cx - piece.width / 2), round(cy - piece.height / 2))
+
+
 def load_json(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -61,6 +79,13 @@ class Rig:
                 return next(iter(assets))
             keys.pop()
 
+    def mouth_variants(self, viseme):
+        """أكبر عدد بدائل لهذا الشكل في أي شعور (1 إن لم يكن له بديل)."""
+        from collections import Counter
+        c = Counter(a.get("tags", {}).get("emotion") for a in self.parts["mouth"]["assets"].values()
+                    if a.get("tags", {}).get("viseme") == viseme)
+        return max(c.values()) if c else 1
+
     def tag_values(self, part, tag):
         return sorted({str(a.get("tags", {}).get(tag)) for a in self.parts[part]["assets"].values() if tag in a.get("tags", {})})
 
@@ -70,14 +95,16 @@ class Rig:
             return value
         if value.startswith("@"):
             return value[1:]
-        seen, v = set(), value
+        v, _, var = value.partition(":")                 # "C:1" = البديل الثاني لشكل C إن وُجد (مأخوذ من pytoon)
+        var = int(var or 0)
+        seen = set()
         while v and v not in seen:
             seen.add(v)
             for want_emotion in ([emotion] if emotion else []) + [None]:
-                for aid, a in assets.items():
-                    t = a.get("tags", {})
-                    if t.get("viseme") == v and (want_emotion is None or t.get("emotion") == want_emotion):
-                        return aid
+                hits = [aid for aid, a in assets.items() if a.get("tags", {}).get("viseme") == v
+                        and (want_emotion is None or a.get("tags", {}).get("emotion") == want_emotion)]
+                if hits:
+                    return hits[var % len(hits)]
             v = MOUTH_FALLBACK.get(v)
         return next(iter(assets))
 
@@ -109,6 +136,7 @@ class Rig:
             if anc is None:
                 continue
             at, box = (anc["at"], anc.get("box")) if isinstance(anc, dict) else (anc, None)
+            tf = {k: anc[k] for k in ("scale", "rot", "mirror", "shift") if isinstance(anc, dict) and k in anc}
             box = box or casset.get("box") or cpart.get("box")
             flip = casset.get("flip", cpart.get("flip", False))
             if flip and self.legacy:
@@ -119,7 +147,10 @@ class Rig:
                 cimg = ImageOps.mirror(cimg)
             pv = casset.get("pivot", cpart.get("pivot", [0, 0]))
             pos = (int(at[0] - pv[0]), int(at[1] - pv[1]))
-            if self.legacy:                              # لصق synctoon نفسه (قناع ألفا) لمطابقة حرفية
+            if tf:                                       # ضبط الابن لهذه الوضعية بعينها (مأخوذ من pytoon)
+                cimg, off = transform_piece(cimg, **tf)
+                pos = (pos[0] + off[0], pos[1] + off[1])
+            if self.legacy:                             # لصق synctoon نفسه (قناع ألفا) لمطابقة حرفية
                 img.paste(cimg, pos, cimg)
             else:
                 layer = Image.new("RGBA", img.size, (0, 0, 0, 0))

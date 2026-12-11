@@ -27,14 +27,20 @@ def pick(options, available, rnd=None):
     return rnd.choice(opts) if rnd else opts[0]
 
 
-def rule_tags(words, rigs, seed):
+PAUSE = 0.35   # ثوانٍ: وقفة نَفَس بين كلمتين تبدأ عندها جملة جديدة وإيماءة جديدة (فكرة من pytoon)
+
+
+def rule_tags(words, rigs, seed, pause=PAUSE):
+    """الجملة تنتهي عند موضع نَفَس: علامة ترقيم، أو صمت بين كلمتين، أو "br" (نهاية سطر في الكلمات أو مقطع whisper).
+    كلمات الأغاني من whisper متلاصقة وبلا ترقيم غالباً، فتكون "br" هي ما يغيّر الإيماءة في بداية الجملة لا وسطها."""
     rnd = random.Random(seed)
     tags = []
     sentence = 0
     for i, w in enumerate(words):
         t = w["word"]
         bare = re.sub(r"[^\w]", "", t)
-        if i and re.search(r"[.!?؟،,…]$", words[i - 1]["word"]):
+        prev = words[i - 1] if i else None
+        if prev and (prev.get("br") or re.search(r"[.!?؟،,…]$", prev["word"]) or w["start"] - prev["end"] >= pause):
             sentence += 1
         emo = "happy"
         if bare in AR_SAD or bare.lower() in EN_SAD:
@@ -123,6 +129,15 @@ def build(words, cast, fps, frames, seed=7, background=None, use_llm=False, size
         talk = [g for g in TALK_GESTURES if g in gestures] or gestures
         idle = pick(SILENT_GESTURES, gestures) or d.get("body", "").split("/")[0] or gestures[0]
         heads = rig.tag_values("head", "angle")
+        gest_of, prev_g = {}, None                      # إيماءة لكل جملة، ولا تتكرر إيماءة جملتين متتاليتين
+        for bt in base_tags:
+            s = bt["sentence"]
+            if s not in gest_of:
+                k = int(bt["g"] * len(talk)) % len(talk)
+                if len(talk) > 1 and talk[k] == prev_g:
+                    k = (k + 1) % len(talk)
+                gest_of[s] = prev_g = talk[k]
+        last_vis, var = None, {}
         st = [{"body": rig.find("body", gesture=idle), "head": d.get("head", heads[0] if heads else None),
                "eyes": rig.find("eyes", emotion=emotion_for(rig, d.get("emotion", "happy")), gaze="M"), "mouth": "X",
                "mouth_emotion": d.get("mouth_emotion", "happy")} for _ in range(frames)]
@@ -133,7 +148,7 @@ def build(words, cast, fps, frames, seed=7, background=None, use_llm=False, size
             bt = base_tags[i]
             emo = emotion_for(rig, (tags[i]["emotion"] if tags and tags[i]["emotion"] else bt["emotion"]))
             if i in speaks:
-                g = tags[i]["gesture"] if tags and tags[i]["gesture"] else talk[int(bt["g"] * len(talk)) % len(talk)]
+                g = tags[i]["gesture"] if tags and tags[i]["gesture"] else gest_of[bt["sentence"]]
                 hd = tags[i]["head"] if tags and tags[i]["head"] else ("M" if bt["sentence"] % 3 else (heads[bt["sentence"] % len(heads)] if heads else "M"))
             else:
                 g, hd = idle, ("L" if ci == 0 else "R") if len(cast) > 1 and "L" in heads else "M"   # المستمع ينظر إلى المتكلّم
@@ -144,8 +159,14 @@ def build(words, cast, fps, frames, seed=7, background=None, use_llm=False, size
                     st[f].update(body=body, head=hd, eyes=eyes, mouth_emotion=mouth_emotion(rig, emo))
             if i in speaks:
                 for v, a, b in spread(w["word"], w["start"], w["end"], fps):
+                    mv = v
+                    if rig.mouth_variants(v) > 1:        # الشكل نفسه مرتين متتاليتين ← البديل الآخر (فكرة من pytoon)
+                        if v == last_vis:
+                            var[v] = var.get(v, 0) + 1
+                        mv = f"{v}:{var.get(v, 0) % rig.mouth_variants(v)}"
+                    last_vis = v
                     for f in range(a, min(b + 1, frames)):
-                        st[f]["mouth"] = v
+                        st[f]["mouth"] = mv
         overrides = []
         bl = rig.data.get("blink", {"every_frames": 80, "jitter": 20})
         f = int(bl["every_frames"] * (0.5 + rnd.random()))

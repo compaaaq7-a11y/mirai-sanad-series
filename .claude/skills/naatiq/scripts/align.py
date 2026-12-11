@@ -27,6 +27,8 @@ def transcribe(audio, language=None, model="medium"):
             t = w.word.strip()
             if t:
                 words.append({"word": t, "start": round(w.start, 3), "end": round(w.end, 3)})
+        if words:
+            words[-1]["br"] = True                       # نهاية مقطع whisper = موضع نَفَس
     return words, info.language, info.duration
 
 
@@ -74,13 +76,33 @@ def even_split(script_words, duration, lead=0.3):
     return out
 
 
+def line_ends(script_text):
+    """فهارس آخر كلمة في كل سطر من النص (نهاية السطر في كلمات الأغنية = موضع نَفَس)."""
+    out, n = set(), 0
+    for line in script_text.splitlines():
+        k = len(line.split())
+        if k:
+            n += k
+            out.add(n - 1)
+    return out
+
+
+def mark_breaths(words, ends):
+    for i in ends:
+        if i < len(words):
+            words[i]["br"] = True
+    return words
+
+
 def align(audio, script_text=None, language=None, model="medium", duration=None, no_asr=False):
     script_words = script_text.split() if script_text else None
+    ends = line_ends(script_text) if script_text else set()
     if no_asr:
-        return {"source": "even", "words": even_split(script_words, duration)}
+        return {"source": "even", "words": mark_breaths(even_split(script_words, duration), ends)}
     heard, lang, dur = transcribe(audio, language, model)
     if script_words:
-        return {"source": f"whisper-{model}+script", "language": lang, "duration": dur, "words": fit_script(script_words, heard), "heard": heard}
+        words = mark_breaths(fit_script(script_words, heard), ends)
+        return {"source": f"whisper-{model}+script", "language": lang, "duration": dur, "words": words, "heard": heard}
     return {"source": f"whisper-{model}", "language": lang, "duration": dur, "words": heard}
 
 
