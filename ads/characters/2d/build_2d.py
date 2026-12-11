@@ -225,11 +225,12 @@ DAD_HEAD = """
 <circle cx="164" cy="320" r="36" fill="url(#skinS)"/><circle cx="436" cy="320" r="36" fill="url(#skinS)"/>
 <path d="M168 300 Q 168 172 300 162 Q 432 172 432 300 L 432 360 Q 432 470 300 478 Q 168 470 168 360 Z" fill="url(#skinS)"/>
 <g transform="translate({hx} 0)">
-<path d="M166 300 Q 150 190 230 156 Q 300 126 372 152 Q 452 182 434 300 Q 424 236 392 218 Q 340 236 300 224 Q 250 214 214 230 Q 180 250 166 300 Z" fill="url(#hairD)"/>
-<path d="M230 190 q 30 -14 60 -4 M310 182 q 30 -10 56 6" fill="none" stroke="#6b4a30" stroke-width="4" opacity=".8"/>
+<path d="M168 300 Q 158 236 186 200 Q 196 150 250 128 Q 300 92 368 108 Q 430 120 446 170 Q 458 214 434 250 L 432 300 Q 426 262 410 246 Q 392 236 368 240 Q 326 228 296 214 Q 266 230 230 232 Q 196 244 180 276 Z" fill="url(#hairD)"/>
+<path d="M214 186 Q 270 132 352 128 Q 410 128 438 168" fill="none" stroke="#6b4a30" stroke-width="5" opacity=".85"/>
+<path d="M240 214 Q 290 166 360 160 M300 120 Q 352 112 400 136" fill="none" stroke="#6b4a30" stroke-width="4" opacity=".7"/>
+<path d="M172 292 Q 170 262 182 246 M430 296 Q 434 268 428 252" fill="none" stroke="#2e1d12" stroke-width="10" opacity=".5"/>
 </g>
-<path d="M170 350 Q 172 452 300 476 Q 428 452 430 350 Q 420 410 384 420 Q 340 440 300 432 Q 260 440 216 420 Q 180 410 170 350 Z" fill="url(#hairD)" opacity=".92"/>
-<path d="M{m0} 404 Q {m1} 390 {mx} 400 Q {m2} 390 {m3} 404 Q {mx} 414 {m0} 404 Z" fill="url(#hairD)" stroke-width="4"/>
+<path d="M{m0} 408 Q {m1} 386 {mx} 398 Q {m2} 386 {m3} 408 Q {m2} 404 {mx} 410 Q {m1} 404 {m0} 408 Z" fill="url(#hairD)" stroke-width="4"/>
 <path d="M{nx} 352 Q {nx2} 370 {nx3} 376" fill="none" stroke-width="6"/>
 <ellipse cx="{c1}" cy="382" rx="26" ry="15" fill="url(#cheek)" stroke="none" opacity=".7"/><ellipse cx="{c2}" cy="382" rx="26" ry="15" fill="url(#cheek)" stroke="none" opacity=".7"/>
 """
@@ -258,10 +259,11 @@ def dad_body(g):
 CHARS["baba"] = {
     "name": "بابا", "W": 600, "H": 1500, "T": "", "skin": "url(#skinS)",
     "head": DAD_HEAD,
-    "head_args": lambda d: {"hx": d * 0.4, "m0": 252 + d, "m1": 276 + d, "mx": 300 + d, "m2": 324 + d, "m3": 348 + d, "nx": 298 + d, "nx2": 308 + d, "nx3": 292 + d, "c1": 226 + d, "c2": 374 + d},
+    "head_args": lambda d: {"hx": d * 0.4, "m0": 246 + d, "m1": 272 + d, "mx": 300 + d, "m2": 328 + d, "m3": 354 + d, "nx": 298 + d, "nx2": 308 + d, "nx3": 292 + d, "c1": 226 + d, "c2": 374 + d},
     "body": dad_body, "g": gestures((190, 580), (410, 580), (166, 880), (434, 880), up=240),
     "eyes": {"c": [(250, 312), (350, 312)], "rx": 29, "ry": 31, "ir": 20, "pr": 11, "iris": "#3a2410", "brow": "#2e1d12", "bw": 11, "lash": False, "skin": "url(#skinS)"},
-    "mouth": {"c": (300, 428), "w": 36, "lip": "#7a2a2a"},
+    "mouth": {"c": (300, 432), "w": 36, "lip": "#7a2a2a"},
+    "head_dy": 34,
 }
 
 # ------------------------------------------------------------------ العيون والحواجب
@@ -387,7 +389,7 @@ def build(only=None):
             parts[part][aid] = {"file": file, "tags": tags, **(extra or {})}
 
         for g, arms in c["g"].items():
-            add("body", f"{g}/1", f"body/{g}.png", c["body"](arms), {"gesture": g}, {"anchors": {"head": [0, 0]}})
+            add("body", f"{g}/1", f"body/{g}.png", c["body"](arms), {"gesture": g}, {"anchors": {"head": [0, c.get("head_dy", 0)]}})
         for ang, dx in (("M", 0), ("L", -14), ("R", 14)):
             hb = c["head"].format(**c["head_args"](dx))
             if T:
