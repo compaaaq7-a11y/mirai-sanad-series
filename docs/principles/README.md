@@ -7,4 +7,4 @@
 |---|---|---|---|
 | 1 | احرس نافذة السياق (guard the context window) | 11 ديسمبر 2026 | [01-guard-the-context-window.md](01-guard-the-context-window.md) |
 | 2 | التنفيذ الموفّر (tao-token-efficient-execution) | 11 ديسمبر 2026 | [02-token-efficient-execution.md](02-token-efficient-execution.md) |
-| 3 | الإتقان أولاً وتجنّب الهدر (precision-first) | 11 ديسمبر 2026 | [03-precision-first.md](03-precision-first.md) |
+| 3 | الإتقان أولاً وتجنّب الهدر (precision-first) — النسخة 2 | 11 ديسمبر 2026 | [03-precision-first.md](03-precision-first.md) |
