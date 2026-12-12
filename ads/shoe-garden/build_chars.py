@@ -14,6 +14,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "characters", "2d"))
 import build_2d as B  # noqa: E402
+import skeleton2d as SK  # noqa: E402
+
+B.arm = SK.arm          # كل الأذرع (سند، ميراي، ماما) بالهيكل: طول ثابت، ومرفق بالحلّ العكسي
 
 OUT = os.path.join(HERE, "chars")
 os.makedirs(OUT, exist_ok=True)
@@ -102,9 +105,9 @@ def sanad_top(g, sk):
 <path d="M206 474 Q 260 506 314 474" fill="none" stroke="#1f7268" stroke-width="12"/>
 <path d="M300 560 l8 -16 l8 16 l17 2 l-13 11 l4 17 l-16 -9 l-16 9 l4 -17 l-13 -11 Z" fill="#ffd25a" stroke-width="3"/>
 {B.arm((172, 520), lc, le, sk, sk)}
-{sleeve((172, 520), lc, "url(#tealT)")}
+{sleeve((172, 520), SK.elbow_of((172, 520), lc, le), "url(#tealT)")}
 {B.arm((348, 520), rc, re_, sk, sk)}
-{sleeve((348, 520), rc, "url(#tealT)")}
+{sleeve((348, 520), SK.elbow_of((348, 520), rc, re_), "url(#tealT)")}
 <rect x="230" y="428" width="60" height="62" rx="20" fill="{sk}"/>
 """
 
@@ -112,8 +115,10 @@ def sanad_top(g, sk):
 def sanad_stand(feet):
     def body(g):
         sk = "url(#skinS)"
-        return (leg((212, 860), (210, 982), sk, 58) + leg((308, 860), (310, 982), sk, 58)
-                + foot(204, 1008, feet, sk, -1) + foot(316, 1008, feet, sk, 1)
+        # الورك تحت السروال، والكاحل فوق القدم على خطّ الأرض؛ الركبتان تنثنيان قليلاً للخارج
+        l = SK.leg("sanad", (212, 786), (210, 982), sk, 58, hint=(150, 880), label="ساق يسرى واقفاً")
+        r = SK.leg("sanad", (308, 786), (310, 982), sk, 58, hint=(370, 880), label="ساق يمنى واقفاً")
+        return (l[0] + r[0] + foot(204, 1008, feet, sk, -1) + foot(316, 1008, feet, sk, 1)
                 + '<path d="M170 700 H350 L358 878 H272 L262 830 L248 878 H162 Z" fill="url(#shortsB)"/>'
                 + '<path d="M166 862 H248 M272 862 H356" stroke="#24467f" stroke-width="6"/>'
                 + sanad_top(g, sk))
@@ -129,25 +134,29 @@ def sanad_grass(g):
     (lc, le), (rc, re_) = g
     held = g[1][1][1] < 690          # وضعية الإمساك: اليدان على الساق المرفوعة
     # الساق اليسرى ممدودة إلى اليسار، والإبهام في الجهة الداخلية (نحو الجسم)
-    s = (leg((215, 1000), (118, 1028), sk, 58) + sole(96, 1010, sk, rot=-28, k=0.95, flip=True)
+    lv = SK.leg("sanad", (215, 1000), (118, 1028), sk, 58, hint=(170, 1050), fore=(0.52, 0.52), label="ساق ممدودة يسرى")
+    s = (lv[0] + sole(lv[2][0] - 22, lv[2][1] - 18, sk, rot=-28, k=0.95, flip=True)
          + f'<g transform="translate(0 {DY_SIT})"><path d="M170 700 H350 L372 790 Q 260 812 148 790 Z" fill="url(#shortsB)"/>'
          + sanad_top(g, sk) + "</g>")
     if held:
         # ثلاث طبقات لكلٍّ حدّها: الجسم، ثم الساق المصابة مرفوعة بقدمها، ثم الذراعان واليدان على الساق تحت الركبة
         # الساق المصابة تخرج من خلف السروال مرفوعة الركبة، واليدان (مع القميص كاملاً بحدّ واحد متصل) فوقها
-        leg_up = leg2((305, 1000), (388, 962), (428, 892), sk, 58) + sole(446, 852, sk, rot=26, k=1.18)
+        up = SK.leg("sanad", (305, 1000), (428, 892), sk, 58, hint=(420, 990), fore=(0.85, 1.0), label="ساق مرفوعة")
+        leg_up = up[0] + sole(up[2][0] + 18, up[2][1] - 40, sk, rot=26, k=1.18)
         # الذراع اليسرى تعبر فوق الجذع إلى الركبة: يبقى حدّها كي لا تذوب في القميص
-        return [leg_up, s.replace(f'<path d="M{SL_S[0]} {SL_S[1]} Q', f'<path data-x="1" d="M{SL_S[0]} {SL_S[1]} Q')]
+        return [leg_up, s.replace(f'<path d="M{SL_S[0]:.1f} {SL_S[1]:.1f} L', f'<path data-x="1" d="M{SL_S[0]:.1f} {SL_S[1]:.1f} L')]
     # راحة: الساقان ممدودتان على شكل حرف V، والقدمان قائمتان على الكعب
-    return [leg((305, 1000), (402, 1028), sk, 58) + sole(424, 1010, sk, rot=28, k=0.95), s]
+    rv = SK.leg("sanad", (305, 1000), (402, 1028), sk, 58, hint=(350, 1050), fore=(0.52, 0.52), label="ساق ممدودة يمنى")
+    return [rv[0] + sole(rv[2][0] + 22, rv[2][1] - 18, sk, rot=28, k=0.95), s]
 
 
 def sanad_bench(feet_l, feet_r):
     def body(g):
         sk = "url(#skinS)"
         # جلسة أمامية: الفخذان متّجهان نحو المشاهد (حِجر قصير عريض) والركبتان على حافة المقعد، والساقان تتدلّيان أمامها
-        return (leg((214, 884), (210, 1006), sk, 56) + leg((306, 884), (310, 1006), sk, 56)
-                + foot(200, 1022, feet_l, sk, -1) + foot(324, 1022, feet_r, sk, 1)
+        l = SK.leg("sanad", (214, 858), (210, 984), sk, 56, hint=(180, 900), fore=(0.3, 1.0), label="ساق يسرى على المقعد")
+        r = SK.leg("sanad", (306, 858), (310, 984), sk, 56, hint=(340, 900), fore=(0.3, 1.0), label="ساق يمنى على المقعد")
+        return (l[0] + r[0] + foot(l[2][0] - 10, l[2][1] + 16, feet_l, sk, -1) + foot(r[2][0] + 14, r[2][1] + 16, feet_r, sk, 1)
                 + f'<g transform="translate(0 {DY_BENCH})"><path d="M166 700 H354 L376 790 Q 380 812 350 812 Q 300 816 262 800 Q 220 816 170 812 Q 140 812 144 790 Z" fill="url(#shortsB)"/>'
                 + '<path d="M262 752 V 800" stroke-width="5" fill="none"/>'
                 + sanad_top(g, sk) + "</g>")
@@ -166,29 +175,33 @@ def mirai_top(g, sk):
 <path d="M214 470 Q 222 506 260 508 Q 298 506 306 470 Q 284 488 260 488 Q 236 488 214 470 Z" fill="#fff" stroke-width="6"/>
 <path d="M260 650 C 240 628 220 650 240 668 L260 688 L280 668 C 300 650 280 628 260 650 Z" fill="#fff" stroke-width="5"/>
 {B.arm((182, 520), lc, le, sk, sk, w=46, hand_r=26)}
-{sleeve((182, 520), lc, "url(#pinkT)", 60, 56, "#c94f80")}
+{sleeve((182, 520), SK.elbow_of((182, 520), lc, le), "url(#pinkT)", 60, 56, "#c94f80")}
 {B.arm((338, 520), rc, re_, sk, sk, w=46, hand_r=26)}
-{sleeve((338, 520), rc, "url(#pinkT)", 60, 56, "#c94f80")}
+{sleeve((338, 520), SK.elbow_of((338, 520), rc, re_), "url(#pinkT)", 60, 56, "#c94f80")}
 <rect x="234" y="428" width="52" height="60" rx="18" fill="{sk}"/>
 """
 
 
 def mirai_stand(g):
     sk = "url(#skinM)"
-    return (leg((222, 830), (218, 982), sk, 52) + leg((298, 830), (302, 982), sk, 52)
+    l = SK.leg("mirai", (222, 786), (218, 982), sk, 52, hint=(160, 880), label="ساق يسرى واقفة")
+    r = SK.leg("mirai", (298, 786), (302, 982), sk, 52, hint=(360, 880), label="ساق يمنى واقفة")
+    return (l[0] + r[0]
             + foot(210, 1008, "shoe", sk, -1, "url(#shoeP)") + foot(312, 1008, "shoe", sk, 1, "url(#shoeP)") + mirai_top(g, sk))
 
 
 def mirai_grass(g):
     """جالسة على العشب: الساق اليمنى ممدودة بحذائها، واليسرى مثنيّة تلبس حذاءها."""
     sk = "url(#skinM)"
-    return [leg((300, 1000), (402, 1026), sk, 52) + foot(428, 1022, "shoe", sk, 1, "url(#shoeP)", rot=80)
-            + leg2((215, 995), (90, 880), (96, 966), sk, 52) + foot(94, 984, "shoe", sk, -1, "url(#shoeP)", rot=-20),
+    rv = SK.leg("mirai", (300, 1000), (402, 1026), sk, 52, hint=(350, 1050), fore=(0.52, 0.52), label="ساق ممدودة")
+    bent = SK.leg("mirai", (215, 995), (96, 966), sk, 52, hint=(90, 880), fore=(0.75, 0.85), label="ساق مثنيّة")
+    return [rv[0] + foot(rv[2][0] + 26, rv[2][1] - 4, "shoe", sk, 1, "url(#shoeP)", rot=80)
+            + bent[0] + foot(bent[2][0] - 2, bent[2][1] + 18, "shoe", sk, -1, "url(#shoeP)", rot=-20),
             f'<g transform="translate(0 {DY_SIT})">' + mirai_top(g, sk) + "</g>"]
 
 
 # ------------------------------------------------------------------ ماما: الذراعان طبقة مستقلة بحدّها (الكمّ البنفسجي على الفستان البنفسجي)
-ARM_RE = re.compile(r'<path d="M\d+ \d+ Q [^"]*" fill="none" stroke="#3a2416"[^>]*/><path d="M\d+ \d+ Q [^"]*" fill="none" stroke="url\(#purple\)"[^>]*/>(?:<circle [^>]*/>){1,2}')
+ARM_RE = re.compile(r'<path d="M[\d.]+ [\d.]+ L[^"]*" stroke="#3a2416"[^>]*/><path d="M[\d.]+ [\d.]+ L[^"]*" stroke="url\(#purple\)"[^>]*/>(?:<circle [^>]*/>){1,2}')
 
 
 def mom_stand(g):
@@ -210,7 +223,7 @@ def mom_kneel(g):
     body = f"""
 <g transform="translate(0 {DY_KNEEL})">
 <!-- جاثية: الثوب ينبسط على الأرض حولها، والركبتان بارزتان تحت القماش في الأمام -->
-<path d="M196 590 Q 300 556 404 590 L444 880 Q 548 950 556 1000 Q 480 1022 412 1008 Q 372 1034 300 1012 Q 228 1034 188 1008 Q 120 1022 44 1000 Q 52 950 156 880 Z" fill="url(#purple)"/>
+<path d="M196 590 Q 300 556 404 590 L444 880 Q 516 950 524 1000 Q 462 1020 412 1008 Q 372 1034 300 1012 Q 228 1034 188 1008 Q 120 1022 44 1000 Q 52 950 156 880 Z" fill="url(#purple)"/>
 <path d="M252 880 Q 236 950 238 1018 M348 880 Q 364 950 362 1018 M156 900 Q 120 950 110 1006 M444 900 Q 480 950 490 1006" fill="none" stroke="#6b4d93" stroke-width="5" opacity=".7"/>
 <path d="M214 820 Q 300 836 386 820 L390 862 Q 300 878 210 862 Z" fill="#e9c46a"/>
 <circle cx="300" cy="846" r="14" fill="#e9c46a"/>
@@ -228,8 +241,11 @@ def walk_g(sl, sr, cx, k=1.0):
         "walk_a": (((sl[0] - 50 * k, sl[1] + 80), (sl[0] - 80 * k, sl[1] + 160)), ((sr[0] + 20 * k, sr[1] + 100), (sr[0] + 50 * k, sr[1] + 175))),
         "walk_b": (((sl[0] - 20 * k, sl[1] + 100), (sl[0] - 50 * k, sl[1] + 175)), ((sr[0] + 50 * k, sr[1] + 80), (sr[0] + 80 * k, sr[1] + 160))),
         "hold": (((sl[0] + 10, sl[1] + 120), (cx - 40, sl[1] + 150)), ((sr[0] - 10, sr[1] + 120), (cx + 40, sr[1] + 150))),
-        "offer": (((sl[0] + 10, sl[1] + 60), (cx - 50, sl[1] + 80)), ((sr[0] + 60, sr[1] + 40), (sr[0] + 120, sr[1] + 60))),
+        # تقدّم شيئاً بيديها معاً إلى الأمام (اليدان متجاورتان تحت الشيء المحمول، ضمن طول الذراع)
+        "offer": (((sl[0] + 80, sl[1] + 90), (cx + 100, sl[1] + 65)), ((sr[0] + 60, sr[1] + 40), (sr[0] + 120, sr[1] + 60))),
     })
+    # الإشارة: ذراع ممدودة بطولها كاملاً مائلةً للأسفل (اللوحة لا تتّسع لمدّها أفقياً)
+    g["pointing"] = (((sl[0] - 70, sl[1] + 40), (sl[0] - 150, sl[1] + 108)), g["standing"][1])
     return g
 
 
@@ -243,27 +259,27 @@ GM = walk_g(SL_M, SR_M, 260)
 
 # جالس على العشب: اليدان على القدم المرفوعة / على العشب / على الركبة
 SIT_S = shift({
-    "hold_foot": (((SL_S[0] + 40, SL_S[1] + 160), (344, 700)), ((SR_S[0] + 26, SR_S[1] + 90), (398, 670))),
-    "rest": (((SL_S[0] - 50, SL_S[1] + 100), (100, 700)), ((SR_S[0] + 50, SR_S[1] + 100), (420, 700))),
-    "standing": (((SL_S[0] - 50, SL_S[1] + 100), (100, 700)), ((SR_S[0] + 60, SR_S[1] + 60), (400, 560))),
+    "hold_foot": (((SL_S[0] + 40, SL_S[1] + 160), (322, 640)), ((SR_S[0] + 26, SR_S[1] + 90), (398, 670))),
+    "rest": (((SL_S[0] - 50, SL_S[1] + 100), (106, 690)), ((SR_S[0] + 50, SR_S[1] + 100), (414, 690))),
+    "standing": (((SL_S[0] - 50, SL_S[1] + 100), (106, 690)), ((SR_S[0] + 60, SR_S[1] + 60), (400, 560))),
 }, 0)
 BENCH_S = shift({
-    "rest": (((SL_S[0] - 60, SL_S[1] + 90), (96, 720)), ((SR_S[0] + 60, SR_S[1] + 90), (424, 720))),
+    "rest": (((SL_S[0] - 60, SL_S[1] + 90), (110, 690)), ((SR_S[0] + 60, SR_S[1] + 90), (410, 690))),
     "happy": (((SL_S[0] - 90, SL_S[1] - 20), (SL_S[0] - 125, SL_S[1] - 140)), ((SR_S[0] + 90, SR_S[1] - 20), (SR_S[0] + 125, SR_S[1] - 140))),
-    "reach": (((SL_S[0] - 40, SL_S[1] + 150), (150, 760)), ((SR_S[0] + 40, SR_S[1] + 150), (370, 760))),
+    "reach": (((SL_S[0] - 40, SL_S[1] + 120), (196, 702)), ((SR_S[0] + 40, SR_S[1] + 120), (324, 702))),
 }, 0)
 BENCH_S["standing"] = BENCH_S["rest"]
 SIT_M = shift({
-    "shoe": (((SL_M[0] - 70, SL_M[1] + 100), (86, 690)), ((SR_M[0] - 40, SR_M[1] + 170), (120, 700))),
-    "standing": (((SL_M[0] - 40, SL_M[1] + 110), (120, 720)), ((SR_M[0] + 40, SR_M[1] + 110), (400, 720))),
+    "shoe": (((SL_M[0] - 70, SL_M[1] + 100), (86, 690)), ((SR_M[0] + 50, SR_M[1] + 90), (350, 700))),
+    "standing": (((SL_M[0] - 40, SL_M[1] + 110), (130, 700)), ((SR_M[0] + 40, SR_M[1] + 110), (390, 700))),
 }, 0)
 GMOM = B.gestures((206, 600), (394, 600), (176, 880), (424, 880), up=230)
 GMOM.update({"point_down": (((150, 720), (120, 840)), ((470, 700), (520, 860)))})
 KNEEL = shift({
-    "pat": (((150, 760), (110, 900)), ((520, 700), (700, 760))),
-    "care": (((180, 800), (210, 950)), ((420, 800), (390, 950))),
+    "pat": (((150, 760), (170, 860)), ((520, 680), (644, 731))),      # اليسرى على ركبتها، واليمنى على كتف سند بطول ذراعها الحقيقي
+    "care": (((180, 800), (210, 870)), ((420, 800), (390, 870))),
     "standing": (((176, 760), (176, 880)), ((424, 760), (424, 880))),
-    "reach_r": (((300, 700), (500, 690)), ((500, 600), (690, 640))),
+    "reach_r": (((300, 700), (476, 680)), ((500, 600), (674, 627))),
 }, 0)
 
 
@@ -303,5 +319,12 @@ CH = {
 if __name__ == "__main__":
     B.HERE = OUT
     B.CHARS.clear()
+    for cid, c in CH.items():                      # اسم الشخصية والوضعية في تقرير الهيكل
+        def tagged(arms, f=c["body"], cid=cid, gs=c["g"]):
+            SK.CONTEXT["who"] = f"{cid}/" + next((k for k, v in gs.items() if v is arms), "?")
+            return f(arms)
+        c["body"] = tagged
     B.CHARS.update(CH)
     B.build(sys.argv[1:] or None)
+    if not SK.report("(كل الوضعيات)"):
+        sys.exit("✗ الهيكل فيه أخطاء — لا إخراج قبل إصلاحها")

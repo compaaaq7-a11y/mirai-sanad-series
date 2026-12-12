@@ -246,17 +246,17 @@ def shot_pat(F):
     F.obj("twig", 1420, 960, 0.9, 0, "thorn", flip=True)
     F.shadow(1150, 1000, 300)
     F.char("sanad_grass", 1150, 1012, S2, "hold_foot" if t < 22.2 else "rest", "L", "happy" if t > 23.0 else "sad", "L")
-    momk = [(20.6, -260), (22.2, 925)]
+    momk = [(20.6, -260), (22.2, 951)]
     ax = kf(t, momk)
     if t < 22.2:
         F.shadow(ax, 994, 240)
         F.char("mama", ax, 998 + bob(t, True, 3, 5), S2, "standing", "R", "worried", "R")
     else:
-        F.shadow(938, 1000, 320)
-        F.char("mama_kneel", 938, 1004, S2, "pat" if t > 22.4 else "standing", "R", "happy", "R")
+        F.shadow(964, 1000, 320)
+        F.char("mama_kneel", 964, 1004, S2, "pat" if t > 22.4 else "standing", "R", "happy", "R")
 
 
-BENCH_X, SEAT_Y, MOM_BX = 1060, 820, 880
+BENCH_X, SEAT_Y, MOM_BX = 1060, 820, 888
 
 
 def bench_sanad(F, cid, g="rest", emo="happy", head="M", gaze="M"):
@@ -289,8 +289,8 @@ def shot_shoes(F):
     F.char("mirai", mx, 995 + bob(t, mv), S2, "offer" if t < 30.6 else "happy" if t > 34.4 else "standing",   # تمشي والحذاء بين يديها
            "L", "happy", "L", flip=True)
     if t < 30.6:
-        F.obj("shoe", mx - 112, 770, 0.7, 0, "shoes")
-        F.obj("shoe", mx - 62, 774, 0.7, 0, "shoes")
+        F.obj("shoe", mx - 96, 770, 0.7, 0, "shoes")          # فوق يديها تماماً (موضع اليدين من الهيكل)
+        F.obj("shoe", mx - 52, 774, 0.7, 0, "shoes")
     elif t < 32.6:
         F.obj("shoe", BENCH_X - 30, 806, 0.62, 0, "shoes")
         F.obj("shoe", BENCH_X + 30, 808, 0.62, 0, "shoes")
