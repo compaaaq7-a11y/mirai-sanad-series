@@ -1,0 +1,47 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 112,
+ "key": "E-flat major",
+ "base": "whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+ "lufs": -14.1,
+ "true_peak": -1.5,
+ "duration": 30.0,
+ "cues": [
+  {
+   "name": "الدخول",
+   "from": 0,
+   "to": 5.0,
+   "caption": "tidy symmetrical march, harpsichord melody, pizzicato strings, ticking woodblock, playful, whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+   "seed": 7140
+  },
+  {
+   "name": "الكعكة الواحدة",
+   "from": 5.0,
+   "to": 13.4,
+   "caption": "curious playful tension, staccato harpsichord, plucked pizzicato, glockenspiel accents, tiptoe, whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+   "seed": 7141
+  },
+  {
+   "name": "غير عادل",
+   "from": 13.4,
+   "to": 17.4,
+   "caption": "small sad pause, solo harpsichord slow minor chords, soft cello, sparse, whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+   "seed": 7142
+  },
+  {
+   "name": "الميزان يدور",
+   "from": 17.4,
+   "to": 23.2,
+   "caption": "clever whimsical idea, music box glockenspiel, rising pizzicato, harpsichord arpeggios, sparkling, whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+   "seed": 7143
+  },
+  {
+   "name": "نصفان متساويان",
+   "from": 23.2,
+   "to": 30.0,
+   "caption": "warm happy resolution, harpsichord and strings together, glockenspiel, gentle joyful, whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+   "seed": 7144
+  }
+ ]
+}

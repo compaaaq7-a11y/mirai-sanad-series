@@ -1,0 +1,13 @@
+{
+  "duration": 30.0,
+  "bpm": 112, "key": "E-flat major", "time_sig": "4",
+  "base": "whimsical baroque chamber miniature, instrumental, clockwork precise, clean studio production, children's film score",
+  "crossfade": 0.7, "ending": 1.8, "seed": 7140,
+  "cues": [
+    {"name": "الدخول", "from": 0, "to": 5.0, "mood": "tidy symmetrical march, harpsichord melody, pizzicato strings, ticking woodblock, playful"},
+    {"name": "الكعكة الواحدة", "from": 5.0, "to": 13.4, "mood": "curious playful tension, staccato harpsichord, plucked pizzicato, glockenspiel accents, tiptoe"},
+    {"name": "غير عادل", "from": 13.4, "to": 17.4, "mood": "small sad pause, solo harpsichord slow minor chords, soft cello, sparse", "key": "C minor", "bpm": 84},
+    {"name": "الميزان يدور", "from": 17.4, "to": 23.2, "mood": "clever whimsical idea, music box glockenspiel, rising pizzicato, harpsichord arpeggios, sparkling"},
+    {"name": "نصفان متساويان", "from": 23.2, "to": 30.0, "mood": "warm happy resolution, harpsichord and strings together, glockenspiel, gentle joyful", "structure": "[Main Theme]\n[Outro]"}
+  ]
+}
