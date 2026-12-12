@@ -77,7 +77,7 @@ def head_back(dy):
     hair = HM.BACK if MODERN else OLD_BACK
     """مؤخرة الرأس: شعر يغطي الرأس كله إلا القفا، والأذنان على الجانبين."""
     return f"""<g transform="translate(0 {dy:.1f})">
-<circle cx="122" cy="301" r="40" fill="url(#skinS)"/><circle cx="398" cy="301" r="40" fill="url(#skinS)"/>
+<path d="M118 262 Q 84 264 82 300 Q 82 336 116 346 Z" fill="url(#skinSD)"/><path d="M402 262 Q 436 264 438 300 Q 438 336 404 346 Z" fill="url(#skinSD)"/>
 <ellipse cx="260" cy="291" rx="160" ry="172" fill="url(#skinS)"/>
 {hair}</g>"""
 

@@ -70,7 +70,7 @@ def head_side(dy, blink=False):
 def head_back(dy):
     return f"""<g transform="translate(0 {dy + HEAD_DY:.1f})">
 <path d="M168 300 Q 168 172 300 162 Q 432 172 432 300 L 432 360 Q 432 470 300 478 Q 168 470 168 360 Z" fill="url(#skinS)"/>
-<circle cx="164" cy="330" r="36" fill="url(#skinS)"/><circle cx="436" cy="330" r="36" fill="url(#skinS)"/>
+<path d="M178 300 Q 150 302 148 334 Q 148 366 176 376 Z" fill="url(#skinSD)"/><path d="M422 300 Q 450 302 452 334 Q 452 366 424 376 Z" fill="url(#skinSD)"/>
 <path d="M164 300 Q 160 168 300 148 Q 440 168 436 300 Q 432 326 414 336 Q 410 400 382 424 Q 300 442 218 424 Q 190 400 186 336 Q 168 326 164 300 Z" fill="url(#hairD)"/>
 <path d="M210 200 Q 300 160 390 200 M190 270 Q 300 230 410 270 M200 340 Q 300 310 400 340" fill="none" stroke="#6b4a30" stroke-width="5" opacity=".8"/>
 </g>"""
