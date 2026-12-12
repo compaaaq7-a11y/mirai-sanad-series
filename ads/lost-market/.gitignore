@@ -1,0 +1,5 @@
+bg/
+chars/*
+!chars/render_svgs.js
+out/
+__pycache__/

@@ -18,6 +18,8 @@ import skeleton2d as SK  # noqa: E402
 from sanad_views import limb  # noqa: E402
 
 INK = B.INK
+HOLD, HOLD_BACK = {}, {}        # يد ممسكة: جانبي {"near"/"far": هدف اليد}، خلفي {"L"/"R": (تحكّم، نهاية)}
+STAND_N, STAND_F = (14.0, 0.0, 0.0), (-14.0, 0.0, 0.0)
 W, H = 600, 1500
 GROUND_ANKLE = 1440
 HEAD_DY = 34            # مثل منصّة الأب: الرأس ينزل 34 عن إحداثياته
@@ -92,19 +94,25 @@ def shoe_back(x, y):
 
 # ------------------------------------------------------------------ المشي الجانبي
 def side_walk(p, facing="R", blink=False):
+    """p=None: وقوف جانبي (القدمان على الأرض متقاربتان، والذراعان مسدلتان). HOLD يثبّت يداً ممسكة بيد أخرى."""
+    P = 0.0 if p is None else p
     L1, L2 = SK.SPECS["baba"]["leg"]
     reach = sum(SK.SPECS["baba"]["arm"])
     hx = 300
-    near, far = foot_path(p), foot_path(p + 0.5)
+    near, far = (STAND_N if p is None else foot_path(p)), (STAND_F if p is None else foot_path(p + 0.5))
     stance = [f for f in (near, far) if f[1] == 0.0] or [near]
     hip_y = min(GROUND_ANKLE - math.sqrt(max(1.0, (0.985 * (L1 + L2)) ** 2 - f[0] ** 2)) for f in stance)
     dy = hip_y - HIP_Y
     hip = (hx, hip_y)
     sh = (hx + 6, 580 + dy)
     arms = []
-    for which, ph, col, sk in (("far", p, "url(#skyD)", "url(#skinSD)"), ("near", p + 0.5, "url(#sky)", "url(#skinS)")):
+    for which, ph, col, sk in (("far", P, "url(#skyD)", "url(#skinSD)"), ("near", P + 0.5, "url(#sky)", "url(#skinS)")):
         th = math.radians(24 * math.cos(2 * math.pi * ph))
+        if p is None:
+            th = 0.0
         tgt = (sh[0] + 0.96 * reach * math.sin(th), sh[1] + 0.96 * reach * math.cos(th))
+        if which in HOLD:
+            tgt = (HOLD[which][0], HOLD[which][1] + dy)
         el, wr = SK.solve(sh, tgt, *SK.SPECS["baba"]["arm"], hint=(sh[0] - 100, sh[1] + 140), label=f"ذراع جانبية {which}")
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1
         ux, uy = (wr[0] - el[0]) / n, (wr[1] - el[1]) / n
@@ -134,6 +142,8 @@ def side_walk(p, facing="R", blink=False):
 def back_walk(p):
     sl, sr = (190, 580), (410, 580)
     (lc, le), (rc, re_) = SK.walk_arms("baba", sl, sr, p, 0.7)
+    lc, le = HOLD_BACK.get("L", (lc, le))
+    rc, re_ = HOLD_BACK.get("R", (rc, re_))
     bob = -abs(math.sin(2 * math.pi * p)) * 10
     L = sum(SK.SPECS["baba"]["leg"]) - 6
     l, hl = SK.walk_leg("baba", (238, GROUND_ANKLE - L), (234, GROUND_ANKLE), p, "url(#khaki)", 86, -1, lift=48)

@@ -18,6 +18,8 @@ import skeleton2d as SK  # noqa: E402
 from sanad_views import W, H, GROUND_ANKLE, limb, foot_path  # noqa: E402
 
 INK = B.INK
+HOLD, HOLD_BACK = {}, {}        # يد ممسكة: جانبي {"near"/"far": هدف اليد}، خلفي {"L"/"R": (تحكّم، نهاية)}
+STAND_N, STAND_F = (14.0, 0.0, 0.0), (-14.0, 0.0, 0.0)
 TIGHTS, TIGHTS_D = "#e9c46a", "#c9a449"
 DEFS_EXTRA = """
 <linearGradient id="whiteD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2dcd2"/><stop offset="1" stop-color="#cfc7bb"/></linearGradient>
@@ -99,19 +101,25 @@ def shoe_back(x, y):
 
 # ------------------------------------------------------------------ المشي الجانبي
 def side_walk(p, facing="R", blink=False):
+    """p=None: وقوف جانبي (القدمان على الأرض متقاربتان، والذراعان مسدلتان). HOLD يثبّت يداً ممسكة بيد أخرى."""
+    P = 0.0 if p is None else p
     L1, L2 = SK.SPECS["mirai"]["leg"]
     reach = sum(SK.SPECS["mirai"]["arm"])
     hx = 262
-    near, far = foot_path(p), foot_path(p + 0.5)
+    near, far = (STAND_N if p is None else foot_path(p)), (STAND_F if p is None else foot_path(p + 0.5))
     stance = [f for f in (near, far) if f[1] == 0.0] or [near]
     hip_y = min(GROUND_ANKLE - math.sqrt(max(1.0, (0.985 * (L1 + L2)) ** 2 - f[0] ** 2)) for f in stance)
     dy = hip_y - 795
     hip = (hx, hip_y)
     sh = (hx + 6, 520 + dy)
     arms = []
-    for which, ph, col, sk in (("far", p, "url(#whiteD)", "url(#skinMD)"), ("near", p + 0.5, "url(#white)", "url(#skinM)")):
+    for which, ph, col, sk in (("far", P, "url(#whiteD)", "url(#skinMD)"), ("near", P + 0.5, "url(#white)", "url(#skinM)")):
         th = math.radians(24 * math.cos(2 * math.pi * ph))
+        if p is None:
+            th = 0.0
         tgt = (sh[0] + 0.96 * reach * math.sin(th), sh[1] + 0.96 * reach * math.cos(th))
+        if which in HOLD:
+            tgt = (HOLD[which][0], HOLD[which][1] + dy)
         el, wr = SK.solve(sh, tgt, *SK.SPECS["mirai"]["arm"], hint=(sh[0] - 80, sh[1] + 90), label=f"ذراع جانبية {which}")
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1
         ux, uy = (wr[0] - el[0]) / n, (wr[1] - el[1]) / n
@@ -140,6 +148,8 @@ def side_walk(p, facing="R", blink=False):
 def back_walk(p):
     sl, sr = (182, 520), (338, 520)
     (lc, le), (rc, re_) = SK.walk_arms("mirai", sl, sr, p)
+    lc, le = HOLD_BACK.get("L", (lc, le))
+    rc, re_ = HOLD_BACK.get("R", (rc, re_))
     bob = -abs(math.sin(2 * math.pi * p)) * 9
     l, hl = SK.walk_leg("mirai", (216, 789), (216, 985), p, TIGHTS, 40, -1)
     r, hr = SK.walk_leg("mirai", (306, 789), (306, 985), p + 0.5, TIGHTS, 40, 1)

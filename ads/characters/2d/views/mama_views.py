@@ -18,6 +18,8 @@ import skeleton2d as SK  # noqa: E402
 from sanad_views import limb  # noqa: E402
 
 INK = B.INK
+HOLD, HOLD_BACK = {}, {}        # يد ممسكة: جانبي {"near"/"far": هدف اليد}، خلفي {"L"/"R": (تحكّم، نهاية)}
+STAND_N, STAND_F = (14.0, 0.0, 0.0), (-14.0, 0.0, 0.0)
 W, H = 600, 1500
 GROUND_ANKLE = 1440
 STEP, LIFT = 84, 52
@@ -90,19 +92,25 @@ def shoe_back(x, y):
 
 # ------------------------------------------------------------------ المشي الجانبي
 def side_walk(p, facing="R", blink=False):
+    """p=None: وقوف جانبي (القدمان على الأرض متقاربتان، والذراعان مسدلتان). HOLD يثبّت يداً ممسكة بيد أخرى."""
+    P = 0.0 if p is None else p
     L1, L2 = SK.SPECS["mama"]["leg"]
     reach = sum(SK.SPECS["mama"]["arm"])
     hx = 300
-    near, far = foot_path(p), foot_path(p + 0.5)
+    near, far = (STAND_N if p is None else foot_path(p)), (STAND_F if p is None else foot_path(p + 0.5))
     stance = [f for f in (near, far) if f[1] == 0.0] or [near]
     hip_y = min(GROUND_ANKLE - math.sqrt(max(1.0, (0.985 * (L1 + L2)) ** 2 - f[0] ** 2)) for f in stance)
     dy = hip_y - 1078
     hip = (hx, hip_y)
     sh = (hx + 6, 600 + dy)
     arms = []
-    for which, ph, col in (("far", p, "url(#purpleD)"), ("near", p + 0.5, "url(#purple)")):
+    for which, ph, col in (("far", P, "url(#purpleD)"), ("near", P + 0.5, "url(#purple)")):
         th = math.radians(20 * math.cos(2 * math.pi * ph))
+        if p is None:
+            th = 0.0
         tgt = (sh[0] + 0.96 * reach * math.sin(th), sh[1] + 0.96 * reach * math.cos(th))
+        if which in HOLD:
+            tgt = (HOLD[which][0], HOLD[which][1] + dy)
         el, wr = SK.solve(sh, tgt, *SK.SPECS["mama"]["arm"], hint=(sh[0] - 100, sh[1] + 140), label=f"ذراع جانبية {which}")
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1
         ux, uy = (wr[0] - el[0]) / n, (wr[1] - el[1]) / n
@@ -116,7 +124,7 @@ def side_walk(p, facing="R", blink=False):
         kn, end = SK.solve(hip, ank, L1, L2, hint=(hx + 160, hip_y + 150), min_angle=SK.KNEE_MIN, label=f"ساق جانبية {which}")
         legs.append(limb(hip, kn, end, col, 36) + shoe_side(end[0], end[1], f[2], nr))
     # الذيل يتأرجح قليلاً مع الخطوة
-    sw = 10 * math.sin(2 * math.pi * p)
+    sw = 10 * math.sin(2 * math.pi * P)
     dress = f"""<g transform="translate(0 {dy:.1f})">
 <path d="M258 582 Q 300 568 346 582 Q 362 640 368 700 L{412 + sw:.1f} 1310 Q {300 + sw:.1f} 1336 {188 + sw:.1f} 1310 L234 700 Q 238 624 258 582 Z" fill="url(#purple)"/>
 <path d="M276 720 Q 290 1000 {270 + sw:.1f} 1310 M332 720 Q 340 1000 {356 + sw:.1f} 1310" fill="none" stroke="#6b4d93" stroke-width="5" opacity=".7"/>
@@ -135,6 +143,8 @@ def side_walk(p, facing="R", blink=False):
 def back_walk(p):
     sl, sr = (206, 600), (394, 600)
     (lc, le), (rc, re_) = SK.walk_arms("mama", sl, sr, p, 0.55)
+    lc, le = HOLD_BACK.get("L", (lc, le))
+    rc, re_ = HOLD_BACK.get("R", (rc, re_))
     bob = -abs(math.sin(2 * math.pi * p)) * 10
     L = sum(SK.SPECS["mama"]["leg"]) - 16
     l, hl = SK.walk_leg("mama", (258, GROUND_ANKLE - L), (258, GROUND_ANKLE), p, LEGC, 36, -1, lift=46)

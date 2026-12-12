@@ -24,6 +24,8 @@ MODERN = True   # الشعر الشبابي الحديث
 
 W, H = 520, 1060
 INK = B.INK
+HOLD, HOLD_BACK = {}, {}        # يد ممسكة: جانبي {"near"/"far": هدف اليد}، خلفي {"L"/"R": (تحكّم، نهاية)}
+STAND_N, STAND_F = (14.0, 0.0, 0.0), (-14.0, 0.0, 0.0)
 GROUND_ANKLE = 985
 DEFS_EXTRA = """
 <linearGradient id="tealD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9284"/><stop offset="1" stop-color="#1c6e64"/></linearGradient>
@@ -118,11 +120,13 @@ def foot_path(p):
 
 
 def side_walk(p, facing="R", blink=False):
+    """p=None: وقوف جانبي (القدمان على الأرض متقاربتان، والذراعان مسدلتان). HOLD يثبّت يداً ممسكة بيد أخرى."""
+    P = 0.0 if p is None else p
     L1, L2 = SK.SPECS["sanad"]["leg"]
     reach = sum(SK.SPECS["sanad"]["arm"])
     hx = 262
-    near = foot_path(p)
-    far = foot_path(p + 0.5)
+    near = (STAND_N if p is None else foot_path(p))
+    far = (STAND_F if p is None else foot_path(p + 0.5))
     # ارتفاع الورك: أعلى موضع تسمح به الساق الواقفة (الأقرب إلى الأرض) بطولها الحقيقي
     stance = [f for f in (near, far) if f[1] == 0.0] or [near]
     hip_y = min(GROUND_ANKLE - math.sqrt(max(1.0, (0.985 * (L1 + L2)) ** 2 - f[0] ** 2)) for f in stance)
@@ -131,10 +135,14 @@ def side_walk(p, facing="R", blink=False):
     sh = (hx + 6, 520 + dy)
     out = []
     # الذراع البعيدة (خلف الجسم، أغمق) — تتأرجح مع الساق القريبة
-    for which, ph, col, sk in (("far", p, "url(#tealD)", "url(#skinSD)"), ("near", p + 0.5, "url(#teal)", "url(#skinS)")):
+    for which, ph, col, sk in (("far", P, "url(#tealD)", "url(#skinSD)"), ("near", P + 0.5, "url(#teal)", "url(#skinS)")):
         fwd = math.cos(2 * math.pi * ph)                    # +1 أمام
         th = math.radians(26 * fwd)
+        if p is None:
+            th = 0.0
         tgt = (sh[0] + 0.96 * reach * math.sin(th), sh[1] + 0.96 * reach * math.cos(th))
+        if which in HOLD:
+            tgt = (HOLD[which][0], HOLD[which][1] + dy)
         el, wr = SK.solve(sh, tgt, *SK.SPECS["sanad"]["arm"], hint=(sh[0] - 80, sh[1] + 90), label=f"ذراع جانبية {which}")
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1
         hand = (wr[0] + (wr[0] - el[0]) / n * 15, wr[1] + (wr[1] - el[1]) / n * 15)
@@ -176,6 +184,8 @@ def back_walk(p):
         s += l + r
     s += shoe_back(212, 1010 - hl) + shoe_back(308, 1010 - hr)
     (lc, le), (rc, re_) = arms
+    lc, le = HOLD_BACK.get("L", (lc, le))
+    rc, re_ = HOLD_BACK.get("R", (rc, re_))
     s += f"""<g transform="translate(0 {bob:.1f})">
 <path d="M175 700 H345 L348 800 H172 Z" fill="url(#jeans)"/>
 <path d="M196 728 H244 V778 Q 220 788 196 778 Z M276 728 H324 V778 Q 300 788 276 778 Z" fill="url(#jeans)" stroke-width="5"/>
