@@ -124,7 +124,9 @@ def side_walk(p, facing="R", blink=False):
 <path d="M238 820 Q 300 832 366 820 L370 862 Q 300 874 234 862 Z" fill="#e9c46a" stroke-width="6"/>
 <path d="M368 846 l14 72 M368 846 l34 62" stroke="#e9c46a" stroke-width="16"/><circle cx="370" cy="846" r="14" fill="#e9c46a" stroke-width="5"/>
 </g>"""
-    body = arms[0] + legs[0] + legs[1] + dress + arms[1] + head_side(dy, blink)
+    # الساقان لا تظهران إلا تحت ذيل الفستان الطويل
+    clip = f'<clipPath id="belowHem"><rect x="0" y="{1300 + dy:.1f}" width="{W}" height="400"/></clipPath>'
+    body = arms[0] + clip + f'<g clip-path="url(#belowHem)">{legs[0]}{legs[1]}</g>' + dress + arms[1] + head_side(dy, blink)
     if facing == "L":
         body = f'<g transform="translate({W} 0) scale(-1 1)">{body}</g>'
     return body
@@ -143,7 +145,7 @@ def back_walk(p):
 <path d="M196 590 Q 300 556 404 590 L470 1320 Q 300 1350 130 1320 Z" fill="url(#purple)"/>
 <path d="M240 700 Q 252 1000 236 1320 M360 700 Q 348 1000 364 1320" fill="none" stroke="#6b4d93" stroke-width="5" opacity=".7"/>
 <path d="M134 1296 Q 300 1326 466 1296" fill="none" stroke="#e9c46a" stroke-width="12"/>
-<path d="M214 820 Q 300 836 386 820 L390 862 Q 300 878 210 862 Z" fill="#e9c46a" stroke-width="6"/>
+<path d="M176 820 Q 300 836 424 820 L428 862 Q 300 878 172 862 Z" fill="#e9c46a" stroke-width="6"/>
 {head_back(0)}
 </g>"""
 
