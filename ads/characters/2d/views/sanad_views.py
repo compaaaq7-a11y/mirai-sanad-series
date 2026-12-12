@@ -16,8 +16,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import build_2d as B  # noqa: E402
 import skeleton2d as SK  # noqa: E402
+import hair_modern as HM  # noqa: E402
+MODERN = True   # الشعر الشبابي الحديث
 
 W, H = 520, 1060
 INK = B.INK
@@ -31,7 +34,7 @@ DEFS_EXTRA = """
 
 
 def svg(body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{B.DEFS}{DEFS_EXTRA}</defs>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{B.DEFS}{DEFS_EXTRA}{HM.DEFS}</defs>'
             f'<g stroke="{INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
@@ -41,6 +44,11 @@ def limb(p0, p1, p2, color, w):
 
 
 # ------------------------------------------------------------------ الرأس
+OLD_SIDE = """<path d="M392 214 Q 384 168 340 146 Q 300 106 238 116 Q 186 112 150 152 Q 102 186 98 262 Q 92 330 132 380 Q 150 340 156 304 Q 170 284 186 276 Q 210 262 236 272 Q 252 246 282 244 Q 296 222 324 222 Q 340 206 360 214 Q 378 200 392 214 Z" fill="url(#hairS)"/>
+<path d="M180 160 q 22 -22 46 -8 M252 132 q 26 -16 50 0 M318 160 q 24 -10 40 12 M140 230 q 14 -20 38 -14 M206 214 q 20 -14 40 0 M276 196 q 20 -12 38 2 M132 300 q 10 -18 30 -16" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
+"""
+
+
 def head_side(dy, blink=False):
     """رأس جانبي ينظر يميناً: الجمجمة، الأنف الصغير، أذن واحدة، عين واحدة كبيرة بنفس عيني الرسم الأمامي، والشعر المجعّد."""
     eye = ('<path d="M316 300 Q 340 310 364 300" fill="none" stroke-width="7"/>' if blink else
@@ -48,6 +56,8 @@ def head_side(dy, blink=False):
            '<ellipse cx="352" cy="304" rx="19" ry="29" fill="#5a3418" stroke="none"/>'
            '<ellipse cx="355" cy="306" rx="10" ry="15" fill="#1d120b" stroke="none"/>'
            '<circle cx="360" cy="292" r="7" fill="#fff" stroke="none"/><circle cx="348" cy="318" r="3.5" fill="#fff" stroke="none"/>')
+    ear = '<circle cx="214" cy="312" r="38" fill="url(#skinS)"/><path d="M204 296 Q 222 306 212 330" fill="none" stroke-width="5"/>'
+    hair = (HM.SIDE + ear) if MODERN else OLD_SIDE
     return f"""<g transform="translate(0 {dy:.1f})">
 <path d="M248 122 C 340 118 404 180 408 268 Q 410 300 404 318 Q 420 332 418 346 Q 414 360 398 362 Q 396 404 372 432 Q 340 462 278 462 Q 190 462 130 404 Q 92 350 100 270 Q 116 140 248 122 Z" fill="url(#skinS)"/>
 <ellipse cx="330" cy="376" rx="34" ry="20" fill="url(#cheek)" stroke="none"/>
@@ -55,19 +65,21 @@ def head_side(dy, blink=False):
 <circle cx="214" cy="312" r="38" fill="url(#skinS)"/><path d="M204 296 Q 222 306 212 330" fill="none" stroke-width="5"/>
 {eye}
 <path d="M318 244 Q 344 230 372 242" fill="none" stroke-width="9"/>
-<path d="M392 214 Q 384 168 340 146 Q 300 106 238 116 Q 186 112 150 152 Q 102 186 98 262 Q 92 330 132 380 Q 150 340 156 304 Q 170 284 186 276 Q 210 262 236 272 Q 252 246 282 244 Q 296 222 324 222 Q 340 206 360 214 Q 378 200 392 214 Z" fill="url(#hairS)"/>
-<path d="M180 160 q 22 -22 46 -8 M252 132 q 26 -16 50 0 M318 160 q 24 -10 40 12 M140 230 q 14 -20 38 -14 M206 214 q 20 -14 40 0 M276 196 q 20 -12 38 2 M132 300 q 10 -18 30 -16" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
-</g>"""
+{hair}</g>"""
+
+
+OLD_BACK = """<path d="M104 300 Q 96 160 170 122 Q 210 96 260 100 Q 312 96 352 122 Q 426 160 416 300 Q 410 370 382 402 Q 360 380 330 388 Q 296 372 260 386 Q 224 372 190 388 Q 160 380 138 402 Q 110 370 104 300 Z" fill="url(#hairS)"/>
+<path d="M150 170 q 22 -22 46 -8 M224 130 q 26 -18 52 -2 M290 140 q 28 -16 54 4 M330 190 q 24 -6 38 18 M130 250 q 20 -14 40 0 M200 220 q 22 -16 44 0 M270 230 q 20 -14 40 2 M340 260 q 20 -10 36 6 M170 320 q 20 -12 40 0 M250 310 q 20 -14 40 0 M320 330 q 18 -10 34 4" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
+"""
 
 
 def head_back(dy):
+    hair = HM.BACK if MODERN else OLD_BACK
     """مؤخرة الرأس: شعر يغطي الرأس كله إلا القفا، والأذنان على الجانبين."""
     return f"""<g transform="translate(0 {dy:.1f})">
 <circle cx="122" cy="301" r="40" fill="url(#skinS)"/><circle cx="398" cy="301" r="40" fill="url(#skinS)"/>
 <ellipse cx="260" cy="291" rx="160" ry="172" fill="url(#skinS)"/>
-<path d="M104 300 Q 96 160 170 122 Q 210 96 260 100 Q 312 96 352 122 Q 426 160 416 300 Q 410 370 382 402 Q 360 380 330 388 Q 296 372 260 386 Q 224 372 190 388 Q 160 380 138 402 Q 110 370 104 300 Z" fill="url(#hairS)"/>
-<path d="M150 170 q 22 -22 46 -8 M224 130 q 26 -18 52 -2 M290 140 q 28 -16 54 4 M330 190 q 24 -6 38 18 M130 250 q 20 -14 40 0 M200 220 q 22 -16 44 0 M270 230 q 20 -14 40 2 M340 260 q 20 -10 36 6 M170 320 q 20 -12 40 0 M250 310 q 20 -14 40 0 M320 330 q 18 -10 34 4" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
-</g>"""
+{hair}</g>"""
 
 
 # ------------------------------------------------------------------ الحذاء
@@ -196,6 +208,15 @@ def main(out):
         add(f"side_R_{i}", side_walk(i / 8, "R"))
         add(f"side_L_{i}", side_walk(i / 8, "L"))
     add("side_R_blink", side_walk(0.25, "R", blink=True))
+    # أمامي: الرسم الرسمي نفسه مع الشعر الجديد (للمقارنة بالقديم)
+    c = B.CHARS["sanad"]
+    for tag, modern in (("front_old", False), ("front_new", True)):
+        hb = c["head"].format(**c["head_args"](0))
+        if modern:
+            a = hb.index('<g transform="translate('); b = hb.index("</g>", a) + 4
+            hb = hb[:a] + HM.FRONT.format(hx=0) + hb[b:]
+        face = B.eyes_svg(c["eyes"], "happy", "M") + B.mouth_svg(c["mouth"], "X", "happy")
+        add(tag, c["body"](c["g"]["standing"]) + f'<g transform="{c["T"]}">{hb}{face}</g>')
     SK.CONTEXT["who"] = "سند/خلفي"
     for i in range(8):
         add(f"back_{i}", back_walk(i / 8))
