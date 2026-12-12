@@ -1,0 +1,47 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 106,
+ "key": "A major",
+ "base": "children's cartoon score, instrumental, clean studio production, arabic flavor",
+ "lufs": -14.1,
+ "true_peak": -1.5,
+ "duration": 63.0,
+ "cues": [
+  {
+   "name": "مدخل السوق",
+   "from": 0,
+   "to": 11.5,
+   "caption": "bustling cheerful market, qanun melody, darbuka, riq tambourine, hand claps, bright playful, children's cartoon score, instrumental, clean studio production, arabic flavor",
+   "seed": 6230
+  },
+  {
+   "name": "الدوّارات",
+   "from": 11.5,
+   "to": 20.6,
+   "caption": "wonder and fascination, celesta, soft qanun plucks, light pizzicato, sparkling, sparse, children's cartoon score, instrumental, clean studio production, arabic flavor",
+   "seed": 6231
+  },
+  {
+   "name": "الضياع",
+   "from": 20.6,
+   "to": 36,
+   "caption": "gentle worried suspense, low strings tremolo, soft ney flute, sparse heartbeat drum, searching, children's cartoon score, instrumental, clean studio production, arabic flavor",
+   "seed": 6232
+  },
+  {
+   "name": "اللقاء",
+   "from": 36,
+   "to": 51,
+   "caption": "warm heartfelt relief, oud, soft strings, gentle piano, tender reunion, children's cartoon score, instrumental, clean studio production, arabic flavor",
+   "seed": 6233
+  },
+  {
+   "name": "يداً بيد",
+   "from": 51,
+   "to": 63,
+   "caption": "happy joyful ending, qanun melody, darbuka, warm strings, hand claps, uplifting, children's cartoon score, instrumental, clean studio production, arabic flavor",
+   "seed": 6234
+  }
+ ]
+}

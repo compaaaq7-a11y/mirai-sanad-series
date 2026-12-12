@@ -40,6 +40,8 @@ shutil.copy(JS, os.path.join(OUT, "render_svgs.js"))
 SL_S, SR_S, SL_M, SR_M = (172, 520), (348, 520), (182, 520), (338, 520)
 GS = B.gestures(SL_S, SR_S, (150, 705), (370, 705))
 GS["pointing"] = (((SL_S[0] - 60, SL_S[1] + 40), (SL_S[0] - 150, SL_S[1] - 100)), GS["standing"][1])
+GS["panic"] = (((SL_S[0] - 70, SL_S[1] + 50), (SL_S[0] - 140, SL_S[1] - 20)),     # ذراعان مفتوحتان جانباً «أين ماما؟» بعيداً عن الوجه
+               ((SR_S[0] + 70, SR_S[1] + 50), (SR_S[0] + 140, SR_S[1] - 20)))
 GS["hold_l"] = (((70, 540), (62, 420)), GS["standing"][1])
 GM = B.gestures(SL_M, SR_M, (160, 690), (360, 690))
 GM["hold_r"] = (GM["standing"][0], ((450, 540), (448, 420)))
@@ -90,6 +92,8 @@ SEQS = [
     # (اسم، وحدة، نوع، اتجاه، HOLD)
     ("sanad_holdR", SV, "side", "R", {"far": (P_NEAR[0] + 156, P_NEAR[1] - 455)}),
     ("sanad_standR", SV, "stand", "R", {}),
+    ("sanad_runR", SV, "side", "R", {}),         # هرعٌ يبحث عن أمّه
+    ("sanad_runL", SV, "side", "L", {}),
     ("mirai_holdR", MV, "side", "R", {"near": (P_FAR[0] - 232, P_FAR[1] - 455)}),
     ("mirai_holdL", MV, "side", "L", {"near": (P_FAR[0] - 232, P_FAR[1] - 455)}),
     ("mama_hold2R", AV, "side", "R", {"near": P_NEAR, "far": P_FAR}),

@@ -152,26 +152,28 @@ def bg_wide():
     s += f'<rect x="0" y="150" width="{W}" height="62" fill="url(#wallD)" stroke-width="5"/>'
     s += lanterns(-20, W * .52, 120, 60, 9) + lanterns(W * .48, W + 20, 128, 54, 9)
     s += floor(770)
+    fg = ''
     # بسطة فاكهة (يسار)
-    s += table(140, 700, 420, 120, cloth=False)
-    s += crate(150, 620, 130, 80) + crate(290, 620, 130, 80) + crate(430, 620, 120, 80)
-    s += fruit_pile(150, 622, 130, "orange") + fruit_pile(290, 622, 130, "apple") + fruit_pile(430, 622, 120, "lime", r=13)
+    fg += table(140, 700, 420, 120, cloth=False)
+    fg += crate(150, 620, 130, 80) + crate(290, 620, 130, 80) + crate(430, 620, 120, 80)
+    fg += fruit_pile(150, 622, 130, "orange") + fruit_pile(290, 622, 130, "apple") + fruit_pile(430, 622, 120, "lime", r=13)
     # بسطة الدوّارات (الوسط): طاولة وحامل خشبي بثقوب تُغرس فيه العصيّ — الرؤوس الدوّارة تُرسم فوق الخلفية
     pins = []
-    s += table(780, 720, 400, 110)
-    s += f'<rect x="830" y="640" width="300" height="80" rx="8" fill="url(#wood)" stroke-width="5"/>'
+    fg += table(780, 720, 400, 110)
+    fg += f'<rect x="830" y="640" width="300" height="80" rx="8" fill="url(#wood)" stroke-width="5"/>'
     for k in range(7):
         px = 850 + k * 43
         top = 430 + (k % 2) * 60
-        s += f'<path d="M{px} 650 L{px + (k - 3) * 14} {top}" stroke="#7a5233" stroke-width="7"/>'
+        fg += f'<path d="M{px} 650 L{px + (k - 3) * 14} {top}" stroke="#7a5233" stroke-width="7"/>'
         pins.append([px + (k - 3) * 14, top, 46 if k % 2 == 0 else 40, k % 4])
     s += awning(760, 300, 440, 58, ("#ff8ac2", "#fff4e4"))
     s += f'<path d="M772 300 V700 M1188 300 V700" stroke="#7a5233" stroke-width="12"/>'
     # بسطة توابل (يمين)
-    s += table(1380, 720, 420, 110, cloth=False)
+    fg += table(1380, 720, 420, 110, cloth=False)
     for k, sp in enumerate(["#e0533f", "#f0b429", "#8a5a2b", "#6aa84f", "#d9822b"]):
-        s += sack(1395 + k * 80, 630, 68, 86, sp)
-    return s, pins
+        fg += sack(1395 + k * 80, 630, 68, 86, sp)
+    s += fg
+    return s, pins, fg
 
 
 def bg_stall():
@@ -191,18 +193,20 @@ def bg_stall():
     s += f'<rect x="-20" y="120" width="880" height="700" fill="url(#wallD)" stroke-width="6"/>'
     s += awning(-30, 120, 900, 80, ("#ff8ac2", "#fff4e4"))
     s += f'<path d="M40 200 V820 M820 200 V820" stroke="#7a5233" stroke-width="18"/>'
-    s += table(80, 770, 720, 150)
-    s += f'<rect x="150" y="660" width="560" height="110" rx="10" fill="url(#wood)" stroke-width="6"/>'
+    fg = ''
+    fg += table(80, 770, 720, 150)
+    fg += f'<rect x="150" y="660" width="560" height="110" rx="10" fill="url(#wood)" stroke-width="6"/>'
     pins = []
     for k in range(9):
         px = 190 + k * 60
         top = 300 + (k % 3) * 70
-        s += f'<path d="M{px} 670 L{px + (k - 4) * 12} {top}" stroke="#7a5233" stroke-width="9"/>'
+        fg += f'<path d="M{px} 670 L{px + (k - 4) * 12} {top}" stroke="#7a5233" stroke-width="9"/>'
         pins.append([px + (k - 4) * 12, top, 70 if k % 3 == 0 else 60, k % 4])
     # ألعاب صغيرة على الطاولة: كرات وطبلة
-    s += '<circle cx="230" cy="742" r="26" fill="#ff6f61" stroke-width="5"/><circle cx="300" cy="746" r="22" fill="#5ab0ff" stroke-width="5"/>'
-    s += '<rect x="560" y="712" width="90" height="56" rx="10" fill="#ffd23f" stroke-width="5"/><ellipse cx="605" cy="712" rx="45" ry="12" fill="#fff4e4" stroke-width="5"/>'
-    return s, pins
+    fg += '<circle cx="230" cy="742" r="26" fill="#ff6f61" stroke-width="5"/><circle cx="300" cy="746" r="22" fill="#5ab0ff" stroke-width="5"/>'
+    fg += '<rect x="560" y="712" width="90" height="56" rx="10" fill="#ffd23f" stroke-width="5"/><ellipse cx="605" cy="712" rx="45" ry="12" fill="#fff4e4" stroke-width="5"/>'
+    s += fg
+    return s, pins, fg
 
 
 def bg_street():
@@ -244,13 +248,17 @@ def main():
         open(sp, "w", encoding="utf-8").write(svg(w, h, body))
         jobs.append({"svg": sp, "png": os.path.join(OUT, name + ".png"), "w": w, "h": h})
 
-    s, meta["wide_pins"] = bg_wide()
+    s, meta["wide_pins"], fg = bg_wide()
     add("wide", s)
-    s, meta["stall_pins"] = bg_stall()
+    add("wide_fg", fg)
+    s, meta["stall_pins"], fg = bg_stall()
     add("stall", s)
+    add("stall_fg", fg)
     add("street", bg_street())
     for i, cols in enumerate(PW_COLS):
         add(f"spr_pin{i}", pinwheel(100, 100, 88, cols), 200, 200)
+    add("spr_sweat", '<path d="M30 6 Q 52 42 46 58 Q 30 74 14 58 Q 8 42 30 6 Z" fill="#8fd3ff" stroke-width="4"/>'
+        '<ellipse cx="22" cy="50" rx="5" ry="8" fill="#fff" stroke="none" opacity=".8"/>', 60, 80)
     add("spr_shadow", '<ellipse cx="100" cy="25" rx="96" ry="20" fill="#3a2416" opacity=".28" stroke="none"/>', 200, 50)
     add("spr_passer", '<ellipse cx="300" cy="60" rx="280" ry="46" fill="#3a2416" opacity=".22" stroke="none"/>'
         '<ellipse cx="300" cy="44" rx="120" ry="30" fill="#3a2416" opacity=".18" stroke="none"/>', 600, 110)

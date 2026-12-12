@@ -125,10 +125,10 @@ class Frame:
         self.items = [] if check else None
         self.occ = Image.new("L", (W, H), 0)
 
-    def _put(self, im, x, y, tag, under=False):
+    def _put(self, im, x, y, tag, under=False, clip=None):
         x, y = int(round(x)), int(round(y))
         w, h = im.size
-        x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+        x0, y0, x1, y1 = max(0, x, clip or 0), max(0, y), min(W, x + w), min(H, y + h)
         if x1 <= x0 or y1 <= y0:
             return
         part = im.crop((x0 - x, y0 - y, x1 - x, y1 - y))
@@ -170,15 +170,71 @@ class Frame:
         im = spr(name, round(scale, 3), int(rot) % 360)
         self._put(im, x - im.width / 2, y - im.height / 2, None)
 
-    def shadow(self, x, y, w):
+    def shadow(self, x, y, w, clip=None):
         im = spr("shadow", round(w / 200, 3), 0)
-        self._put(im, x - im.width / 2, y - im.height / 2, None, under=True)
+        self._put(im, x - im.width / 2, y - im.height / 2, None, under=True, clip=clip)
 
 
 def pinwheels(F, key, speed):
     for k, (x, y, r, ci) in enumerate(META[key]):
         rot = -(F.t * speed * 360 + k * 37)
         F.obj(f"pin{ci}", x, y, (2 * r) / 176, rot)
+
+
+# ------------------------------------------------------------------ الزحام: باعة خلف بسطاتهم ومارّة في ممرّات (وجوه معتمدة: ads/characters/2d/extras)
+EX = os.path.join(CH, "extras")
+EX_ANKLE = 1440
+LANE_V = 4 * 87 * 0.8              # سرعة المشي على الشاشة لكل وحدة مقياس
+VENDORS = {"wide": [("m1", 350, 815, 0.30), ("m2", 985, 815, 0.30), ("w1", 1590, 815, 0.30)],
+           "stall": [("m2", 112, 930, 0.46)]}
+LANES = {   # المفتاح: (خطّ الكاحل، المقياس، الاتجاه، [(الوجه، الإزاحة)]) — كل ممرّ بسرعة واحدة فلا يتلاحق أهله
+    "wide": {"a": (850, 0.31, 1, [("m3", 0), ("w2", 670), ("m5", 1340), ("w5", 2010)]),
+             "b": (900, 0.35, -1, [("w3", 300), ("m4", 1190), ("w4", 2080)])},
+    "stall": {"a": (780, 0.40, 1, [("w5", 100), ("m3", 980), ("w2", 1860)]),
+              "b": (830, 0.44, -1, [("m4", 400), ("w3", 1290), ("m5", 2180)])},
+}
+STALL_CLIP = 868                    # المارّة في لقطة البسطة يظهرون من خلف جدارها
+
+
+@lru_cache(maxsize=3000)
+def ex_img(eid, view, s):
+    im = Image.open(os.path.join(EX, eid, view + ".png")).convert("RGBA")
+    return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+
+
+def extra(F, eid, view, cx, ankle_y, s, tag, clip=None):
+    F._put(ex_img(eid, view, round(s, 3)), cx - 300 * s, ankle_y - EX_ANKLE * s, tag, clip=clip)
+
+
+def ex_walk(F, eid, d, x, ank, s, v, tag, k=0, clip=None, shadow=True):
+    cad = v / (4 * (90 if eid[0] == "m" else 84) * s)
+    if shadow:
+        F.shadow(x, ank + 55 * s, 420 * s, clip)
+    extra(F, eid, f"side_{'R' if d > 0 else 'L'}_{phase(F.t, cad, k * 0.37)}", x, ank, s, tag, clip)
+
+
+def vendors(F, bgname):
+    for eid, cx, ank, s in VENDORS[bgname]:
+        extra(F, eid, "front", cx, ank + 4 * s * math.sin(F.t * 1.3 + cx), s, f"v{eid}")
+    F.c.alpha_composite(png(bgname + "_fg"))
+
+
+def lanes(F, bgname, clip=None):
+    span = W + 760
+    for key, (ank, s, d, roster) in LANES[bgname].items():
+        v = LANE_V * s
+        for k, (eid, off) in enumerate(roster):
+            x = (off + d * v * F.t) % span - 380
+            ex_walk(F, eid, d, x, ank, s, v, f"x{key}{k}", k, clip)
+
+
+def group(F, t0, x0, d, ank, s, cad, roster, key):
+    """مجموعة مارّة في الممرّ القريب: x0 موضع أوّلهم عند t0."""
+    v = 4 * 87 * cad * s
+    for k, (eid, off) in enumerate(roster):
+        x = x0 - d * off + d * v * (F.t - t0)
+        if -400 < x < W + 400:
+            ex_walk(F, eid, d, x, ank, s, v, f"x{key}{k}", k, shadow=False)
 
 
 # ------------------------------------------------------------------ اللقطات
@@ -192,7 +248,9 @@ RELEASE = 11.5                    # لحظة إفلات سند يد أمه
 def shot_enter(F):
     t = F.t
     F.bg("wide")
+    vendors(F, "wide")
     pinwheels(F, "wide_pins", kf(t, [(0, 0.4), (9.0, 0.4), (10.0, 2.2), (14.5, 1.4)]))
+    lanes(F, "wide")
     xm = -260 + V * t
     xs = (-260 + V * RELEASE) - OFF * S1 if t >= RELEASE else xm - OFF * S1
     xi = xm + OFF * S1
@@ -204,29 +262,62 @@ def shot_enter(F):
         F.walker("sanad_holdR", phase(t, CAD_K, 0.25), xs, A1, S1)
     else:
         F.walker("sanad_standR", 0, xs, A1, S1)
+    # الزحام يعبر بين سند وأمّه بعد أن أفلت يدها: سبب الضياع
+    group(F, 9.0, 1878, -1, 1080, 0.48, 1.0, [("m5", 0), ("w4", 250), ("m3", 520)], "n")
 
 
 SANAD_STALL_X = 1240               # مركز سند أمام البسطة (اللقطة المتوسّطة)
 
 
+RUNS = [(22.4, 23.8, 1240, 1600), (25.6, 27.55, 1600, 1100)]     # هرعٌ يميناً ثم يساراً يبحث عن أمّه
+CAD_RUN = 1.79                                                     # خطوات سريعة: 4×58×1.79×0.62 ≈ 257 بكسل/ث
+
+
+def lost_x(t):
+    x = 1240
+    for t0, t1, x0, x1 in RUNS:
+        if t >= t1:
+            x = x1
+        elif t >= t0:
+            return x0 + (x1 - x0) * (t - t0) / (t1 - t0), (1 if x1 > x0 else -1)
+    return x, 0
+
+
 def shot_lost(F):
     t = F.t
     F.bg("stall")
+    vendors(F, "stall")
     pinwheels(F, "stall_pins", 0.6 if t < 20 else 0.25)
-    # ظلال مارّة تعبر الأرض أمامه (السوق مزدحم ولا أحد يعرفه)
-    for t0, dirn in ((25.5, 1), (29.0, -1), (32.0, 1)):
-        u = (t - t0) / 3.2
-        if 0 <= u <= 1:
-            x = -700 + 3300 * u if dirn > 0 else 2600 - 3300 * u
-            F.obj("passer", x, A2 + 40, 1.4)
-    head = at(t, [(14.5, "L"), (20.0, "M"), (21.6, "R"), (23.6, "L"), (25.4, "R"), (27.5, "M"), (31.0, "R"), (33.5, "M")])
-    gaze = at(t, [(14.5, "L"), (20.0, "R"), (21.6, "R"), (23.6, "L"), (25.4, "R"), (27.5, "M"), (31.0, "R"), (33.5, "M")])
-    emo = at(t, [(14.5, "happy"), (15.3, "surprised"), (16.6, "happy"), (20.6, "surprised"), (21.6, "worried"), (27.5, "sad"),
-                 (31.0, "worried"), (33.5, "sad"), (35.0, "worried")])
-    g = at(t, [(14.5, "standing"), (15.3, "pointing"), (18.6, "standing"), (25.4, "worried"), (33.5, "standing")])
-    left = SANAD_STALL_X - 260 * S2
-    F.shadow(SANAD_STALL_X, A2 + 30, 210)
-    F.front("sanad", left, A2, S2, g, head, emo, gaze)
+    lanes(F, "stall", STALL_CLIP)
+    x, run = lost_x(t)
+    if run:
+        F.shadow(x, A2 + 30, 200)
+        F.walker("sanad_runR" if run > 0 else "sanad_runL", phase(t, CAD_RUN), x, A2, S2)
+    else:
+        head = at(t, [(14.5, "L"), (20.0, "M"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
+                      (23.8, "L"), (24.2, "R"), (24.6, "L"), (25.0, "R"),
+                      (27.55, "R"), (28.4, "L"), (29.4, "R"), (30.4, "M"), (31.0, "L"), (32.2, "R"), (33.5, "M")])
+        gaze = at(t, [(14.5, "L"), (20.0, "R"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
+                      (23.8, "L"), (24.2, "R"), (24.6, "L"), (25.0, "R"),
+                      (27.55, "R"), (28.4, "L"), (29.4, "R"), (30.4, "M"), (31.0, "L"), (32.2, "R"), (33.5, "M")])
+        emo = at(t, [(14.5, "happy"), (15.3, "surprised"), (16.6, "happy"), (20.6, "surprised"), (21.4, "worried"),
+                     (23.8, "surprised"), (24.2, "worried"), (27.55, "worried"), (29.6, "sad"), (31.0, "worried"),
+                     (33.5, "sad"), (35.0, "worried")])
+        g = at(t, [(14.5, "standing"), (15.3, "pointing"), (18.6, "standing"), (21.4, "worried"), (23.8, "panic"),
+                   (25.3, "worried"), (27.55, "panic"), (28.6, "worried"), (33.5, "standing")])
+        afraid = 21.4 <= t < 33.5
+        shake = 3.0 * math.sin(t * 46) if afraid else 0.0       # ارتجاف خفيف من الخوف
+        F.shadow(x, A2 + 30, 210)
+        left = x - 260 * S2 + shake
+        F.front("sanad", left, A2, S2, g, head, emo, gaze)
+        if 23.8 <= t < 25.6 or 27.55 <= t < 31.0:              # قطرات عرق تتطاير بجانب رأسه (بعيداً عن الوجه)
+            for k, (ux, uy) in enumerate(((470, 150), (40, 210))):
+                u = ((t * 1.6 + k * 0.5) % 1.0)
+                F.obj("sweat", left + (ux + (1 if ux > 260 else -1) * 30 * u) * S2, A2 - (ANKLE["sanad"] - uy) * S2 + 40 * u * S2,
+                      0.9 * S2 * (1.2 - 0.4 * u))
+    # مارّة قريبون يعبرون أمامه (السوق مزدحم ولا أحد يعرفه)
+    group(F, 24.6, 1240, 1, 1150, 0.70, 1.2, [("m4", 0)], "n")
+    group(F, 30.6, 1240, -1, 1150, 0.70, 1.2, [("w4", 0)], "o")
 
 
 SANAD_WIDE_X = -260 + V * RELEASE - OFF * S1      # حيث توقّف سند في الشارع العريض
@@ -238,7 +329,9 @@ MOM_STOP = 1330
 def shot_back(F):
     t = F.t
     F.bg("wide")
+    vendors(F, "wide")
     pinwheels(F, "wide_pins", 0.3)
+    lanes(F, "wide")
     xm = max(MOM_STOP, 2250 - V * (t - 36))
     walking = xm > MOM_STOP
     xi = xm - OFF * S1
@@ -258,7 +351,9 @@ def shot_back(F):
 def shot_kneel(F):
     t = F.t
     F.bg("stall")
+    vendors(F, "stall")
     pinwheels(F, "stall_pins", 0.25)
+    lanes(F, "stall", STALL_CLIP)
     lx = 700
     ls, li = lx + 452 * S2, lx + 1012 * S2
     F.shadow(lx + 300 * S2, A2 + 30, 330)
@@ -272,7 +367,9 @@ def shot_kneel(F):
 def shot_hands(F):
     t = F.t
     F.bg("stall")
+    vendors(F, "stall")
     pinwheels(F, "stall_pins", 0.25)
+    lanes(F, "stall", STALL_CLIP)
     mx = 960 - 305 * S2
     ls, li = mx + 388 * S2, mx - 298 * S2
     for x, w in ((li + 260 * S2, 200), (mx + 300 * S2, 280), (ls + 260 * S2, 210)):
@@ -286,6 +383,13 @@ def shot_away(F):
     t = F.t
     F.bg("street")
     z = 1 + (t - 55.5) * 0.2
+    for k, (eid, d, x0) in enumerate((("m4", 1, 700), ("w5", -1, 1250))):      # عابران بعيدان عرضاً
+        ex_walk(F, eid, d, x0 + d * LANE_V * 0.131 * (t - 55.5), 679, 0.131, LANE_V * 0.131, f"x{'gh'[k]}", k)
+    for k, (eid, dz, xo) in enumerate((("w2", 2.2, -120), ("m3", 1.3, 380), ("w3", 0.7, -520))):   # مارّة يسبقونهم في الزقاق
+        zz = z + dz
+        sc = 0.55 / zz
+        F.shadow(960 + xo / zz, 560 + 500 / zz + 55 * sc, 420 * sc)
+        extra(F, eid, f"back_{phase(t, 0.85, k * 0.3)}", 960 + xo / zz, 560 + 500 / zz, sc, f"x{'pqr'[k]}")
     s = 0.55 / z
     ay = 560 + 500 / z
     mx = 960 - 305 * s
@@ -309,7 +413,32 @@ def render(t, check=False):
     return F
 
 
+def lane_of(tag):
+    return tag[1] if tag[0] in "xv" else "0"        # الأسرة على ممرّها، والزحام والباعة على ممرّات أبعد أو أقرب
+
+
+# ------------------------------------------------------------------ نسخة الشورتس: قصّ عمودي 9:16 يتبع الأسرة
+SW = int(H * 9 / 16)
+
+
+def focus(t):
+    if t < 14.5:
+        xm = -260 + V * t
+        f = xm if t < RELEASE else kf(t, [(RELEASE, -260 + V * RELEASE), (13.0, SANAD_WIDE_X + 120), (14.5, SANAD_WIDE_X + 60)])
+    elif t < 36:
+        f = 1060 if t < 19.0 else kf(t, [(19.0, 1060), (21.0, 1240)]) if t < 21.0 else lost_x(t)[0]
+    elif t < 42.6:
+        f = kf(t, [(36, SANAD_WIDE_X + 40), (37.8, SANAD_WIDE_X + 40), (39.6, (SANAD_WIDE_X + MOM_STOP) / 2)])
+    elif t < 51:
+        f = kf(t, [(42.6, 1080), (46, 1080), (48.5, 1200)])
+    else:
+        f = 960
+    return clamp(f, SW / 2, W - SW / 2)
+
+
 def allowed(a, b, t):
+    if lane_of(a) != lane_of(b):                     # حجبٌ بالعمق لا تلامس
+        return True
     return any({a, b} == {x, y} and t0 <= t <= t1 for x, y, t0, t1 in ALLOWED)
 
 
@@ -342,6 +471,7 @@ def main():
     ap.add_argument("--still")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--video")
+    ap.add_argument("--shorts", action="store_true")
     ap.add_argument("--audio")
     ap.add_argument("--from", dest="t0", type=float, default=0.0)
     ap.add_argument("--to", dest="t1", type=float, default=DUR)
@@ -358,10 +488,16 @@ def main():
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
         if a.audio:
             cmd += ["-ss", str(a.t0), "-i", a.audio, "-c:a", "aac", "-b:a", "192k", "-shortest"]
+        if a.shorts:
+            cmd[cmd.index(f"{W}x{H}")] = "1080x1920"
         cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", a.video]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for f in range(int(a.t0 * FPS), int(a.t1 * FPS)):
-            p.stdin.write(render(f / FPS).c.convert("RGB").tobytes())
+            im = render(f / FPS).c.convert("RGB")
+            if a.shorts:
+                x0 = int(round(focus(f / FPS) - SW / 2))
+                im = im.crop((x0, 0, x0 + SW, H)).resize((1080, 1920), Image.LANCZOS)
+            p.stdin.write(im.tobytes())
         p.stdin.close()
         p.wait()
 

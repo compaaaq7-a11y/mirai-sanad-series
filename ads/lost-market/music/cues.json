@@ -1,0 +1,13 @@
+{
+  "duration": 63.0,
+  "bpm": 106, "key": "A major", "time_sig": "4",
+  "base": "children's cartoon score, instrumental, clean studio production, arabic flavor",
+  "crossfade": 0.9, "ending": 2.2, "seed": 6230,
+  "cues": [
+    {"name": "مدخل السوق", "from": 0, "to": 11.5, "mood": "bustling cheerful market, qanun melody, darbuka, riq tambourine, hand claps, bright playful"},
+    {"name": "الدوّارات", "from": 11.5, "to": 20.6, "mood": "wonder and fascination, celesta, soft qanun plucks, light pizzicato, sparkling, sparse"},
+    {"name": "الضياع", "from": 20.6, "to": 36, "mood": "gentle worried suspense, low strings tremolo, soft ney flute, sparse heartbeat drum, searching", "key": "F# minor", "bpm": 92},
+    {"name": "اللقاء", "from": 36, "to": 51, "mood": "warm heartfelt relief, oud, soft strings, gentle piano, tender reunion", "bpm": 92},
+    {"name": "يداً بيد", "from": 51, "to": 63, "mood": "happy joyful ending, qanun melody, darbuka, warm strings, hand claps, uplifting", "structure": "[Main Theme]\n[Outro]"}
+  ]
+}

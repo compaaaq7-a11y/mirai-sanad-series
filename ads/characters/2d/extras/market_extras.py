@@ -104,6 +104,32 @@ EXTRAS = {
 }
 
 
+# ------------------------------------------------------------------ نسخ ملوّنة من الوجوه المعتمدة (للزحام)
+EXTRAS["m4"] = dict(EXTRAS["m3"], name="مارّ بطاقية زرقاء",
+                    grads={**SKIN_DARK, "sky": ("#7cc48a", "#5aa86a"), "skyD": ("#5aa86a", "#438c53"),
+                           "navy": ("#f1e2c4", "#d9c7a2"), "khaki": ("#8a6446", "#6e4e36"), "khakiD": ("#6e4e36", "#573c29"),
+                           "hairD": ("#2a1d14", "#170f09")},
+                    hexes={"#94b8dc": "#5aa86a", "#3a4a76": "#b8a682", "#33426a": "#b8a682", "#5a6c9c": "#b8a682",
+                           "#8f7650": "#573c29", "#e9c46a": "#8a7a5c", "#a82626": "#2a5a9e", "#8e1f1f": "#24508c"},
+                    defs='<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a86d6"/>'
+                         '<stop offset="1" stop-color="#2f66b0"/></linearGradient>')
+EXTRAS["m4"]["acc"] = ["cap"]
+EXTRAS["m5"] = dict(EXTRAS["m1"], name="مارّ بشماغ",
+                    grads={**SKIN_LIGHT, "sky": ("#ffffff", "#e6e9ee"), "skyD": ("#e6e9ee", "#cdd2da"),
+                           "navy": ("#5c6470", "#454c57"), "khaki": ("#c9b48e", "#ad9870"), "khakiD": ("#ad9870", "#927d58"),
+                           "hairD": ("#3a2618", "#22150c")},
+                    hexes={"#94b8dc": "#e6e9ee", "#3a4a76": "#353b44", "#33426a": "#353b44", "#5a6c9c": "#454c57",
+                           "#8f7650": "#927d58", "#e9c46a": "#c9ccd2"})
+EXTRAS["w4"] = dict(EXTRAS["w2"], name="مارّة بحجاب أصفر",
+                    grads={"hijab": ("#f5d36a", "#e3b843"), "purple": ("#8a2f3c", "#6e2230"), "purpleD": ("#6e2230", "#561824")},
+                    hexes={"#c9a888": "#c49a2c", "#6b4d93": "#561824", "#e9c46a": "#f6e7b0"})
+EXTRAS["w5"] = dict(EXTRAS["w3"], name="مارّة بحجاب كحلي",
+                    grads={**SKIN_DARK, "hijab": ("#2f3f6e", "#22305a"), "purple": ("#d9c4a0", "#c2aa80"),
+                           "purpleD": ("#c2aa80", "#a88f66")},
+                    hexes={"#c9a888": "#1a2548", "#6b4d93": "#8f7652", "#e9c46a": "#5a4a33"})
+EXTRAS["w5"]["acc"] = []
+
+
 def recolor_defs(text, grads):
     def one(m):
         gid = m.group(2)
