@@ -116,9 +116,15 @@ def sanad_stand(feet):
     def body(g):
         sk = "url(#skinS)"
         # الورك تحت السروال، والكاحل فوق القدم على خطّ الأرض؛ الركبتان تنثنيان قليلاً للخارج
-        l = SK.leg("sanad", (212, 786), (210, 982), sk, 58, hint=(150, 880), label="ساق يسرى واقفاً")
-        r = SK.leg("sanad", (308, 786), (310, 982), sk, 58, hint=(370, 880), label="ساق يمنى واقفاً")
-        return (l[0] + r[0] + foot(204, 1008, feet, sk, -1) + foot(316, 1008, feet, sk, 1)
+        p = SK.phase_from_context()
+        if p is None:
+            l = SK.leg("sanad", (212, 786), (210, 982), sk, 58, hint=(150, 880), label="ساق يسرى واقفاً")[0]
+            r = SK.leg("sanad", (308, 786), (310, 982), sk, 58, hint=(370, 880), label="ساق يمنى واقفاً")[0]
+            hl = hr = 0
+        else:                                    # مشي: كل ساق في طورها (فرق نصف دورة)
+            l, hl = SK.walk_leg("sanad", (212, 786), (210, 982), p, sk, 58, -1, label="ساق يسرى ماشية")
+            r, hr = SK.walk_leg("sanad", (308, 786), (310, 982), p + 0.5, sk, 58, 1, label="ساق يمنى ماشية")
+        return (l + r + foot(204, 1008 - hl, feet, sk, -1) + foot(316, 1008 - hr, feet, sk, 1)
                 + '<path d="M170 700 H350 L358 878 H272 L262 830 L248 878 H162 Z" fill="url(#shortsB)"/>'
                 + '<path d="M166 862 H248 M272 862 H356" stroke="#24467f" stroke-width="6"/>'
                 + sanad_top(g, sk))
@@ -184,10 +190,16 @@ def mirai_top(g, sk):
 
 def mirai_stand(g):
     sk = "url(#skinM)"
-    l = SK.leg("mirai", (222, 786), (218, 982), sk, 52, hint=(160, 880), label="ساق يسرى واقفة")
-    r = SK.leg("mirai", (298, 786), (302, 982), sk, 52, hint=(360, 880), label="ساق يمنى واقفة")
-    return (l[0] + r[0]
-            + foot(210, 1008, "shoe", sk, -1, "url(#shoeP)") + foot(312, 1008, "shoe", sk, 1, "url(#shoeP)") + mirai_top(g, sk))
+    p = SK.phase_from_context()
+    if p is None:
+        l = SK.leg("mirai", (222, 786), (218, 982), sk, 52, hint=(160, 880), label="ساق يسرى واقفة")[0]
+        r = SK.leg("mirai", (298, 786), (302, 982), sk, 52, hint=(360, 880), label="ساق يمنى واقفة")[0]
+        hl = hr = 0
+    else:
+        l, hl = SK.walk_leg("mirai", (222, 786), (218, 982), p, sk, 52, -1, label="ساق يسرى ماشية")
+        r, hr = SK.walk_leg("mirai", (298, 786), (302, 982), p + 0.5, sk, 52, 1, label="ساق يمنى ماشية")
+    return (l + r
+            + foot(210, 1008 - hl, "shoe", sk, -1, "url(#shoeP)") + foot(312, 1008 - hr, "shoe", sk, 1, "url(#shoeP)") + mirai_top(g, sk))
 
 
 def mirai_grass(g):
@@ -256,6 +268,10 @@ def shift(g, dy):
 SL_S, SR_S, SL_M, SR_M = (172, 520), (348, 520), (182, 520), (338, 520)
 GS = walk_g(SL_S, SR_S, 260)
 GM = walk_g(SL_M, SR_M, 260)
+for _i in range(SK.WALK_N):                   # دورة المشي: walk0..7 (ذراعان متأرجحتان + ساقان)، وoffer~i (يدان تحملان + ساقان تمشيان)
+    GS[f"walk{_i}"] = SK.walk_arms("sanad", SL_S, SR_S, _i / SK.WALK_N)
+    GM[f"walk{_i}"] = SK.walk_arms("mirai", SL_M, SR_M, _i / SK.WALK_N)
+    GM[f"offer~{_i}"] = tuple(x for x in GM["offer"])
 
 # جالس على العشب: اليدان على القدم المرفوعة / على العشب / على الركبة
 SIT_S = shift({
@@ -275,6 +291,8 @@ SIT_M = shift({
 }, 0)
 GMOM = B.gestures((206, 600), (394, 600), (176, 880), (424, 880), up=230)
 GMOM.update({"point_down": (((150, 720), (120, 840)), ((470, 700), (520, 860)))})
+for _i in range(SK.WALK_N):
+    GMOM[f"walk{_i}"] = SK.walk_arms("mama", (206, 600), (394, 600), _i / SK.WALK_N, k=0.55)
 KNEEL = shift({
     "pat": (((150, 760), (170, 860)), ((520, 680), (644, 731))),      # اليسرى على ركبتها، واليمنى على كتف سند بطول ذراعها الحقيقي
     "care": (((180, 800), (210, 870)), ((420, 800), (390, 870))),

@@ -133,3 +133,47 @@ def report(title=""):
     for m in warns:
         print("  !", m)
     return not errs
+
+
+# ------------------------------------------------------------------ دورة المشي (من الأمام)
+WALK_N = 8                                   # وضعيات الدورة الكاملة (خطوتان)
+
+
+def phase_from_context():
+    """رقم طور المشي من اسم الوضعية الجاري بناؤها: walk3 أو offer~3 ← 3/8، وإلا None."""
+    g = CONTEXT["who"].split("/")[-1]
+    if g.startswith("walk") and g[4:].isdigit():
+        return int(g[4:]) / WALK_N
+    if "~" in g:
+        return int(g.split("~")[1]) / WALK_N
+    return None
+
+
+def swing(p):
+    """مقدار رفع الساق في طورها: يرتفع في نصف الدورة الأول (مرحلة التأرجح) ويكون صفراً وهي على الأرض."""
+    p %= 1.0
+    return math.sin(2 * math.pi * p) if p < 0.5 else 0.0
+
+
+def walk_leg(who, hip, ankle, p, color, w, side, lift=40, label="ساق ماشية"):
+    """ساق في طور p: ترتفع القدم وتنثني الركبة للأمام (الفخذ يقصر منظورياً لأن الركبة تتقدّم نحو المشاهد)."""
+    s = swing(p)
+    tgt = (ankle[0], ankle[1] - lift * s)
+    hint = (hip[0] + side * 80, (hip[1] + ankle[1]) / 2)
+    r = leg(who, hip, tgt, color, w, hint=hint, fore=(1.0 - 0.32 * s, 1.0), label=label)
+    return r[0], lift * s
+
+
+def walk_arms(who, sl, sr, p, k=1.0):
+    """ذراعان تتأرجحان عكس الساقين: الذراع المتقدّمة تقترب من الوسط وينثني مرفقها، والمتأخرة تبتعد قليلاً."""
+    reach = sum(SPECS[who]["arm"]) - 2
+    out = []
+    for sh, side, ph in ((sl, -1, p + 0.5), (sr, 1, p)):
+        a = math.sin(2 * math.pi * ph) * k                     # +1 أمام، −1 خلف
+        fwd = max(0.0, a)
+        down = reach * (1 - 0.10 * fwd)                         # تتقدّم اليد نحو المشاهد فتبدو أعلى
+        ex = sh[0] + side * (16 - 22 * a)                       # أمام ← نحو الوسط، خلف ← للخارج
+        ey = sh[1] + math.sqrt(max(1.0, down * down - (ex - sh[0]) ** 2))
+        ctrl = (sh[0] + side * 60, sh[1] + down * 0.5)          # المرفق يبقى للخارج
+        out.append((ctrl, (ex, ey)))
+    return tuple(out)

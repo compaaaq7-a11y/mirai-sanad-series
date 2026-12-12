@@ -159,11 +159,17 @@ class Frame:
         self._put(im, x - im.width / 2, y - im.height / 2, None, under=True)
 
 
-def walk_g(t, rate=4.0):
-    return "walk_a" if int(t * rate) % 2 == 0 else "walk_b"
+CAD = 2.0          # دورات مشي في الثانية (أربع خطوات قصيرة لطفل)
 
 
-def bob(t, on, rate=4.0, amp=9):
+def walk_g(t, base=None):
+    """اسم وضعية دورة المشي (الهيكل): walk0..7، أو base~i حين تحمل اليدان شيئاً والساقان تمشيان."""
+    i = int((t * CAD % 1.0) * 8) % 8
+    return f"walk{i}" if base is None else f"{base}~{i}"
+
+
+def bob(t, on, rate=2 * CAD, amp=9):
+    """ارتفاع الجسم مربوط بالدورة: أعلى ما يكون حين تمرّ الساق المرفوعة، وأخفض عند ملامسة القدم."""
     return -abs(math.sin(t * rate * math.pi)) * amp if on else 0.0
 
 
@@ -236,7 +242,7 @@ def shot_mama(F):
     else:
         F.char("mirai", mx, 995, S2, "pointing" if t < 20.6 else "standing", "R", "worried", "R", flip=True)
     F.shadow(260, 994, 240)
-    F.char("mama", 260 if t > 19.0 else kf(t, [(16, -260), (19.0, 260)]), 998 + bob(t, t < 19.0, 3, 5), S2, "standing", "R", "worried" if t > 19 else "happy", "R")
+    F.char("mama", 260 if t > 19.0 else kf(t, [(16, -260), (19.0, 260)]), 998 + bob(t, t < 19.0, amp=5), S2, walk_g(t) if t < 19.0 else "standing", "R", "worried" if t > 19 else "happy", "R")
 
 
 def shot_pat(F):
@@ -250,7 +256,7 @@ def shot_pat(F):
     ax = kf(t, momk)
     if t < 22.2:
         F.shadow(ax, 994, 240)
-        F.char("mama", ax, 998 + bob(t, True, 3, 5), S2, "standing", "R", "worried", "R")
+        F.char("mama", ax, 998 + bob(t, True, amp=5), S2, walk_g(t), "R", "worried", "R")
     else:
         F.shadow(964, 1000, 320)
         F.char("mama_kneel", 964, 1004, S2, "pat" if t > 22.4 else "standing", "R", "happy", "R")
@@ -286,7 +292,7 @@ def shot_shoes(F):
     mx = kf(t, mk)
     mv = moving(t, mk)
     F.shadow(mx, 992, 190)
-    F.char("mirai", mx, 995 + bob(t, mv), S2, "offer" if t < 30.6 else "happy" if t > 34.4 else "standing",   # تمشي والحذاء بين يديها
+    F.char("mirai", mx, 995 + bob(t, mv), S2, (walk_g(t, "offer") if mv else "offer") if t < 30.6 else "happy" if t > 34.4 else "standing",   # تمشي والحذاء بين يديها
            "L", "happy", "L", flip=True)
     if t < 30.6:
         F.obj("shoe", mx - 96, 770, 0.7, 0, "shoes")          # فوق يديها تماماً (موضع اليدين من الهيكل)
