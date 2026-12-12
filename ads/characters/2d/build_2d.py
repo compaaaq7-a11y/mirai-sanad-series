@@ -20,6 +20,8 @@ DEFS = """
 <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eebc92"/><stop offset="1" stop-color="#dfa679"/></linearGradient>
 <linearGradient id="skinM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdcc6"/><stop offset="1" stop-color="#f2c6ab"/></linearGradient>
 <linearGradient id="skinP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b48a"/><stop offset="1" stop-color="#d69a6c"/></linearGradient>
+<linearGradient id="hairF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4529"/><stop offset="1" stop-color="#8f6646"/></linearGradient>
+<linearGradient id="hairT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5c38"/><stop offset="1" stop-color="#55361f"/></linearGradient>
 <linearGradient id="hairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5233"/><stop offset="1" stop-color="#4e3220"/></linearGradient>
 <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6040"/><stop offset="1" stop-color="#5a3a22"/></linearGradient>
 <linearGradient id="hairD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3020"/><stop offset="1" stop-color="#2e1d12"/></linearGradient>
@@ -80,14 +82,17 @@ def gestures(sl, sr, down_l, down_r, up=170, out=70):
 # ------------------------------------------------------------------ الشخصيات
 CHARS = {}
 
-# ---- سند: رأس v2 حرفياً (إحداثيات الملف الأصلي مع إزاحة 78 للأسفل)، وملابس جديدة: هودي فيروزي وجينز
+# ---- سند: رأس v2 حرفياً مع شعر شبابي حديث (اعتُمد 12 ديسمبر 2026: جانبان متدرّجان وقمّة مرفوعة نحو اليمين)
+# ---- سابقاً: رأس v2 حرفياً (إحداثيات الملف الأصلي مع إزاحة 78 للأسفل)، وملابس جديدة: هودي فيروزي وجينز
 S_T = "translate(-110 -682)"
 SANAD_HEAD = """
 <circle cx="232" cy="983" r="40" fill="url(#skinS)"/><circle cx="508" cy="983" r="40" fill="url(#skinS)"/>
 <ellipse cx="370" cy="973" rx="160" ry="172" fill="url(#skinS)"/>
 <g transform="translate({hx} 78)">
-<path d="M210 880 Q 192 770 248 722 Q 256 684 302 690 Q 322 650 366 664 Q 400 634 438 662 Q 482 654 494 700 Q 540 728 532 868 Q 518 816 498 798 Q 476 776 448 782 Q 428 796 404 782 Q 378 798 352 784 Q 326 800 300 790 Q 268 806 250 846 Z" fill="url(#hairS)"/>
-<path d="M262 740 q 22 -22 46 -8 M318 700 q 26 -20 52 -2 M384 684 q 28 -18 54 4 M446 712 q 24 -6 38 18 M290 770 q 20 -14 40 0 M360 750 q 22 -16 44 0 M428 760 q 20 -10 36 6" fill="none" stroke="#a8784e" stroke-width="5" opacity=".8"/>
+<path d="M223 872 A 148 160 0 0 1 517 872 Q 512 846 508 822 Q 496 790 470 770 Q 370 740 270 770 Q 244 790 232 822 Q 228 846 223 872 Z" fill="url(#hairF)" fill-opacity=".62" stroke="none"/>
+<path d="M230 864 L234 828 M510 864 L506 828" stroke="#5a3b24" stroke-width="3" opacity=".5"/>
+<path d="M240 810 Q 228 740 270 700 Q 300 664 346 652 Q 340 672 350 676 Q 384 628 440 624 Q 424 646 432 654 Q 482 640 512 668 Q 494 676 500 686 Q 536 716 522 790 Q 506 760 478 752 Q 448 774 410 764 Q 372 784 334 774 Q 300 792 270 794 Q 252 798 240 810 Z" fill="url(#hairT)"/>
+<path d="M268 760 Q 300 700 360 682 M318 770 Q 350 708 420 680 M384 762 Q 420 708 482 696 M440 752 Q 470 724 504 722" fill="none" stroke="#b07f52" stroke-width="5" opacity=".85"/>
 </g>
 <path d="M{nx} 1030 Q {nx2} 1048 {nx3} 1054" fill="none" stroke-width="6"/>
 <ellipse cx="{c1}" cy="1068" rx="36" ry="22" fill="url(#cheek)" stroke="none"/><ellipse cx="{c2}" cy="1068" rx="36" ry="22" fill="url(#cheek)" stroke="none"/>

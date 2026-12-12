@@ -34,7 +34,7 @@ DEFS_EXTRA = """
 
 
 def svg(body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{B.DEFS}{DEFS_EXTRA}{HM.DEFS}</defs>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{B.DEFS}{DEFS_EXTRA}</defs>'
             f'<g stroke="{INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
