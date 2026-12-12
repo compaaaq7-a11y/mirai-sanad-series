@@ -175,8 +175,10 @@ class Frame:
         self._put(im, x - im.width / 2, y - im.height / 2, None, under=True, clip=clip)
 
 
-def pinwheels(F, key, speed):
+def pinwheels(F, key, speed, skip=()):
     for k, (x, y, r, ci) in enumerate(META[key]):
+        if k in skip:
+            continue
         rot = -(F.t * speed * 360 + k * 37)
         F.obj(f"pin{ci}", x, y, (2 * r) / 176, rot)
 
@@ -269,6 +271,32 @@ def shot_enter(F):
 SANAD_STALL_X = 1240               # مركز سند أمام البسطة (اللقطة المتوسّطة)
 
 
+# اللحظة الطريفة: ريح تطيّر دوّارة من الحامل فتحطّ على رأس سند وتدور، فيضحك، ثم تعيدها الريح إلى مكانها
+GAG = (17.0, 18.2, 19.4, 20.2)          # إقلاع، هبوط على الرأس، إقلاع، عودة
+GAG_PIN = 8
+
+
+def gag_pin(F, head_xy):
+    t = F.t
+    t0, t1, t2, t3 = GAG
+    if not (t0 <= t < t3):
+        return False
+    x0, y0, r, ci = META["stall_pins"][GAG_PIN]
+    hx, hy = head_xy
+    if t < t1:
+        u = (t - t0) / (t1 - t0)
+        x, y = x0 + (hx - x0) * u, y0 + (hy - y0) * u - 260 * math.sin(math.pi * u) + 18 * math.sin(u * 19)
+        sc, spin = 1 - 0.25 * u, 3.0
+    elif t < t2:
+        x, y, sc, spin = hx, hy, 0.75, 1.6
+    else:
+        u = (t - t2) / (t3 - t2)
+        x, y = hx + (x0 - hx) * u, hy + (y0 - hy) * u - 220 * math.sin(math.pi * u)
+        sc, spin = 0.75 + 0.25 * u, 3.0
+    F.obj(f"pin{ci}", x, y, (2 * r) / 176 * sc, -(t * spin * 360))
+    return True
+
+
 RUNS = [(22.4, 23.8, 1240, 1600), (25.6, 27.55, 1600, 1100)]     # هرعٌ يميناً ثم يساراً يبحث عن أمّه
 CAD_RUN = 1.79                                                     # خطوات سريعة: 4×58×1.79×0.62 ≈ 257 بكسل/ث
 
@@ -287,29 +315,32 @@ def shot_lost(F):
     t = F.t
     F.bg("stall")
     vendors(F, "stall")
-    pinwheels(F, "stall_pins", 0.6 if t < 20 else 0.25)
+    pinwheels(F, "stall_pins", 0.6 if t < 20 else 0.25, (GAG_PIN,) if GAG[0] <= t < GAG[3] else ())
     lanes(F, "stall", STALL_CLIP)
     x, run = lost_x(t)
     if run:
         F.shadow(x, A2 + 30, 200)
         F.walker("sanad_runR" if run > 0 else "sanad_runL", phase(t, CAD_RUN), x, A2, S2)
     else:
-        head = at(t, [(14.5, "L"), (20.0, "M"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
+        head = at(t, [(14.5, "L"), (17.0, "M"), (19.4, "L"), (20.0, "M"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
                       (23.8, "L"), (24.2, "R"), (24.6, "L"), (25.0, "R"),
                       (27.55, "R"), (28.4, "L"), (29.4, "R"), (30.4, "M"), (31.0, "L"), (32.2, "R"), (33.5, "M")])
-        gaze = at(t, [(14.5, "L"), (20.0, "R"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
+        gaze = at(t, [(14.5, "L"), (17.0, "M"), (19.4, "L"), (20.0, "R"), (20.8, "R"), (21.4, "L"), (21.9, "R"),
                       (23.8, "L"), (24.2, "R"), (24.6, "L"), (25.0, "R"),
                       (27.55, "R"), (28.4, "L"), (29.4, "R"), (30.4, "M"), (31.0, "L"), (32.2, "R"), (33.5, "M")])
-        emo = at(t, [(14.5, "happy"), (15.3, "surprised"), (16.6, "happy"), (20.6, "surprised"), (21.4, "worried"),
+        emo = at(t, [(14.5, "happy"), (15.3, "surprised"), (16.6, "happy"), (18.2, "surprised"), (18.6, "happy"),
+                     (19.4, "surprised"), (19.9, "happy"), (20.6, "surprised"), (21.4, "worried"),
                      (23.8, "surprised"), (24.2, "worried"), (27.55, "worried"), (29.6, "sad"), (31.0, "worried"),
                      (33.5, "sad"), (35.0, "worried")])
-        g = at(t, [(14.5, "standing"), (15.3, "pointing"), (18.6, "standing"), (21.4, "worried"), (23.8, "panic"),
+        g = at(t, [(14.5, "standing"), (15.3, "pointing"), (17.0, "standing"), (19.4, "pointing"), (20.2, "standing"), (21.4, "worried"), (23.8, "panic"),
                    (25.3, "worried"), (27.55, "panic"), (28.6, "worried"), (33.5, "standing")])
         afraid = 21.4 <= t < 33.5
         shake = 3.0 * math.sin(t * 46) if afraid else 0.0       # ارتجاف خفيف من الخوف
         F.shadow(x, A2 + 30, 210)
         left = x - 260 * S2 + shake
-        F.front("sanad", left, A2, S2, g, head, emo, gaze)
+        bob = -10 * abs(math.sin((t - 18.6) * 9)) if 18.6 <= t < 19.4 else 0.0     # يضحك
+        F.front("sanad", left, A2, S2, g, head, emo, gaze, dy=bob)
+        gag_pin(F, (x + 6, A2 - (ANKLE["sanad"] - 60) * S2 + bob))
         if 23.8 <= t < 25.6 or 27.55 <= t < 31.0:              # قطرات عرق تتطاير بجانب رأسه (بعيداً عن الوجه)
             for k, (ux, uy) in enumerate(((470, 150), (40, 210))):
                 u = ((t * 1.6 + k * 0.5) % 1.0)

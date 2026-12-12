@@ -3,6 +3,8 @@
     python3 mix_audio.py MUSIC.wav OUT.wav
 المصادر: sfx/esperaza.mp3 = «Esperaza market crowd binaural» (freesound 704777، CC0)
          sfx/thai.mp3     = «Thailand market ext covered busy» (freesound 177695، CC0)
+         sfx/whoosh.mp3   = «Swoosh 15 Windy» (qubodup، freesound 60002، CC0)
+         sfx/boing.mp3    = «Funny Boing» (se2001، freesound 543641، CC0)
 """
 import subprocess
 import sys
@@ -39,6 +41,21 @@ busy_db = [(0, -60), (11.0, -60), (12.0, -14), (14.4, -14), (14.6, -60), (20.4, 
            (36.4, -60), (63, -60)]
 music_db = [(0, 0), (20.4, 0), (21.6, -3), (35.6, -3), (36.4, 0), (63, 0)]
 mix = music * env(music_db) + crowd * env(crowd_db) + busy * env(busy_db)
+
+# اللحظة الطريفة: ريح تطيّر الدوّارة (17.0)، «بوينغ» حين تحطّ على رأسه (18.2)، وريح تعيدها (19.4)
+def place(clip, at, db):
+    global mix
+    n = int(at * SR)
+    c = clip[:len(mix) - n]
+    nz = np.nonzero(np.abs(c).max(axis=1) > 1e-4)[0]
+    c = c[:nz[-1] + 1] if len(nz) else c[:0]
+    mix[n:n + len(c)] += c * 10 ** (db / 20)
+
+
+whoosh, boing = load(f"{HERE}/sfx/whoosh.mp3"), load(f"{HERE}/sfx/boing.mp3")
+place(whoosh, 16.9, -6)
+place(boing, 18.15, 18)
+place(whoosh, 19.3, -6)
 peak = np.abs(mix).max()
 if peak > 0.89:
     mix *= 0.89 / peak
