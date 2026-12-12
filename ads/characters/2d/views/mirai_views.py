@@ -72,11 +72,11 @@ def head_back(dy):
 <path d="M380 196 Q 440 166 480 208 Q 510 246 492 296 Q 518 336 494 381 Q 510 426 474 454 Q 460 416 440 408 Q 448 446 418 466 Q 410 426 394 408 Q 380 356 390 296 Q 370 246 380 196 Z"/>
 </g>
 <path d="M40 296 q -18 16 -4 36 M30 376 q -16 20 2 38 M480 296 q 18 16 4 36 M490 376 q 16 20 -2 38 M70 236 q -12 14 0 30 M450 236 q 12 14 0 30" fill="none" stroke="#5a3820" stroke-width="6"/>
-<circle cx="104" cy="315" r="36" fill="url(#skinM)"/><circle cx="416" cy="315" r="36" fill="url(#skinM)"/>
+<path d="M120 280 Q 88 282 86 316 Q 86 348 118 356 Z" fill="url(#skinMD)"/><path d="M400 280 Q 432 282 434 316 Q 434 348 402 356 Z" fill="url(#skinMD)"/>
 <ellipse cx="260" cy="308" rx="156" ry="160" fill="url(#skinM)"/>
 <path d="M106 300 Q 100 176 180 134 Q 220 120 260 120 Q 300 120 340 134 Q 420 176 414 300 Q 412 382 388 424 Q 340 456 260 458 Q 180 456 132 424 Q 108 382 106 300 Z" fill="url(#hairM)"/>
 <path d="M170 190 q 20 -16 44 -6 M240 160 q 24 -12 46 2 M300 186 q 22 -8 38 10 M150 290 q 16 -14 36 -4 M230 260 q 22 -12 44 0 M310 286 q 20 -10 38 6 M190 380 q 18 -10 36 0 M270 370 q 20 -12 40 2 M330 400 q 12 -8 24 4" fill="none" stroke="#6e4628" stroke-width="6"/>
-<circle cx="100" cy="352" r="8" fill="#f2c24a" stroke-width="3"/><circle cx="420" cy="352" r="8" fill="#f2c24a" stroke-width="3"/>
+<circle cx="104" cy="362" r="8" fill="#f2c24a" stroke-width="3"/><circle cx="416" cy="362" r="8" fill="#f2c24a" stroke-width="3"/>
 {bobbles(130, 202, 144, 218)}{bobbles(390, 202, 376, 218)}
 </g>"""
 
