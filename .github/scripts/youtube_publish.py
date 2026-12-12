@@ -79,6 +79,16 @@ def main():
         location = r.headers["Location"]
     with video.open("rb") as f, http(location, f.read(), {"Content-Type": "video/mp4"}, "PUT") as r:
         vid = json.load(r)["id"]
+    thumb = meta.get("thumbnail")
+    if thumb and Path(thumb).exists():          # صورة الغلاف: لا يفشل النشر إن رفضها يوتيوب (تحتاج قناة موثّقة)
+        req = urllib.request.Request(
+            f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media",
+            Path(thumb).read_bytes(), {"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, method="POST")
+        try:
+            urllib.request.urlopen(req, timeout=120).read()
+            print("✓ صورة الغلاف")
+        except urllib.error.HTTPError as e:
+            print(f"⚠️ لم تُقبل صورة الغلاف ({e.code}): {e.read().decode('utf-8', 'replace')[:300]}")
     print(f"✓ نُشرت: https://youtu.be/{vid}" + (f" (مجدولة: {meta['publishAt']})" if meta.get("publishAt") else ""))
     gh = os.environ.get("GITHUB_STEP_SUMMARY")
     if gh:
