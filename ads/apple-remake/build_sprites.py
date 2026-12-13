@@ -31,7 +31,7 @@ DEFS = f"""
 
 
 def svg(w, h, body, extra=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{DEFS}{extra}</defs>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w * 2}" height="{h * 2}"><defs>{DEFS}{extra}</defs>'
             f'<g stroke="{INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
@@ -165,7 +165,7 @@ def main():
     for name, (body, w, h) in items.items():
         sp = os.path.join(OUT, name + ".svg")
         open(sp, "w", encoding="utf-8").write(body)
-        jobs.append({"svg": sp, "png": os.path.join(OUT, name + ".png"), "w": w, "h": h})
+        jobs.append({"svg": sp, "png": os.path.join(OUT, name + ".png"), "w": w * 2, "h": h * 2})
     man = os.path.join(OUT, "manifest.json")
     json.dump(jobs, open(man, "w"))
     subprocess.run(["node", os.path.join(CH, "render_svgs.js"), man], check=True)
