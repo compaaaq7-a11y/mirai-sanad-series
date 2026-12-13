@@ -28,13 +28,14 @@ DEFS = """
 <linearGradient id="catFurD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa868"/><stop offset="1" stop-color="#d9803f"/></linearGradient>
 <linearGradient id="catWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ebe0"/></linearGradient>
 <radialGradient id="catIris" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#b6e07a"/><stop offset="1" stop-color="#5fa64a"/></radialGradient>
+<filter id="catOl" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="e"/><feMorphology in="e" operator="dilate" radius="6.7" result="d"/><feFlood flood-color="#3a2416"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="catCheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f9a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8f9a" stop-opacity="0"/></radialGradient>
 """
 
 
 def svg(body, w=W, h=H):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{DEFS}</defs>'
-            f'<g stroke="{INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
+            f'<g filter="url(#catOl)" stroke="none" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
 def f(v):
@@ -46,21 +47,42 @@ def leg(root, paw, bones, color, w, back_hint, label):
     """قائمة بعظمتين. back_hint: اتجاه انثناء المفصل (−1 للخلف، +1 للأمام) في منظر الوجه يميناً."""
     hint = (root[0] + back_hint * 60, (root[1] + paw[1]) / 2)
     j, e = SK.solve(root, paw, *bones, hint=hint, min_angle=SK.KNEE_MIN, label=label)
-    s = SK.stroke(SK.limb_path(root, j, e), color, w)
-    s += f'<ellipse cx="{f(e[0] + 6)}" cy="{f(e[1] - 4)}" rx="19" ry="11" fill="{color}" stroke-width="5"/>'
+    s = SK.stroke(SK.limb_path(root, j, e), color, w, ink=False)
+    s += f'<ellipse cx="{f(e[0] + 6)}" cy="{f(e[1] - 4)}" rx="19" ry="11" fill="{color}"/>'
     return s
 
 
 def eye(cx, cy, rx, ry, gaze=0.0, blink=0.0, happy=False):
     if happy or blink >= 0.85:                          # عين مغمضة: قوس
-        return f'<path d="M{f(cx - rx)} {f(cy)} Q{f(cx)} {f(cy - ry * 0.7)} {f(cx + rx)} {f(cy)}" fill="none" stroke-width="6"/>'
+        return f'<path d="M{f(cx - rx)} {f(cy)} Q{f(cx)} {f(cy - ry * 0.7)} {f(cx + rx)} {f(cy)}" fill="none" stroke="{INK}" stroke-width="6"/>'
     ry2 = ry * (1 - blink)
     gx = gaze * rx * 0.35
-    s = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry2)}" fill="url(#catIris)" stroke-width="5"/>'
+    s = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry2)}" fill="url(#catIris)" stroke="{INK}" stroke-width="5"/>'
     s += f'<ellipse cx="{f(cx + gx)}" cy="{f(cy)}" rx="{f(rx * 0.42)}" ry="{f(ry2 * 0.78)}" fill="#2b1a10" stroke="none"/>'
     if ry2 > ry * 0.35:
         s += f'<circle cx="{f(cx + gx - rx * 0.35)}" cy="{f(cy - ry2 * 0.38)}" r="{f(rx * 0.3)}" fill="#fff" stroke="none"/>'
         s += f'<circle cx="{f(cx + gx + rx * 0.25)}" cy="{f(cy + ry2 * 0.3)}" r="{f(rx * 0.14)}" fill="#fff" stroke="none"/>'
+    return s
+
+
+def muzzle(mx, my, meow=0.0, far=1.0):
+    """أنف وخدّا شوارب وفم متناسق تحت الأنف. far: مقياس الخدّ البعيد (أصغر في زاوية ثلاثة الأرباع)."""
+    D = f'stroke="{INK}" stroke-width="4" fill="none"'
+    s = (f'<ellipse cx="{f(mx - 14 * far)}" cy="{f(my + 14)}" rx="{f(16 * far)}" ry="12" fill="url(#catWhite)"/>'
+         f'<ellipse cx="{f(mx + 14)}" cy="{f(my + 14)}" rx="16" ry="12" fill="url(#catWhite)"/>')
+    if meow > 0.05:
+        oh = 8 + 18 * meow
+        s += (f'<path d="M{f(mx - 10)} {f(my + 12)} Q{f(mx)} {f(my + 9)} {f(mx + 10)} {f(my + 12)} '
+              f'Q{f(mx + 13)} {f(my + 12 + oh)} {f(mx)} {f(my + 14 + oh)} Q{f(mx - 13)} {f(my + 12 + oh)} {f(mx - 10)} {f(my + 12)} Z" '
+              f'fill="#7a2f2a" stroke="{INK}" stroke-width="4"/>'
+              f'<ellipse cx="{f(mx)}" cy="{f(my + 10 + oh * 0.85)}" rx="{f(6 + 2 * meow)}" ry="{f(3 + oh * 0.15)}" fill="#ff8f9f"/>')
+    else:
+        s += f'<path d="M{f(mx)} {f(my + 5)} v8 M{f(mx - 12)} {f(my + 13)} q6 7 12 0 q6 7 12 0" {D}/>'
+    s += (f'<path d="M{f(mx - 9)} {f(my - 4)} Q{f(mx)} {f(my - 8)} {f(mx + 9)} {f(my - 4)} Q{f(mx + 6)} {f(my + 4)} {f(mx)} {f(my + 6)} '
+          f'Q{f(mx - 6)} {f(my + 4)} {f(mx - 9)} {f(my - 4)} Z" fill="#ff8f9f" stroke="{INK}" stroke-width="3.5"/>')
+    for k in (-1, 0, 1):
+        s += f'<path d="M{f(mx + 26)} {f(my + 12 + k * 6)} l38 {f(k * 8 - 2)}" stroke="{INK}" stroke-width="3"/>'
+        s += f'<path d="M{f(mx - 26 * far)} {f(my + 12 + k * 6)} l{f(-38 * far)} {f(k * 8 - 2)}" stroke="{INK}" stroke-width="3"/>'
     return s
 
 
@@ -72,31 +94,18 @@ def head_side(cx, cy, meow=0.0, blink=0.0, gaze=0.3, ear=0.0, happy=False, tilt=
     s += (f'<path d="M{f(cx - 64)} {f(cy - 30)} L{f(cx - 52 - e1)} {f(cy - 104)} L{f(cx - 8)} {f(cy - 62)} Z" fill="url(#catFurD)"/>'
           f'<path d="M{f(cx + 2)} {f(cy - 64)} L{f(cx + 40 + e1)} {f(cy - 112)} L{f(cx + 64)} {f(cy - 36)} Z" fill="url(#catFur)"/>'
           f'<path d="M{f(cx + 16)} {f(cy - 64)} L{f(cx + 39 + e1)} {f(cy - 96)} L{f(cx + 52)} {f(cy - 46)} Z" fill="#ffb3bd" stroke="none"/>')
-    # الرأس مع خصلتي الخدّين
-    s += (f'<path d="M{f(cx - 84)} {f(cy)} C{f(cx - 86)} {f(cy - 64)} {f(cx - 40)} {f(cy - 78)} {f(cx)} {f(cy - 78)} '
-          f'C{f(cx + 52)} {f(cy - 78)} {f(cx + 86)} {f(cy - 52)} {f(cx + 86)} {f(cy - 2)} '
-          f'L{f(cx + 98)} {f(cy + 18)} L{f(cx + 80)} {f(cy + 26)} C{f(cx + 60)} {f(cy + 70)} {f(cx - 40)} {f(cy + 76)} {f(cx - 70)} {f(cy + 40)} '
-          f'L{f(cx - 92)} {f(cy + 30)} L{f(cx - 80)} {f(cy + 14)} Z" fill="url(#catFur)"/>')
-    # خطوط الجبهة
-    for dx in (-22, 0, 22):
-        s += f'<path d="M{f(cx + dx + 8)} {f(cy - 76)} q{f(-2)} 14 {f(2)} 22" fill="none" stroke="#e07f3a" stroke-width="7"/>'
-    # الكمامة البيضاء والخدّ
-    s += f'<ellipse cx="{f(cx + 42)}" cy="{f(cy + 30)}" rx="40" ry="28" fill="url(#catWhite)" stroke-width="5"/>'
-    s += f'<ellipse cx="{f(cx - 34)}" cy="{f(cy + 24)}" rx="22" ry="14" fill="url(#catCheek)" stroke="none"/>'
-    # العينان (البعيدة أصغر)
-    s += eye(cx - 26, cy - 6, 17, 22, gaze, blink, happy) + eye(cx + 34, cy - 4, 21, 26, gaze, blink, happy)
-    # الأنف والفم
-    nx, ny = cx + 58, cy + 16
-    s += f'<path d="M{f(nx - 9)} {f(ny - 5)} L{f(nx + 9)} {f(ny - 5)} L{f(nx)} {f(ny + 5)} Z" fill="#ff8f9f" stroke-width="4"/>'
-    if meow > 0.05:
-        oh = 6 + 20 * meow
-        s += (f'<ellipse cx="{f(nx - 2)}" cy="{f(ny + 12 + oh / 2)}" rx="{f(9 + 4 * meow)}" ry="{f(oh / 2)}" fill="#7a2f2a" stroke-width="5"/>'
-              f'<ellipse cx="{f(nx - 2)}" cy="{f(ny + 12 + oh * 0.75)}" rx="{f(6 + 2 * meow)}" ry="{f(oh / 4)}" fill="#ff8f9f" stroke="none"/>')
-    else:
-        s += f'<path d="M{f(nx)} {f(ny + 5)} v6 M{f(nx - 12)} {f(ny + 13)} q6 6 12 -2 q6 8 12 2" fill="none" stroke-width="4"/>'
-    # الشوارب
-    for k in (-1, 0, 1):
-        s += f'<path d="M{f(cx + 70)} {f(cy + 26 + k * 7)} l46 {f(k * 9 - 2)}" stroke-width="3"/>'
+    # الرأس: دائري مع خصلتي الخدّين
+    s += (f'<path d="M{f(cx - 86)} {f(cy + 6)} C{f(cx - 90)} {f(cy - 60)} {f(cx - 44)} {f(cy - 80)} {f(cx)} {f(cy - 80)} '
+          f'C{f(cx + 50)} {f(cy - 80)} {f(cx + 90)} {f(cy - 58)} {f(cx + 88)} {f(cy + 6)} '
+          f'L{f(cx + 100)} {f(cy + 24)} L{f(cx + 82)} {f(cy + 30)} C{f(cx + 62)} {f(cy + 72)} {f(cx - 56)} {f(cy + 74)} {f(cx - 78)} {f(cy + 34)} '
+          f'L{f(cx - 96)} {f(cy + 28)} Z" fill="url(#catFur)"/>')
+    for dx in (-20, 2, 24):
+        s += f'<path d="M{f(cx + dx + 8)} {f(cy - 78)} q-2 14 2 22" fill="none" stroke="#e07f3a" stroke-width="7"/>'
+    s += f'<ellipse cx="{f(cx - 40)}" cy="{f(cy + 26)}" rx="20" ry="13" fill="url(#catCheek)"/>'
+    s += f'<ellipse cx="{f(cx + 82)}" cy="{f(cy + 22)}" rx="14" ry="11" fill="url(#catCheek)"/>'
+    # العينان (البعيدة أصغر) ثم الكمامة في مركز الوجه المائل
+    s += eye(cx - 14, cy - 8, 17, 22, gaze, blink, happy) + eye(cx + 46, cy - 6, 21, 26, gaze, blink, happy)
+    s += muzzle(cx + 24, cy + 26, meow, far=0.8)
     return s + "</g>"
 
 
@@ -108,7 +117,7 @@ def tail(root, sway=0.0, up=1.0, color="url(#catFur)"):
     c1 = (x0 - 70, y0 - 6)
     c2 = (tx - 40 * up, ty + 60 * up)
     d = f"M{f(x0)} {f(y0)} C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(tx)} {f(ty)}"
-    return SK.stroke(d, color, 26) + f'<circle cx="{f(tx)}" cy="{f(ty)}" r="10" fill="#e07f3a" stroke="none"/>'
+    return SK.stroke(d, color, 26, ink=False) + f'<circle cx="{f(tx)}" cy="{f(ty)}" r="10" fill="#e07f3a" stroke="none"/>'
 
 
 def body_side(cx, cy, crouch=0.0):
@@ -116,7 +125,7 @@ def body_side(cx, cy, crouch=0.0):
     s = f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="138" ry="{f(ry)}" fill="url(#catFur)"/>'
     for dx in (-60, -25, 10):
         s += f'<path d="M{f(cx + dx)} {f(cy - ry + 4)} q6 20 0 34" fill="none" stroke="#e07f3a" stroke-width="9"/>'
-    s += f'<ellipse cx="{f(cx + 96)}" cy="{f(cy + 10)}" rx="40" ry="{f(ry - 8)}" fill="url(#catWhite)" stroke-width="5"/>'
+    s += f'<ellipse cx="{f(cx + 96)}" cy="{f(cy + 10)}" rx="40" ry="{f(ry - 8)}" fill="url(#catWhite)"/>'
     s += f'<ellipse cx="{f(cx - 10)}" cy="{f(cy + ry - 14)}" rx="70" ry="14" fill="#fff4e6" stroke="none"/>'
     return s
 
@@ -192,13 +201,13 @@ def sit(facing="R", meow=0.0, blink=0.0, gaze=0.3, ear=0.0, sway=0.0, look_up=0.
     d = f"M250 {f(400 + dy * 0.3)} C200 440 330 452 420 432"
     tw = 30 * sway
     d = f"M250 {f(400 + dy * 0.3)} C190 446 {f(330 + tw)} 456 {f(430 + tw)} {f(430 - abs(tw) * 0.3)}"
-    out += SK.stroke(d, "url(#catFur)", 26) + f'<circle cx="{f(430 + tw)}" cy="{f(430 - abs(tw) * 0.3)}" r="10" fill="#e07f3a" stroke="none"/>'
+    out += SK.stroke(d, "url(#catFur)", 26, ink=False) + f'<circle cx="{f(430 + tw)}" cy="{f(430 - abs(tw) * 0.3)}" r="10" fill="#e07f3a" stroke="none"/>'
     # الجسم الجالس: إجاصة مائلة + فخذ دائري
     out += f'<ellipse cx="300" cy="{f(330 + dy)}" rx="92" ry="{f(98 - dy * 0.5)}" transform="rotate(-14 300 {f(330 + dy)})" fill="url(#catFur)"/>'
     out += f'<path d="M232 {f(300 + dy)} q8 18 0 34 M262 {f(276 + dy)} q8 18 0 34" fill="none" stroke="#e07f3a" stroke-width="9"/>'
     out += f'<ellipse cx="262" cy="{f(386 + dy * 0.4)}" rx="74" ry="{f(50 - dy * 0.3)}" fill="url(#catFur)"/>'
-    out += f'<ellipse cx="356" cy="{f(330 + dy)}" rx="40" ry="{f(62 - dy * 0.4)}" fill="url(#catWhite)" stroke-width="5"/>'
-    out += f'<ellipse cx="248" cy="{f(GY - 4)}" rx="34" ry="12" fill="url(#catFur)" stroke-width="5"/>'      # كفّ خلفية
+    out += f'<ellipse cx="356" cy="{f(330 + dy)}" rx="40" ry="{f(62 - dy * 0.4)}" fill="url(#catWhite)"/>'
+    out += f'<ellipse cx="248" cy="{f(GY - 4)}" rx="34" ry="12" fill="url(#catFur)"/>'      # كفّ خلفية
     out += leg((390, 326 + dy), (394, GY), FLEG, "url(#catFur)", 32, -1, "جلوس أمامية قريبة")
     out += head_side(396 + head_dx, 196 + dy, meow, blink, gaze, ear, tilt=look_up)
     return mirror(out, facing == "L")
@@ -211,13 +220,13 @@ def lie(facing="R", blink=0.0, happy=False, sway=0.0, gaze=0.3, meow=0.0, settle
     up = 26 * (1 - settle)
     out = ""
     tw = 24 * sway
-    out += SK.stroke(f"M190 {f(400 - up)} C150 440 {f(300 + tw)} 452 {f(420 + tw)} 438", "url(#catFur)", 24)
+    out += SK.stroke(f"M190 {f(400 - up)} C150 440 {f(300 + tw)} 452 {f(420 + tw)} 438", "url(#catFur)", 24, ink=False)
     out += f'<circle cx="{f(420 + tw)}" cy="438" r="10" fill="#e07f3a" stroke="none"/>'
     out += f'<ellipse cx="300" cy="{f(396 - up)}" rx="140" ry="{f(44 + up * 0.3)}" fill="url(#catFur)"/>'
     for dx in (-60, -25, 10):
         out += f'<path d="M{300 + dx} {f(356 - up)} q6 16 0 28" fill="none" stroke="#e07f3a" stroke-width="9"/>'
-    out += f'<ellipse cx="402" cy="{f(424 - up * 0.5)}" rx="26" ry="11" fill="url(#catFur)" stroke-width="5"/>'
-    out += f'<ellipse cx="370" cy="{f(428 - up * 0.5)}" rx="26" ry="11" fill="url(#catFur)" stroke-width="5"/>'
+    out += f'<ellipse cx="402" cy="{f(424 - up * 0.5)}" rx="26" ry="11" fill="url(#catFur)"/>'
+    out += f'<ellipse cx="370" cy="{f(428 - up * 0.5)}" rx="26" ry="11" fill="url(#catFur)"/>'
     out += head_side(452, 360 - up * 1.4, meow, blink, gaze, 0, happy, tilt=8 * settle)
     return mirror(out, facing == "L")
 
@@ -227,11 +236,11 @@ def front(meow=0.0, blink=0.0, gaze=0.0, ear=0.0, sway=0.0, happy=False):
     SK.CONTEXT["who"] = "قطة/أمام"
     cx = 320
     out = ""
-    out += SK.stroke(f"M{cx + 70} 400 C{cx + 150} 400 {f(cx + 160 + 20 * sway)} 330 {f(cx + 128 + 30 * sway)} 290", "url(#catFur)", 26)
-    out += f'<circle cx="{f(cx + 128 + 30 * sway)}" cy="290" r="10" fill="#e07f3a" stroke="none"/>'
+    out += SK.stroke(f"M{cx + 96} 418 C{cx + 214} 432 {f(cx + 200 + 20 * sway)} 330 {f(cx + 160 + 30 * sway)} 286", "url(#catFur)", 26, ink=False)
+    out += f'<circle cx="{f(cx + 160 + 30 * sway)}" cy="286" r="10" fill="#e07f3a" stroke="none"/>'
     out += f'<ellipse cx="{cx}" cy="348" rx="98" ry="84" fill="url(#catFur)"/>'
     out += f'<ellipse cx="{cx - 70}" cy="398" rx="44" ry="34" fill="url(#catFur)"/><ellipse cx="{cx + 70}" cy="398" rx="44" ry="34" fill="url(#catFur)"/>'
-    out += f'<ellipse cx="{cx}" cy="350" rx="52" ry="66" fill="url(#catWhite)" stroke-width="5"/>'
+    out += f'<ellipse cx="{cx}" cy="350" rx="52" ry="66" fill="url(#catWhite)"/>'
     for sx in (-1, 1):
         out += leg((cx + sx * 30, GY - 105), (cx + sx * 30, GY), FLEG, "url(#catFur)", 32, -sx, "أمام قائمة")
     # الرأس المواجه
@@ -245,19 +254,10 @@ def front(meow=0.0, blink=0.0, gaze=0.0, ear=0.0, sway=0.0, happy=False):
             f'L{cx + 106} {hy + 22} L{cx + 86} {hy + 30} C{cx + 66} {hy + 74} {cx - 66} {hy + 74} {cx - 86} {hy + 30} L{cx - 106} {hy + 22} Z" fill="url(#catFur)"/>')
     for dx in (-22, 0, 22):
         out += f'<path d="M{cx + dx} {hy - 82} q-2 14 2 22" fill="none" stroke="#e07f3a" stroke-width="7"/>'
-    out += f'<ellipse cx="{cx}" cy="{hy + 36}" rx="46" ry="30" fill="url(#catWhite)" stroke-width="5"/>'
     for sx in (-1, 1):
-        out += f'<ellipse cx="{cx + sx * 58}" cy="{hy + 26}" rx="20" ry="12" fill="url(#catCheek)" stroke="none"/>'
+        out += f'<ellipse cx="{cx + sx * 58}" cy="{hy + 28}" rx="20" ry="12" fill="url(#catCheek)"/>'
     out += eye(cx - 38, hy - 4, 21, 26, gaze, blink, happy) + eye(cx + 38, hy - 4, 21, 26, gaze, blink, happy)
-    out += f'<path d="M{cx - 10} {hy + 20} L{cx + 10} {hy + 20} L{cx} {hy + 30} Z" fill="#ff8f9f" stroke-width="4"/>'
-    if meow > 0.05:
-        oh = 6 + 22 * meow
-        out += f'<ellipse cx="{cx}" cy="{f(hy + 38 + oh / 2)}" rx="{f(10 + 4 * meow)}" ry="{f(oh / 2)}" fill="#7a2f2a" stroke-width="5"/>'
-    else:
-        out += f'<path d="M{cx} {hy + 30} v6 M{cx - 13} {hy + 38} q7 7 13 -2 q6 9 13 2" fill="none" stroke-width="4"/>'
-    for sx in (-1, 1):
-        for k in (-1, 0, 1):
-            out += f'<path d="M{cx + sx * 50} {hy + 36 + k * 7} l{sx * 50} {k * 8 - 2}" stroke-width="3"/>'
+    out += muzzle(cx, hy + 26, meow)
     return out
 
 
