@@ -43,12 +43,19 @@ def f(v):
 
 
 # ------------------------------------------------------------------ أجزاء
-def leg(root, paw, bones, color, w, back_hint, label):
+def leg(root, paw, bones, color, w, back_hint, label, root_fill=None):
     """قائمة بعظمتين. back_hint: اتجاه انثناء المفصل (−1 للخلف، +1 للأمام) في منظر الوجه يميناً."""
     hint = (root[0] + back_hint * 60, (root[1] + paw[1]) / 2)
     j, e = SK.solve(root, paw, *bones, hint=hint, min_angle=SK.KNEE_MIN, label=label)
-    s = SK.stroke(SK.limb_path(root, j, e), color, w, ink=False)
-    s += f'<ellipse cx="{f(e[0] + 6)}" cy="{f(e[1] - 4)}" rx="19" ry="11" fill="{color}"/>'
+    # حدّ واحد متّصل حول القائمة والكفّ معاً: طبقة الحبر كلها أولاً ثم اللون، فلا خطّ عند المفصل ولا عند الكفّ
+    d = SK.limb_path(root, j, e)
+    px, py = e[0] + 6, e[1] - 4
+    s = (f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 9}"/>'
+         f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="23.5" ry="15.5" fill="{INK}"/>')
+    if root_fill:   # يخفي قوس الحدّ عند اتصال القائمة بالجسم
+        s += f'<circle cx="{f(root[0])}" cy="{f(root[1])}" r="{f((w + 9) / 2 + 1)}" fill="{root_fill}"/>'
+    s += (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}"/>'
+         f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="19" ry="11" fill="{color}"/>')
     return s
 
 
@@ -161,8 +168,8 @@ def side(facing="R", walk=None, crouch=0.0, meow=0.0, blink=0.0, gaze=0.3, ear=0
     out += leg((hp[0] + FAR_DX, hp[1]), paw(HP[0] + FAR_DX - 6, 0.0), HLEG, "url(#catFurD)", 32, -1, "قائمة خلفية بعيدة")
     out += tail((HP[0] - 34, HP[1] - 30 + drop + bob), sway, tail_up)
     out += body_side(302, 300 + drop + bob, crouch)
-    out += leg(sh, paw(SH[0] + 8, 0.0), FLEG, "url(#catFur)", 32, -1, "قائمة أمامية قريبة")
-    out += leg(hp, paw(HP[0] - 6, 0.5), HLEG, "url(#catFur)", 34, -1, "قائمة خلفية قريبة")
+    out += leg(sh, paw(SH[0] + 8, 0.0), FLEG, "url(#catFur)", 32, -1, "قائمة أمامية قريبة", root_fill="#f6a75e")
+    out += leg(hp, paw(HP[0] - 6, 0.5), HLEG, "url(#catFur)", 34, -1, "قائمة خلفية قريبة", root_fill="#f6a75e")
     out += head_side(452, 222 + drop * 0.8 + bob + head_dy, meow, blink, gaze, ear, happy, tilt=look_up)
     return mirror(out, facing == "L")
 
@@ -184,8 +191,8 @@ def jump(facing="R", stage="stretch", sway=0.0):
     out += leg((HP[0] + FAR_DX, HP[1]), hpw2, HLEG, "url(#catFurD)", 32, -1, "قفز خلفية بعيدة")
     out += tail((HP[0] - 34, HP[1] - 30), sway, 0.25 if stage == "stretch" else 0.6)
     out += body_side(302, 300)
-    out += leg(SH, fp, FLEG, "url(#catFur)", 32, -1, "قفز أمامية قريبة")
-    out += leg(HP, hpw, HLEG, "url(#catFur)", 34, -1, "قفز خلفية قريبة")
+    out += leg(SH, fp, FLEG, "url(#catFur)", 32, -1, "قفز أمامية قريبة", root_fill="#f6a75e")
+    out += leg(HP, hpw, HLEG, "url(#catFur)", 34, -1, "قفز خلفية قريبة", root_fill="#f6a75e")
     out += head_side(452, 222, 0, 0, 0.6)
     g = f'<g transform="rotate({ang} 300 330)">{out}</g>'
     return mirror(g, facing == "L")
@@ -208,7 +215,7 @@ def sit(facing="R", meow=0.0, blink=0.0, gaze=0.3, ear=0.0, sway=0.0, look_up=0.
     out += f'<ellipse cx="262" cy="{f(386 + dy * 0.4)}" rx="74" ry="{f(50 - dy * 0.3)}" fill="url(#catFur)"/>'
     out += f'<ellipse cx="356" cy="{f(330 + dy)}" rx="40" ry="{f(62 - dy * 0.4)}" fill="url(#catWhite)"/>'
     out += f'<ellipse cx="248" cy="{f(GY - 4)}" rx="34" ry="12" fill="url(#catFur)"/>'      # كفّ خلفية
-    out += leg((390, 326 + dy), (394, GY), FLEG, "url(#catFur)", 32, -1, "جلوس أمامية قريبة")
+    out += leg((390, 326 + dy), (394, GY), FLEG, "url(#catFur)", 32, -1, "جلوس أمامية قريبة", root_fill="#f8f2ea")
     out += head_side(396 + head_dx, 196 + dy, meow, blink, gaze, ear, tilt=look_up)
     return mirror(out, facing == "L")
 
@@ -242,7 +249,7 @@ def front(meow=0.0, blink=0.0, gaze=0.0, ear=0.0, sway=0.0, happy=False):
     out += f'<ellipse cx="{cx - 70}" cy="398" rx="44" ry="34" fill="url(#catFur)"/><ellipse cx="{cx + 70}" cy="398" rx="44" ry="34" fill="url(#catFur)"/>'
     out += f'<ellipse cx="{cx}" cy="350" rx="52" ry="66" fill="url(#catWhite)"/>'
     for sx in (-1, 1):
-        out += leg((cx + sx * 30, GY - 105), (cx + sx * 30, GY), FLEG, "url(#catFur)", 32, -sx, "أمام قائمة")
+        out += leg((cx + sx * 30, GY - 105), (cx + sx * 30, GY), FLEG, "url(#catFur)", 32, -sx, "أمام قائمة", root_fill="#f8f2ea")
     # الرأس المواجه
     hy = 206
     e1 = ear * 10
