@@ -108,6 +108,113 @@ def front_rigs():
     }
 
 
+# ------------------------------------------------------------------ الرقص بالهيكل العظمي (أمامي)
+# كل إطار رقص يُحسب: الورك ينخفض على النبض (الركبتان تنثنيان بالحلّ العكسي)، يتمايل جانباً، الجذع يميل،
+# القدمان على الأرض (أو تخطو إحداهما جانباً)، والذراعان تنتقلان بانسيابية بين إيماءتين بطول عظام ثابت.
+import math  # noqa: E402
+
+DANCE_N = 16                      # إطارات الدورة (نبضتان)
+LEGS = {   # (وركان محليّان، كاحلان، لون، عرض)
+    "sanad": (((214, 786), (306, 786)), ((212, 985), (308, 985)), "url(#jeans)", 66),
+    "mirai": (((216, 789), (306, 789)), ((216, 985), (306, 985)), "#e9c46a", 40),
+}
+NECK = {"sanad": (260, 440), "mirai": (260, 440)}
+PELVIS_C = {"sanad": (260, 790), "mirai": (260, 790)}
+
+
+class Dance(tuple):
+    """(الحركة، رقم الإطار) — بديل عن ذراعي الإيماءة في قاموس الإيماءات."""
+
+
+def lerp(a, b, u):
+    return tuple(x + (y - x) * u for x, y in zip(a, b))
+
+
+def lerp_arms(ga, gb, u):
+    return tuple((lerp(ca, cb, u), lerp(ea, eb, u)) for (ca, ea), (cb, eb) in zip(ga, gb))
+
+
+def dance_params(move, i):
+    p = i / DANCE_N
+    w = 2 * math.pi * p
+    bounce = 6 + 14 * (1 - math.cos(2 * w)) / 2          # ينخفض مرتين في الدورة (على كل نبضة)
+    amp = {"sway": 1.0, "step": 0.6, "groove": 0.45, "hips": 0.8, "cheer": 0.7}[move]
+    sx = 18 * amp * math.sin(w)
+    tilt = 4.5 * amp * math.sin(w)
+    if move == "groove":
+        bounce = 4 + 7 * (1 - math.cos(2 * w)) / 2
+    feet = ((0, 0), (0, 0))
+    if move == "step":                                 # خطوة جانبية: القدم اليسرى ثم اليمنى تخرج وتعود
+        out = 46
+        feet = ((-out * max(0.0, math.sin(w)), 0), (out * max(0.0, -math.sin(w)), 0))
+        sx = 22 * math.sin(w) * -1 * -1
+    return p, bounce, sx, tilt, feet
+
+
+def dance_arms(gs, move, p):
+    u = (1 - math.cos(2 * math.pi * p)) / 2
+    if move == "sway":
+        return lerp_arms(gs["dance_a"], gs["dance_b"], u)
+    if move == "cheer":
+        return lerp_arms(gs["happy"], gs["hello"], u)
+    if move == "groove":
+        return lerp_arms(gs["standing"], gs["explain"], u * 0.6)
+    return gs["hips"]                                  # step / hips
+
+
+def rot(pt, c, a):
+    r = math.radians(a)
+    x, y = pt[0] - c[0], pt[1] - c[1]
+    return c[0] + x * math.cos(r) - y * math.sin(r), c[1] + x * math.sin(r) + y * math.cos(r)
+
+
+def xf(who, pt, sx, dy, tilt):
+    q = rot(pt, PELVIS_C[who], tilt)
+    return q[0] + sx, q[1] + dy
+
+
+STRIP = {
+    "sanad": ('M262 1690', 'M402 1652', 'M158 1020 H230', 'M175 700 H345 L348 975', 'M207 720 V960', 'M176 958 H240'),
+    "mirai": ('M220 818 L216 985', 'M168 1008', 'M284 978', 'M184 1000 H232'),
+}
+SHOES = {   # الحذاء الأصلي (سطر من الجسم) وكاحله الأصلي
+    "sanad": (("M262 1690", (210, 985)), ("M402 1652", (310, 985))),
+    "mirai": (("M168 1008", (216, 985)), ("M284 978", (306, 985))),
+}
+
+
+def dance_body(who, base_fn, gs, move, i):
+    p, dy, sx, tilt, feet = dance_params(move, i)
+    full = base_fn(dance_arms(gs, move, p))
+    lines = full.split("\n")
+    keep = [ln for ln in lines if not any(k in ln for k in STRIP[who])]
+    shoes = {k: next(ln for ln in lines if k in ln) for k, _ in SHOES[who]}
+    (hl, hr), (al, ar), col, wdt = LEGS[who]
+    legs = ""
+    for side, hip, ank, fo, sgn in (("L", hl, al, feet[0], -1), ("R", hr, ar, feet[1], 1)):
+        h = xf(who, hip, sx, dy, tilt)
+        a = (ank[0] + fo[0], ank[1] + fo[1])
+        SK.CONTEXT["who"] = f"{who}/رقص-{move}-{i}-ساق{side}"
+        svg_leg, knee, end, ang = SK.leg(who, h, a, col, wdt, hint=(h[0] + sgn * 90, (h[1] + a[1]) / 2))
+        legs += svg_leg
+    sh = ""
+    for (k, oa), fo in zip(SHOES[who], feet):
+        sh += f'<g transform="translate({fo[0]:.1f} {fo[1]:.1f})">{shoes[k]}</g>'
+    pelvis = ('<path d="M175 700 H345 L347 812 Q 260 826 173 812 Z" fill="url(#jeans)"/>' if who == "sanad" else "")
+    upper = f'<g transform="translate({sx:.1f} {dy:.1f}) rotate({tilt:.2f} {PELVIS_C[who][0]} {PELVIS_C[who][1]})">{pelvis}' + "\n".join(keep) + "</g>"
+    return legs + sh + upper
+
+
+def head_offset(who, move, i):
+    p, dy, sx, tilt, feet = dance_params(move, i)
+    n = NECK[who]
+    q = xf(who, n, sx, dy, tilt)
+    return [round(q[0] - n[0], 1), round(q[1] - n[1], 1)]
+
+
+MOVES = ("sway", "step", "groove", "hips", "cheer")
+
+
 def build_front():
     orig = B.svg
     B.HERE = OUT
@@ -117,12 +224,27 @@ def build_front():
         e = RECOLOR[look]
         B.svg = lambda w, h, body, e=e: recolor(orig(w, h, body), e)
 
-        def tagged(arms, f=c["body"], cid=cid, gs=c["g"]):
+        gs = dict(c["g"])
+        for mv in MOVES:
+            for i in range(DANCE_N):
+                c["g"][f"{mv}_{i:02d}"] = Dance((mv, i))
+
+        def tagged(arms, f=c["body"], cid=cid, gs=c["g"], base=gs):
+            if isinstance(arms, Dance):
+                return dance_body(cid, f, base, arms[0], arms[1])
             SK.CONTEXT["who"] = f"{cid}/" + next((k for k, v in gs.items() if v is arms), "?")
             return f(arms)
         B.CHARS.clear()
         B.CHARS[cid] = dict(allc[cid], body=tagged)
         B.build([cid])
+        jp = os.path.join(OUT, cid, "character.json")
+        rj = json.load(open(jp))
+        for aid, a in rj["parts"]["body"]["assets"].items():
+            g = aid.split("/")[0]
+            if "_" in g and g.rsplit("_", 1)[0] in MOVES and g.rsplit("_", 1)[1].isdigit():
+                mv, i = g.rsplit("_", 1)
+                a["anchors"]["head"] = head_offset(cid, mv, int(i))
+        json.dump(rj, open(jp, "w"), ensure_ascii=False, indent=1)
     B.svg = orig
 
 

@@ -316,27 +316,31 @@ def beak_pos(x, bottom, flip=False):
     return x + (-bx if flip else bx), bottom - 352 * BK + 246 * BK
 
 
+HOOP_ARRIVE, HOOP_TAKEOFF, HOOP_DROP, HOOP_SETTLE = 11.3, 13.9, 14.9, 15.8
+
+
+def green_target():
+    tx = SLOTS[2][0] - (412 - 210) * BK
+    tb = SLOTS[2][1] - 70 * AK - (246 - 352) * BK - 352 * BK + 200
+    return tx, tb
+
+
 def hoop_state(t):
-    """(وضعية، x، bottom، معكوس، هل يحمل التفاحة)."""
+    """(وضعية، x، bottom، معكوس، هل يحمل التفاحة) أو None قبل ظهوره."""
     flap = "fly_up" if int(t * 10) % 2 == 0 else "fly_down"
-    if t < 18.5:
+    if t < HOOP_ARRIVE:
         return None
-    if t < 19.2:                                    # يهبط من فوق السطح إلى الدرابزين
-        u = smooth((t - 18.5) / 0.7)
-        return flap, HOOP_RAIL[0] + 260 * (1 - u), HOOP_RAIL[1] - 380 * (1 - u), True, True
-    if t < 20.6:
+    if t < HOOP_ARRIVE + 0.7:                       # يهبط من فوق السطح إلى الدرابزين
+        u = smooth((t - HOOP_ARRIVE) / 0.7)
+        return flap, HOOP_RAIL[0] + 260 * (1 - u), HOOP_RAIL[1] - 380 * (1 - u), False, True
+    if t < HOOP_TAKEOFF:
         return "stand", HOOP_RAIL[0], HOOP_RAIL[1], False, True
-    if t < 22.8:                                    # يطير إلى فوق الموضع الأخضر
-        tx = SLOTS[2][0] - (412 - 210) * BK
-        tb = SLOTS[2][1] - 70 * AK - (246 - 352) * BK - 352 * BK + 200
-        u = smooth((t - 20.6) / 2.2)
-        x = HOOP_RAIL[0] + (tx - HOOP_RAIL[0]) * u
-        b = HOOP_RAIL[1] + (tb - HOOP_RAIL[1]) * u - 120 * math.sin(math.pi * u)
-        return flap, x, b, False, True
-    if t < 24.0:
-        tx = SLOTS[2][0] - (412 - 210) * BK
-        tb = SLOTS[2][1] - 70 * AK - (246 - 352) * BK - 352 * BK + 200
-        u = smooth((t - 22.8) / 1.2)
+    tx, tb = green_target()
+    if t < HOOP_DROP:                                # يطير إلى فوق الموضع الأخضر
+        u = smooth((t - HOOP_TAKEOFF) / (HOOP_DROP - HOOP_TAKEOFF))
+        return flap, HOOP_RAIL[0] + (tx - HOOP_RAIL[0]) * u, HOOP_RAIL[1] + (tb - HOOP_RAIL[1]) * u - 120 * math.sin(math.pi * u), False, True
+    if t < HOOP_SETTLE:
+        u = smooth((t - HOOP_DROP) / (HOOP_SETTLE - HOOP_DROP))
         return flap, tx + (HOOP_PERCH[0] - tx) * u, tb + (HOOP_PERCH[1] - tb) * u - 80 * math.sin(math.pi * u), False, False
     if t < 50.4:
         hop = 18 * abs(math.sin(math.pi * t / BEAT)) if 28.4 <= t < 44.2 else 0
@@ -388,7 +392,7 @@ def apples(t):
         jump = 0.0
         if col == "yellow" and t < 15.0:
             continue
-        if col == "green" and t < 22.8:
+        if col == "green" and t < HOOP_DROP:
             continue
         if ex_r and col == "red":
             ex = ex_r
@@ -396,7 +400,7 @@ def apples(t):
                 rot = 10 * math.sin(t * 1.6)          # تتلفّت
         elif 34.7 <= t < 36.8 or 71.4 <= t:
             ex = "yum" if sing else "chew"
-        elif 24.2 <= t < 27.1:
+        elif 21.4 <= t < 27.1:
             ex = "yum" if sing in ("C", "D") else "happy"
         else:
             ex = "sing" if sing in ("C", "D") else "happy"
@@ -429,7 +433,7 @@ def carried_green(F, t):
     pose, x, b, flip, carry = st
     if carry:
         bx, by = beak_pos(x, b, flip)
-        F.apple("green", "surprised" if t < 20.0 else "happy", bx, by + 160 * AK / 2 + 10, rot=3 * math.sin(t * 5))
+        F.apple("green", "surprised" if t < 12.6 else "happy", bx, by + 160 * AK / 2 + 10, rot=3 * math.sin(t * 5))
 
 
 def tree_things(F, with_hedge=True, with_hoop=True):
@@ -450,37 +454,36 @@ def tree_things(F, with_hedge=True, with_hoop=True):
             F.over("fountain_front")
 
 
+DANCE = [   # (من، إلى، الحركة) — إطارات الرقص المبنية بالهيكل، متزامنة مع النبض (دورة = نبضتان)
+    (15.8, 21.4, "groove"), (21.4, 28.4, "hips"), (28.4, 36.8, "sway"), (36.8, 41.1, "step"),
+    (41.1, 44.2, "hips"), (44.2, 57.8, "groove"), (57.8, 64.0, "sway"), (64.0, 66.2, "cheer"),
+    (66.2, 68.9, "cheer"), (68.9, 73.8, "groove"),
+]
+
+
+def dance_at(t, who):
+    for a, b, mv in DANCE:
+        if a <= t < b:
+            off = 0.5 if who == "mirai" and mv in ("sway", "cheer") else 0.0   # ميراي تعاكس سند في التلويح
+            i = int(((t / (2 * BEAT)) + off) % 1 * 16)
+            return f"{mv}_{i:02d}"
+    return None
+
+
 def kid_pose(t, who):
-    """(إيماءة، رأس، عاطفة، نظر، إزاحة رأسية) للطفلين بعد الدخول."""
-    bounce = 0
+    """(إيماءة، رأس، عاطفة، نظر) للطفلين بعد الدخول."""
     if t < 7.3:
-        return ("point_up_R" if who == "mirai" else "standing"), "R", "happy" if t < 6.4 else "sad", "R", 0
+        return ("point_up_R" if who == "mirai" else "standing"), "R", "happy" if t < 6.4 else "sad", "R"
     if t < 11.3:
-        return "standing", "R", "surprised", "R", 0
-    if t < 13.6:
-        return ("reach_R" if who == "mirai" else "hello"), "R", "surprised" if t < 12.2 else "happy", "R", 0
+        return "standing", "R", "surprised", "R"
+    if t < 13.6:                                     # ميراي تمدّ يدها للقنفذ، وسند يشير إلى الهدهد
+        return ("reach_R" if who == "mirai" else "point_up_R"), "R", "surprised" if t < 12.2 else "happy", "R"
     if t < 15.8:
-        return "happy", "R", "happy", "R", 0
-    if t < 19.0:                                     # ميراي تبحث بعينيها يميناً ويساراً
-        if who == "mirai":
-            gz = "L" if int((t - 15.8) / 0.8) % 2 == 0 else "R"
-            return "standing", gz if gz != "M" else "M", "worried" if t < 18.3 else "surprised", gz, 0
-        return "standing", "R", "happy", "R", 0
-    if t < 24.2:
-        return ("point_up_R" if who == "mirai" else "hello"), "R", "surprised" if t < 21.5 else "happy", "R", 0
-    if t < 28.4:
-        return "hips", "M", "happy", "M", 0
-    b = beat_i(t)
-    if 28.4 <= t < 36.8 or 57.8 <= t < 64.0:
-        g = "dance_a" if (b // 2) % 2 == 0 else "dance_b"
-        if who == "mirai":
-            g = "dance_b" if g == "dance_a" else "dance_a"
-        return g, "M", "happy", "M", -18 * abs(math.sin(math.pi * t / BEAT))
-    if 36.8 <= t < 44.2:
-        return "hips", "M", "happy", "M", -12 * abs(math.sin(math.pi * t / BEAT))
-    if 64.0 <= t < 66.2:
-        return "happy", "M", "happy", "M", 0
-    return "happy" if b % 4 < 2 else "hips", "M", "happy", "M", -10 * abs(math.sin(math.pi * t / BEAT))
+        return "happy", "R", "happy", "R"
+    d = dance_at(t, who)
+    if d:
+        return d, "M", "happy", "M"
+    return "standing", "M", "happy", "M"
 
 
 def kids(F, sing=True):
@@ -490,11 +493,9 @@ def kids(F, sing=True):
             F.walker(who, p, ("standing", "R", "happy", "R"))
         return
     for who, (x, y) in (("sanad", SAN), ("mirai", MIR)):
-        g, head, emo, gz, dy = kid_pose(t, who)
-        if 36.8 <= t < 41.1:                          # «خطوة خطوة»: خطوات جانبية متزامنة
-            x += 50 * math.sin(math.pi * (t - 36.8) / (2 * BEAT))
+        g, head, emo, gz = kid_pose(t, who)
         F.shadow(x, y + 6, 150)
-        F.kid(who, x, y, g, head, emo, gz, sing=sing, dy=dy)
+        F.kid(who, x, y, g, head, emo, gz, sing=sing)
 
 
 def scene(F, kids_on=True):
@@ -528,12 +529,14 @@ SHOTS = [
     (5.4, 7.3, shot_scene, cam(5.4, 7.3, (1900, 1150, 1360), (1900, 1150, 1300))),
     (7.3, 9.2, shot_branch, cam(7.3, 9.2, (2420, 990, 400), (2380, 1000, 380))),
     (9.2, 11.3, shot_scene, cam(9.2, 11.3, (1700, 1250, 600), (1760, 1260, 640))),
-    (11.3, 13.6, shot_scene, cam(11.3, 13.6, (1500, 1340, 960), (1600, 1340, 940))),
-    (13.6, 15.8, shot_scene, cam(13.6, 15.8, (2300, 1180, 820), (2330, 1170, 780))),
-    (15.8, 19.0, shot_scene, cam(15.8, 19.0, (1130, 1330, 820), (1150, 1320, 780))),
-    (19.0, 21.5, shot_scene, cam(19.0, 21.5, (2150, 560, 520), (2200, 600, 560))),
-    (21.5, 24.2, shot_scene, cam(21.5, 24.2, (2450, 880, 820), (2500, 900, 800))),
-    (24.2, 26.4, shot_branch, cam(24.2, 26.4, (2420, 985, 480), (2420, 985, 440))),
+    (11.3, 12.4, shot_scene, cam(11.3, 12.4, (1500, 1300, 1000), (1560, 1290, 980))),
+    (12.4, 13.6, shot_scene, cam(12.4, 13.6, (2150, 600, 560), (2180, 620, 560))),
+    (13.6, 15.8, shot_scene, cam(13.6, 15.8, (2380, 1030, 1080), (2400, 1030, 1040))),
+    (15.8, 19.0, shot_scene, cam(15.8, 19.0, (1130, 1330, 860), (1150, 1320, 820))),
+    (19.0, 21.4, shot_scene, cam(19.0, 21.4, (1900, 1120, 1380), (1900, 1130, 1320))),
+    (21.4, 23.5, shot_branch, cam(21.4, 23.5, (SLOTS[0][0], SLOTS[0][1], 260), (SLOTS[0][0], SLOTS[0][1], 235))),
+    (23.5, 25.7, shot_branch, cam(23.5, 25.7, (SLOTS[2][0], SLOTS[2][1], 260), (SLOTS[2][0], SLOTS[2][1], 235))),
+    (25.7, 26.4, shot_branch, cam(25.7, 26.4, (2420, 985, 480), (2420, 985, 460))),
     (26.4, 28.4, shot_scene, cam(26.4, 28.4, (1130, 1330, 760), (1130, 1330, 720))),
     (28.4, 30.4, shot_scene, cam(28.4, 30.4, (1900, 1120, 1400), (1900, 1130, 1340))),
     (30.4, 32.4, shot_scene, cam(30.4, 32.4, (1130, 1330, 860), (1150, 1330, 820))),
