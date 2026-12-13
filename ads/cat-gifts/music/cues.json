@@ -1,0 +1,13 @@
+{
+ "duration": 60.0,
+ "bpm": 110, "key": "D major", "time_sig": "4",
+ "base": "festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+ "crossfade": 0.8, "ending": 2.2, "seed": 8310,
+ "cues": [
+  {"name": "نداء القطة", "from": 0, "to": 8, "mood": "instant catchy marimba hook from the first beat, sleigh bells, pizzicato strings, bright and playful", "structure": "[Main Theme]"},
+  {"name": "تحت الشجرة", "from": 8, "to": 18, "mood": "joyful festive marimba melody, light strings, glockenspiel sparkle, sleigh bells, cheerful"},
+  {"name": "سرير القطة", "from": 18, "to": 28, "mood": "soft cozy marimba, celesta, warm light strings, gentle and calm, sparse"},
+  {"name": "التغليف", "from": 28, "to": 46, "mood": "busy cheerful marimba, pizzicato strings, light hand claps, playful bouncy, festive"},
+  {"name": "الهدية", "from": 46, "to": 60, "mood": "warm heartfelt festive marimba, lush light strings, glockenspiel, sleigh bells, joyful and kind", "structure": "[Main Theme]\n[Outro]"}
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 110,
+ "key": "D major",
+ "base": "festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+ "lufs": -13.9,
+ "true_peak": -1.5,
+ "duration": 60.0,
+ "cues": [
+  {
+   "name": "نداء القطة",
+   "from": 0,
+   "to": 8,
+   "caption": "instant catchy marimba hook from the first beat, sleigh bells, pizzicato strings, bright and playful, festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+   "seed": 8310
+  },
+  {
+   "name": "تحت الشجرة",
+   "from": 8,
+   "to": 18,
+   "caption": "joyful festive marimba melody, light strings, glockenspiel sparkle, sleigh bells, cheerful, festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+   "seed": 8311
+  },
+  {
+   "name": "سرير القطة",
+   "from": 18,
+   "to": 28,
+   "caption": "soft cozy marimba, celesta, warm light strings, gentle and calm, sparse, festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+   "seed": 8312
+  },
+  {
+   "name": "التغليف",
+   "from": 28,
+   "to": 46,
+   "caption": "busy cheerful marimba, pizzicato strings, light hand claps, playful bouncy, festive, festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+   "seed": 8313
+  },
+  {
+   "name": "الهدية",
+   "from": 46,
+   "to": 60,
+   "caption": "warm heartfelt festive marimba, lush light strings, glockenspiel, sleigh bells, joyful and kind, festive Christmas children's cartoon score, instrumental only, no vocals, clean studio production, bright wooden marimba lead with light string section",
+   "seed": 8314
+  }
+ ]
+}

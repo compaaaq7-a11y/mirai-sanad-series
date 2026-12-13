@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.join(os.path.dirname(HERE), "characters", "2d")
-OUT = os.path.join(HERE, "out", "bg")
+OUT = os.path.join(HERE, "out", "bg2x" if os.environ.get("BG_SCALE", "1") == "2" else "bg")
 WW, WH = 3200, 1800
 INK = "#3a2416"
 FLOOR_Y = 1180          # التقاء الجدار بالأرض
@@ -29,7 +29,7 @@ POS = {
     "tree": (2760, 1470),            # مركز قاعدة الشجرة
     "table": (1250, 1585),           # مركز الحافة الأمامية لطاولة التحضير
     "table_top": 1415,               # سطح الطاولة
-    "basket": (560, 1560),           # السلّة قرب المدخل
+    "basket": (430, 1730),           # السلّة قرب المدخل (في المقدّمة: لا يمرّ الطفلان أمام سرير القطة)
 }
 
 DEFS = f"""
@@ -54,8 +54,11 @@ DEFS = f"""
 """
 
 
+SCALE = float(os.environ.get("BG_SCALE", "1"))      # 2 ← خلفيات بضعف الدقة للقطات القريبة (out/bg2x)
+
+
 def svg(body, w=WW, h=WH):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{DEFS}</defs>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w * SCALE:.0f}" height="{h * SCALE:.0f}"><defs>{DEFS}</defs>'
             f'<g stroke="none" stroke-linejoin="round" stroke-linecap="round">{body}</g></svg>')
 
 
@@ -383,7 +386,7 @@ def render(items):
     for name, body, w, h in items:
         p = os.path.join(OUT, name)
         open(p + ".svg", "w").write(svg(body, w, h))
-        man.append({"svg": p + ".svg", "png": p + ".png", "w": w, "h": h})
+        man.append({"svg": p + ".svg", "png": p + ".png", "w": round(w * SCALE), "h": round(h * SCALE)})
     mf = os.path.join(OUT, "manifest.json")
     json.dump(man, open(mf, "w"))
     subprocess.run(["node", os.path.join(CH, "render_svgs.js"), mf], check=True, cwd=CH)
