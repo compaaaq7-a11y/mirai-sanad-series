@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- فنجان قهوة متوتر يمشي بأرجل مطاطية — أسلوب رابر-هوز سريالي -->
+  <!-- الألوان: كريمي #F4ECD8، حبر #1A1625، وردي حامض #FF4D6D، مريمية #8FA395 -->
+  <rect width="400" height="400" fill="#F4ECD8"/>
+
+  <!-- أرضية متموّجة وظلّ يتأخّر عن صاحبه -->
+  <path d="M0 352 Q 60 344 120 352 T 240 350 T 400 354 V400 H0 Z" fill="#8FA395"/>
+  <path d="M118 356 Q 170 346 236 356 Q 180 366 118 356 Z" fill="#1A1625" opacity=".25"/>
+  <path d="M40 372 q 14 -4 28 0 M300 380 q 10 -3 22 0 M190 388 q 12 -3 26 0" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+
+  <!-- البخار: يهرب من الفنجان في الاتجاه المعاكس -->
+  <path d="M168 92 C 150 72, 186 60, 166 38 C 152 22, 170 12, 160 2" fill="none" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+  <path d="M196 96 C 214 78, 182 66, 204 46 C 220 30, 200 22, 214 8" fill="none" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110 70 q -10 -6 -18 2 M100 56 q -6 -10 4 -16" fill="none" stroke="#1A1625" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- الساق الخلفية: خرطوم مطاطي طويل يلتفّ، بحذاء ضخم -->
+  <path d="M168 232 C 150 270, 196 284, 168 312 C 150 330, 126 322, 112 336" fill="none" stroke="#1A1625" stroke-width="13" stroke-linecap="round"/>
+  <path d="M168 232 C 150 270, 196 284, 168 312 C 150 330, 126 322, 112 336" fill="none" stroke="#F4ECD8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M84 350 C 78 330, 104 322, 124 330 C 142 336, 140 352, 126 356 C 108 360, 88 360, 84 350 Z" fill="#FF4D6D" stroke="#1A1625" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M96 338 q 8 -4 16 0" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+
+  <!-- الساق الأمامية: أقصر ومتصلّبة كأنها نسيت كيف تمشي -->
+  <path d="M220 236 C 236 260, 214 286, 238 304 C 256 318, 262 326, 270 334" fill="none" stroke="#1A1625" stroke-width="13" stroke-linecap="round"/>
+  <path d="M220 236 C 236 260, 214 286, 238 304 C 256 318, 262 326, 270 334" fill="none" stroke="#F4ECD8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M256 344 C 254 326, 282 320, 304 330 C 324 338, 318 356, 300 356 C 280 358, 258 356, 256 344 Z" fill="#FF4D6D" stroke="#1A1625" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M276 330 q 6 -5 14 -2" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+
+  <!-- الصحن: ملتصق بالخصر كتنّورة قصيرة مائلة -->
+  <path d="M112 226 C 130 214, 270 210, 292 222 C 300 230, 268 246, 200 248 C 140 250, 102 238, 112 226 Z" fill="#8FA395" stroke="#1A1625" stroke-width="3.5"/>
+  <path d="M138 232 q 60 10 130 -4" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+
+  <!-- جسم الفنجان: منتفخ من جهة ومنضغط من الأخرى -->
+  <path d="M120 108 C 116 150, 126 196, 150 222 C 170 238, 236 240, 256 220 C 276 196, 286 146, 282 104 C 240 96, 160 96, 120 108 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="4" stroke-linejoin="round"/>
+  <!-- حافة الفنجان وسطح القهوة المرتجف -->
+  <path d="M118 108 C 150 92, 250 90, 284 104 C 270 118, 140 122, 118 108 Z" fill="#1A1625"/>
+  <path d="M146 106 q 10 -4 20 0 t 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="#F4ECD8" stroke-width="1.3"/>
+  <!-- شقوق توتّر وعروق رفيعة على الخزف -->
+  <path d="M262 132 l -8 10 l 6 6 l -9 12" fill="none" stroke="#1A1625" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M134 150 q 6 8 2 18 q -4 8 2 16" fill="none" stroke="#1A1625" stroke-width="1.1"/>
+  <path d="M150 206 q 20 10 44 6" fill="none" stroke="#1A1625" stroke-width="1.1"/>
+
+  <!-- العين الكبيرة جداً (بؤبؤ صغير محدّق) والعين الصغيرة جداً — وجه جامد بارد -->
+  <path d="M150 146 C 150 120, 204 116, 210 144 C 214 172, 156 178, 150 146 Z" fill="#fff" stroke="#1A1625" stroke-width="3"/>
+  <path d="M176 150 c 0 -5 8 -5 8 0 c 0 5 -8 5 -8 0 Z" fill="#1A1625"/>
+  <path d="M232 146 c 0 -6 12 -6 12 0 c 0 6 -12 6 -12 0 Z" fill="#fff" stroke="#1A1625" stroke-width="2.5"/>
+  <path d="M237 147 l 3 0" stroke="#1A1625" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- جفنان نصف مغمضين بملل -->
+  <path d="M150 140 C 166 128, 196 126, 210 138" fill="none" stroke="#1A1625" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M230 142 q 8 -4 16 0" fill="none" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+  <!-- فم مستقيم تماماً رغم كل شيء -->
+  <path d="M188 192 q 14 1 30 -1" fill="none" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- العروة: أذن مكبَّرة تتعرّق، وذراع صغيرة متيبّسة تحمل ساعة يد -->
+  <path d="M282 128 C 330 116, 336 186, 278 186" fill="none" stroke="#1A1625" stroke-width="13" stroke-linecap="round"/>
+  <path d="M282 128 C 330 116, 336 186, 278 186" fill="none" stroke="#F4ECD8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M122 170 L 100 176 L 96 164" fill="none" stroke="#1A1625" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 156 C 84 146, 100 144, 102 154 C 104 164, 88 166, 86 156 Z" fill="#FF4D6D" stroke="#1A1625" stroke-width="3"/>
+  <path d="M94 151 v4 l 3 2" fill="none" stroke="#1A1625" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- قطرات عرق وقهوة تتطاير، وخطوط ارتجاف -->
+  <path d="M300 96 C 296 106, 306 112, 308 104 C 310 98, 304 92, 300 96 Z" fill="#FF4D6D" stroke="#1A1625" stroke-width="2"/>
+  <path d="M318 120 C 315 128, 323 132, 325 126 C 326 121, 321 117, 318 120 Z" fill="#FF4D6D" stroke="#1A1625" stroke-width="2"/>
+  <path d="M104 116 C 100 126, 110 130, 112 122 C 113 116, 108 112, 104 116 Z" fill="#1A1625"/>
+  <path d="M100 196 q -8 4 -4 12 M92 210 q -8 4 -4 12 M306 206 q 8 4 4 12 M314 222 q 8 4 4 12" fill="none" stroke="#1A1625" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M64 300 q -10 -8 0 -16 q 10 -8 0 -16" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+</svg>
