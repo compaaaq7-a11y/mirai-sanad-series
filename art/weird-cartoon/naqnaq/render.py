@@ -415,9 +415,11 @@ def naq_morning(t):
         p = Pose(**base); p.update(look=(1, 0.0) if t < 71 else (-1, -0.2), lid=0.2 if t < 71.6 else 0.5, beak=0.4 if t < 71.6 else 0.0,
                                    wingL=(-50, -40) if t < 71.8 else (-60, -150))
         return bp, 1.5, True, p
-    if t < 75.0:                                   # بلّوطة تتدحرج: يرتجف قليلاً ثم يتنفّس
-        p = Pose(**base); p.update(shiver=0.7 if 73.1 <= t < 74.6 else 0.0, look=(1, -0.6) if t < 73.8 else (1, 0.5), lid=0.0 if t < 74.6 else 0.45,
-                                   pupil=0.14 if t < 74.6 else 0.22, dy=-10 * rng(t, 73.1, 73.25) * (1 - rng(t, 73.4, 73.8)))
+    if t < 75.0:                                   # بلّوطة تتدحرج: يرتجف قليلاً ثم ينظر إليها ويلتقطها
+        p = Pose(**base); p.update(shiver=0.7 if 73.1 <= t < 74.6 else 0.0, look=(1, -0.6) if t < 73.8 else (1, 0.9), lid=0.0 if t < 74.6 else 0.3,
+                                   pupil=0.14 if t < 74.6 else 0.22, dy=-10 * rng(t, 73.1, 73.25) * (1 - rng(t, 73.4, 73.8)) + 12 * rng(t, 74.7, 74.95))
+        if t >= 74.7:
+            p["wingL"] = (-54, -52)
         return bp, 1.5, True, p
     if t < 77.0:                                   # يمشي إلى الأمام ويرسم طريق النقاط
         u = rng(t, 75.2, 77.0)
@@ -559,7 +561,9 @@ def chicks(t):
                  beak=0.6 if ((75.8 <= t < 76.2 or 76.7 <= t < 77.0) and i != 1) or (91.6 + 0.3 * i <= t < 92.0 + 0.3 * i) else 0.2)
         seated = t >= 84.2 + 0.7 * i
         if seated:
-            p.update(look=(0.3 * (i - 1), -0.4) if t < 87 else (0, 0.2), tilt=10 * math.sin(t * 5 + i) if 85.6 <= t < 86.8 else 0)
+            p.update(look=(0.3 * (i - 1), -0.4) if t < 86.0 else ((-0.8 * (i - 1), 0.8) if t < 87.6 else (0, 0.2)), tilt=10 * math.sin(t * 5 + i) if 85.6 <= t < 86.0 else 0)
+            if 86.6 <= t < 87.6:
+                p.update(beak=0.8, lid=0.1, pupil=0.26)
         c = place(draw_naqnaq(p, t + i * 0.3), pos[0], pos[1], CK, flip=not seated)
         if seated:
             c = f'<clipPath id="c2n{i}"><rect x="-2000" y="-2000" width="5000" height="{2000 + NEST2_C[1] + 8}"/></clipPath><g clip-path="url(#c2n{i})">{c}</g>'
@@ -739,7 +743,7 @@ def valley_events():
     for x in (70.4, 70.7, 71.0):
         ev(x, "knock")
     ev(71.6, "breeze"); ev(72.0, "wave")
-    ev(73.0, "tok"); ev(73.4, "tok"); ev(73.8, "roll"); ev(74.6, "bump"); ev(74.8, "breath")
+    ev(73.0, "tok"); ev(73.4, "tok"); ev(73.8, "roll"); ev(74.6, "bump")
     ev(75.0, "door_open"); ev(75.2, "scratch_path")
     for i in range(8):
         ev(75.3 + i * 0.22, "dot")
@@ -756,7 +760,7 @@ def valley_events():
         ev(83.6 + 0.7 * i, "hop_small"); ev(84.2 + 0.7 * i, "peep")
     for i in range(6):
         ev(85.6 + i * 0.2, "peck")
-    ev(86.6, "content"); ev(87.8, "night"); ev(90.0, "dawn"); ev(91.6, "peep"); ev(91.9, "peep"); ev(92.4, "wake"); ev(95.0, "final")
+    ev(75.0, "pick"); ev(86.0, "gift"); ev(86.6, "plop"); ev(86.7, "peep"); ev(87.0, "content"); ev(87.8, "night"); ev(90.0, "dawn"); ev(91.6, "peep"); ev(91.9, "peep"); ev(92.4, "wake"); ev(95.0, "final")
 
 
 def breeze(t):
@@ -772,16 +776,41 @@ def breeze(t):
 
 
 def acorn_morning(t):
-    if not (73.0 <= t < 75.2):
+    if not (73.0 <= t < 75.0):
         return ""
     door = (NEST_N[0] + 58 * 1.4 + 20, NEST_N[1] + 6)
     if t < 73.8:                                     # تقفز على الصخرة فوق (نسمعها قبل أن نراها)
         u = (t - 73.0) / 0.8
         pos = (lerp(520, 640, u), 150 - 120 * abs(math.sin(u * math.pi * 2)))
-    else:
+    elif t < 74.6:
         u = rng(t, 73.8, 74.6)
         pos = (lerp(640, door[0] + 30, u), lerp(160, door[1] - 10, u))
+    else:                                            # ترتدّ عن الباب وتتدحرج إلى قدميه
+        u = rng(t, 74.6, 74.95)
+        bp = (NEST_N[0] + 246, NEST_N[1] + 4)
+        pos = (lerp(door[0] + 30, bp[0] - 50, u), lerp(door[1] - 10, bp[1] - 14, u) - 30 * math.sin(math.pi * u))
     return place(draw_acorn((t - 73) * 380), pos[0], pos[1], 1.1)
+
+
+def wing0_world(t):
+    """طرف الجناح الخلفي لنقنق في العالم (حيث يحمل البلّوطة)."""
+    pos, k, flip, p = naq_morning(t)
+    draw_naqnaq(p, t)
+    e = LAST["naqnaq_wing0"]
+    return (pos[0] + (-1 if flip else 1) * k * e[0], pos[1] + k * e[1])
+
+
+def carried_acorn(t):
+    if 75.0 <= t < 86.0:
+        w = wing0_world(t)
+        return place(draw_acorn(-20), w[0], w[1] + 6, 1.0)
+    if t >= 86.0:                                    # هديّة للفراخ
+        u = rng(t, 86.0, 86.6)
+        a = wing0_world(86.0)
+        b = (NEST2_C[0], NEST2_C[1] - 14)
+        p = lerp(a, b, u)
+        return place(draw_acorn(u * 360), p[0], p[1] - 110 * math.sin(math.pi * u), 1.0)
+    return ""
 
 
 # ------------------------------------------------------------------ الكاميرا
@@ -836,8 +865,9 @@ SHOTS = [
     (79.4, 80.8, (1240, 240, 1.15), (1220, 240, 1.15)),
     (80.8, 82.6, (1050, 180, 1.6), (1060, 180, 1.65)),
     (82.6, 84.2, (1080, 240, 1.15), (1060, 240, 1.15)),
-    (84.2, 86.4, (1070, 180, 2.0), (1070, 180, 2.1)),
-    (86.4, 88.6, (980, 300, 1.0), (980, 300, 1.02)),
+    (84.2, 85.8, (1070, 180, 2.0), (1070, 180, 2.1)),
+    (85.8, 87.4, (960, 180, 1.6), (980, 180, 1.65)),
+    (87.4, 88.6, (980, 300, 1.0), (980, 300, 1.02)),
     (88.6, 90.6, (960, 180, 1.8), (960, 180, 1.85)),
     (90.6, 93.0, (980, 320, 0.95), (980, 300, 0.98)),
     (93.0, 94.6, (1070, 170, 2.4), (1070, 170, 2.5)),
@@ -882,7 +912,7 @@ def frame(t):
         world = forest(t)
         bird = (NEST0, 1.5)
     else:
-        world = valley(t) + breeze(t) + acorn_morning(t) + chicks(t)
+        world = valley(t) + breeze(t) + acorn_morning(t) + chicks(t) + carried_acorn(t)
         nq = naq_valley(t) if 21.2 <= t < 58.0 else (naq_morning(t) if t >= 58 else None)
         bird = (nq[0], nq[1]) if nq else None
     cx, cy, z = camera(t, bird)

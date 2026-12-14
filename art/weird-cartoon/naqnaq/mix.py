@@ -198,6 +198,10 @@ for t, e in ev:
         add(SFX["sparkle"], t, 0.6); add(bell(sc[7]), t, 0.35); add(bell(sc[9]), t + 0.12, 0.3)
     elif e == "hop_small":
         add(SFX["boing"][:int(0.4 * SR)], t, 0.35); add(xylo(sc[10], 0.3), t + 0.3, 0.4)
+    elif e == "gift":
+        add(SFX["whoosh"], t, 0.4)
+        for i in range(4):
+            add(xylo(sc[3 + 2 * i], 0.3), t + i * 0.12, 0.4)
     elif e == "pstep":
         add(woodblock(1000), t, 0.3)
     elif e == "night":

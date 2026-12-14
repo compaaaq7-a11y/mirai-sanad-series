@@ -33,6 +33,7 @@ def draw_naqnaq(pose=Pose(), t=0.0):
     TW = (lambda p: p) if pose.g("wing_abs", False) else (lambda p: T((p[0] - jx, p[1])))
     w0 = T((-30, -100))
     s, e, ang = hose(w0, TW(pose.g("wingL", (-52, -70))), *NQ["wing"], hint=(w0[0] - 40, w0[1] - 5), color=body_col, w=13, label="نقنق/جناح0")
+    LAST["naqnaq_wing0"] = e
     out.append(s + feather_tip(e, ang, body_col))
     g = []
     # ذيل ريشات ثلاث
