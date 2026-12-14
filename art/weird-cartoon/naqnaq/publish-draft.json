@@ -1,5 +1,5 @@
 {
-  "approved": false,
+  "approved": true,
   "file": "art/weird-cartoon/naqnaq/out/naqnaq.mp4",
   "title_options": [
     "عصفور خائف رسم عشّه بالفحم… فتحرّك الرسم! 🐦✏️ | نقنق",
@@ -8,10 +8,26 @@
   ],
   "title": "عصفور خائف رسم عشّه بالفحم… فتحرّك الرسم! 🐦✏️ | نقنق",
   "description": "📌 اكتب «🖤» في التعليقات إذا صنعت شيئاً جميلاً وأنت خائف\n\nفي غابة أشجارها تمشي وغيومها تموء، سقط عشّ نقنق في الوادي… ولم يبقَ معه إلا قطعة فحم صغيرة.\n\nالبقاء لا يعني ألّا نخاف… بل أن نستخدم ما بقي معنا لنصنع طريقاً إلى الغد.\n\n🔔 اشترك لتشاهد رسماً خيالياً جديداً كل أسبوع\n\n#رسم_خيالي #كرتون #weirdcartoon",
-  "tags": ["رسم خيالي", "كرتون غريب", "عصفور", "قصة قصيرة", "رسوم متحركة", "weird cartoon", "surreal animation", "rubber hose", "short animated story", "bird"],
+  "tags": [
+    "رسم خيالي",
+    "كرتون غريب",
+    "عصفور",
+    "قصة قصيرة",
+    "رسوم متحركة",
+    "weird cartoon",
+    "surreal animation",
+    "rubber hose",
+    "short animated story",
+    "bird"
+  ],
   "categoryId": "1",
   "madeForKids": false,
-  "localizations": {"en": {"title": "A scared bird drew his nest with charcoal… and the drawing came alive! | Naqnaq", "description": "In a forest where trees walk and clouds meow, a tiny bird lost his nest in a storm — with only a piece of charcoal left."}},
+  "localizations": {
+    "en": {
+      "title": "A scared bird drew his nest with charcoal… and the drawing came alive! | Naqnaq",
+      "description": "In a forest where trees walk and clouds meow, a tiny bird lost his nest in a storm — with only a piece of charcoal left."
+    }
+  },
   "pinned_comment": "لو كان معك قطعة فحم واحدة فقط… ماذا سترسم؟ ✏️👇",
-  "publishAt": null
+  "publishAt": "2026-12-15T17:00:00Z"
 }

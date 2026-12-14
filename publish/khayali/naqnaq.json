@@ -1,0 +1,31 @@
+{
+  "approved": true,
+  "categoryId": "1",
+  "privacy": "public",
+  "madeForKids": false,
+  "lang": "ar",
+  "audioLang": "ar",
+  "video": "art/weird-cartoon/naqnaq/out/naqnaq.mp4",
+  "thumbnail": "art/weird-cartoon/naqnaq/out/thumbnail.jpg",
+  "title": "عصفور خائف رسم عشّه بالفحم… فتحرّك الرسم! 🐦✏️ | نقنق",
+  "description": "📌 اكتب «🖤» في التعليقات إذا صنعت شيئاً جميلاً وأنت خائف\n\nفي غابة أشجارها تمشي وغيومها تموء، سقط عشّ نقنق في الوادي… ولم يبقَ معه إلا قطعة فحم صغيرة.\n\nالبقاء لا يعني ألّا نخاف… بل أن نستخدم ما بقي معنا لنصنع طريقاً إلى الغد.\n\n🔔 اشترك لتشاهد رسماً خيالياً جديداً كل أسبوع\n\n#رسم_خيالي #كرتون #weirdcartoon",
+  "tags": [
+    "رسم خيالي",
+    "كرتون غريب",
+    "عصفور",
+    "قصة قصيرة",
+    "رسوم متحركة",
+    "weird cartoon",
+    "surreal animation",
+    "rubber hose",
+    "short animated story",
+    "bird"
+  ],
+  "localizations": {
+    "en": {
+      "title": "A scared bird drew his nest with charcoal… and the drawing came alive! | Naqnaq",
+      "description": "In a forest where trees walk and clouds meow, a tiny bird lost his nest in a storm — with only a piece of charcoal left."
+    }
+  },
+  "publishAt": "2026-12-15T17:00:00Z"
+}
