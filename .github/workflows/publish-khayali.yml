@@ -1,0 +1,62 @@
+name: نشر حلقات «الرسم الخيالي» على قناتها
+
+# المشروع الثاني: يعمل عند إضافة ملف في publish/khayali/ (نشر صريح بموافقة صاحب القناة).
+# يستعمل مفتاح قناة «الرسم الخيالي» وحدها (YT_REFRESH_TOKEN_KHAYALI)، ويرفض النشر
+# إن كان المفتاح غائباً أو يشير إلى قناة «سند وميراي» نفسها.
+on:
+  push:
+    paths:
+      - publish/khayali/*.json
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KHAYALI }}
+      SANAD_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: التحقق من القناة الصحيحة
+        run: |
+          if [ -z "$YT_REFRESH_TOKEN" ]; then
+            echo "✗ مفتاح قناة «الرسم الخيالي» (YT_REFRESH_TOKEN_KHAYALI) غير موجود في أسرار المستودع — لن يُنشر شيء."; exit 1
+          fi
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          def channel(refresh):
+              data = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+                                             "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
+              tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data))["access_token"]
+              req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                           headers={"Authorization": f"Bearer {tok}"})
+              it = json.load(urllib.request.urlopen(req))["items"][0]
+              return it["id"], it["snippet"]["title"]
+          kid, ktitle = channel(os.environ["YT_REFRESH_TOKEN"])
+          print(f"قناة النشر: {ktitle} ({kid})")
+          if os.environ.get("SANAD_REFRESH_TOKEN"):
+              sid, stitle = channel(os.environ["SANAD_REFRESH_TOKEN"])
+              if sid == kid:
+                  print(f"✗ المفتاح يشير إلى قناة «سند وميراي» ({stitle}) — أُلغي النشر."); sys.exit(1)
+          PY
+      - name: النشر
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
+          for meta in $(git diff --name-only --diff-filter=AM "$base" HEAD -- 'publish/khayali/*.json'); do
+            [ -f "$meta" ] || continue
+            video=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['video'])" "$meta")
+            echo "== $meta -> $video"
+            python .github/scripts/youtube_publish.py "$meta" "$video"
+          done
