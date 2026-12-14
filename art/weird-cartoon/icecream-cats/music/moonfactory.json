@@ -1,0 +1,66 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 120,
+ "key": "Bb major",
+ "base": "1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+ "lufs": -14.1,
+ "true_peak": -1.5,
+ "duration": 60.0,
+ "cues": [
+  {
+   "name": "سعال",
+   "from": 0,
+   "to": 7.6,
+   "caption": "sneaky playful, muted trumpet melody, tuba bass, pizzicato, woodblock, xylophone accents, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7310
+  },
+  {
+   "name": "قضمة",
+   "from": 8.0,
+   "to": 14.0,
+   "caption": "big surprise fanfare, bold brass stabs, timpani hits, cymbal swell, slide trombone, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7312
+  },
+  {
+   "name": "مصنع",
+   "from": 14.0,
+   "to": 26.0,
+   "caption": "bouncy hot jazz main theme, bold trumpet melody, tuba, xylophone runs, swing drums, hand claps, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7313
+  },
+  {
+   "name": "جنون",
+   "from": 26.0,
+   "to": 38.0,
+   "caption": "frantic fast swing, wild clarinet runs, bold brass hits, energetic snare, xylophone, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7314
+  },
+  {
+   "name": "تمايل",
+   "from": 38.0,
+   "to": 47.0,
+   "caption": "wobbly comic suspense, trombone glissando, timpani roll, tremolo brass, building tension, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7315
+  },
+  {
+   "name": "ختام",
+   "from": 48.0,
+   "to": 60.0,
+   "caption": "triumphant big band finale, bold brass melody, claps, xylophone, then sneaky muted trumpet, 1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+   "seed": 7317
+  },
+  {
+   "name": "صمت",
+   "from": 7.6,
+   "to": 8.0,
+   "silent": true
+  },
+  {
+   "name": "صمت2",
+   "from": 47.0,
+   "to": 48.0,
+   "silent": true
+  }
+ ]
+}
