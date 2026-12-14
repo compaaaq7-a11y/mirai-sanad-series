@@ -12,14 +12,14 @@ def stars():
         x = (i * 397 + 113) % 4400 - 1240
         y = (i * 211 + 57) % 2100 - 1450
         s = 3 + (i * 7) % 6
-        if 1340 < x < 1780 and y < 470:
+        if 1180 < x < 1620 and y < 470:
             continue
         out.append(line(f"M{x},{y-s} Q{x+1},{y-1} {x+s},{y} Q{x+1},{y+1} {x},{y+s} Q{x-1},{y+1} {x-s},{y} Q{x-1},{y-1} {x},{y-s}Z", 1, CREAM, CREAM))
     return "".join(out)
 
 
 def moon(bite=False):
-    cx, cy, r = 1560, 250, 175
+    cx, cy, r = 1400, 250, 175
     out = []
     drips = (f"M{cx-150},{cy+80} Q{cx-150},{cy+170} {cx-128},{cy+172} Q{cx-112},{cy+170} {cx-112},{cy+130} "
              f"Q{cx-90},{cy+250} {cx-66},{cy+250} Q{cx-44},{cy+246} {cx-50},{cy+160} Q{cx-20},{cy+200} {cx+10},{cy+190} "
@@ -170,13 +170,68 @@ def counter():
 
 def sky(bite=False):
     return (f'<rect x="-2500" y="-2500" width="7000" height="6000" fill="{INK}"/>' + stars() + moon(bite)
-            + island(-120, 140, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1260, 380, 70, 20, PINK, 3)
+            + island(-120, 140, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1060, 470, 60, 18, PINK, 3)
             + island(720, 330, 40, 12, SAGE, 4) + island(-300, -300, 80, 22, LIME, 5) + island(2300, -500, 90, 24, PINK, 6)
             + island(1300, -900, 60, 16, SAGE, 7) + island(2400, 300, 70, 20, LIME, 8))
 
 
+FX0, FX1 = 60, 1636          # حدّا المصنع: جدار البداية (يسار) وجدار النهاية (يمين)
+ROOF = 40
+
+
+def factory_back():
+    """هيكل المصنع خلف الآلة: سقف منشاري على جملون شبكي، جدار البداية بباب الدخول، جدار النهاية بنافذة التسليم."""
+    out = []
+    # الجملون الشبكي (يُرى القمر من خلاله)
+    out.append(shape(f"M{FX0-20},{ROOF} H{FX1+60} v14 H{FX0-20}Z", PINK, 3.5))
+    out.append(shape(f"M{FX0-20},{ROOF+70} H{FX1+60} v12 H{FX0-20}Z", PINK, 3.5))
+    zz = " ".join(f"M{x},{ROOF+14} L{x+60},{ROOF+70} L{x+120},{ROOF+14}" for x in range(FX0, FX1, 120))
+    out.append(line(zz, 9, INK) + line(zz, 4, SAGE))
+    # السقف المنشاري
+    d = f"M{FX0-40},{ROOF}"
+    for x in range(FX0 - 40, FX1 + 60, 140):
+        d += f" L{x},{ROOF-70} L{x+20},{ROOF-70} L{min(x+140, FX1+60)},{ROOF}"
+    d += f" L{FX1+60},{ROOF+2} L{FX0-40},{ROOF+2}Z"
+    out.append(shape(d, PINK, 4))
+    for x in range(FX0 - 40, FX1 + 60, 140):              # زجاج المناور
+        out.append(shape(f"M{x+4},{ROOF-62} L{x+18},{ROOF-62} L{x+18},{ROOF-8}Z", CREAM, 2))
+    # جدار البداية: كتلة عريضة بباب دخول مقوّس مغلق وسهم أخضر نحو بداية الخطّ
+    wall = f"M-320,{ROOF-20} L{FX0},{ROOF-20} L{FX0+10},{GROUND+4} L-320,{GROUND+4}Z"
+    out.append(shape(wall, CREAM, 5))
+    for y in range(ROOF + 40, GROUND, 70):
+        off = 0 if (y // 70) % 2 else 40
+        out.append(line(f"M-320,{y} H{FX0+4} " + " ".join(f"M{x},{y} v70" for x in range(-300 + off, FX0, 80)), 1.2))
+    out.append(shape(f"M-230,{GROUND} V560 Q-115,420 0,560 V{GROUND}Z", INK, 4))
+    out.append(shape(f"M-210,{GROUND} V570 Q-115,450 -20,570 V{GROUND}Z", SAGE, 3))
+    out.append(line(f"M-115,465 V{GROUND} M-210,700 H-20", 3))
+    out.append(f'<circle cx="-90" cy="740" r="9" fill="{LIME}" stroke="{INK}" stroke-width="3"/>')
+    arrow = "M-250,300 H-80 V262 L0,330 L-80,398 V360 H-250Z"
+    out.append(shape(arrow, LIME, 4))
+    # جدار النهاية: كتلة طوب بنافذة تسليم كبيرة، والزبون والطاولة أمامها
+    x0 = FX1
+    out.append(shape(f"M{x0},{ROOF-20} L2400,{ROOF-20} L2400,{GROUND+4} L{x0-6},{GROUND+4}Z", CREAM, 5))
+    for y in range(ROOF + 40, GROUND, 70):
+        off = 0 if (y // 70) % 2 else 40
+        out.append(line(f"M{x0},{y} H2400 " + " ".join(f"M{x},{y} v70" for x in range(x0 + 20 + off, 2400, 80)), 1.2))
+    out.append(shape(f"M{x0+24},440 H1930 V770 H{x0+24}Z", SAGE, 5))          # فتحة النافذة
+    out.append(shape(f"M{x0+40},456 H1914 V770 H{x0+40}Z", INK, 3))
+    out.append(line(f"M{x0+40},600 H1914", 2, SAGE))
+    out.append(line(f"M2050,300 h200 M2050,330 h160", 3))
+    return "".join(out)
+
+
+def factory_front():
+    """مظلّة مخطّطة فوق نافذة التسليم خارج المصنع (نهاية الخطّ)."""
+    out = []
+    x0, x1, y = FX1 + 10, FX1 + 310, 410
+    for k, x in enumerate(range(x0, x1, 40)):
+        out.append(shape(f"M{x},{y} H{x+40} L{x+40},{y+40} Q{x+20},{y+58} {x},{y+40}Z", PINK if k % 2 == 0 else CREAM, 3))
+    out.append(shape(f"M{x0-6},{y-14} H{x1+4} V{y+4} H{x0-6}Z", INK, 2))
+    return "".join(out)
+
+
 def background(bite=False, lid=0.5, shake=(0, 0), off=0.0, t=0.0, spin=0.0, work=0.0):
-    return sky(bite) + ground() + machine(lid, shake, t, spin, work) + conveyor(off) + counter()
+    return sky(bite) + ground() + factory_back() + machine(lid, shake, t, spin, work) + conveyor(off) + counter() + factory_front()
 
 
 def svg(inner, w=W, h=H):
