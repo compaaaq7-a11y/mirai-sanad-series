@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- «فمّ البريد»: صندوق بريد بيد واحدة عملاقة، فتحته ثقب أسود صغير يبتلع الرسائل ويتجشّأ بطاقات من كواكب أخرى -->
+  <rect width="400" height="400" fill="#1A1625"/>
+  <g fill="#F4ECD8"><path d="M30 60 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z"/><path d="M360 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/><path d="M350 230 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 Z"/></g>
+  <!-- الأرض: بلاط مكتب البريد يطفو -->
+  <path d="M0 348 Q 100 336 200 346 T 400 344 V400 H0 Z" fill="#8FA395"/>
+  <path d="M60 366 l 30 -4 M160 372 l 40 -2 M280 370 l 30 2" stroke="#1A1625" stroke-width="1.2"/>
+  <!-- ساقان قصيرتان جداً متصلّبتان -->
+  <path d="M176 318 L 172 346 L 160 348 M224 318 L 228 346 L 242 348" fill="none" stroke="#F4ECD8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- جسم الصندوق: منتفخ أعلاه مقوّس كخبز -->
+  <path d="M140 150 C 136 104, 264 98, 262 150 L 258 312 C 220 326, 180 326, 142 312 Z" fill="#B8F230" stroke="#F4ECD8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 140 C 170 124, 236 120, 252 138" fill="none" stroke="#1A1625" stroke-width="1.3"/>
+  <path d="M152 260 q 46 10 96 0 M154 286 q 40 8 90 0" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+  <!-- الفتحة = ثقب أسود دوّار -->
+  <path d="M164 176 C 166 164, 236 162, 238 176 C 236 190, 166 190, 164 176 Z" fill="#1A1625" stroke="#F4ECD8" stroke-width="3"/>
+  <path d="M176 176 C 186 168, 216 168, 226 176 M186 178 C 194 172, 208 172, 216 178 M196 178 q 6 -3 10 0" fill="none" stroke="#8FA395" stroke-width="1.3"/>
+  <!-- رسالة تُشفط نحو الفتحة وتتمدّد -->
+  <path d="M206 172 C 230 150, 270 130, 300 126 L 304 142 C 272 150, 236 166, 212 178 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="2.5"/>
+  <path d="M280 130 L 292 140 L 300 128" fill="none" stroke="#1A1625" stroke-width="1"/>
+  <!-- عينان نعسانتان صغيرتان غير متساويتين تحت السقف -->
+  <path d="M170 132 c 0 -8 16 -8 16 0 c 0 6 -16 6 -16 0 Z" fill="#fff" stroke="#1A1625" stroke-width="2.5"/>
+  <path d="M176 133 h4" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+  <path d="M214 134 c 0 -4 8 -4 8 0 c 0 4 -8 4 -8 0 Z" fill="#fff" stroke="#1A1625" stroke-width="2"/>
+  <path d="M168 128 q 10 -4 20 0 M212 130 q 6 -3 12 0" fill="none" stroke="#1A1625" stroke-width="3" stroke-linecap="round"/>
+  <!-- العلم الجانبي ذراعٌ رفيعة بيد عملاقة جداً -->
+  <path d="M262 214 C 296 210, 304 236, 322 252" fill="none" stroke="#F4ECD8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M262 214 C 296 210, 304 236, 322 252" fill="none" stroke="#FF4D6D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 246 C 292 222, 326 214, 336 230 C 350 218, 372 224, 366 240 C 384 240, 384 262, 366 266 C 376 282, 356 296, 342 286 C 330 302, 300 296, 304 278 C 286 272, 290 250, 300 246 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M318 256 q 10 4 20 0 M324 270 q 8 4 18 -2 M336 238 q 4 8 0 16" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+  <!-- بطاقة بريدية من كوكب آخر يُخرجها بجشاء -->
+  <path d="M60 210 C 58 196, 124 192, 128 204 L 130 238 C 98 246, 66 246, 62 236 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="3" transform="rotate(-12 94 220)"/>
+  <path d="M76 214 C 76 204, 96 204, 96 214 C 96 224, 76 224, 76 214 Z" fill="#8FA395" stroke="#1A1625" stroke-width="1.5" transform="rotate(-12 94 220)"/>
+  <path d="M104 210 h16 M104 218 h14 M104 226 h10" stroke="#1A1625" stroke-width="1.2" transform="rotate(-12 94 220)"/>
+  <path d="M140 196 q -10 -6 -6 -14 M134 210 q -12 -2 -14 -10" fill="none" stroke="#F4ECD8" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- «ميزانة»: ميزان طرود برقبة معكرونة ورأس زحل صغير جداً، تزن كوكباً كاملاً بملل تام -->
+  <rect width="400" height="400" fill="#1A1625"/>
+  <g fill="#F4ECD8"><path d="M50 30 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z"/><path d="M370 110 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z"/><path d="M40 200 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 Z"/></g>
+  <path d="M0 352 Q 120 340 220 350 T 400 348 V400 H0 Z" fill="#8FA395"/>
+  <!-- جسم الميزان: عريض قصير بقرص مؤشر هو بطنه -->
+  <path d="M96 340 C 90 300, 110 262, 150 258 C 196 254, 232 262, 246 290 C 256 314, 250 336, 240 344 C 190 352, 130 352, 96 340 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M136 306 C 136 284, 206 280, 208 304 C 208 326, 138 328, 136 306 Z" fill="#fff" stroke="#1A1625" stroke-width="3"/>
+  <path d="M146 304 h6 M158 290 l3 5 M172 286 v6 M188 290 l-3 5 M198 304 h-6" stroke="#1A1625" stroke-width="1.3"/>
+  <path d="M172 306 L 204 284" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 330 q 60 10 124 0" fill="none" stroke="#1A1625" stroke-width="1.2"/>
+  <!-- صحن الميزان على رأس عمود معوجّ، وعليه كوكب ملفوف بخيط بريد -->
+  <path d="M212 262 C 222 236, 250 224, 262 198" fill="none" stroke="#1A1625" stroke-width="10" stroke-linecap="round"/>
+  <path d="M212 262 C 222 236, 250 224, 262 198" fill="none" stroke="#F4ECD8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M206 196 C 230 186, 296 186, 320 196 C 306 210, 222 212, 206 196 Z" fill="#8FA395" stroke="#F4ECD8" stroke-width="3.5"/>
+  <path d="M220 152 C 218 100, 312 98, 314 150 C 316 196, 222 200, 220 152 Z" fill="#B8F230" stroke="#F4ECD8" stroke-width="4"/>
+  <path d="M240 128 q 20 -8 40 2 M236 168 q 30 10 64 -4 M258 112 q 4 10 -2 18" fill="none" stroke="#1A1625" stroke-width="1.3"/>
+  <path d="M266 100 C 262 130, 262 170, 268 196 M222 150 C 252 146, 286 146, 314 152" fill="none" stroke="#FF4D6D" stroke-width="3"/>
+  <path d="M258 96 C 262 86, 278 88, 270 98 C 280 92, 284 104, 270 102" fill="none" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/>
+  <!-- رقبة معكرونة طويلة جداً من الجسم ترتفع وتلتفّ -->
+  <path d="M120 262 C 90 220, 150 196, 112 160 C 86 136, 120 110, 100 82" fill="none" stroke="#1A1625" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 262 C 90 220, 150 196, 112 160 C 86 136, 120 110, 100 82" fill="none" stroke="#F4ECD8" stroke-width="6" stroke-linecap="round"/>
+  <!-- رأس زحل صغير جداً بحلقة مائلة ووجه ممل -->
+  <path d="M84 70 C 84 52, 118 52, 118 70 C 118 88, 84 88, 84 70 Z" fill="#B8F230" stroke="#F4ECD8" stroke-width="3"/>
+  <path d="M66 80 C 80 56, 132 54, 136 62 C 132 72, 84 90, 66 80 Z" fill="none" stroke="#F4ECD8" stroke-width="2.5"/>
+  <path d="M93 68 h5 M105 67 h3" stroke="#1A1625" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M96 78 h10" stroke="#1A1625" stroke-width="2" stroke-linecap="round"/>
+  <!-- ذراعان صغيرتان متيبّستان تكتبان الوزن على لوح -->
+  <path d="M96 300 L 70 296 L 62 280" fill="none" stroke="#F4ECD8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 250 L 70 248 L 72 280 L 42 282 Z" fill="#F4ECD8" stroke="#1A1625" stroke-width="2.5"/>
+  <path d="M48 258 h16 M48 266 h12 M48 274 h18" stroke="#1A1625" stroke-width="1.2"/>
+  <!-- خطوط ارتجاف من ثقل الكوكب -->
+  <path d="M200 214 q -6 6 0 12 M326 210 q 6 6 0 12 M252 352 q 6 -6 12 0" fill="none" stroke="#F4ECD8" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
