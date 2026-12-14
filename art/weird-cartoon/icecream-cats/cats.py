@@ -6,6 +6,7 @@ sys.path.insert(0, "/home/user/mirai-sanad-series/ads/characters/2d")
 import skeleton2d as SK
 
 CREAM, INK, PINK, LIME, SAGE = "#F4ECD8", "#1A1625", "#FF4D6D", "#B8F230", "#8FA395"
+BLUE = "#3FA9F5"
 OUT = 7          # سماكة الحدّ الخارجي الإضافية (حدّ سميك للظلّ)
 
 

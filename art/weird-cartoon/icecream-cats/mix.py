@@ -121,6 +121,10 @@ for t, k in ev:
         add(SFX["plop"], t, 0.6); add(timp(), t, 0.6)
     elif k == "rumble":
         add(SFX["rumble"], t, 0.45)
+    elif k == "moonroll":
+        add(whistle(260, 520, 2.4), t, 0.07); add(SFX["whoosh"], t + 0.3, 0.4)
+    elif k == "moonstop":
+        add(timp(), t, 0.7); add(stab(233.08 * 0.75), t, 0.4); add(SFX["boing"], t + 0.05, 0.3)
     elif k == "rise":
         add(whistle(300, 1800, 3.0), t, 0.09)
 

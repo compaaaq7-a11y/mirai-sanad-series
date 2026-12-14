@@ -217,6 +217,28 @@ def machine_state(t):
     return lid, sh
 
 
+def moon_state(t):
+    """القمر يتدحرج دائراً عبر السماء ويتباطأ حتى يقف أمام المصنع (7.2 ث)، ويرحل دائراً في النهاية."""
+    path = [(0.0, (120, 170)), (2.2, (560, 100)), (4.4, (980, 120)), (6.6, (1340, 215)), (7.2, MOON_STOP)]
+    if t < 7.2:
+        c = kf(t, path, ease=False)
+        u = t / 7.2
+        spin = -(720 * (u - u * u / 2) * 2) % 360          # يتباطأ حتى يقف
+        drip = 0.15
+    elif t < 57.4:
+        c = MOON_STOP
+        w = t - 7.2
+        spin = 6 * math.exp(-w * 2.5) * math.sin(w * 14)   # ارتجاج التوقّف
+        c = (c[0] + 10 * math.exp(-w * 2.5) * math.sin(w * 11), c[1])
+        drip = 0.15 + 0.85 * sm(w / 1.2)
+    else:
+        w = t - 57.4
+        c = kf(t, [(57.4, MOON_STOP), (60.0, (2300, -300))])
+        spin = 90 * w * w
+        drip = max(0.15, 1 - w)
+    return c, spin, drip
+
+
 def work_at(t):
     if 12.4 <= t < 13.8:
         return 0.5
@@ -262,7 +284,7 @@ for tt in [x * 0.35 for x in range(7)] + [55.0 + x * 0.35 for x in range(9)]:
     EVENTS.append((tt, "bubble"))
 EVENTS += [(0.1, "cough"), (55.0, "cough"), (5.0, "bong"), (5.8, "bong"), (6.2, "burp"), (8.0, "crunch"), (8.6, "gulp"),
            (10.2, "slurp"), (11.6, "plunk"), (12.4, "rumble"), (13.8, "pop"), (40.0, "stretch"), (41.0, "stretch"),
-           (44.0, "stretch"), (45.6, "stretch"), (47.0, "ting"), (48.0, "snap"), (26.0, "rumble"), (45.0, "sprinkle"), (32.0, "rise")]
+           (44.0, "stretch"), (45.6, "stretch"), (47.0, "ting"), (48.0, "snap"), (26.0, "rumble"), (45.0, "sprinkle"), (32.0, "rise"), (6.9, "moonstop"), (0.0, "moonroll"), (57.4, "moonroll")]
 
 
 def sprinkles(t):
@@ -439,7 +461,7 @@ SHOTS = [
     (3.0, 3.7, (1095, 606, 2.6), (1095, 606, 2.7)),
     (3.7, 4.4, (1400, 659, 2.6), (1400, 659, 2.7)),
     (4.4, 6.6, (560, 640, 1.5), (580, 640, 1.55)),
-    (6.6, 8.0, (1100, 560, 1.6), (1150, 520, 1.7)),
+    (6.6, 8.0, (1250, 420, 1.0), (1250, 420, 1.06)),
     (8.0, 8.6, (1400, 659, 2.4), (1400, 659, 2.5)),
     (8.6, 10.2, (1350, 420, 0.92), (1350, 420, 0.95)),
     (10.2, 12.4, (1150, 450, 0.95), (650, 470, 1.1)),
@@ -482,7 +504,7 @@ def frame(t):
     sway = sway_at(t)
     lid, sh = machine_state(t)
     off = (t - 14.0) * CONV_V if t >= 13.8 else 0.0
-    world = background(bite=t >= 8.3, lid=lid, shake=sh, off=off, t=t, spin=spin_at(t), work=work_at(t))
+    world = background(bite=t >= 8.3, lid=lid, shake=sh, off=off, t=t, spin=spin_at(t), work=work_at(t), moon_state=moon_state(t))
     world += bubbles(t)
     world += place(draw_booza(booza_pose(t, sway)), *BZ)
     world += place(draw_haleeb(haleeb_pose(t)), *HL)

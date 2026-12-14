@@ -12,31 +12,36 @@ def stars():
         x = (i * 397 + 113) % 4400 - 1240
         y = (i * 211 + 57) % 2100 - 1450
         s = 3 + (i * 7) % 6
-        if 1180 < x < 1620 and y < 470:
-            continue
         out.append(line(f"M{x},{y-s} Q{x+1},{y-1} {x+s},{y} Q{x+1},{y+1} {x},{y+s} Q{x-1},{y+1} {x-s},{y} Q{x-1},{y-1} {x},{y-s}Z", 1, CREAM, CREAM))
     return "".join(out)
 
 
-def moon(bite=False):
-    cx, cy, r = 1400, 250, 175
+MOON_STOP = (1400, 250)
+
+
+def moon(bite=False, c=MOON_STOP, spin=0.0, drip=1.0):
+    """قمر كريمي يدور (spin درجة) ويقطر (drip 0–1 طول القطرات)."""
+    cx, cy, r = c[0], c[1], 175
     out = []
     drips = (f"M{cx-150},{cy+80} Q{cx-150},{cy+170} {cx-128},{cy+172} Q{cx-112},{cy+170} {cx-112},{cy+130} "
              f"Q{cx-90},{cy+250} {cx-66},{cy+250} Q{cx-44},{cy+246} {cx-50},{cy+160} Q{cx-20},{cy+200} {cx+10},{cy+190} "
              f"Q{cx+40},{cy+300} {cx+66},{cy+298} Q{cx+92},{cy+292} {cx+80},{cy+170} Q{cx+120},{cy+180} {cx+150},{cy+90}Z")
-    out.append(shape(drips, CREAM, 4))
+    if drip > 0.02:
+        out.append(f'<g transform="translate({cx},{cy}) scale(1,{drip:.3f}) translate({-cx},{-cy})">' + shape(drips, CREAM, 4) + "</g>")
     d = blob(cx, cy, r, r * 0.97, seed=17, amp=0.03, n=14)
-    if bite:
-        out.append(f'<clipPath id="bite"><path d="M0,0 H{W} V{H} H0Z {blob(cx+150, cy-150, 70, 64, seed=2, amp=0.03, n=10)} {blob(cx+40, cy-185, 52, 48, seed=3, amp=0.03, n=10)}" clip-rule="evenodd"/></clipPath>')
-        out.append(f'<g clip-path="url(#bite)">{shape(d, CREAM, 4)}</g>')
-        out.append(line(f"M{cx+92},{cy-118} q16,-8 26,6 q10,-14 30,-6 M{cx+10},{cy-150} q14,-6 22,4 q10,-10 26,-4", 3))
-    else:
-        out.append(shape(d, CREAM, 4))
-    for (x, y, rr) in ((-60, -40, 26), (50, 30, 18), (-20, 70, 14), (70, -70, 12), (-90, 40, 10)):
-        out.append(line(blob(cx + x, cy + y, rr, rr * 0.8, seed=x, amp=0.08, n=8), 1.4))
+    tex = []
+    for (x, y, rr) in ((-60, -40, 26), (50, 30, 18), (-20, 70, 14), (70, -70, 12), (-90, 40, 10), (100, 60, 16)):
+        tex.append(line(blob(cx + x, cy + y, rr, rr * 0.8, seed=x, amp=0.08, n=8), 1.4))
     for k in range(9):                                        # حبيبات فانيلا
         a = k * 2.4
-        out.append(f'<ellipse cx="{cx + math.cos(a)*110*(0.4+0.06*k):.0f}" cy="{cy + math.sin(a)*100*(0.4+0.06*k):.0f}" rx="3" ry="1.6" fill="{INK}"/>')
+        tex.append(f'<ellipse cx="{cx + math.cos(a)*110*(0.4+0.06*k):.0f}" cy="{cy + math.sin(a)*100*(0.4+0.06*k):.0f}" rx="3" ry="1.6" fill="{INK}"/>')
+    tex = f'<g transform="rotate({spin:.1f} {cx} {cy})">' + "".join(tex) + "</g>"
+    if bite:
+        out.append(f'<clipPath id="bite"><path d="M-3000,-3000 H5000 V5000 H-3000Z {blob(cx+150, cy-150, 70, 64, seed=2, amp=0.03, n=10)} {blob(cx+40, cy-185, 52, 48, seed=3, amp=0.03, n=10)}" clip-rule="evenodd"/></clipPath>')
+        out.append(f'<g clip-path="url(#bite)">{shape(d, CREAM, 4)}{tex}</g>')
+        out.append(line(f"M{cx+92},{cy-118} q16,-8 26,6 q10,-14 30,-6 M{cx+10},{cy-150} q14,-6 22,4 q10,-10 26,-4", 3))
+    else:
+        out.append(shape(d, CREAM, 4) + tex)
     return "".join(out)
 
 
@@ -145,7 +150,8 @@ def conveyor(off=0.0):
     out.append(f'<clipPath id="convc"><rect x="{CONV_X0-40}" y="{y-60}" width="{CONV_X1-CONV_X0+80}" height="120"/></clipPath><g clip-path="url(#convc)">')
     o = off % 74
     for k in range(-1, 13):
-        out.append(shape(blob(780 + k * 74 + o, y - 4, 44, 24, seed=k % 13 + 30, amp=0.1, n=9), CREAM, 3))
+        out.append(shape(blob(780 + k * 74 + o, y - 4, 44, 24, seed=k % 13 + 30, amp=0.1, n=9), BLUE, 3))
+        out.append(line(f"M{760 + k*74 + o:.0f},{y-14} q14,-6 28,0", 1.6, CREAM))
     return "".join(out) + "</g>"
 
 
@@ -168,8 +174,8 @@ def counter():
             + line(f"M{x-60},{GROUND-90} v70 M{x},{GROUND-90} v70 M{x+60},{GROUND-90} v70", 1.5))
 
 
-def sky(bite=False):
-    return (f'<rect x="-2500" y="-2500" width="7000" height="6000" fill="{INK}"/>' + stars() + moon(bite)
+def sky(bite=False, mc=MOON_STOP, spin=0.0, drip=1.0):
+    return (f'<rect x="-2500" y="-2500" width="7000" height="6000" fill="{INK}"/>' + stars() + moon(bite, mc, spin, drip)
             + island(-120, 140, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1060, 470, 60, 18, PINK, 3)
             + island(720, 330, 40, 12, SAGE, 4) + island(-300, -300, 80, 22, LIME, 5) + island(2300, -500, 90, 24, PINK, 6)
             + island(1300, -900, 60, 16, SAGE, 7) + island(2400, 300, 70, 20, LIME, 8))
@@ -230,8 +236,8 @@ def factory_front():
     return "".join(out)
 
 
-def background(bite=False, lid=0.5, shake=(0, 0), off=0.0, t=0.0, spin=0.0, work=0.0):
-    return sky(bite) + ground() + factory_back() + machine(lid, shake, t, spin, work) + conveyor(off) + counter() + factory_front()
+def background(bite=False, lid=0.5, shake=(0, 0), off=0.0, t=0.0, spin=0.0, work=0.0, moon_state=(MOON_STOP, 0.0, 1.0)):
+    return sky(bite, *moon_state) + ground() + factory_back() + machine(lid, shake, t, spin, work) + conveyor(off) + counter() + factory_front()
 
 
 def svg(inner, w=W, h=H):
