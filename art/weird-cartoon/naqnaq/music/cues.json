@@ -1,16 +1,81 @@
 {
-  "duration": 80.0,
-  "bpm": 104, "key": "E minor", "time_sig": "4",
-  "base": "quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
-  "crossfade": 0.6, "ending": 2.0, "seed": 9100,
-  "cues": [
-    {"name": "خوف", "from": 0, "to": 8.0, "mood": "timid nervous, trembling accordion melody, staccato bassoon, pizzicato strings, tiny woodblock ticks, sparse"},
-    {"name": "عاصفة", "from": 8.0, "to": 24.0, "mood": "wild storm chase, fast frantic accordion runs, tremolo strings, pounding timpani, cymbal crashes, bold brass stabs", "structure": "[Build-up]\n[Main Theme]"},
-    {"name": "وحدة", "from": 24.0, "to": 30.0, "mood": "lonely, solo clarinet, soft low drone, sparse, rain"},
-    {"name": "رسم", "from": 30.0, "to": 44.0, "mood": "hopeful determined, accordion melody returns, plucked strings, steady building pulse, bassoon counter melody", "structure": "[Intro]\n[Build-up]"},
-    {"name": "صمت", "from": 44.0, "to": 47.0, "silent": true},
-    {"name": "سحر", "from": 47.0, "to": 58.0, "mood": "magical surprise, bold swirling accordion, glockenspiel sparkles, brass fanfare, big triumphant lift", "structure": "[Main Theme]"},
-    {"name": "صباح", "from": 58.0, "to": 74.0, "mood": "warm sunny morning, gentle accordion waltz melody, clarinet, soft pizzicato, cozy", "key": "E major"},
-    {"name": "ختام", "from": 74.0, "to": 80.0, "mood": "playful ending, staccato bassoon, accordion flourish, bold final hit", "key": "E major", "structure": "[Outro]"}
-  ]
+ "duration": 96.0,
+ "bpm": 104,
+ "key": "E minor",
+ "time_sig": "4",
+ "base": "quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+ "crossfade": 0.6,
+ "ending": 2.0,
+ "seed": 9100,
+ "cues": [
+  {
+   "name": "خوف",
+   "from": 0,
+   "to": 8.0,
+   "mood": "timid nervous, trembling accordion melody, staccato bassoon, pizzicato strings, tiny woodblock ticks, sparse"
+  },
+  {
+   "name": "عاصفة",
+   "from": 8.0,
+   "to": 24.0,
+   "mood": "wild storm chase, fast frantic accordion runs, tremolo strings, pounding timpani, cymbal crashes, bold brass stabs",
+   "structure": "[Build-up]\n[Main Theme]"
+  },
+  {
+   "name": "وحدة",
+   "from": 24.0,
+   "to": 30.0,
+   "mood": "lonely, solo clarinet, soft low drone, sparse, rain"
+  },
+  {
+   "name": "رسم",
+   "from": 30.0,
+   "to": 44.0,
+   "mood": "hopeful determined, accordion melody returns, plucked strings, steady building pulse, bassoon counter melody",
+   "structure": "[Intro]\n[Build-up]"
+  },
+  {
+   "name": "صمت",
+   "from": 44.0,
+   "to": 47.0,
+   "silent": true
+  },
+  {
+   "name": "سحر",
+   "from": 47.0,
+   "to": 58.0,
+   "mood": "magical surprise, bold swirling accordion, glockenspiel sparkles, brass fanfare, big triumphant lift",
+   "structure": "[Main Theme]"
+  },
+  {
+   "name": "صباح",
+   "from": 58.0,
+   "to": 74.0,
+   "mood": "warm sunny morning, gentle accordion waltz melody, clarinet, soft pizzicato, cozy",
+   "key": "E major"
+  },
+  {
+   "name": "إنقاذ",
+   "from": 74.0,
+   "to": 86.0,
+   "mood": "warm heroic rescue, bold accordion melody, clarinet counter melody, pizzicato, light hand drum, uplifting",
+   "key": "E major",
+   "structure": "[Main Theme]"
+  },
+  {
+   "name": "ليل",
+   "from": 86.0,
+   "to": 91.0,
+   "mood": "soft lullaby, music box, gentle accordion, very quiet, sleepy",
+   "key": "E major"
+  },
+  {
+   "name": "فجر",
+   "from": 91.0,
+   "to": 96.0,
+   "mood": "peaceful dawn, soft flute melody, gentle strings rising, calm, airy",
+   "key": "E major",
+   "structure": "[Outro]"
+  }
+ ]
 }

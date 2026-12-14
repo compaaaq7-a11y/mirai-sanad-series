@@ -52,8 +52,11 @@ def draw_naqnaq(pose=Pose(), t=0.0):
     # عين ضخمة مرتعشة وعين صغيرة
     look = pose.g("look", (0.5, 0))
     lk = (look[0] + sh * 0.15 * math.sin(t * 50), look[1])
-    g.append(eye(8, -112, 20, lk, pose.g("lid", 0.15), pose.g("pupil", 0.18), CREAM, body_col, seed=71))
-    g.append(eye(-22, -116, 6, lk, 0, 0.5, CREAM, body_col, seed=72))
+    if pose.g("lid", 0.15) >= 0.95:                    # نائم: جفنان مغمضان بخطّ واضح
+        g.append(line("M-6,-110 Q8,-100 24,-110", 3.2) + line("M-27,-115 Q-22,-111 -17,-115", 2.4))
+    else:
+        g.append(eye(8, -112, 20, lk, pose.g("lid", 0.15), pose.g("pupil", 0.18), CREAM, body_col, seed=71))
+        g.append(eye(-22, -116, 6, lk, 0, 0.5, CREAM, body_col, seed=72))
     # منقار ضخم بلون وردي
     op = pose.g("beak", 0.0)
     g.append(shape(f"M22,-98 Q66,{-96-6:.0f} 84,{-86+op*4:.0f} Q60,-82 24,-84Z", PINK, 3.2))

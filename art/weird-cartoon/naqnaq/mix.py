@@ -3,7 +3,7 @@ import json, subprocess, numpy as np
 SR = 48000
 S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/naqnaq"
 HERE = "/home/user/mirai-sanad-series/art/weird-cartoon/naqnaq"
-DUR = 80.0
+DUR = 96.0
 
 
 def load(name, a=0.0, b=None):
@@ -72,7 +72,7 @@ SCM = [329.63, 369.99, 415.30, 440.0, 493.88, 554.37, 622.25, 659.26, 739.99, 83
 SFX = dict(meow=load("fs795848"), meow2=load("fs732521"), sneeze=load("fs185415"), thunder=load("fs194364", 14.2, 19.0),
            rain=load("fs200272", 2, 50), crack=load("fs164472"), creak=load("fs506665"), scribble=load("fs467201", 1.0, 19.0),
            knock=load("fs383761", 0.68, 0.98), step=load("fs770586", 1.1, 1.55), wind=load("fs877972", 0, 31.0),
-           boing=load("fs277291", 0, 0.9), sparkle=load("fs880771", 0, 1.2), whoosh=load("fs60002"), pop=load("fs741368", 0, 0.3), plop=load("fs506545"))
+           boing=load("fs277291", 0, 0.9), sparkle=load("fs880771", 0, 1.2), whoosh=load("fs60002"), pop=load("fs741368", 0, 0.3), plop=load("fs506545"), birds=load("fs745273", 5, 40))
 
 track = np.zeros(int(DUR * SR) + SR * 3)
 cnt = {"note": 0, "dot": 0, "peck": 0, "step": 0}
@@ -96,7 +96,7 @@ def scale(t):
 
 
 ev = json.load(open(f"{S}/events.json"))
-strokes = {"scratch_bridge": 1.2, "scratch_branch": 4.8, "scratch_leaf": 4.4, "scratch_nest": 3.0, "scratch_door": 1.4, "scratch_path": 2.8}
+strokes = {"scratch_nest2": 1.8, "scratch_bridge": 1.2, "scratch_branch": 4.8, "scratch_leaf": 4.4, "scratch_nest": 3.0, "scratch_door": 1.4, "scratch_path": 2.8}
 for t, e in ev:
     sc = scale(t)
     if e == "tok":
@@ -198,14 +198,22 @@ for t, e in ev:
         add(SFX["sparkle"], t, 0.6); add(bell(sc[7]), t, 0.35); add(bell(sc[9]), t + 0.12, 0.3)
     elif e == "hop_small":
         add(SFX["boing"][:int(0.4 * SR)], t, 0.35); add(xylo(sc[10], 0.3), t + 0.3, 0.4)
+    elif e == "pstep":
+        add(woodblock(1000), t, 0.3)
+    elif e == "night":
+        add(bell(sc[4], 2.5), t, 0.2); add(bell(sc[7], 2.5), t + 0.4, 0.15)
+    elif e == "dawn":
+        bed(SFX["birds"], t, 96.0, 0.5, 2.5)
+    elif e == "wake":
+        add(xylo(sc[7], 0.4), t, 0.3); add(xylo(sc[9], 0.4), t + 0.15, 0.3)
     elif e == "final":
-        add(stab(164.81, 0.5, (1, 1.26, 1.5, 2)), t, 0.8); add(bell(659.26, 1.5), t, 0.4)
+        add(bell(659.26, 2.5), t, 0.35); add(bell(987.77, 2.5), t + 0.2, 0.25)
 
 track = track[:int(DUR * SR)]
 track = track / (np.abs(track).max() + 1e-9) * 0.9
 track.astype(np.float32).tofile(f"{S}/sfx.f32")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"{S}/sfx.f32",
                 "-i", f"{S}/music/naqnaq.wav",
-                "-filter_complex", "[0:a]volume=0.85,aformat=channel_layouts=stereo[s];[1:a]volume=0.8[m];[m][s]amix=inputs=2:normalize=0:duration=longest,atrim=0:80,loudnorm=I=-14:TP=-1.5:LRA=11[o]",
+                "-filter_complex", "[0:a]volume=0.85,aformat=channel_layouts=stereo[s];[1:a]volume=0.8[m];[m][s]amix=inputs=2:normalize=0:duration=longest,atrim=0:96,loudnorm=I=-14:TP=-1.5:LRA=11[o]",
                 "-map", "[o]", "-ar", "48000", f"{S}/mix.wav"], check=True)
 print("ok")

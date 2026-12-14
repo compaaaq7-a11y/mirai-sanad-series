@@ -3,7 +3,7 @@ import math, os, sys, json, subprocess, random
 from chars import *
 from chars import ROCK as ROCKC
 
-FPS, DUR = 30, 80.0
+FPS, DUR = 30, 96.0
 W, H = 1920, 1080
 S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/naqnaq"
 NIGHT, STORM, MORN = "#2B2540", "#3B3456", "#F4C9A8"
@@ -315,7 +315,7 @@ def coal_tip(t):
 
 def naq_valley(t):
     """(الموضع في العالم، الحجم، الانعكاس، الوضعية)."""
-    soot = rng(t, 30.6, 44.0)
+    soot = 0.0
     # سقوط داخل العش (18.6–21.2)
     if t < 21.2:
         return None
@@ -362,11 +362,11 @@ def naq_valley(t):
         _, last = partial(NEST_DRAW, 1.0)
         start = (last[0] - WING_OFF[0], last[1] - WING_OFF[1])
         pos = lerp(start, SIT, u)
-        p = Pose(soot=1.0, look=(-0.9, -0.4), lid=0.6 if t < 45.4 else 0.85, wingR=(50, -36), coal=True, wingL=(-50, -40),
+        p = Pose(soot=0.0, look=(-0.9, -0.4), lid=0.6 if t < 45.4 else 0.85, wingR=(50, -36), coal=True, wingL=(-50, -40),
                  dy=10 * rng(t, 44.4, 45.0), tilt=-4)
         return pos, NQS, False, p
     if t < 50.4:                                   # يرى الرسم يتحرّك
-        p = Pose(soot=1.0, look=(-1, -0.4), lid=0.0, pupil=0.12, wingR=(56, -46), coal=True, wingL=(-50, -40), shiver=1.0 if t > 48.4 else 0.3,
+        p = Pose(soot=0.0, look=(-1, -0.4), lid=0.0, pupil=0.12, wingR=(56, -46), coal=True, wingL=(-50, -40), shiver=1.0 if t > 48.4 else 0.3,
                  beak=1.0 if t > 48.6 else 0.3, dy=-14 * rng(t, 47.0, 47.3) * (1 - rng(t, 47.4, 47.8)))
         return SIT, NQS, False, p
     # الغصن يلتفّ حوله ثم يرفعه
@@ -374,7 +374,7 @@ def naq_valley(t):
     pos = (tip[0] + 50, tip[1] + 160)
     if t < 52.4:
         pos = lerp(SIT, pos, rng(t, 50.4, 51.2))
-    p = Pose(soot=1.0, look=(0.6, 1.0) if t < 55.5 else (0.9, -0.2), lid=0.0 if t < 55.5 else 0.35, pupil=0.14, wingR=(56, -46), coal=True,
+    p = Pose(soot=0.0, look=(0.6, 1.0) if t < 55.5 else (0.9, -0.2), lid=0.0 if t < 55.5 else 0.35, pupil=0.14, wingR=(56, -46), coal=True,
              wingL=(-50, -40), shiver=0.6 if t < 55.5 else 0.0, beak=0.6 if t < 55.5 else 0.1, ankles=[(-14, -10), (14, -10)])
     if t >= 55.5:                                  # الحلقة تنفكّ ويقف على طرف الغصن
         u = rng(t, 55.5, 56.6)
@@ -388,7 +388,7 @@ def naq_valley(t):
 def naq_morning(t):
     stand = (TIP2[0] + 10, TIP2[1] - 4)
     in_nest = (NEST_N[0] - 10, NEST_N[1] + 50)
-    base = dict(soot=1.0, pupil=0.22, lid=0.35, look=(0.9, -0.2), wingL=(-50, -40), wingR=(56, -46), coal=True)
+    base = dict(soot=0.0, pupil=0.22, lid=0.35, look=(0.9, -0.2), wingL=(-50, -40), wingR=(56, -46), coal=True)
     if t < 60.4:
         p = Pose(**base); p["look"] = (-1, 0.3)
         return stand, 1.5, False, p
@@ -429,8 +429,38 @@ def naq_morning(t):
     if t < 78.6:                                   # يرسم غصناً للفراخ
         p = Pose(**base); p.update(look=(1, 0.8), lid=0.3, dy=14, tilt=14, wingR=(58 + 4 * math.sin(t * 25), -18 + 4 * math.cos(t * 21)))
         return PATH_END, 1.5, False, p
-    p = Pose(**base); p.update(look=(1, 0.3), lid=0.45, pupil=0.24, wingL=(-60, -150) if 79.0 <= t < 79.4 else (-50, -40))
-    return PATH_END, 1.5, False, p
+    if t < 79.0:
+        p = Pose(**base); p.update(look=(1, 0.3), lid=0.45, pupil=0.24)
+        return PATH_END, 1.5, False, p
+    if t < 80.6:                                   # يعود يساراً ليفسح الطريق (وجهه باتجاه المشي)
+        u = rng(t, 79.0, 80.5)
+        ph = t * 7
+        p = Pose(**base); p.update(look=(1, 0.0), lid=0.4,
+                                   ankles=[(-18 + 10 * math.sin(ph), -4 - 8 * max(0, math.cos(ph))), (18 - 10 * math.sin(ph), -4 - 8 * max(0, -math.cos(ph)))] if u < 1 else [(-18, -4), (18, -4)])
+        return lerp(PATH_END, DRAW_STAND, u), 1.5, True, p
+    if t < 82.6:                                   # يرسم عشّاً للفراخ وهو يرفرف
+        tip = partial(NEST2_DRAW, (t - 80.8) / 1.8)[1] if t >= 80.8 else NEST2_DRAW[0]
+        pos = (tip[0] - 74 * 1.5, tip[1] + 56 * 1.5)
+        if t < 80.8:
+            pos = lerp(DRAW_STAND, pos, rng(t, 80.6, 80.8))
+        fl = math.sin(t * 22)
+        jit = (3 * math.sin(t * 31), 3 * math.cos(t * 27))
+        p = Pose(**base); p.update(look=(0.9, 0.3), lid=0.3, wingR=(74 + jit[0], -56 + jit[1]), wing_abs=True,
+                                   wingL=(-62, -150) if fl > 0 else (-60, -50), ankles=[(-14, -10), (14, -10)])
+        if t < 80.8:
+            p.pop("wing_abs"); p["wingR"] = (56, -46)
+        return pos, 1.5, False, p
+    if t < 83.2:                                   # يطير إلى عشّه
+        last = partial(NEST2_DRAW, 1.0)[1]
+        start = (last[0] - 74 * 1.5, last[1] + 56 * 1.5)
+        u = rng(t, 82.6, 83.2)
+        pos = lerp(start, IN_NEST, u)
+        pos = (pos[0], pos[1] - 90 * math.sin(math.pi * u))
+        p = Pose(**base); p.update(look=(-1, 0.2), ankles=[(-14, -10), (14, -10)], wingL=(-62, -150) if math.sin(t * 22) > 0 else (-60, -50))
+        return pos, 1.5, False, p
+    sleep = rng(t, 87.6, 88.4) * (1 - rng(t, 92.2, 92.8))
+    p = Pose(**base); p.update(look=(1, 0.3) if t < 87 else (0.6, 0.1), lid=0.4 + 0.6 * sleep, pupil=0.24)
+    return IN_NEST, 1.5, False, p
 
 
 PATH_END = (1290, 206)
@@ -438,8 +468,61 @@ BRIDGE = cubic((1320, 214), (1360, 236), (1400, 300), (1462, 302), 30)
 CHICKS = [(1500, 300), (1610, 300), (1720, 300)]
 
 
+DRAW_STAND = (900, 206)
+IN_NEST = (830, 244)
+NEST2_C = (1070, 200)
+NEST2_DRAW = chain(cubic((960, 150), (965, 236), (1175, 236), (1180, 150)),
+                   cubic((1180, 150), (1150, 120), (1135, 170), (1105, 140), 12), cubic((1105, 140), (1075, 115), (1060, 170), (1030, 140), 12),
+                   cubic((1030, 140), (1000, 115), (985, 170), (960, 150), 12))
+SLOTS = [(984, 206), (1070, 206), (1156, 206)]
+WAIT_X = [1270, 1360, 1450]
+CK = 0.5
+_BRF = None
+
+
+def branch_y(x):
+    global _BRF
+    if _BRF is None:
+        _BRF = alive_shape(80.0)[len(alive_shape(80.0)) // 2:]
+    if x >= TIP2[0]:
+        return TIP2[1] + 2
+    return min(_BRF, key=lambda p: abs(p[0] - x))[1]
+
+
+def chick_route(i):
+    pts = [CHICKS[i], (1462, 302)] + list(reversed(BRIDGE))
+    x = 1310
+    while x >= 1290:
+        pts.append((x, branch_y(x)))
+        x -= 10
+    out = []
+    for p in pts:
+        out.append(p)
+        if p[0] <= WAIT_X[i] and len(out) > 2:
+            break
+    return out
+
+
+def chick_state(t, i):
+    """(الموضع، الانعكاس) لكل فرخ."""
+    start = 79.2 + 0.6 * i
+    route = chick_route(i)
+    if t < start:
+        return CHICKS[i]
+    if t < 83.6 + 0.7 * i:
+        L = sum(math.dist(a, b) for a, b in zip(route, route[1:]))
+        s = min(1.0, (t - start) * 300 / max(L, 1))
+        _, p = partial(route, s)
+        bob = 10 * abs(math.sin((t - start) * 9)) if s < 1 else 0
+        return (p[0], p[1] - bob)
+    u = rng(t, 83.6 + 0.7 * i, 84.2 + 0.7 * i)
+    w = partial(chick_route(i), 1.0)[1]
+    p = lerp(w, SLOTS[i], u)
+    return (p[0], p[1] - 70 * math.sin(math.pi * u))
+
+
 def chicks(t):
-    """ثلاثة فراخ خائفة فوق عمود صخري، ثم الغصن المرسوم يصير جسراً حقيقياً."""
+    """ثلاثة فراخ خائفة فوق عمود صخري ← تعبر الغصن المرسوم ← عشّ جديد مرسوم ← تنام ← تستيقظ مع الفجر."""
     if t < 72.0:
         return ""
     out = shape("M1430,1400 L1420,520 L1440,330 L1470,300 L1780,296 L1802,340 L1820,600 L1830,1400Z", "#958D7C", 4)
@@ -447,24 +530,55 @@ def chicks(t):
     out += line("M1470,420 q40,-8 90,2 M1520,520 q50,-10 120,0 M1480,700 q60,-6 120,4", 1.5)
     out += shape(blob(1640, 300, 90, 10, seed=3, amp=0.2, n=9), SAGE, 2.4)
     if t >= 77.2:
-        u = rng(t, 77.2, 78.4) if t < 78.6 else 1.0
         if t < 78.6:
-            out += coal_stroke(partial(BRIDGE, u)[0])
+            out += coal_stroke(partial(BRIDGE, rng(t, 77.2, 78.4))[0])
         else:
             d = poly(BRIDGE)
             out += f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="24" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{BARK}" stroke-width="14" stroke-linecap="round"/>'
-            g = rng(t, 78.6, 79.0)
-            out += place(shape(blob(0, 0, 18, 10, seed=4, amp=0.1), LIME, 2.6), 1392, 262, g, rot=-25)
-    for i, (x, y) in enumerate(CHICKS):
-        calm = t >= 78.7
-        p = Pose(shiver=0.0 if calm else 1.0, lid=0.35 if calm else 0.0, pupil=0.22 if calm else 0.1, look=(-1, -0.3) if (calm or t > 77.6) else (0.4, -0.5),
-                 wingL=(-50, -40), wingR=(44, -30), beak=0.6 if (75.8 <= t < 76.2 or 76.7 <= t < 77.0) and i != 1 else (0.2 if calm else 0.3))
-        pos = (x, y)
-        if i == 0 and t >= 78.9:                     # أوّل فرخ يقفز على الغصن الجديد
-            u = rng(t, 78.9, 79.4)
-            pos = (lerp(x, 1418, u), lerp(y, 284, u) - 60 * math.sin(math.pi * u))
-        out += place(draw_naqnaq(p, t + i * 0.3), pos[0], pos[1], 0.6, flip=True)
-    return out
+            out += place(shape(blob(0, 0, 18, 10, seed=4, amp=0.1), LIME, 2.6), 1392, 262, rng(t, 78.6, 79.0), rot=-25)
+    # رسم العش الجديد ثم يصير حقيقياً
+    if 80.8 <= t < 83.2:
+        op = 1 - rng(t, 82.6, 83.2)
+        out += f'<g opacity="{op:.2f}">' + coal_stroke(partial(NEST2_DRAW, (t - 80.8) / 1.8)[0], 8) + "</g>"
+    nest2 = ""
+    if t >= 82.6:
+        g = rng(t, 82.6, 83.0)
+        tw = int(min(8, max(0, (t - 85.6) * 6)))
+        n2 = shape(blob(0, 0, 126, 30, seed=21, amp=0.07), NESTC, 3.5) + line("M-96,-4 q50,12 96,0 q50,-12 92,2 M-80,8 q60,8 150,-2", 1.4)
+        for k in range(tw):
+            a = -90 + k * 24
+            n2 += line(f"M{a},{-20 + (k % 2) * 6} l{18 + (k % 3) * 6},{-8 + (k % 2) * 10}", 4, INK) + line(f"M{a},{-20 + (k % 2) * 6} l{18 + (k % 3) * 6},{-8 + (k % 2) * 10}", 2, BARK)
+        nest2 = place(n2, NEST2_C[0], NEST2_C[1], g)
+    sleep = rng(t, 87.6, 88.4) * (1 - rng(t, 91.4, 92.0))
+    calm = t >= 78.7
+    body = ""
+    for i in range(3):
+        pos = chick_state(t, i)
+        p = Pose(shiver=0.0 if calm else 1.0, lid=(0.35 if calm else 0.0) + (0.65 * sleep if calm else 0), pupil=0.22 if calm else 0.1,
+                 look=(-1, -0.3) if (calm or t > 77.6) else (0.4, -0.5), wingL=(-50, -40), wingR=(44, -30),
+                 beak=0.6 if ((75.8 <= t < 76.2 or 76.7 <= t < 77.0) and i != 1) or (91.6 + 0.3 * i <= t < 92.0 + 0.3 * i) else 0.2)
+        seated = t >= 84.2 + 0.7 * i
+        if seated:
+            p.update(look=(0.3 * (i - 1), -0.4) if t < 87 else (0, 0.2), tilt=10 * math.sin(t * 5 + i) if 85.6 <= t < 86.8 else 0)
+        c = place(draw_naqnaq(p, t + i * 0.3), pos[0], pos[1], CK, flip=not seated)
+        if seated:
+            c = f'<clipPath id="c2n{i}"><rect x="-2000" y="-2000" width="5000" height="{2000 + NEST2_C[1] + 8}"/></clipPath><g clip-path="url(#c2n{i})">{c}</g>'
+        body += c
+    return out + body + nest2
+
+
+def sky_extra(t):
+    """النجوم في الليل."""
+    n = rng(t, 87.6, 89.0) * (1 - rng(t, 91.0, 93.0))
+    if n <= 0:
+        return ""
+    r = random.Random(17)
+    s = f'<g opacity="{n:.2f}">'
+    for _ in range(60):
+        x, y = r.uniform(-400, 2400), r.uniform(-500, 600)
+        tw = 0.6 + 0.4 * math.sin(t * 3 + x)
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.uniform(3, 6) * tw:.1f}" fill="{CREAM}"/>'
+    return s + "</g>"
 
 
 def path_dots(t):
@@ -485,9 +599,13 @@ def path_dots(t):
 def valley(t):
     morning = rng(t, 56.0, 62.0)
     sky = hexmix(STORM, MORN, morning)
-    out = f'<rect x="-2000" y="-1500" width="6000" height="4000" fill="{sky}"/>'
+    if t >= 86.4:
+        sky = hexmix(hexmix(MORN, "#B9788C", rng(t, 86.4, 87.6)), NIGHT, rng(t, 87.6, 89.0))
+    if t >= 90.6:
+        sky = hexmix(hexmix(NIGHT, "#E8A2A0", rng(t, 90.6, 92.6)), MORN, rng(t, 92.6, 95.0))
+    out = f'<rect x="-2000" y="-1500" width="6000" height="4000" fill="{sky}"/>' + sky_extra(t)
     if morning > 0:                                 # شمس نعسانة
-        sy = lerp(700, 120, morning)
+        sy = lerp(700, 120, morning) + 900 * rng(t, 86.4, 89.0) - (900 - 300) * rng(t, 90.6, 95.0) * (1 if t >= 90.6 else 0)
         out += f'<g opacity="{morning:.2f}">' + "".join(line(f"M{1930 + math.cos(a) * 110:.0f},{sy + math.sin(a) * 110:.0f} l{math.cos(a) * 40:.0f},{math.sin(a) * 40:.0f}", 6, PINK) for a in [i * math.pi / 6 + t * 0.2 for i in range(12)])
         out += shape(blob(1930, sy, 90, 90, seed=4, amp=0.04), CREAM, 4) + eye(1930, sy, 26, (-0.5, 0.2), 0.6, 0.3, CREAM, CREAM, seed=33) + "</g>"
     if t < 58.0:
@@ -569,7 +687,7 @@ def valley(t):
         nq = naq_valley(t)
     elif t >= 58.0:
         nq = naq_morning(t)
-    in_nest_now = t >= 60.7 and t < 68.0
+    in_nest_now = (60.7 <= t < 68.0) or t >= 83.2
     if t >= 58.4 and not in_nest_now:
         out += place(nst, *np_)
     if nq:
@@ -625,7 +743,20 @@ def valley_events():
     ev(75.0, "door_open"); ev(75.2, "scratch_path")
     for i in range(8):
         ev(75.3 + i * 0.22, "dot")
-    ev(75.8, "peep"); ev(76.7, "peep"); ev(77.2, "scratch_bridge"); ev(78.6, "bridge"); ev(78.9, "hop_small"); ev(79.4, "final")
+    ev(75.8, "peep"); ev(76.7, "peep"); ev(77.2, "scratch_bridge"); ev(78.6, "bridge")
+    for i in range(3):
+        ev(79.2 + 0.6 * i, "hop_small")
+    for i in range(5):
+        ev(79.1 + i * 0.28, "pstep")
+    ev(80.8, "scratch_nest2")
+    for i in range(4):
+        ev(80.9 + i * 0.45, "note")
+    ev(82.6, "bridge"); ev(83.0, "plop"); ev(83.2, "hop")
+    for i in range(3):
+        ev(83.6 + 0.7 * i, "hop_small"); ev(84.2 + 0.7 * i, "peep")
+    for i in range(6):
+        ev(85.6 + i * 0.2, "peck")
+    ev(86.6, "content"); ev(87.8, "night"); ev(90.0, "dawn"); ev(91.6, "peep"); ev(91.9, "peep"); ev(92.4, "wake"); ev(95.0, "final")
 
 
 def breeze(t):
@@ -701,8 +832,16 @@ SHOTS = [
     (75.2, 76.6, (1130, 190, 1.4), (1200, 190, 1.4)),
     (76.6, 77.4, (1610, 250, 1.9), (1610, 250, 2.0)),
     (77.4, 78.6, (1380, 250, 1.3), (1390, 250, 1.3)),
-    (78.6, 79.4, (1500, 260, 1.4), (1500, 260, 1.45)),
-    (79.4, 80.0, "face", 2.6),
+    (78.6, 79.4, (1400, 250, 1.3), (1380, 250, 1.3)),
+    (79.4, 80.8, (1240, 240, 1.15), (1220, 240, 1.15)),
+    (80.8, 82.6, (1050, 180, 1.6), (1060, 180, 1.65)),
+    (82.6, 84.2, (1080, 240, 1.15), (1060, 240, 1.15)),
+    (84.2, 86.4, (1070, 180, 2.0), (1070, 180, 2.1)),
+    (86.4, 88.6, (980, 300, 1.0), (980, 300, 1.02)),
+    (88.6, 90.6, (960, 180, 1.8), (960, 180, 1.85)),
+    (90.6, 93.0, (980, 320, 0.95), (980, 300, 0.98)),
+    (93.0, 94.6, (1070, 170, 2.4), (1070, 170, 2.5)),
+    (94.6, 96.0, "face", 2.6),
 ]
 
 
