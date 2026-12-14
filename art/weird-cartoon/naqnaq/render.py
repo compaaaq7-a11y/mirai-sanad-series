@@ -1,6 +1,7 @@
 """«نقنق» — تحريك 80 ث أفقي: كل إطار SVG كامل (مجموعتان: الغابة ثم الوادي/الصخرة) + كاميرا تقطع كل 2–3 ث."""
 import math, os, sys, json, subprocess, random
 from chars import *
+from chars import ROCK as ROCKC
 
 FPS, DUR = 30, 80.0
 W, H = 1920, 1080
@@ -414,31 +415,68 @@ def naq_morning(t):
         p = Pose(**base); p.update(look=(1, 0.0) if t < 71 else (-1, -0.2), lid=0.2 if t < 71.6 else 0.5, beak=0.4 if t < 71.6 else 0.0,
                                    wingL=(-50, -40) if t < 71.8 else (-60, -150))
         return bp, 1.5, True, p
-    if t < 76.6:                                   # بلّوطة تتدحرج: يرتجف قليلاً ثم يتنفّس
-        p = Pose(**base); p.update(shiver=0.7 if 73.2 <= t < 75.6 else 0.0, look=(1, -0.6) if t < 74.6 else (1, 0.5), lid=0.0 if t < 75.6 else 0.45,
-                                   pupil=0.14 if t < 75.6 else 0.22, dy=-10 * rng(t, 73.1, 73.25) * (1 - rng(t, 73.4, 73.8)))
+    if t < 75.0:                                   # بلّوطة تتدحرج: يرتجف قليلاً ثم يتنفّس
+        p = Pose(**base); p.update(shiver=0.7 if 73.1 <= t < 74.6 else 0.0, look=(1, -0.6) if t < 73.8 else (1, 0.5), lid=0.0 if t < 74.6 else 0.45,
+                                   pupil=0.14 if t < 74.6 else 0.22, dy=-10 * rng(t, 73.1, 73.25) * (1 - rng(t, 73.4, 73.8)))
         return bp, 1.5, True, p
-    # يفتح بابه ويمشي إلى الأمام ويرسم طريقاً
-    u = rng(t, 77.2, 80.0)
-    walk = (bp[0] + (TIP2[0] + 200 - bp[0]) * u, bp[1] + (TIP2[1] - 4 - bp[1]) * min(1, u * 1.4))
-    ph = t * 7
-    p = Pose(**base); p.update(look=(1, 0.2), lid=0.35, dy=14, tilt=10, wingR=(56, -20), shiver=0.15,
-                               ankles=[(-18 + 10 * math.sin(ph), -4 - 8 * max(0, math.cos(ph))), (18 - 10 * math.sin(ph), -4 - 8 * max(0, -math.cos(ph)))] if 77.2 <= t else [(-18, -4), (18, -4)])
-    return walk, 1.5, False, p
+    if t < 77.0:                                   # يمشي إلى الأمام ويرسم طريق النقاط
+        u = rng(t, 75.2, 77.0)
+        walk = lerp(bp, PATH_END, u)
+        ph = t * 7
+        p = Pose(**base); p.update(look=(1, 0.2) if t < 75.8 else (1, 0.6), lid=0.35 if t < 75.8 else 0.1, dy=14, tilt=10, wingR=(56, -20),
+                                   ankles=[(-18 + 10 * math.sin(ph), -4 - 8 * max(0, math.cos(ph))), (18 - 10 * math.sin(ph), -4 - 8 * max(0, -math.cos(ph)))] if t >= 75.2 else [(-18, -4), (18, -4)])
+        return walk, 1.5, False, p
+    if t < 78.6:                                   # يرسم غصناً للفراخ
+        p = Pose(**base); p.update(look=(1, 0.8), lid=0.3, dy=14, tilt=14, wingR=(58 + 4 * math.sin(t * 25), -18 + 4 * math.cos(t * 21)))
+        return PATH_END, 1.5, False, p
+    p = Pose(**base); p.update(look=(1, 0.3), lid=0.45, pupil=0.24, wingL=(-60, -150) if 79.0 <= t < 79.4 else (-50, -40))
+    return PATH_END, 1.5, False, p
+
+
+PATH_END = (1290, 206)
+BRIDGE = cubic((1320, 214), (1360, 236), (1400, 300), (1462, 302), 30)
+CHICKS = [(1500, 300), (1610, 300), (1720, 300)]
+
+
+def chicks(t):
+    """ثلاثة فراخ خائفة فوق عمود صخري، ثم الغصن المرسوم يصير جسراً حقيقياً."""
+    if t < 72.0:
+        return ""
+    out = shape("M1430,1400 L1420,520 L1440,330 L1470,300 L1780,296 L1802,340 L1820,600 L1830,1400Z", "#958D7C", 4)
+    out += shape("M1450,1400 L1446,520 L1462,340 L1480,312 L1770,310 L1784,350 L1796,600 L1802,1400Z", ROCKC, 0)
+    out += line("M1470,420 q40,-8 90,2 M1520,520 q50,-10 120,0 M1480,700 q60,-6 120,4", 1.5)
+    out += shape(blob(1640, 300, 90, 10, seed=3, amp=0.2, n=9), SAGE, 2.4)
+    if t >= 77.2:
+        u = rng(t, 77.2, 78.4) if t < 78.6 else 1.0
+        if t < 78.6:
+            out += coal_stroke(partial(BRIDGE, u)[0])
+        else:
+            d = poly(BRIDGE)
+            out += f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="24" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{BARK}" stroke-width="14" stroke-linecap="round"/>'
+            g = rng(t, 78.6, 79.0)
+            out += place(shape(blob(0, 0, 18, 10, seed=4, amp=0.1), LIME, 2.6), 1392, 262, g, rot=-25)
+    for i, (x, y) in enumerate(CHICKS):
+        calm = t >= 78.7
+        p = Pose(shiver=0.0 if calm else 1.0, lid=0.35 if calm else 0.0, pupil=0.22 if calm else 0.1, look=(-1, -0.3) if (calm or t > 77.6) else (0.4, -0.5),
+                 wingL=(-50, -40), wingR=(44, -30), beak=0.6 if (75.8 <= t < 76.2 or 76.7 <= t < 77.0) and i != 1 else (0.2 if calm else 0.3))
+        pos = (x, y)
+        if i == 0 and t >= 78.9:                     # أوّل فرخ يقفز على الغصن الجديد
+            u = rng(t, 78.9, 79.4)
+            pos = (lerp(x, 1418, u), lerp(y, 284, u) - 60 * math.sin(math.pi * u))
+        out += place(draw_naqnaq(p, t + i * 0.3), pos[0], pos[1], 0.6, flip=True)
+    return out
 
 
 def path_dots(t):
-    if t < 77.2:
+    if t < 75.2:
         return ""
-    u = rng(t, 77.2, 80.0)
-    x0 = NEST_N[0] + 150 + 60
-    x1 = x0 + (TIP2[0] + 290 - x0) * u
+    u = rng(t, 75.2, 77.0)
+    x0 = NEST_N[0] + 210
+    x1 = x0 + (PATH_END[0] + 40 - x0) * u
     out = ""
-    x = x0
-    i = 0
+    x, i = x0, 0
     while x < x1:
-        y = TIP2[1] + 2 if x <= TIP2[0] else TIP2[1] + 2 + 0.0
-        out += shape(blob(x, y, 9, 5, seed=i, amp=0.15, n=7), CHAR, 1.5)
+        out += shape(blob(x, TIP2[1] + 2, 9, 5, seed=i, amp=0.15, n=7), CHAR, 1.5)
         x += 34
         i += 1
     return out
@@ -449,9 +487,9 @@ def valley(t):
     sky = hexmix(STORM, MORN, morning)
     out = f'<rect x="-2000" y="-1500" width="6000" height="4000" fill="{sky}"/>'
     if morning > 0:                                 # شمس نعسانة
-        sy = lerp(700, 170, morning)
-        out += f'<g opacity="{morning:.2f}">' + "".join(line(f"M{1560 + math.cos(a) * 110:.0f},{sy + math.sin(a) * 110:.0f} l{math.cos(a) * 40:.0f},{math.sin(a) * 40:.0f}", 6, PINK) for a in [i * math.pi / 6 + t * 0.2 for i in range(12)])
-        out += shape(blob(1560, sy, 90, 90, seed=4, amp=0.04), CREAM, 4) + eye(1560, sy, 26, (-0.5, 0.2), 0.6, 0.3, CREAM, CREAM, seed=33) + "</g>"
+        sy = lerp(700, 120, morning)
+        out += f'<g opacity="{morning:.2f}">' + "".join(line(f"M{1930 + math.cos(a) * 110:.0f},{sy + math.sin(a) * 110:.0f} l{math.cos(a) * 40:.0f},{math.sin(a) * 40:.0f}", 6, PINK) for a in [i * math.pi / 6 + t * 0.2 for i in range(12)])
+        out += shape(blob(1930, sy, 90, 90, seed=4, amp=0.04), CREAM, 4) + eye(1930, sy, 26, (-0.5, 0.2), 0.6, 0.3, CREAM, CREAM, seed=33) + "</g>"
     if t < 58.0:
         out += f'<g opacity="{1 - rng(t, 54, 58):.2f}">' + cloud_cats(t, ox=-200, oy=-40) + "</g>"
     # الجرف والهاوية
@@ -516,7 +554,7 @@ def valley(t):
         np_ = (lerp(470, NEST_N[0], u), lerp(500, NEST_N[1], u) - 160 * math.sin(math.pi * u))
         tw = 2 + min(6, int(max(0, t - 61) * 1.5))
         door = rng(t, 68.6, 70.0) if t < 70.0 else 1.0
-        dopen = rng(t, 76.8, 77.4)
+        dopen = rng(t, 75.0, 75.4)
         nest_k = lerp(0.8, 1.4, u)
         nst = nest_svg(nest_k, twigs=tw, door=door, door_open=dopen)
     # الريح الضاحكة
@@ -583,11 +621,11 @@ def valley_events():
     for x in (70.4, 70.7, 71.0):
         ev(x, "knock")
     ev(71.6, "breeze"); ev(72.0, "wave")
-    ev(73.0, "tok"); ev(73.4, "tok"); ev(74.6, "roll"); ev(75.8, "bump"); ev(75.9, "breath")
-    ev(76.8, "door_open"); ev(77.2, "scratch_path")
+    ev(73.0, "tok"); ev(73.4, "tok"); ev(73.8, "roll"); ev(74.6, "bump"); ev(74.8, "breath")
+    ev(75.0, "door_open"); ev(75.2, "scratch_path")
     for i in range(8):
-        ev(77.4 + i * 0.33, "dot")
-    ev(79.6, "final")
+        ev(75.3 + i * 0.22, "dot")
+    ev(75.8, "peep"); ev(76.7, "peep"); ev(77.2, "scratch_bridge"); ev(78.6, "bridge"); ev(78.9, "hop_small"); ev(79.4, "final")
 
 
 def breeze(t):
@@ -603,14 +641,14 @@ def breeze(t):
 
 
 def acorn_morning(t):
-    if not (73.0 <= t < 76.6):
+    if not (73.0 <= t < 75.2):
         return ""
     door = (NEST_N[0] + 58 * 1.4 + 20, NEST_N[1] + 6)
-    if t < 74.6:                                     # تقفز على الصخرة فوق (نسمعها قبل أن نراها)
-        u = (t - 73.0) / 1.6
+    if t < 73.8:                                     # تقفز على الصخرة فوق (نسمعها قبل أن نراها)
+        u = (t - 73.0) / 0.8
         pos = (lerp(520, 640, u), 150 - 120 * abs(math.sin(u * math.pi * 2)))
     else:
-        u = rng(t, 74.6, 75.8)
+        u = rng(t, 73.8, 74.6)
         pos = (lerp(640, door[0] + 30, u), lerp(160, door[1] - 10, u))
     return place(draw_acorn((t - 73) * 380), pos[0], pos[1], 1.1)
 
@@ -658,10 +696,13 @@ SHOTS = [
     (68.0, 70.2, (960, 170, 2.3), (960, 170, 2.4)),
     (70.2, 71.0, (990, 140, 2.8), (990, 140, 2.9)),
     (71.0, 73.0, (900, 180, 1.6), (880, 180, 1.6)),
-    (73.0, 74.6, (990, 140, 2.8), (990, 140, 2.9)),
-    (74.6, 76.6, (800, 220, 1.2), (850, 220, 1.25)),
-    (76.6, 78.4, (1060, 180, 1.6), (1130, 180, 1.6)),
-    (78.4, 80.0, "face", 2.6),
+    (73.0, 73.8, (1090, 140, 2.6), (1090, 140, 2.7)),
+    (73.8, 75.2, (900, 220, 1.25), (930, 220, 1.25)),
+    (75.2, 76.6, (1130, 190, 1.4), (1200, 190, 1.4)),
+    (76.6, 77.4, (1610, 250, 1.9), (1610, 250, 2.0)),
+    (77.4, 78.6, (1380, 250, 1.3), (1390, 250, 1.3)),
+    (78.6, 79.4, (1500, 260, 1.4), (1500, 260, 1.45)),
+    (79.4, 80.0, "face", 2.6),
 ]
 
 
@@ -702,7 +743,7 @@ def frame(t):
         world = forest(t)
         bird = (NEST0, 1.5)
     else:
-        world = valley(t) + breeze(t) + acorn_morning(t)
+        world = valley(t) + breeze(t) + acorn_morning(t) + chicks(t)
         nq = naq_valley(t) if 21.2 <= t < 58.0 else (naq_morning(t) if t >= 58 else None)
         bird = (nq[0], nq[1]) if nq else None
     cx, cy, z = camera(t, bird)

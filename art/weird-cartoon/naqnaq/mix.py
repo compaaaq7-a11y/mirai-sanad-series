@@ -96,7 +96,7 @@ def scale(t):
 
 
 ev = json.load(open(f"{S}/events.json"))
-strokes = {"scratch_branch": 4.8, "scratch_leaf": 4.4, "scratch_nest": 3.0, "scratch_door": 1.4, "scratch_path": 2.8}
+strokes = {"scratch_bridge": 1.2, "scratch_branch": 4.8, "scratch_leaf": 4.4, "scratch_nest": 3.0, "scratch_door": 1.4, "scratch_path": 2.8}
 for t, e in ev:
     sc = scale(t)
     if e == "tok":
@@ -191,6 +191,13 @@ for t, e in ev:
     elif e == "dot":
         n = cnt["dot"]; cnt["dot"] += 1
         add(xylo(sc[min(10, 3 + n)], 0.35), t, 0.45)
+    elif e == "peep":
+        for i in range(3):
+            add(whistle(2200 + i * 150, 1700 + i * 100, 0.09, vib=20), t + i * 0.12, 0.25)
+    elif e == "bridge":
+        add(SFX["sparkle"], t, 0.6); add(bell(sc[7]), t, 0.35); add(bell(sc[9]), t + 0.12, 0.3)
+    elif e == "hop_small":
+        add(SFX["boing"][:int(0.4 * SR)], t, 0.35); add(xylo(sc[10], 0.3), t + 0.3, 0.4)
     elif e == "final":
         add(stab(164.81, 0.5, (1, 1.26, 1.5, 2)), t, 0.8); add(bell(659.26, 1.5), t, 0.4)
 
