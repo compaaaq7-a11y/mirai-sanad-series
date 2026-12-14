@@ -71,9 +71,15 @@ def paw(p, ang, r=10, color=CREAM):
     return out
 
 
+UID = [0]
+LAST = {}
+
+
 def eye(cx, cy, r, look=(0, 0), lid=0.45, pupil=0.32, fill=CREAM, lidcol=PINK, seed=0):
     """عين ميّتة التعبير: جفن ثقيل نصف مغلق بلون الجسم."""
-    d = blob(cx, cy, r, r * 1.05, seed=seed, amp=0.04, n=9)
+    UID[0] += 1
+    seed = f"{seed}_{UID[0]}"
+    d = blob(cx, cy, r, r * 1.05, seed=len(seed), amp=0.04, n=9)
     px, py = cx + look[0] * r * 0.45, cy + look[1] * r * 0.3 + r * 0.15
     out = shape(d, fill, 2.6)
     out += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r*pupil:.1f}" fill="{INK}"/>'
@@ -129,11 +135,14 @@ def draw_booza(pose=Pose()):
     tp = pose.g("tail", 0.0)
     t0 = T((-52, -62))
     tip = (t0[0] - 60 + 14 * math.sin(tp), t0[1] - 95 + 10 * math.cos(tp))
-    d = f"M{f(t0)} C{t0[0]-70:.1f},{t0[1]+10:.1f} {t0[0]-10 + 20*math.sin(tp):.1f},{t0[1]-80:.1f} {f(tip)}"
+    c1, c2 = (t0[0]-70, t0[1]+10), (t0[0]-10 + 20*math.sin(tp), t0[1]-80)
+    if pose.g("tail_to", None):
+        tip = pose["tail_to"]
+        c1, c2 = (t0[0]-90, t0[1]+20), (tip[0] - 40, tip[1] + 260)
+    d = f"M{f(t0)} C{f(c1)} {f(c2)} {f(tip)}"
     out.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{10+OUT}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{PINK}" stroke-width="10" stroke-linecap="round"/>')
-    out.append(line(f"M{tip[0]:.1f},{tip[1]-14:.1f} q6,-14 16,-18", 2.4))
-    out.append(shape(blob(tip[0], tip[1] - 2, 15, 14, seed=7, amp=0.05, n=9), PINK, 3.2))
-    out.append(f'<ellipse cx="{tip[0]-5:.1f}" cy="{tip[1]-7:.1f}" rx="4" ry="2.6" fill="{CREAM}"/>')
+    if pose.g("cherry", True):
+        out.append(cherry(tip))
     # الساقان
     for i, (h, a) in enumerate(zip(hips, ank)):
         s, e, _ = hose(h, a, *BOOZA["leg"], hint=(h[0] + (-40 if i == 0 else 40), h[1] + 10), color=PINK, w=11,
@@ -165,10 +174,18 @@ def draw_booza(pose=Pose()):
     out.append(f'<g transform="translate(0,{dy}) rotate({tilt} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     # الذراع الطويلة بمغرفة عملاقة
     sh_l = T((54, -96))
-    s, e, ang = hose(sh_l, pose.g("long", (sh_l[0] + 70, sh_l[1] + 60)), *BOOZA["long_arm"], hint=pose.g("long_hint", (sh_l[0] + 60, sh_l[1] - 60)),
+    k = pose.g("arm_k", 1.0)
+    s, e, ang = hose(sh_l, pose.g("long", (sh_l[0] + 70, sh_l[1] + 60)), BOOZA["long_arm"][0] * k, BOOZA["long_arm"][1] * k, hint=pose.g("long_hint", (sh_l[0] + 60, sh_l[1] - 60)),
                      color=PINK, w=10, label="بوزة/ذراع طويلة")
+    LAST["booza_hand"] = e
     out.append(s + scoop(e, ang, pose.g("scoop_full", None)))
     return "".join(out)
+
+
+def cherry(tip):
+    return (line(f"M{tip[0]:.1f},{tip[1]-14:.1f} q6,-14 16,-18", 2.4)
+            + shape(blob(tip[0], tip[1] - 2, 15, 14, seed=7, amp=0.05, n=9), PINK, 3.2)
+            + f'<ellipse cx="{tip[0]-5:.1f}" cy="{tip[1]-7:.1f}" rx="4" ry="2.6" fill="{CREAM}"/>')
 
 
 def scoop(p, ang, full=None):
@@ -240,6 +257,8 @@ def draw_fustuq(pose=Pose()):
          line(f"M{hx+8:.1f},{hy+18:.1f} l10,0", 2), whiskers(hx + 24, hy + 8, 1, 2, 14)]
     if pose.g("mouth", "") == "chomp":
         h.append(shape(blob(hx + 14, hy + 18, 8, 6, seed=8, amp=0.05, n=8), INK, 2))
+    if pose.g("carry", None):
+        h.append(shape(blob(hx + 16, hy + 26, 22, 17, seed=12, amp=0.1, n=10), pose["carry"], 3))
     out.append("".join(h))
     # ذراع أمامية
     sh1 = T((34, -176))
@@ -261,7 +280,8 @@ def draw_haleeb(pose=Pose()):
     ank = pose.g("ankles", [(-26, -6), (26, -6)])
     out = []
     for i, (h, a) in enumerate(zip(hips, ank)):
-        s, e, _ = hose(h, a, *HALEEB["leg"], hint=(h[0] + (-50 if i == 0 else 50), h[1] + 20), color=CREAM, w=9,
+        lk = pose.g("leg_k", 1.0)
+        s, e, _ = hose(h, a, HALEEB["leg"][0] * lk, HALEEB["leg"][1] * lk, hint=(h[0] + (-50 if i == 0 else 50), h[1] + 20), color=CREAM, w=9,
                        label=f"حليب/ساق{i}", min_angle=SK.KNEE_MIN)
         out.append(s + shoe(e, -1 if i == 0 else 1, 0.95, PINK))
     g = []
@@ -302,23 +322,37 @@ def draw_haleeb(pose=Pose()):
     return "".join(out)
 
 
+def tower_off(k, sway):
+    """إزاحة كرة البرج k أفقياً حين يتمايل (تزداد مع الارتفاع)."""
+    return sway * 60 * (k / 20) ** 2
+
+
 # ------------------------------------------------------------------ الزبون: كائن فضائي صغير بقمع فارغ
 def draw_alien(pose=Pose()):
     dy = pose.g("dy", 0)
     out = [line("M-8,-4 q-2,-20 -4,-26 M8,-4 q2,-20 4,-26", 5, INK)]
     out.append(shoe((-12, -2), -1, 0.6) + shoe((12, -2), 1, 0.6))
-    g = [shape(blob(0, -56, 28, 30, seed=13, amp=0.06, n=10), SAGE, 3.5),
-         line("M-6,-80 q-6,-22 -14,-34 M8,-80 q8,-18 18,-26", 7, INK), line("M-6,-80 q-6,-22 -14,-34 M8,-80 q8,-18 18,-26", 3.5, SAGE),
-         f'<circle cx="-20" cy="-114" r="5" fill="{PINK}" stroke="{INK}" stroke-width="2"/>',
-         f'<circle cx="26" cy="-106" r="4" fill="{LIME}" stroke="{INK}" stroke-width="2"/>',
-         eye(-2, -62, 13, pose.g("look", (0.4, 0)), pose.g("lid", 0.55), 0.3, CREAM, SAGE, seed=41),
+    body = pose.g("body", SAGE)
+    g = [shape(blob(0, -56, 28, 30, seed=13, amp=0.06, n=10), body, 3.5),
+         line("M-6,-80 q-6,-22 -14,-34 M8,-80 q8,-18 18,-26", 7, INK), line("M-6,-80 q-6,-22 -14,-34 M8,-80 q8,-18 18,-26", 3.5, body),
+         f'<circle cx="-20" cy="-114" r="5" fill="{pose.g("ant", (PINK, LIME))[0]}" stroke="{INK}" stroke-width="2"/>',
+         f'<circle cx="26" cy="-106" r="4" fill="{pose.g("ant", (PINK, LIME))[1]}" stroke="{INK}" stroke-width="2"/>',
+         eye(-2, -62, 13, pose.g("look", (0.4, 0)), pose.g("lid", 0.55), 0.3, CREAM, body, seed=41),
          line("M-6,-40 l12,0", 2)]
     # قمع في اليد (فارغ أو بأيسكريم)
     cx, cy = 34, -50
-    tower = pose.g("tower", 0)
-    for k in range(tower):
-        col = (PINK, LIME, CREAM)[k % 3]
-        g.append(shape(blob(cx, cy - 22 - k * 26, 20, 16, seed=k + 50, amp=0.08, n=9), col, 3))
+    tower = pose.g("tower", [])
+    if isinstance(tower, int):
+        tower = [(PINK, LIME, CREAM)[k % 3] for k in range(tower)]
+    sway = pose.g("sway", 0.0)
+    for k in reversed(range(len(tower))):
+        ox = tower_off(k, sway)
+        g.append(shape(blob(cx + ox, cy - 22 - k * 26, 20, 16, seed=k + 50, amp=0.08, n=9), tower[k], 3))
+        if k % 2 == 0:
+            g.append(f'<rect x="{cx+ox-8}" y="{cy-30-k*26}" width="7" height="2.6" rx="1.3" fill="{INK}" transform="rotate({k*37} {cx+ox-4} {cy-29-k*26})"/>')
+    if tower and pose.g("cherry", False):
+        k = len(tower)
+        g.append(cherry((cx + tower_off(k, sway), cy - 22 - k * 26 + 10)))
     g.append(shape(f"M{cx-15},{cy-16} L{cx+15},{cy-16} L{cx},{cy+22}Z", CREAM, 3))
     g.append(line(f"M{cx-8},{cy-14} l12,24 M{cx+8},{cy-14} l-12,24", 1))
     g.append(line(f"M20,-50 q6,2 10,0", 5, INK))

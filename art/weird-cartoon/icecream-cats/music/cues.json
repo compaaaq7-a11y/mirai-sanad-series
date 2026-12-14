@@ -1,0 +1,16 @@
+{
+  "duration": 60.0,
+  "bpm": 120, "key": "Bb major", "time_sig": "4",
+  "base": "1930s rubber hose cartoon jazz band, instrumental, bold catchy attention-grabbing melody, vintage hot jazz, punchy",
+  "crossfade": 0.5, "ending": 1.5, "seed": 7310,
+  "cues": [
+    {"name": "سعال", "from": 0, "to": 7.6, "mood": "sneaky playful, muted trumpet melody, tuba bass, pizzicato, woodblock, xylophone accents"},
+    {"name": "صمت", "from": 7.6, "to": 8.0, "silent": true},
+    {"name": "قضمة", "from": 8.0, "to": 14.0, "mood": "big surprise fanfare, bold brass stabs, timpani hits, cymbal swell, slide trombone", "structure": "[Intro]\n[Build-up]"},
+    {"name": "مصنع", "from": 14.0, "to": 26.0, "mood": "bouncy hot jazz main theme, bold trumpet melody, tuba, xylophone runs, swing drums, hand claps", "structure": "[Main Theme]"},
+    {"name": "جنون", "from": 26.0, "to": 38.0, "mood": "frantic fast swing, wild clarinet runs, bold brass hits, energetic snare, xylophone", "structure": "[Main Theme]\n[Build-up]"},
+    {"name": "تمايل", "from": 38.0, "to": 47.0, "mood": "wobbly comic suspense, trombone glissando, timpani roll, tremolo brass, building tension"},
+    {"name": "صمت2", "from": 47.0, "to": 48.0, "silent": true},
+    {"name": "ختام", "from": 48.0, "to": 60.0, "mood": "triumphant big band finale, bold brass melody, claps, xylophone, then sneaky muted trumpet", "structure": "[Main Theme]\n[Outro]"}
+  ]
+}

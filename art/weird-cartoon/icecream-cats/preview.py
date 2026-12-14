@@ -16,7 +16,7 @@ scene = background()
 scene += place(draw_booza(Pose(long=(150, -60), long_hint=(110, -200), look=(0.6, 0.2), tail=0.6)), 690, GROUND, 1.15)
 scene += place(draw_fustuq(Pose(head=(60, -340), look=(0.5, -0.3), armR=(80, -150))), 1060, GROUND, 1.15)
 scene += place(draw_haleeb(Pose(arm1=(70, -140), look=(0.8, 0))), 1400, GROUND, 1.15)
-scene += place(draw_alien(Pose(look=(-0.5, 0))), 1780, GROUND - 150, 1.7, flip=True)
+scene += place(draw_alien(Pose(look=(-0.5, 0), tower=3)), 1780, GROUND - 150, 1.7, flip=True)
 open(f"{S}/scene.svg", "w").write(svg(scene))
 
 # ورقة الوضعيات: 3 صفوف × 3 أعمدة

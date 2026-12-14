@@ -8,9 +8,9 @@ GROUND = 905
 
 def stars():
     out = []
-    for i in range(46):
-        x = (i * 397 + 113) % W
-        y = (i * 211 + 57) % 620
+    for i in range(150):
+        x = (i * 397 + 113) % 4400 - 1240
+        y = (i * 211 + 57) % 2100 - 1450
         s = 3 + (i * 7) % 6
         if 1340 < x < 1780 and y < 470:
             continue
@@ -46,7 +46,7 @@ def island(cx, cy, rx, ry, col, seed):
     return shape(under, col, 3) + line(f"M{cx-rx*0.4:.0f},{cy+ry*1.2:.0f} q10,{ry*0.8:.0f} 0,{ry*1.4:.0f} M{cx+rx*0.3:.0f},{cy+ry:.0f} q-8,{ry:.0f} 4,{ry*1.6:.0f}", 1.3) + shape(top, col, 3)
 
 
-def machine(cough=0.0):
+def machine(lid=0.5, shake=(0, 0)):
     """آلة إبريق: جسم وردي، عين مقياس ناعسة، أنابيب، فوّهة تُخرج الأيسكريم."""
     x, y = 360, 560
     out = []
@@ -64,37 +64,40 @@ def machine(cough=0.0):
     out.append(shape(blob(x, y - 170, 90, 30, seed=8, amp=0.04), CREAM, 4))
     out.append(shape(blob(x, y - 206, 26, 22, seed=9, amp=0.06), LIME, 3.5))
     out.append(line(f"M{x-150},{y+60} q40,30 90,24 M{x-120},{y-100} q20,-14 44,-12 M{x+80},{y+110} q30,6 50,-6", 1.4))
-    out.append(eye(x - 20, y - 10, 62, (0.5, 0.2), 0.5, 0.2, CREAM, PINK, seed=61))                 # عين المقياس
+    out.append(eye(x - 20, y - 10, 62, (0.5, 0.2), lid, 0.2, CREAM, PINK, seed=61))                 # عين المقياس
     for k in range(7):
         a = math.radians(200 + k * 20)
         out.append(line(f"M{x-20+math.cos(a)*70:.0f},{y-10+math.sin(a)*70:.0f} l{math.cos(a)*10:.0f},{math.sin(a)*10:.0f}", 2.4))
-    for k in range(3):                                         # فقاعات السعال
-        bx, by = x + 372 + k * 34 + cough * 40, y + 110 - k * 40 - cough * 70
-        out.append(line(blob(bx, by, 12 + k * 5, 11 + k * 5, seed=k + 70, amp=0.06, n=8), 2.4, INK, CREAM if k == 1 else "none"))
     out.append(shape(blob(x + 10, y + 190, 150, 26, seed=4, amp=0.04), SAGE, 4))              # قاعدة
     for k in (-1, 1):
         out.append(shoe((x + 10 + k * 110, y + 228), k, 1.6))
-    return "".join(out)
+    return f'<g transform="translate({shake[0]:.1f},{shake[1]:.1f})">' + "".join(out) + "</g>"
 
 
-def conveyor():
-    """حزام سحابي يمتدّ من الفوّهة إلى طاولة الزبون، على بكرات حبرية."""
-    y = 760
+CONV_Y, CONV_X0, CONV_X1 = 560, 760, 1640
+
+
+def conveyor(off=0.0):
+    """حزام سحابي مرتفع يمتدّ من الفوّهة إلى طاولة الزبون، على أعمدة حبرية. off = إزاحة الغيوم (حركة الحزام)."""
+    y = CONV_Y
     out = []
-    for k in range(6):
-        out.append(line(f"M{800 + k*190},{y+40} l-10,{GROUND-y-40}", 6))
-    out.append(shape(f"M760,{y} H1700 Q1730,{y+20} 1700,{y+44} H760 Q730,{y+20} 760,{y}Z", INK, 3))
-    for k in range(13):
-        out.append(shape(blob(780 + k * 74, y - 4, 44, 24, seed=k + 30, amp=0.1, n=9), CREAM, 3))
-    return "".join(out)
+    for xx in (820, 1180, 1560):
+        out.append(line(f"M{xx},{y+40} q-20,{(GROUND-y)/2:.0f} 6,{GROUND-y-40}", 9))
+        out.append(line(f"M{xx},{y+40} q-20,{(GROUND-y)/2:.0f} 6,{GROUND-y-40}", 4, SAGE))
+    out.append(shape(f"M{CONV_X0},{y} H{CONV_X1} Q{CONV_X1+30},{y+20} {CONV_X1},{y+44} H{CONV_X0} Q{CONV_X0-30},{y+20} {CONV_X0},{y}Z", INK, 3))
+    out.append(f'<clipPath id="convc"><rect x="{CONV_X0-40}" y="{y-60}" width="{CONV_X1-CONV_X0+80}" height="120"/></clipPath><g clip-path="url(#convc)">')
+    o = off % 74
+    for k in range(-1, 13):
+        out.append(shape(blob(780 + k * 74 + o, y - 4, 44, 24, seed=k % 13 + 30, amp=0.1, n=9), CREAM, 3))
+    return "".join(out) + "</g>"
 
 
 def ground():
-    pts = [(-40, GROUND + 10)] + [(x, GROUND + 14 * math.sin(x / 140) - 6) for x in range(0, W + 1, 120)] + [(W + 40, GROUND + 10), (W + 40, H + 40), (-40, H + 40)]
+    pts = [(x, GROUND + 14 * math.sin(x / 140) - 6) for x in range(-1560, 3600, 120)] + [(3600, H + 900), (-1560, H + 900)]
     d = "M" + " L".join(f(p) for p in pts) + "Z"
     out = [shape(d, LIME, 5)]
-    for k in range(60):                                        # رشّات ملوّنة
-        x, y = (k * 331) % W, GROUND + 30 + (k * 97) % 140
+    for k in range(150):                                       # رشّات ملوّنة
+        x, y = (k * 331) % 5000 - 1500, GROUND + 30 + (k * 97) % 400
         col = (PINK, CREAM, INK)[k % 3]
         a = (k * 47) % 180
         out.append(f'<rect x="{x}" y="{y}" width="16" height="5" rx="2.5" fill="{col}" transform="rotate({a} {x+8} {y+2})"/>')
@@ -108,11 +111,15 @@ def counter():
             + line(f"M{x-60},{GROUND-90} v70 M{x},{GROUND-90} v70 M{x+60},{GROUND-90} v70", 1.5))
 
 
-def background(bite=False, cough=0.0):
-    return (f'<rect width="{W}" height="{H}" fill="{INK}"/>' + stars() + moon(bite)
+def sky(bite=False):
+    return (f'<rect x="-2500" y="-2500" width="7000" height="6000" fill="{INK}"/>' + stars() + moon(bite)
             + island(250, 170, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1260, 380, 70, 20, PINK, 3)
-            + island(720, 330, 40, 12, SAGE, 4)
-            + ground() + machine(cough) + conveyor() + counter())
+            + island(720, 330, 40, 12, SAGE, 4) + island(-300, -300, 80, 22, LIME, 5) + island(2300, -500, 90, 24, PINK, 6)
+            + island(1300, -900, 60, 16, SAGE, 7) + island(2400, 300, 70, 20, LIME, 8))
+
+
+def background(bite=False, lid=0.5, shake=(0, 0), off=0.0):
+    return sky(bite) + ground() + machine(lid, shake) + conveyor(off) + counter()
 
 
 def svg(inner, w=W, h=H):
