@@ -30,8 +30,9 @@ def draw_naqnaq(pose=Pose(), t=0.0):
         out.append(s)
         out.append(line(f"M{e[0]:.1f},{e[1]:.1f} l-9,3 M{e[0]:.1f},{e[1]:.1f} l9,3 M{e[0]:.1f},{e[1]:.1f} l2,6", 3.2, INK))
     # الجناح الخلفي
+    TW = (lambda p: p) if pose.g("wing_abs", False) else (lambda p: T((p[0] - jx, p[1])))
     w0 = T((-30, -100))
-    s, e, ang = hose(w0, pose.g("wingL", (w0[0] - 22, w0[1] + 30)), *NQ["wing"], hint=(w0[0] - 40, w0[1] - 5), color=body_col, w=13, label="نقنق/جناح0")
+    s, e, ang = hose(w0, TW(pose.g("wingL", (-52, -70))), *NQ["wing"], hint=(w0[0] - 40, w0[1] - 5), color=body_col, w=13, label="نقنق/جناح0")
     out.append(s + feather_tip(e, ang, body_col))
     g = []
     # ذيل ريشات ثلاث
@@ -63,7 +64,7 @@ def draw_naqnaq(pose=Pose(), t=0.0):
     out.append(f'<g transform="translate({jx:.1f},{dy}) rotate({tilt} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     # الجناح الأمامي (يمسك الفحم أو يتشبّث)
     w1 = T((18, -66))
-    s, e, ang = hose(w1, pose.g("wingR", (w1[0] + 22, w1[1] + 30)), *NQ["wing"], hint=(w1[0] + 40, w1[1] - 5), color=body_col, w=13, label="نقنق/جناح1")
+    s, e, ang = hose(w1, TW(pose.g("wingR", (40, -36))), *NQ["wing"], hint=(w1[0] + 40, w1[1] - 5), color=body_col, w=13, label="نقنق/جناح1")
     LAST["naqnaq_wing"] = e
     out.append(s + feather_tip(e, ang, body_col))
     if pose.g("coal", False):
@@ -132,8 +133,32 @@ def draw_acorn(rot=0.0):
 def draw_rock(drawn=None, alive=0.0):
     """drawn: نسبة اكتمال كل رسم (غصن، ورقة، عش) 0–1. alive: يتحوّل الغصن المرسوم إلى غصن حيّ ملوّن."""
     drawn = drawn or {}
-    d = "M-260,40 Q-280,-200 -150,-300 Q0,-360 170,-290 Q290,-200 260,40Z"
-    out = [shape(d, ROCK, 5), line("M-200,-120 q30,10 50,0 M120,-240 q20,14 46,8 M-120,-260 q14,8 30,4 M180,-60 q-20,10 -40,4", 1.4)]
+    ROCK_D, ROCK_L = "#958D7C", "#D2CBBB"
+    P = lambda pts: "M" + " L".join(f"{x},{y}" for x, y in pts) + "Z"
+    sil = [(-272, 44), (-288, -80), (-262, -170), (-205, -262), (-120, -318), (-30, -348), (70, -336), (160, -304), (228, -238), (268, -150), (284, -40), (274, 44)]
+    face = [(-238, 30), (-250, -100), (-214, -210), (-130, -282), (-30, -306), (70, -296), (156, -262), (214, -196), (240, -110), (244, 30)]
+    out = [shape(P(sil), ROCK_D, 5)]
+    out.append(shape(P(face), ROCK, 0))
+    # الوجه العلوي المضاء
+    out.append(shape(P([(-205, -262), (-120, -318), (-30, -348), (70, -336), (160, -304), (156, -262), (70, -296), (-30, -306), (-130, -282), (-214, -210)]), ROCK_L, 0))
+    # حواف الأوجه
+    out.append(line(P(face)[:-1], 2.6, INK))
+    out.append(line("M-238,30 L-272,44 M244,30 L274,44 M-214,-210 L-262,-170 M214,-196 L268,-150 M-30,-306 L-30,-348 M156,-262 L160,-304", 2.4, INK))
+    # طبقات وشقوق صغيرة وتقشّر
+    out.append(line("M-230,-40 q60,-8 110,4 M120,-60 q50,-10 110,0 M-200,-160 q40,-10 80,-2 M150,-170 q30,-6 60,6 "
+                    "M60,-270 l14,22 l-8,14 M-160,-250 l-10,18 l12,10 M200,-20 l-16,-20 l8,-18 M-120,10 l12,-22 l-6,-14", 1.5))
+    # نقاط ونُدَب
+    import random as _r
+    rr = _r.Random(11)
+    for _ in range(36):
+        x, y = rr.uniform(-230, 230), rr.uniform(-280, 20)
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rr.uniform(1.5, 3.5):.1f}" fill="{ROCK_D}"/>')
+    # طحلب على الكتف وعند القاعدة
+    for (x, y, rx, ry, sd) in ((-170, -262, 46, 14, 1), (-130, -290, 30, 10, 2), (190, -262, 34, 10, 3), (-250, 36, 50, 14, 4), (220, 38, 40, 12, 5)):
+        out.append(shape(blob(x, y, rx, ry, seed=sd, amp=0.18, n=9), SAGE, 2.4))
+    # حصى عند القاعدة
+    for (x, sd, r) in ((-300, 6, 16), (-322, 7, 10), (300, 8, 18), (330, 9, 11), (-200, 10, 9)):
+        out.append(shape(blob(x, 44 - r * 0.6, r * 1.3, r, seed=sd, amp=0.12, n=7), ROCK, 2.6))
     out.append(line("M-40,-330 L-20,-250 L-46,-180 L-14,-100 L-30,-20", 6, INK))      # الشقّ
     arts = {
         "branch": "M-220,-40 C-150,-60 -100,-120 -40,-130 C10,-138 60,-170 110,-160",

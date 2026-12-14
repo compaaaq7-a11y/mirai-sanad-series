@@ -1,0 +1,67 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 104,
+ "key": "E minor",
+ "base": "quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+ "lufs": -14.0,
+ "true_peak": -1.5,
+ "duration": 80.0,
+ "cues": [
+  {
+   "name": "خوف",
+   "from": 0,
+   "to": 8.0,
+   "caption": "timid nervous, trembling accordion melody, staccato bassoon, pizzicato strings, tiny woodblock ticks, sparse, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9100
+  },
+  {
+   "name": "عاصفة",
+   "from": 8.0,
+   "to": 24.0,
+   "caption": "wild storm chase, fast frantic accordion runs, tremolo strings, pounding timpani, cymbal crashes, bold brass stabs, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9101
+  },
+  {
+   "name": "وحدة",
+   "from": 24.0,
+   "to": 30.0,
+   "caption": "lonely, solo clarinet, soft low drone, sparse, rain, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9102
+  },
+  {
+   "name": "رسم",
+   "from": 30.0,
+   "to": 44.0,
+   "caption": "hopeful determined, accordion melody returns, plucked strings, steady building pulse, bassoon counter melody, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9103
+  },
+  {
+   "name": "سحر",
+   "from": 47.0,
+   "to": 58.0,
+   "caption": "magical surprise, bold swirling accordion, glockenspiel sparkles, brass fanfare, big triumphant lift, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9105
+  },
+  {
+   "name": "صباح",
+   "from": 58.0,
+   "to": 74.0,
+   "caption": "warm sunny morning, gentle accordion waltz melody, clarinet, soft pizzicato, cozy, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9106
+  },
+  {
+   "name": "ختام",
+   "from": 74.0,
+   "to": 80.0,
+   "caption": "playful ending, staccato bassoon, accordion flourish, bold final hit, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9107
+  },
+  {
+   "name": "صمت",
+   "from": 44.0,
+   "to": 47.0,
+   "silent": true
+  }
+ ]
+}
