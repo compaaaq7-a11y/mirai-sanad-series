@@ -7,7 +7,7 @@ S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d2
 BZ, FS, HL = (690, 905, 1.15), (1060, 905, 1.15), (1400, 905, 1.15)
 AL_HOME = (1780, 755)
 AS = 1.7
-SPOUT = (733, 697)
+SPOUT = (722, 640)
 BALL_R = 34
 COLS = (PINK, LIME, CREAM)
 EVENTS = []                                    # (زمن، نوع) — للمؤثرات والنغمات المرافقة
@@ -217,6 +217,31 @@ def machine_state(t):
     return lid, sh
 
 
+def work_at(t):
+    if 12.4 <= t < 13.8:
+        return 0.5
+    if 13.8 <= t < 32.0:
+        return 1.0
+    if 32.0 <= t < 54.0:
+        return 0.6
+    return 0.0
+
+
+def spin_at(t):
+    """زاوية التروس: معطّلة ترتجف في البداية والنهاية، تدور مع الإنتاج وتجنّ في 26–32."""
+    def rate(x):
+        return 0 if x < 12.4 else (60 if x < 13.8 else (140 if x < 26 else (420 if x < 32 else (60 if x < 54 else 0))))
+    a, x = 0.0, 0.0
+    step = 0.1
+    while x + step <= t:
+        a += rate(x) * step
+        x += step
+    a += rate(x) * (t - x)
+    if work_at(t) == 0:
+        a += 4 * math.sin(t * 40)
+    return a
+
+
 def bubbles(t):
     out = []
     emit = [x * 0.35 - 1.5 for x in range(int(2.2 / 0.35) + 6)] + [55.0 + x * 0.35 for x in range(9)]
@@ -272,7 +297,7 @@ def booza_pose(t, sway):
         p["lid"] = 1.0
     hand, ball = booza_hand_world(t)
     if 4.4 <= t < 6.6:
-        hand = kf(t, [(4.4, REST), (4.75, (850, 620)), (5.0, (640, 700)), (5.4, (850, 620)), (5.8, (640, 700)), (6.0, (870, 700)), (6.3, REST)])
+        hand = kf(t, [(4.4, REST), (4.75, (850, 600)), (5.0, (690, 650)), (5.4, (850, 600)), (5.8, (690, 650)), (6.0, (870, 700)), (6.3, REST)])
         p["look"] = (-1, 0)
     elif 6.6 <= t < 14.0 and hand is None:
         hand = kf(t, [(12.6, REST), (13.6, CATCH)])
@@ -324,7 +349,7 @@ def fustuq_pose(t, sway):
     if 6.6 <= t < 8.0:
         p.update(look=(0.6, -1), lid=0.2, head=kf(t, [(6.6, NEUT), (7.8, (60, -300))]))
     moon = loc((1690, 135), BZ)
-    mach = loc((430, 300), BZ)
+    mach = loc((420, 250), BZ)
     if 8.0 <= t < 12.4:
         p["head"] = kf(t, [(8.0, (60, -300)), (8.3, moon), (10.2, moon), (10.8, loc((1000, 120), BZ)), (11.4, mach), (11.7, mach), (12.4, NEUT)])
         p["bend"] = 80
@@ -418,7 +443,7 @@ SHOTS = [
     (8.0, 8.6, (1400, 659, 2.4), (1400, 659, 2.5)),
     (8.6, 10.2, (1350, 420, 0.92), (1350, 420, 0.95)),
     (10.2, 12.4, (1150, 450, 0.95), (650, 470, 1.1)),
-    (12.4, 14.4, (430, 560, 1.7), (430, 560, 1.8)),
+    (12.4, 14.4, (420, 540, 1.2), (420, 540, 1.3)),
     (14.4, 16.6, (960, 560, 1.0), (960, 560, 1.02)),
     (16.6, 18.6, (770, 690, 1.8), (790, 680, 1.8)),
     (18.6, 20.6, (1400, 600, 1.8), (1400, 600, 1.85)),
@@ -438,7 +463,7 @@ SHOTS = [
     (48.0, 50.0, (1150, 380, 0.68), (1150, 380, 0.7)),
     (50.0, 52.0, (2100, 520, 0.85), (2350, 520, 0.85)),
     (52.0, 54.4, (1780, 660, 1.4), (1780, 660, 1.45)),
-    (54.4, 56.4, (480, 560, 1.4), (480, 560, 1.45)),
+    (54.4, 56.4, (440, 540, 1.2), (440, 540, 1.25)),
     (56.4, 58.2, (1100, 650, 1.25), (1100, 620, 1.3)),
     (58.2, 60.0, (960, 540, 1.0), (960, 540, 1.0)),
 ]
@@ -457,7 +482,7 @@ def frame(t):
     sway = sway_at(t)
     lid, sh = machine_state(t)
     off = (t - 14.0) * CONV_V if t >= 13.8 else 0.0
-    world = background(bite=t >= 8.3, lid=lid, shake=sh, off=off)
+    world = background(bite=t >= 8.3, lid=lid, shake=sh, off=off, t=t, spin=spin_at(t), work=work_at(t))
     world += bubbles(t)
     world += place(draw_booza(booza_pose(t, sway)), *BZ)
     world += place(draw_haleeb(haleeb_pose(t)), *HL)

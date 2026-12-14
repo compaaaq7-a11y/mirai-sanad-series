@@ -46,32 +46,89 @@ def island(cx, cy, rx, ry, col, seed):
     return shape(under, col, 3) + line(f"M{cx-rx*0.4:.0f},{cy+ry*1.2:.0f} q10,{ry*0.8:.0f} 0,{ry*1.4:.0f} M{cx+rx*0.3:.0f},{cy+ry:.0f} q-8,{ry:.0f} 4,{ry*1.6:.0f}", 1.3) + shape(top, col, 3)
 
 
-def machine(lid=0.5, shake=(0, 0)):
-    """آلة إبريق: جسم وردي، عين مقياس ناعسة، أنابيب، فوّهة تُخرج الأيسكريم."""
-    x, y = 360, 560
+def gear(cx, cy, r, ang, fill, teeth=10):
+    pts = []
+    for k in range(teeth * 2):
+        a = math.radians(ang) + math.pi * k / teeth
+        rr = r if k % 2 == 0 else r * 0.78
+        for da in (-0.12, 0.12):
+            pts.append((cx + rr * math.cos(a + da), cy + rr * math.sin(a + da)))
+    d = "M" + " L".join(f(p) for p in pts) + "Z"
+    return (shape(d, fill, 3.5) + f'<circle cx="{cx}" cy="{cy}" r="{r*0.3:.0f}" fill="{CREAM}" stroke="{INK}" stroke-width="3"/>'
+            + f'<circle cx="{cx}" cy="{cy}" r="{r*0.1:.0f}" fill="{INK}"/>')
+
+
+def machine(lid=0.5, shake=(0, 0), t=0.0, spin=0.0, work=0.0):
+    """آلة الأيسكريم: جسم معدني مبرشم، قمع تغذية علوي، مدخنة، تروس ومكابس، لوحة أضواء وذراع، وفوّهة «سوفت سيرف».
+    spin = زاوية دوران التروس، work = 0 معطّلة … 1 تعمل (أضواء ودخان ومكابس)."""
     out = []
-    pipe = f"M{x+40},{y-170} C{x+60},{y-330} {x+260},{y-300} {x+230},{y-420} S{x+120},{y-520} {x+200},{y-560}"
+    # الأنبوب الملتفّ نحو السماء (من خلف الآلة)
+    pipe = "M520,400 C560,250 700,260 660,140 S560,20 640,-30"
     out.append(f'<path d="{pipe}" fill="none" stroke="{INK}" stroke-width="34" stroke-linecap="round"/><path d="{pipe}" fill="none" stroke="{SAGE}" stroke-width="24" stroke-linecap="round"/>')
-    for k in range(5):
-        out.append(line(f"M{x+80+k*30},{y-280-k*40} l18,10", 3))
-    out.append(shape(blob(x + 200, y - 572, 36, 22, seed=5, amp=0.05), SAGE, 3.5))          # فم الأنبوب نحو القمر
-    body = blob(x, y, 210, 175, seed=19, amp=0.06, n=13)
-    spout = f"M{x+180},{y+30} C{x+300},{y+10} {x+320},{y+110} {x+360},{y+150} L{x+386},{y+124} C{x+350},{y+60} {x+320},{y-60} {x+190},{y-40}Z"
-    out.append(shape(spout, CREAM, 4))
-    handle = f"M{x-190},{y-80} C{x-330},{y-110} {x-330},{y+120} {x-180},{y+90}"
-    out.append(f'<path d="{handle}" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/><path d="{handle}" fill="none" stroke="{CREAM}" stroke-width="28" stroke-linecap="round"/>')
+    for k in range(4):
+        out.append(line(f"M{560+k*25},{300-k*45} l18,10", 3))
+    out.append(shape(blob(640, -40, 36, 22, seed=5, amp=0.05), SAGE, 3.5))
+    # المدخنة والدخان
+    out.append(shape("M150,410 L156,210 Q186,200 214,210 L220,410Z", SAGE, 4))
+    out.append(shape("M140,214 Q185,186 230,214 L226,236 Q185,222 144,236Z", INK, 3))
+    out.append(line("M160,300 h52 M158,360 h56", 2))
+    for k in range(4):
+        a = (t * 0.7 + k * 0.25) % 1.0
+        if work > 0.05 or k == 0:
+            r = 16 + a * 34
+            op = (1 - a) * (0.95 if work > 0.05 else 0.4)
+            out.append(f'<g opacity="{op:.2f}">' + shape(blob(185 + a * 50 + 8 * math.sin(a * 9 + k), 180 - a * 190, r, r * 0.8, seed=k + 20, amp=0.12, n=9), CREAM, 3) + "</g>")
+    # قمع التغذية العلوي
+    out.append(shape("M270,250 Q375,232 480,250 L412,372 L338,372Z", CREAM, 4))
+    out.append(line("M292,262 Q375,250 458,262 M318,300 h112 M336,336 h78", 1.6))
+    # المكابس فوق الجسم
+    for k, x0 in enumerate((250, 500)):
+        h = 26 + (18 * abs(math.sin(t * 6 + k * 1.6)) if work > 0.05 else 0)
+        out.append(shape(f"M{x0-12},{390-h-40} h24 v{h+40} h-24Z", CREAM, 3))
+        out.append(shape(f"M{x0-24},{390-h-52} h48 v16 h-48Z", LIME, 3))
+    # الجسم المعدني
+    body = smooth_closed([(120, 400), (300, 380), (600, 395), (618, 600), (606, 860), (370, 872), (128, 860), (110, 620)])
     out.append(shape(body, PINK, 5))
-    out.append(shape(blob(x, y - 170, 90, 30, seed=8, amp=0.04), CREAM, 4))
-    out.append(shape(blob(x, y - 206, 26, 22, seed=9, amp=0.06), LIME, 3.5))
-    out.append(line(f"M{x-150},{y+60} q40,30 90,24 M{x-120},{y-100} q20,-14 44,-12 M{x+80},{y+110} q30,6 50,-6", 1.4))
-    out.append(eye(x - 20, y - 10, 62, (0.5, 0.2), lid, 0.2, CREAM, PINK, seed=61))                 # عين المقياس
-    for k in range(7):
-        a = math.radians(200 + k * 20)
-        out.append(line(f"M{x-20+math.cos(a)*70:.0f},{y-10+math.sin(a)*70:.0f} l{math.cos(a)*10:.0f},{math.sin(a)*10:.0f}", 2.4))
-    out.append(shape(blob(x + 10, y + 190, 150, 26, seed=4, amp=0.04), SAGE, 4))              # قاعدة
-    for k in (-1, 1):
-        out.append(shoe((x + 10 + k * 110, y + 228), k, 1.6))
+    out.append(line("M130,470 Q360,455 604,468 M126,780 Q360,792 608,778 M362,470 V780", 2))
+    for x, y in ((140, 420), (360, 410), (585, 418), (140, 840), (360, 850), (590, 840), (140, 620), (595, 620)):
+        out.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{CREAM}" stroke="{INK}" stroke-width="2"/>')
+    # التروس (يسار) خلف نافذة
+    out.append(shape(blob(240, 625, 105, 140, seed=11, amp=0.03, n=12), INK, 3))
+    out.append(gear(215, 570, 62, spin, LIME, 10))
+    out.append(gear(285, 680, 44, -spin * 1.4 + 18, CREAM, 8))
+    out.append(gear(200, 715, 30, spin * 2.0, SAGE, 7))
+    out.append(line(blob(240, 625, 105, 140, seed=11, amp=0.03, n=12), 4))
+    # عين المقياس (يمين)
+    out.append(shape(blob(485, 560, 92, 90, seed=12, amp=0.03, n=12), SAGE, 4))
+    out.append(eye(485, 560, 66, (0.5, 0.2), lid, 0.2, CREAM, PINK, seed=61))
+    for k in range(9):
+        a = math.radians(160 + k * 27)
+        out.append(line(f"M{485+math.cos(a)*76:.0f},{560+math.sin(a)*76:.0f} l{math.cos(a)*10:.0f},{math.sin(a)*10:.0f}", 2.6))
+    # لوحة الأضواء والذراع
+    out.append(shape("M392,700 H590 V772 H392Z", CREAM, 3.5))
+    for k, col in enumerate((PINK, LIME, CREAM, LIME)):
+        on = work > 0.05 and int(t * 6 + k) % 2 == 0
+        out.append(f'<circle cx="{420+k*44}" cy="{736}" r="15" fill="{col if on else SAGE}" stroke="{INK}" stroke-width="3"/>')
+        if on:
+            out.append(f'<circle cx="{420+k*44-5}" cy="{731}" r="4" fill="{CREAM}"/>')
+    la = -35 + 60 * work + (6 * math.sin(t * 9) if work > 0.05 else 0)
+    out.append(f'<g transform="rotate({la:.1f} 330 830)">' + line("M330,830 L330,760", 10, INK) + line("M330,830 L330,760", 5, SAGE)
+               + f'<circle cx="330" cy="756" r="14" fill="{PINK}" stroke="{INK}" stroke-width="3"/></g>')
+    out.append(f'<circle cx="330" cy="830" r="9" fill="{INK}"/>')
+    # الفوّهة: أنبوب جانبي ينتهي برأس «سوفت سيرف» نجمي
+    noz = "M600,560 C650,556 690,566 704,600 L728,626 L700,640 L680,616 C668,596 640,592 604,598Z"
+    out.append(shape(noz, CREAM, 4))
+    out.append(line("M620,566 v30 M640,564 v30 M660,570 v30", 1.4))
+    star = smooth_closed([(SPOUT_X + 18 * math.cos(math.radians(a)) * (1 if k % 2 == 0 else 0.6), SPOUT_Y - 6 + 18 * math.sin(math.radians(a)) * (1 if k % 2 == 0 else 0.6)) for k, a in enumerate(range(0, 360, 36))])
+    out.append(shape(star, LIME, 3.5))
+    # القاعدة والأقدام
+    out.append(shape(blob(365, 878, 270, 26, seed=4, amp=0.03), SAGE, 4))
+    for x, fc in ((170, -1), (300, -1), (430, 1), (560, 1)):
+        out.append(shoe((x, 912), fc, 1.5))
     return f'<g transform="translate({shake[0]:.1f},{shake[1]:.1f})">' + "".join(out) + "</g>"
+
+
+SPOUT_X, SPOUT_Y = 722, 640
 
 
 CONV_Y, CONV_X0, CONV_X1 = 560, 760, 1640
@@ -113,13 +170,13 @@ def counter():
 
 def sky(bite=False):
     return (f'<rect x="-2500" y="-2500" width="7000" height="6000" fill="{INK}"/>' + stars() + moon(bite)
-            + island(250, 170, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1260, 380, 70, 20, PINK, 3)
+            + island(-120, 140, 90, 26, PINK, 1) + island(980, 120, 60, 18, LIME, 2) + island(1260, 380, 70, 20, PINK, 3)
             + island(720, 330, 40, 12, SAGE, 4) + island(-300, -300, 80, 22, LIME, 5) + island(2300, -500, 90, 24, PINK, 6)
             + island(1300, -900, 60, 16, SAGE, 7) + island(2400, 300, 70, 20, LIME, 8))
 
 
-def background(bite=False, lid=0.5, shake=(0, 0), off=0.0):
-    return sky(bite) + ground() + machine(lid, shake) + conveyor(off) + counter()
+def background(bite=False, lid=0.5, shake=(0, 0), off=0.0, t=0.0, spin=0.0, work=0.0):
+    return sky(bite) + ground() + machine(lid, shake, t, spin, work) + conveyor(off) + counter()
 
 
 def svg(inner, w=W, h=H):
