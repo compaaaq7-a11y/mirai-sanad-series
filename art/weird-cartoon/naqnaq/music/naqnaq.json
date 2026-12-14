@@ -6,7 +6,7 @@
  "base": "quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
  "lufs": -14.0,
  "true_peak": -1.5,
- "duration": 80.0,
+ "duration": 96.0,
  "cues": [
   {
    "name": "خوف",
@@ -51,11 +51,25 @@
    "seed": 9106
   },
   {
-   "name": "ختام",
+   "name": "إنقاذ",
    "from": 74.0,
-   "to": 80.0,
-   "caption": "playful ending, staccato bassoon, accordion flourish, bold final hit, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "to": 86.0,
+   "caption": "warm heroic rescue, bold accordion melody, clarinet counter melody, pizzicato, light hand drum, uplifting, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
    "seed": 9107
+  },
+  {
+   "name": "ليل",
+   "from": 86.0,
+   "to": 91.0,
+   "caption": "soft lullaby, music box, gentle accordion, very quiet, sleepy, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9108
+  },
+  {
+   "name": "فجر",
+   "from": 91.0,
+   "to": 96.0,
+   "caption": "peaceful dawn, soft flute melody, gentle strings rising, calm, airy, quirky surreal cartoon score, instrumental, Balkan folk band, accordion lead, bold catchy melody, clean studio production",
+   "seed": 9109
   },
   {
    "name": "صمت",
