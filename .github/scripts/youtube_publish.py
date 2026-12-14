@@ -68,12 +68,17 @@ def main():
         "status": {"privacyStatus": meta.get("privacy", "public"),
                    "selfDeclaredMadeForKids": meta.get("madeForKids", True)},
     }, ensure_ascii=False)
+    loc = meta.get("localizations")   # اختياري: عنوان ووصف بلغات أخرى (لا أثر له إن غاب، كحلقات سند)
+    if loc:
+        b = json.loads(body); b["localizations"] = loc
+        body = json.dumps(b, ensure_ascii=False)
     if meta.get("publishAt"):   # جدولة: يُرفع خاصاً ويصبح عاماً تلقائياً في الموعد (ISO 8601 بتوقيت UTC)
         b = json.loads(body); b["status"]["privacyStatus"] = "private"; b["status"]["publishAt"] = meta["publishAt"]
         body = json.dumps(b, ensure_ascii=False)
     body = body.encode()
     size = video.stat().st_size
-    with http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+    parts = "snippet,status" + (",localizations" if loc else "")
+    with http(f"https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part={parts}",
               body, {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                      "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}) as r:
         location = r.headers["Location"]
