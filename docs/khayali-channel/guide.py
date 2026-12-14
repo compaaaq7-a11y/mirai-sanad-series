@@ -31,38 +31,41 @@ steps.append(("0", "قبل أن تبدأ: ما الذي سنفعله؟", """
 تحتاج: جهاز كمبيوتر، وحساب جوجل الذي يملك القناتين، و<b>10 دقائق</b>.</div>
 <div class="win"><div class="body">
 <div style="font-size:24px;line-height:2.1">
-① نأخذ رقم التطبيق وكلمة سره من «جوجل كلاود»<br>
-② نسمح لصفحة «الملعب» باستعمالهما<br>
+① ننشئ <b style="background:#B8F230">تطبيقاً جديداً مستقلاً</b> في «جوجل كلاود» (لا نلمس تطبيق سند)<br>
+② نعطي رقمه وكلمة سره لصفحة «الملعب»<br>
 ③ نطلب المفتاح من «الملعب» ونختار قناة <b style="background:#B8F230">الرسم الخيالي</b><br>
-④ نحفظ المفتاح في GitHub باسم <span class="ltr" style="font-family:monospace">YT_REFRESH_TOKEN_KHAYALI</span>
+④ نحفظ <b>3 أسرار جديدة</b> في GitHub تنتهي كلها بـ <span class="ltr" style="font-family:monospace">_KHAYALI</span>
 </div></div></div>
-<div class="warn">⚠️ لا ترسل المفتاح ولا كلمة السر لي في المحادثة أبداً. تُكتب في GitHub فقط.</div>"""))
+<div class="warn">⚠️ لا ترسل المفتاح ولا كلمة السر لي في المحادثة أبداً. تُكتب في GitHub فقط.<br>
+🛡️ <b>لحماية قناة سند وميراي:</b> لا تفتح التطبيق القديم ولا تعدّله، ولا تحذف شيئاً، ولا تغيّر الأسرار القديمة في GitHub.</div>"""))
 
-steps.append(("1", "افتح صفحة بيانات التطبيق في جوجل كلاود", """
+steps.append(("1", "أنشئ تطبيقاً جديداً (لا تلمس القديم)", """
 <div class="say">افتح هذا الرابط، وسجّل الدخول بنفس حساب جوجل:<br>
 <span class="ltr" style="font-family:monospace;font-size:22px">console.cloud.google.com/apis/credentials</span><br>
-تأكد في الأعلى أن المشروع المختار هو مشروع قناة سند وميراي. ثم اضغط على اسم التطبيق تحت عنوان <b>OAuth 2.0 Client IDs</b>.</div>
+تأكد في الأعلى أن المشروع المختار هو نفس مشروع قناة سند وميراي.<br>
+ثم اضغط <b>+ CREATE CREDENTIALS</b> في الأعلى، واختر <b>OAuth client ID</b>.</div>
 <div class="win"><div class="bar">console.cloud.google.com/apis/credentials</div><div class="body ltr">
-<div style="font-weight:bold;margin-bottom:10px">Credentials</div>
-<div style="color:#666">API Keys</div><div style="margin:6px 0 16px">—</div>
-<div style="color:#666">OAuth 2.0 Client IDs</div>
-<div class="row" style="margin-top:10px"><span class="hl" style="padding:6px 12px;color:#1a73e8;text-decoration:underline">اسم التطبيق (مثل: mirai publisher)</span><span class="arrow">← اضغط هنا</span></div>
+<div class="row"><b>Credentials</b><span class="btn hl" style="background:#fff;color:#1a73e8">+ CREATE CREDENTIALS</span></div>
+<div style="border:2px solid #ccc;border-radius:8px;width:300px;margin:8px 0 0 150px;padding:8px 12px;line-height:2">API key<br><span class="hl" style="padding:2px 6px">OAuth client ID</span> <span class="arrow">←</span><br>Service account</div>
+<div style="color:#666;margin-top:16px">OAuth 2.0 Client IDs</div>
+<div class="row"><span style="color:#999;text-decoration:line-through">تطبيق سند الحالي</span><span style="color:#FF4D6D;font-weight:bold;direction:rtl">✗ لا تضغط عليه</span></div>
 </div></div>""" + NOTE))
 
-steps.append(("2", "انسخ الرقم وكلمة السر، وأضف رابط الملعب", """
-<div class="say">في صفحة التطبيق:<br>
-أ) انسخ <b>Client ID</b> و<b>Client secret</b> واحفظهما مؤقتاً في ملاحظة على جهازك.<br>
-ب) تحت <b>Authorized redirect URIs</b> اضغط <b>+ ADD URI</b> والصق هذا الرابط حرفياً:<br>
+steps.append(("2", "اضبط التطبيق الجديد وانسخ بياناته", """
+<div class="say">في صفحة الإنشاء:<br>
+أ) <b>Application type</b>: اختر <b>Web application</b><br>
+ب) <b>Name</b>: اكتب <span class="ltr" style="font-family:monospace">khayali publisher</span><br>
+ج) تحت <b>Authorized redirect URIs</b> اضغط <b>+ ADD URI</b> والصق حرفياً:<br>
 <span class="ltr" style="font-family:monospace;font-size:21px">https://developers.google.com/oauthplayground</span><br>
-ج) اضغط <b>SAVE</b> في الأسفل.</div>
-<div class="win"><div class="bar">Edit OAuth client</div><div class="body ltr">
-<div>Client ID</div><div class="field hl">123456-abc.apps.googleusercontent.com</div>
-<div>Client secret</div><div class="field hl">GOCSPX-••••••••</div>
-<div style="margin-top:14px">Authorized redirect URIs</div>
+د) اضغط <b>CREATE</b>، فتظهر نافذة فيها <b>Client ID</b> و<b>Client secret</b>. انسخهما في ملاحظة مؤقتة على جهازك.</div>
+<div class="win"><div class="bar">Create OAuth client ID</div><div class="body ltr">
+<div>Application type *</div><div class="field hl">Web application</div>
+<div>Name *</div><div class="field">khayali publisher</div>
+<div style="margin-top:8px">Authorized redirect URIs</div>
 <div class="field hl">https://developers.google.com/oauthplayground</div>
-<div class="row"><span class="btn" style="background:#fff;color:#1a73e8">+ ADD URI</span><span class="btn hl">SAVE</span></div>
+<div class="row"><span class="btn" style="background:#fff;color:#1a73e8">+ ADD URI</span><span class="btn hl">CREATE</span></div>
 </div></div>
-<div class="warn">إن لم تجد خانة <b>Authorized redirect URIs</b> أصلاً، فنوع التطبيق «تطبيق سطح مكتب». <b>توقّف هنا وأخبرني</b>، وسأعطيك طريقة أخرى.</div>"""))
+<div class="warn">إن طلب منك جوجل إعداد «شاشة الموافقة» أو ظهر أي خطأ، فتوقّف وأخبرني برقم الخطوة.</div>"""))
 
 steps.append(("3", "افتح الملعب وأدخل الرقم وكلمة السر", """
 <div class="say">افتح: <span class="ltr" style="font-family:monospace">developers.google.com/oauthplayground</span><br>
@@ -114,19 +117,19 @@ steps.append(("6", "حوّل الرمز إلى مفتاح وانسخه", """
 </div></div>
 <div class="warn">انسخ <b>Refresh token</b> فقط، لا <b>Access token</b>.</div>"""))
 
-steps.append(("7", "احفظ المفتاح في GitHub", """
-<div class="say">افتح صفحة المستودع: <span class="ltr" style="font-family:monospace">github.com/compaaaq7-a11y/mirai-sanad-series</span><br>
-أ) اضغط <b>Settings</b> في الأعلى<br>
-ب) من القائمة اليسرى: <b>Secrets and variables</b> ثم <b>Actions</b><br>
-ج) اضغط الزر الأخضر <b>New repository secret</b><br>
-د) في <b>Name</b> اكتب حرفياً: <span class="ltr" style="font-family:monospace;background:#B8F230;padding:0 6px">YT_REFRESH_TOKEN_KHAYALI</span><br>
-هـ) في <b>Secret</b> الصق المفتاح، ثم اضغط <b>Add secret</b></div>
-<div class="win"><div class="bar">Settings › Secrets and variables › Actions › New secret</div><div class="body ltr">
-<div>Name *</div><div class="field hl">YT_REFRESH_TOKEN_KHAYALI</div>
-<div>Secret *</div><div class="field hl" style="height:70px">1//0g••••••••••••••••</div>
-<span class="btn hl" style="background:#2da44e">Add secret</span>
-</div></div>
-<div class="warn">✅ انتهيت! أخبرني فقط بكلمة «تم»، وسأتحقق عند أول نشر أن المفتاح يخص قناة «الرسم الخيالي» وليس قناة سند. بعدها احذف الملاحظة المؤقتة من جهازك.</div>"""))
+steps.append(("7", "احفظ 3 أسرار جديدة في GitHub", """
+<div class="say">افتح: <span class="ltr" style="font-family:monospace">github.com/compaaaq7-a11y/mirai-sanad-series</span><br>
+اضغط <b>Settings</b>، ثم <b>Secrets and variables</b>، ثم <b>Actions</b>.<br>
+كرّر هذا <b>3 مرات</b>: اضغط <b>New repository secret</b>، واكتب الاسم، والصق القيمة، ثم <b>Add secret</b>:</div>
+<div class="win"><div class="bar">Settings › Secrets and variables › Actions</div><div class="body">
+<table style="width:100%;border-collapse:collapse;font-size:20px">
+<tr style="background:#eee"><th style="padding:8px;text-align:right">Name (الاسم)</th><th style="padding:8px;text-align:right">Secret (القيمة)</th></tr>
+<tr><td class="ltr" style="padding:8px;font-family:monospace;background:#B8F230">YT_CLIENT_ID_KHAYALI</td><td style="padding:8px">رقم التطبيق الجديد (الخطوة 2)</td></tr>
+<tr><td class="ltr" style="padding:8px;font-family:monospace;background:#B8F230">YT_CLIENT_SECRET_KHAYALI</td><td style="padding:8px">كلمة سر التطبيق الجديد (الخطوة 2)</td></tr>
+<tr><td class="ltr" style="padding:8px;font-family:monospace;background:#B8F230">YT_REFRESH_TOKEN_KHAYALI</td><td style="padding:8px">المفتاح (الخطوة 6)</td></tr>
+</table></div></div>
+<div class="warn">🛡️ ستجد في القائمة أسراراً قديمة مثل <span class="ltr" style="font-family:monospace">YT_REFRESH_TOKEN</span>. <b>لا تفتحها ولا تعدّلها</b>؛ هي لقناة سند وميراي.<br>
+✅ بعدها اكتب لي «تم»، واحذف الملاحظة المؤقتة من جهازك.</div>"""))
 
 man = []
 for n, title, body in steps:

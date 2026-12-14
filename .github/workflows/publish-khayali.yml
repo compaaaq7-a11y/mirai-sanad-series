@@ -1,8 +1,9 @@
 name: نشر حلقات «الرسم الخيالي» على قناتها
 
 # المشروع الثاني: يعمل عند إضافة ملف في publish/khayali/ (نشر صريح بموافقة صاحب القناة).
-# يستعمل مفتاح قناة «الرسم الخيالي» وحدها (YT_REFRESH_TOKEN_KHAYALI)، ويرفض النشر
-# إن كان المفتاح غائباً أو يشير إلى قناة «سند وميراي» نفسها.
+# تطبيق ومفتاح مستقلّان تماماً عن «سند وميراي»: YT_CLIENT_ID_KHAYALI و YT_CLIENT_SECRET_KHAYALI
+# و YT_REFRESH_TOKEN_KHAYALI. لا يعدّل شيئاً من أسرار سند، ويقرأ مفتاح سند قراءةً فقط ليتأكد
+# أن قناة النشر ليست قناة سند، ويرفض النشر إن غاب أيّ سرّ أو تطابقت القناتان.
 on:
   push:
     paths:
@@ -15,9 +16,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_KHAYALI }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_KHAYALI }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KHAYALI }}
+      SANAD_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      SANAD_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       SANAD_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -28,23 +31,23 @@ jobs:
           python-version: "3.11"
       - name: التحقق من القناة الصحيحة
         run: |
-          if [ -z "$YT_REFRESH_TOKEN" ]; then
-            echo "✗ مفتاح قناة «الرسم الخيالي» (YT_REFRESH_TOKEN_KHAYALI) غير موجود في أسرار المستودع — لن يُنشر شيء."; exit 1
+          if [ -z "$YT_REFRESH_TOKEN" ] || [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ]; then
+            echo "✗ أسرار قناة «الرسم الخيالي» الثلاثة (YT_CLIENT_ID_KHAYALI و YT_CLIENT_SECRET_KHAYALI و YT_REFRESH_TOKEN_KHAYALI) غير مكتملة — لن يُنشر شيء."; exit 1
           fi
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request
-          def channel(refresh):
-              data = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+          def channel(cid, csec, refresh):
+              data = urllib.parse.urlencode({"client_id": cid, "client_secret": csec,
                                              "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
               tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data))["access_token"]
               req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
                                            headers={"Authorization": f"Bearer {tok}"})
               it = json.load(urllib.request.urlopen(req))["items"][0]
               return it["id"], it["snippet"]["title"]
-          kid, ktitle = channel(os.environ["YT_REFRESH_TOKEN"])
+          kid, ktitle = channel(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
           print(f"قناة النشر: {ktitle} ({kid})")
           if os.environ.get("SANAD_REFRESH_TOKEN"):
-              sid, stitle = channel(os.environ["SANAD_REFRESH_TOKEN"])
+              sid, stitle = channel(os.environ["SANAD_CLIENT_ID"], os.environ["SANAD_CLIENT_SECRET"], os.environ["SANAD_REFRESH_TOKEN"])
               if sid == kid:
                   print(f"✗ المفتاح يشير إلى قناة «سند وميراي» ({stitle}) — أُلغي النشر."); sys.exit(1)
           PY
