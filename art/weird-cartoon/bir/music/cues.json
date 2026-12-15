@@ -1,0 +1,20 @@
+{
+ "duration": 100.0,
+ "bpm": 72,
+ "key": "C minor",
+ "time_sig": "4",
+ "base": "gothic sad cinematic score, instrumental, solo cello lead melody, distant church bells, soft harp, low string ensemble, wordless soft choir pad, sparse and spacious, leaves room for narration, clean studio production",
+ "crossfade": 0.6,
+ "ending": 1.5,
+ "seed": 4401,
+ "cues": [
+  {"name": "منتصف الليل", "from": 0, "to": 12.0, "mood": "midnight stillness, slow distant bell tolls, very low cello drone, almost silent"},
+  {"name": "البئر", "from": 12.0, "to": 22.0, "mood": "eerie wonder, harp harmonics, cello harmonics, cold and quiet"},
+  {"name": "الدرج", "from": 22.0, "to": 33.0, "mood": "slow descent, low strings, dripping pizzicato, growing unease", "structure": "[Intro]\n[Build-up]"},
+  {"name": "المخلوق", "from": 33.0, "to": 45.0, "mood": "tragic and tender, solo cello lament, soft choir pad, heartbreaking"},
+  {"name": "السجل", "from": 45.0, "to": 57.0, "mood": "solemn hymn, slow choral chords, cello, bells, hollow comfort, uneasy calm"},
+  {"name": "القرار", "from": 57.0, "to": 72.0, "mood": "rising tension, cello tremolo, heartbeat timpani, harp ostinato, decision building", "structure": "[Build-up]"},
+  {"name": "النداء", "from": 72.0, "to": 86.0, "mood": "cathartic emotional climax, full strings and choir swell, bells ringing, solo cello soaring", "structure": "[Climax]"},
+  {"name": "الفجر", "from": 86.0, "to": 100.0, "mood": "quiet aftermath, solo cello, soft harp, a single distant bell, unresolved, fading into silence"}
+ ]
+}

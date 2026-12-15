@@ -65,15 +65,21 @@ def clock_tower(x, y, t=0.0, hour=11.9):
     return place(b, x, y)
 
 
-def village_bg(t=0.0, hour=11.9, lit=1.0, portraits=0.0):
+def village_bg(t=0.0, hour=11.9, lit=1.0, portraits=0.0, bell=0.0, moon=True):
     r = random.Random(4)
     b = f'<defs><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NIGHT1}"/><stop offset="1" stop-color="{NIGHT2}"/></linearGradient></defs>'
     b += f'<rect width="{W}" height="{H}" fill="url(#vn)"/>'
     for i in range(80):
         b += f'<circle cx="{r.randint(0, W)}" cy="{r.randint(0, 500)}" r="{r.choice((1.2, 1.8, 2.4))}" fill="{CREAM}" opacity="{r.uniform(.2, .6):.2f}"/>'
-    b += clock_tower(1560, GROUND - 40, t, hour)
+    if moon:
+        b += f'<circle cx="1260" cy="150" r="90" fill="{CREAM}" opacity="0.08"/>' + shape(blob(1260, 150, 56, 56, seed=3, amp=.02), "#EFE6CF", 3)
+        b += f'<circle cx="1244" cy="140" r="9" fill="#DCCFAE"/><circle cx="1278" cy="166" r="6" fill="#DCCFAE"/>'
+    b += clock_tower(1560, GROUND - 40, t, hour if not bell else 12.0 + 0.0001 * bell)
+    order = (2, 0, 4, 1, 3)                               # ترتيب انطفاء النوافذ / عودة الوجوه
     for i, (x, w, h) in enumerate(((180, 260, 300), (470, 220, 360), (760, 240, 280), (1140, 230, 330), (1820, 260, 300))):
-        b += house(x, GROUND - 20, w, h, i, lit, t, portraits * (1 if i % 2 == 0 else 0.0) if portraits < 1 else min(1, portraits - i * 0.1 + 0.4))
+        li = max(0.0, min(1.0, lit * 5 - order[i]))
+        pi = max(0.0, min(1.0, portraits * 5 - order[i]))
+        b += house(x, GROUND - 20, w, h, i, li, t, pi)
     b += f'<rect y="{GROUND - 20}" width="{W}" height="{H - GROUND + 20}" fill="{STONE_D}"/>' + line(f"M0,{GROUND - 20} H{W}", 4)
     for i in range(26):                                   # حجارة الساحة
         x, y = r.randint(0, W), r.randint(GROUND, H - 20)
@@ -118,8 +124,9 @@ def stairs_hall(t=0.0, erase=0.0):
         for k in range(4):
             b += line(f"M{x - 40 + k * 6},{y - 40 + k * 18} l{70 - k * 4},-12", 7, "#4E4860")
     # الدرج النازل من فتحة البئر (أعلى اليسار)
-    for i in range(7):
+    for i in range(13):
         b += shape(f"M{40 + i * 70},{120 + i * 60} h120 v24 h-120Z", STONE, 3)
+        b += f'<path d="M{40 + i * 70},{144 + i * 60} h120 l-70,60 h-50Z" fill="#000" opacity="0.25"/>'
     b += f'<ellipse cx="160" cy="90" rx="150" ry="40" fill="{CREAM}" opacity="0.12"/>'
     b += f'<rect y="{GROUND}" width="{W}" height="{H - GROUND}" fill="#1A1724"/>' + line(f"M0,{GROUND} H{W}", 4)
     return b
@@ -208,7 +215,7 @@ def elder(t=0.0, book=1.0, erase=0.0, lean=1.0):
     return b
 
 
-def paper_creature(t=0.0, ink=1.0, rise=1.0, look=(0, 0), arms=0.0, mouth=0.0):
+def paper_creature(t=0.0, ink=1.0, rise=1.0, look=(0, 0), arms=0.0, mouth=0.0, bow=0.0, lid=0.25, point=None):
     """المخلوق: إنسان ورقي هزيل مُبلَّل كرسمٍ مُحي، عيناه **عينا رصّوص** (واحدة كبيرة وأخرى صغيرة)،
     والحبر يقطر من فمه، وعلى ذراعه ريشة زرقاء صغيرة."""
     sway = 4 * math.sin(t * 1.6)
@@ -222,20 +229,84 @@ def paper_creature(t=0.0, ink=1.0, rise=1.0, look=(0, 0), arms=0.0, mouth=0.0):
     b += shape(blob(-14, -250, 20, 34, seed=5, amp=.2), PAPERW_D, 0).replace("<path", '<path opacity="0.5"')
     # الرأس
     hx = sway
+    hb = ""
+    b0 = b
+    b = ""
     b += shape(blob(hx, -400, 62, 66, seed=17, amp=.08), PAPERW, 4)
     b += shape(blob(hx + 20, -380, 30, 22, seed=3, amp=.2), PAPERW_D, 0).replace("<path", '<path opacity="0.45"')
     # عينا رصّوص: كبيرة وصغيرة، باهتتان
-    b += eye(hx - 18, -414, 26, look, 0.25, 0.28, CREAM, PAPERW_D, seed=71)
-    b += eye(hx + 26, -424, 15, look, 0.25, 0.34, CREAM, PAPERW_D, seed=72)
+    b += eye(hx - 18, -414, 26, look, lid, 0.28, CREAM, PAPERW_D, seed=71)
+    b += eye(hx + 26, -424, 15, look, lid, 0.34, CREAM, PAPERW_D, seed=72)
     # فم يقطر حبراً
     b += shape(f"M{hx - 14},-368 Q{hx},{-360 + 10 * mouth:.0f} {hx + 14},-368 Q{hx},-374 {hx - 14},-368Z", INK, 2)
     if ink > 0:
         b += f'<g opacity="{min(1, ink):.2f}">' + ink_drip(hx + 2, -366, 40 + 20 * math.sin(t * 1.3), 6, t) + '</g>'
+    b = b0 + f'<g transform="translate({20 * bow:.1f},{90 * bow:.1f}) rotate({30 * bow:.1f} 0 -350)">{b}</g>'
     # ذراعان طويلتان؛ والريشة الزرقاء على الذراع
     for sx in (-1, 1):
         ex, ey = sx * (70 + 40 * arms), -200 - 120 * arms
+        if point is not None and sx == 1:
+            ex, ey = point
         d = f"M{sx * 40},-310 Q{sx * 90},-270 {ex:.0f},{ey:.0f}"
         b += line(d, 9 + OUT, INK) + line(d, 9, PAPERW)
         b += shape(blob(ex, ey, 12, 12, seed=sx, amp=.1), PAPERW, 2.4)
     b += shape(f"M60,-268 q22,-16 34,-8 q-10,16 -34,8Z", BIRD, 2.4) + line("M62,-268 l28,-6", 1.4, BIRD_D)   # الريشة الزرقاء
     return place(b, 0, 0, 1.0) if rise >= 1 else f'<g opacity="{rise:.2f}">{b}</g>'
+
+
+def water_view(t=0.0, ripple=0.0):
+    """داخل البئر من الأعلى: إطار حجري دائري، وماء أسود يعكس القمر والنجوم فقط."""
+    b = f'<rect width="{W}" height="{H}" fill="#0B0A12"/>'
+    b += f'<ellipse cx="960" cy="560" rx="900" ry="620" fill="{STONE_D}"/>'
+    for i in range(24):
+        a = i / 24 * 2 * math.pi
+        x, y = 960 + 760 * math.cos(a), 560 + 520 * math.sin(a)
+        b += shape(blob(x, y, 120, 70, seed=i, amp=.08, n=8, rot=a), STONE, 3)
+    b += f'<ellipse cx="960" cy="560" rx="640" ry="420" fill="#07060C" stroke="{INK}" stroke-width="6"/>'
+    r = random.Random(2)
+    for i in range(40):
+        x, y = 960 + r.uniform(-560, 560), 560 + r.uniform(-360, 360)
+        if ((x - 960) / 600) ** 2 + ((y - 560) / 390) ** 2 < 1:
+            b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.choice((1.5, 2.2))}" fill="{CREAM}" opacity="{r.uniform(.2, .5):.2f}"/>'
+    rp = 6 * ripple * math.sin(t * 9)
+    b += f'<g transform="translate({rp:.1f},0)"><circle cx="1100" cy="470" r="70" fill="{CREAM}" opacity="0.08"/>' + shape(blob(1100, 470, 46, 46, seed=3, amp=.02), "#EFE6CF", 2) + '</g>'
+    if ripple:
+        for k in range(3):
+            rr = 60 + ((t * 120 + k * 80) % 260)
+            b += f'<ellipse cx="900" cy="600" rx="{rr * 1.5:.0f}" ry="{rr:.0f}" fill="none" stroke="{CREAM}" stroke-width="2" opacity="{0.35 * ripple * (1 - rr / 320):.2f}"/>'
+    return b
+
+
+def page_flip(k, x, y, s=1.0):
+    """صفحة تنقلب (k من 0 إلى 1) فوق السجلّ."""
+    sx = math.cos(math.pi * k)
+    return place(f'<g transform="scale({sx:.3f},1)"><path d="M0,-36 L70,-44 L70,26 L0,34Z" fill="{PAPERW}" stroke="{INK}" stroke-width="2.4"/></g>', x, y, s)
+
+
+def well_front(x=960, y=GROUND + 20):
+    """الجدار الأمامي للبئر وحافته الأمامية (يُرسم فوق من يقفز داخله)."""
+    b = shape("M-170,0 L-160,-150 Q0,-128 160,-150 L170,0Z", STONE, 4)
+    for row in range(3):
+        for i in range(6):
+            xx = -150 + i * 56 + (28 if row % 2 else 0)
+            b += line(f"M{xx},{-row * 50} v-50", 2, STONE_D)
+        b += line(f"M-165,{-row * 50 - 50} h330", 2, STONE_D)
+    b += shape("M-190,-150 Q0,-110 190,-150 Q0,-130 -190,-150Z", STONE_L, 4)
+    return place(b, x, y)
+
+
+def barrel(x=330, y=906, wk=1.0):
+    a, c = 70 * wk, 80 * wk
+    return place(shape(f"M{-a},0 L{-c},-146 Q0,-166 {c},-146 L{a},0Z", "#6A4A36", 4)
+                 + line(f"M{-c + 2},-106 h{2 * c - 4} M{-a - 4},-46 h{2 * a + 8}", 3, "#4A3426")
+                 + line(f"M{-c * 0.35:.0f},-150 v146 M{c * 0.35:.0f},-150 v146", 2, "#4A3426"), x, y)
+
+
+def wall_face(x, y, k=1.0, erase=0.0, col=PAPERW):
+    """وجه مرسوم حديثاً على الجدار، تمحوه الممحاة شيئاً فشيئاً."""
+    b = f'<g opacity="{1 - 0.85 * erase:.2f}">' + line("M-30,10 q-6,-44 24,-50 q32,-2 30,34 q-4,28 -40,26Z", 3, col)
+    b += f'<circle cx="-14" cy="-20" r="3" fill="{col}"/><circle cx="4" cy="-22" r="3" fill="{col}"/>' + line("M-14,0 q8,6 16,0", 2.4, col) + '</g>'
+    n = int(4 * erase + 0.999)
+    for k2 in range(n):
+        b += line(f"M{-40 + k2 * 6},{-40 + k2 * 18} l{70 - k2 * 4},-12", 7, "#4E4860")
+    return place(b, x, y, k)
