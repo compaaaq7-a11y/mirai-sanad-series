@@ -212,14 +212,15 @@ def cabin_in(t=0.0, door=0.0, window=0.0, warm=0.0, frostpile=1.0, fire_world=0.
         b += line(f"M{wx - 120},{GROUND - 50 * f:.0f} q40,-16 80,-6", 2, FROST_D)
     # الباب الملتوي
     b += shape(f"M{DOORX - 110},{GROUND} C{DOORX - 118},700 {DOORX - 100},520 {DOORX - 110},420 L{DOORX + 110},430 C{DOORX + 104},600 {DOORX + 116},760 {DOORX + 110},{GROUND}Z", VOID, 5)
-    if door < 1:
+    if door < 1:                                           # الباب مفصّله يمين؛ يُغلق من اليمين إلى اليسار
         dw = 220 * (1 - door)
-        b += shape(f"M{DOORX - 110},{GROUND} C{DOORX - 118},700 {DOORX - 100},520 {DOORX - 110},420 L{DOORX - 110 + dw:.0f},428 L{DOORX - 110 + dw:.0f},{GROUND}Z", WOOD_D, 5)
+        ex = DOORX + 110 - dw
+        b += shape(f"M{ex:.0f},{GROUND} L{ex:.0f},428 L{DOORX + 110},430 C{DOORX + 104},600 {DOORX + 116},760 {DOORX + 110},{GROUND}Z", WOOD_D, 5)
         for j in range(3):
-            xx = DOORX - 110 + dw * (j + 1) / 4
+            xx = ex + dw * (j + 1) / 4
             b += line(f"M{xx:.0f},436 C{xx + 8:.0f},560 {xx - 8:.0f},740 {xx:.0f},{GROUND - 10}", 2, "#4A3228")
         if door < 0.3:
-            b += f'<circle cx="{DOORX - 110 + dw - 30:.0f}" cy="680" r="9" fill="{SCARF}" stroke="{INK}" stroke-width="2.6"/>'
+            b += f'<circle cx="{ex + 30:.0f}" cy="680" r="9" fill="{SCARF}" stroke="{INK}" stroke-width="2.6"/>'
     else:
         b += ash_fall(t, 16, seed=3, op=1, wind=300, area=(DOORX - 110, 420, 220, GROUND - 420))
     if warm > 0:                                           # ضوء النار
@@ -371,3 +372,11 @@ def soot(x, y, k=1.0, seed=1):
     for i in range(6):
         b += f'<ellipse cx="{x + r.uniform(-50, 50) * k:.0f}" cy="{y + r.uniform(-60, 60) * k:.0f}" rx="{r.uniform(10, 22) * k:.0f}" ry="{r.uniform(6, 14) * k:.0f}" fill="{SOOT}" opacity="0.55"/>'
     return b
+
+
+def sharp_stone(x, y, rot=0.0, k=1.0):
+    """حجر صوّان للشرر."""
+    b = shape("M-44,16 L-30,-30 L-4,-50 L18,-40 L52,-12 L34,18Z", STONE, 3.6)
+    b += shape("M-30,-30 L-4,-50 L18,-40 L-6,-30Z", STONE_L, 0)
+    b += line("M18,-40 L52,-12", 4, "#E6E2F0")
+    return place(b, x, y, k, rot=rot)
