@@ -158,34 +158,53 @@ def candle_folk(kind=0, t=0.0, bowl=True, look=(0, 0), sad=0.0, flame=1.0):
     return b
 
 
-def elder(t=0.0, book=0.0, erase=0.0):
-    """كبير القرية: شمعة طويلة ذائبة بنظارة، يحمل سجلاً كبيراً وممحاة."""
-    c, cd = "#E9DDBF", "#BFAE85"
+def elder(t=0.0, book=1.0, erase=0.0, lean=1.0):
+    """كبير القرية: شمعة عادية مستقيمة (أطول وأعرض من الأهالي) بلحية بيضاء طويلة ونظارة،
+    وساقان قصيرتان جداً، ويتّكئ على عصا، ويحمل السجلّ ويمحو منه بالممحاة."""
+    c, cd = "#EFE4C8", "#C9B78E"
+    sway = 2 * math.sin(t * 1.5)
     b = ""
-    for sx in (-20, 20):
-        b += line(f"M{sx},-30 v28", 8 + OUT, INK) + line(f"M{sx},-30 v28", 8, cd)
+    for sx in (-22, 22):                                  # ساقان قصيرتان جداً
+        b += line(f"M{sx},-14 v12", 9 + OUT, INK) + line(f"M{sx},-14 v12", 9, cd)
         b += shape(blob(sx + (7 if sx > 0 else -7), -2, 15, 7, seed=sx, amp=.03), INK, 2)
-    b += shape("M-50,-30 L-44,-300 Q-10,-320 6,-296 Q30,-330 44,-300 L50,-30 Q0,-18 -50,-30Z", c, 4)
-    for dx in (-34, -4, 26):
-        b += shape(f"M{dx - 7},-300 q7,{50 + dx % 5 * 6} 14,0Z", c, 2)
-    b += line("M0,-310 v-16", 3) + shape(f"M0,-326 q-16,-16 0,-40 q16,24 0,40Z", FLAME, 2.6)
-    for ex in (-18, 18):                                  # نظارة وعينان متعبتان
-        b += f'<circle cx="{ex}" cy="-230" r="16" fill="{CREAM}" fill-opacity="0.6" stroke="{INK}" stroke-width="3"/>'
-        b += line(f"M{ex - 8},-228 q8,5 16,0", 2.6)
-    b += line("M-2,-230 h4", 3) + line("M-14,-190 q14,-6 28,0", 2.6)
-    b += line("M-10,-176 q10,30 -4,60 M10,-176 q-6,26 8,50", 1.4, cd)                    # تجاعيد شمع
-    # السجلّ الكبير مفتوح
-    bx, by = 0, -120
-    b += shape(f"M{bx - 110},{by - 60} L{bx},{by - 50} L{bx + 110},{by - 60} L{bx + 110},{by + 30} L{bx},{by + 40} L{bx - 110},{by + 30}Z", PAPERW, 3)
-    b += line(f"M{bx},{by - 50} v90", 2.4)
-    for i in range(2):                                    # وجوه مرسومة في الصفحة، وآخرها يُمحى
-        x0 = bx - 80 + i * 110
-        b += line(f"M{x0},{by + 10} q-4,-30 18,-34 q22,0 20,24 q-4,18 -28,16Z", 2.4, PENCIL)
-    if erase > 0:
-        b += f'<rect x="{bx + 26}" y="{by - 34}" width="{56 * min(1, erase):.0f}" height="50" fill="{PAPERW}"/>'
-        b += shape(f"M{bx + 30 + 50 * min(1, erase):.0f},{by - 40} l30,-14 l14,24 l-30,14Z", ERASER, 2.4)
-    for sx in (-1, 1):
-        b += line(f"M{46 * sx},-200 Q{90 * sx},-160 {104 * sx},-130", 9 + OUT, INK) + line(f"M{46 * sx},-200 Q{90 * sx},-160 {104 * sx},-130", 9, cd)
+    g = ""
+    g += shape("M-58,-14 L-58,-330 Q0,-344 58,-330 L58,-14 Q0,-4 -58,-14Z", c, 4)           # الشمعة المستقيمة
+    g += shape("M-58,-330 Q0,-316 58,-330 Q0,-344 -58,-330Z", "#F7EEDA", 3)                  # سطحها
+    for dx, ln in ((-40, 40), (30, 60)):                  # قطرتا شمع فقط
+        g += shape(f"M{dx - 7},-328 q7,{ln} 14,0Z", c, 2)
+    g += line("M0,-336 v-18", 3) + f'<ellipse cx="0" cy="-376" rx="24" ry="30" fill="{FLAME}" opacity="0.25"/>'
+    g += shape(f"M0,-354 q-15,-15 0,{-38 + 3 * math.sin(t * 11):.0f} q15,23 0,{38 - 3 * math.sin(t * 11):.0f}Z", FLAME, 2.6)
+    # الحاجبان الكثيفان والنظارة والعينان المتعبتان
+    for ex in (-22, 22):
+        g += line(f"M{ex - 16},-282 q16,-10 32,0", 6, "#FFFFFF") + line(f"M{ex - 16},-282 q16,-10 32,0", 1.4)
+        g += f'<circle cx="{ex}" cy="-258" r="17" fill="{CREAM}" fill-opacity="0.55" stroke="{INK}" stroke-width="3.4"/>'
+        g += line(f"M{ex - 8},-256 q8,5 16,0", 2.8)
+    g += line("M-5,-258 h10", 3.4) + line("M-39,-262 l-18,-6 M39,-262 l18,-6", 2.6)
+    g += shape("M-8,-238 q8,12 16,0", c, 2.4)                                               # أنف صغير
+    # لحية بيضاء طويلة متموّجة حتى قرب الساقين
+    beard = "M-46,-236 Q-60,-150 -34,-90 Q-20,-50 -6,-34 Q0,-26 6,-34 Q24,-56 36,-96 Q60,-160 46,-236 Q24,-222 0,-226 Q-24,-222 -46,-236Z"
+    g += shape(beard, "#FFFFFF", 3.4)
+    for d in ("M-30,-200 q-8,50 6,96", "M-10,-210 q-4,70 6,150", "M14,-208 q6,60 -2,120", "M32,-196 q6,40 -4,80"):
+        g += line(d, 1.4, "#C8C8D2")
+    g += line("M-16,-224 q16,8 32,0", 2.4)                                                   # فم تحت الشارب
+    b += f'<g transform="rotate({-4 * lean + sway:.1f} 0 -14)">{g}</g>'
+    # العصا: اليد اليمنى تتّكئ عليها
+    b += line("M58,-190 Q96,-170 110,-150", 9 + OUT, INK) + line("M58,-190 Q96,-170 110,-150", 9, cd)
+    b += line("M114,-170 L124,0", 9, "#6A4A36") + line("M114,-170 q-4,-26 -26,-24", 9, "#6A4A36")
+    b += shape(blob(112, -150, 13, 11, seed=3, amp=.05), c, 3)
+    # السجلّ في اليد اليسرى
+    if book > 0:
+        bx, by = -120, -150
+        b += line("M-58,-190 Q-86,-170 -96,-150", 9 + OUT, INK) + line("M-58,-190 Q-86,-170 -96,-150", 9, cd)
+        b += shape(f"M{bx - 70},{by - 44} L{bx},{by - 36} L{bx + 70},{by - 44} L{bx + 70},{by + 26} L{bx},{by + 34} L{bx - 70},{by + 26}Z", PAPERW, 3)
+        b += line(f"M{bx},{by - 36} v70", 2.2)
+        b += line(f"M{bx - 54},{by + 10} q-4,-26 14,-30 q18,0 16,20 q-4,16 -22,14Z", 2.2, PENCIL)
+        b += line(f"M{bx + 14},{by + 10} q-4,-26 14,-30 q18,0 16,20 q-4,16 -22,14Z", 2.2, PENCIL)
+        if erase > 0:
+            e = min(1, erase)
+            b += f'<rect x="{bx + 10}" y="{by - 26}" width="{50 * e:.0f}" height="46" fill="{PAPERW}"/>'
+            b += shape(f"M{bx + 14 + 44 * e:.0f},{by - 30} l26,-12 l12,22 l-26,12Z", ERASER, 2.4)
+        b += shape(blob(-96, -148, 13, 11, seed=4, amp=.05), c, 3)
     return b
 
 
