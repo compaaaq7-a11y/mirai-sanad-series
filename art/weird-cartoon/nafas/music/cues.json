@@ -1,0 +1,20 @@
+{
+ "duration": 90.0,
+ "bpm": 92,
+ "key": "D minor",
+ "time_sig": "4",
+ "base": "dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+ "crossfade": 0.6,
+ "ending": 1.5,
+ "seed": 2101,
+ "cues": [
+  {"name": "سكون", "from": 0, "to": 8.0, "mood": "very quiet eerie night, sparse low drone, single musical saw notes, soft celesta, almost silent"},
+  {"name": "ظل", "from": 8.0, "to": 22.0, "mood": "mysterious and playful, sneaky pizzicato strings walking bass, musical saw melody, bass clarinet answers, light brushed drums", "structure": "[Intro]\n[Main Theme]"},
+  {"name": "آثار", "from": 22.0, "to": 40.0, "mood": "comedic suspense, tiptoeing pizzicato, bassoon and bass clarinet staccato, ticking woodblock, growing tension", "structure": "[Main Theme]\n[Build-up]"},
+  {"name": "خط", "from": 40.0, "to": 50.0, "mood": "quirky curious, marimba and pizzicato, musical saw glissando, playful then uneasy"},
+  {"name": "البصلة", "from": 50.0, "to": 62.0, "mood": "dark wonder, deep rumbling low strings, slow heartbeat timpani, wordless choir pad, music box notes, rising awe", "structure": "[Build-up]\n[Climax]"},
+  {"name": "اقتراب", "from": 62.0, "to": 68.0, "mood": "ominous ostinato, low tremolo strings, distant drum, sparse, suspense"},
+  {"name": "هروب", "from": 68.0, "to": 78.0, "mood": "frantic comedic chase, fast pizzicato runs, brass stabs, galloping drums, musical saw swoops", "structure": "[Main Theme]"},
+  {"name": "النقش", "from": 78.0, "to": 90.0, "mood": "mysterious unresolved ending, slow music box melody, musical saw, soft low drone, fading into silence"}
+ ]
+}

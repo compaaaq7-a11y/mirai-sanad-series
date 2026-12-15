@@ -262,7 +262,7 @@ def nest_legs(h=1.0, t=0.0, phase=0.0):
     return out, L
 
 
-def carving(k=1.0):
+def carving(k=1.0, tomorrow=1.0):
     """نقش على جذع: رصّوص بخطوط محفورة، وتحته شمس تُشرق فوق عشّ بسيقان (= الغد)."""
     C = "#5A3A28"
     out = shape("M-190,330 C-196,0 -178,-400 -172,-640 L172,-640 C178,-400 196,0 190,330 Z", "#8A5E40", 5)
@@ -280,6 +280,8 @@ def carving(k=1.0):
     g += f'<path d="M0,-202 C10,-240 40,-250 30,-262" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round"/>'
     g += f'<path d="M-48,-94 Q0,-70 48,-94" fill="none" stroke="{C}" stroke-width="6"/>'
     g += f'<path d="M-16,-78 L-22,-40 M18,-78 L24,-40 M62,-110 L96,-190" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"/>'
+    out += f'<g opacity="{k:.2f}">{g}</g>'
+    g = ""
     # «الغد»: شمس نصف مشرقة فوق خطّ أفق + عشّ بسيقان
     g += f'<path d="M-90,90 H90" stroke="{C}" stroke-width="5"/>'
     g += f'<path d="M-40,90 A40,40 0 0,1 40,90" fill="none" stroke="{C}" stroke-width="6"/>'
@@ -287,5 +289,5 @@ def carving(k=1.0):
         ra = math.radians(a)
         g += f'<path d="M{54 * math.cos(ra):.0f},{90 + 54 * math.sin(ra):.0f} L{74 * math.cos(ra):.0f},{90 + 74 * math.sin(ra):.0f}" stroke="{C}" stroke-width="4" stroke-linecap="round"/>'
     g += f'<path d="M-50,150 Q0,180 50,150 Z M-34,166 L-44,220 M-10,172 L-12,220 M12,172 L14,220 M34,166 L44,220" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"/>'
-    out += f'<g opacity="{k:.2f}">{g}</g>'
+    out += f'<g opacity="{tomorrow:.2f}">{g}</g>'
     return out

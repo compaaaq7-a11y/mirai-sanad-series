@@ -107,6 +107,8 @@ def draw_bird(pose=Pose(), t=0.0):
     # الجناح الخلفي (يد خلفية)
     s0 = T((-66, -128))
     s, e, ang = hose(s0, T(pose.g("armL", (-112, -150))), *BD["arm"], hint=(s0[0] - 30, s0[1] + 30), color=BIRD_D, w=10, label="العصفور/جناح0")
+    if pose.g("pencil_in", "R") == "L":                 # القلم مدسوس تحت الجناح الخلفي
+        out.append(pencil(e, pose.g("pencil", -130)))
     out.append(s + wing(e, ang + pose.g("wingL_rot", 0), 1.0))
     g = []
     # ذيل وشاح يرفرف خلفه
@@ -129,7 +131,10 @@ def draw_bird(pose=Pose(), t=0.0):
     look = pose.g("look", (0.4, 0))
     lid = pose.g("lid", 0.0)
     g.append(eye(-14, -170, 42, look, lid, pose.g("pupil", 0.24), CREAM, BIRD, seed=91))
-    g.append(eye(54, -184, 24, look, lid, pose.g("pupil", 0.24) * 1.2, CREAM, BIRD, seed=92))
+    g.append(eye(54, -184, 24, look, pose.g("lid2", lid), pose.g("pupil", 0.24) * 1.2, CREAM, BIRD, seed=92))
+    for (ex, ey, er, lv) in ((-14, -170, 42, lid), (54, -184, 24, pose.g("lid2", lid))):   # عين مغمضة = خطّ منحنٍ
+        if lv >= 0.95:
+            g.append(line(f"M{ex - er * 0.8},{ey + 4} Q{ex},{ey + er * 0.55} {ex + er * 0.8},{ey + 4}", 4.2))
     br = pose.g("brow", 0)                              # حاجب: -1 غضب، 1 دهشة
     if br:
         g.append(line(f"M{-48},{-222 + 10 * br} Q-14,{-234 - 10 * br} {20},{-216 - 12 * br}", 4.4))
@@ -155,7 +160,7 @@ def draw_bird(pose=Pose(), t=0.0):
     s1 = T((58, -96))
     hand = T(pose.g("armR", (118, -62)))
     s, e, ang = hose(s1, hand, *BD["arm"], hint=(s1[0] + 20, s1[1] + 34), color=BIRD, w=11, label="العصفور/ذراع1")
-    pa = pose.g("pencil", -40)
+    pa = pose.g("pencil", -40) if pose.g("pencil_in", "R") == "R" else None
     if pa is not None:
         out.append(pencil(e, pa, wear=pose.g("wear", 0.0)))
         LAST["pencil_tip"] = tip_of_pencil(e, pa)
