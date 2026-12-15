@@ -113,7 +113,7 @@ def draw_bird(pose=Pose(), t=0.0):
     g = []
     # ذيل وشاح يرفرف خلفه
     fl = 8 * math.sin(t * 6)
-    for k, (oy, ln) in enumerate(((-96, 92), (-84, 74))):
+    for k, (oy, ln) in enumerate(((-96, 92), (-84, 74)) if pose.g("scarf", True) else ()):
         x0 = -58
         d = (f"M{x0},{oy - 8} C{x0 - 30},{oy - 10 + fl} {x0 - ln + 20},{oy + 10 + fl} {x0 - ln},{oy + 26 + fl * 1.3} "
              f"L{x0 - ln + 6},{oy + 40 + fl * 1.3} C{x0 - ln + 30},{oy + 24 + fl} {x0 - 26},{oy + 16} {x0},{oy + 10}Z")
@@ -153,8 +153,9 @@ def draw_bird(pose=Pose(), t=0.0):
     g.append(line("M24,-118 C60,-126 100,-124 138,-114", 1.6, BEAK_D))
     g.append(f'<circle cx="44" cy="-148" r="2.6" fill="{INK}"/><circle cx="54" cy="-151" r="2.6" fill="{INK}"/>')
     # الوشاح الأصفر حول العنق
-    g.append(shape("M-70,-104 Q0,-62 70,-104 L74,-80 Q0,-36 -74,-80Z", SCARF, 3.6))
-    g.append(line("M-56,-84 Q0,-54 58,-86", 1.3, SCARF_D))
+    if pose.g("scarf", True):
+        g.append(shape("M-70,-104 Q0,-62 70,-104 L74,-80 Q0,-36 -74,-80Z", SCARF, 3.6))
+        g.append(line("M-56,-84 Q0,-54 58,-86", 1.3, SCARF_D))
     out.append(f'<g transform="translate(0,{dy}) rotate({tilt} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     # القلم ثم اليد الأمامية فوقه
     s1 = T((58, -96))
@@ -217,7 +218,20 @@ def draw_twig(pose=Pose(), t=0.0):
     # ساقان غصنيّتان وحذاءان مختلفان
     hips = [T((-8, -118)), T((8, -118))]
     ank = pose.g("ankles", [(-34, -40), (34, -40)])
+    stump = pose.g("stump", None)                     # None | "raw" | "wrap": الساق اليمنى مقطوعة (وضماد الوشاح)
     for i, (h, a) in enumerate(zip(hips, ank)):
+        if i == 1 and stump:
+            ex, ey = h[0] + 14, h[1] + 46
+            d = f"M{h[0]:.1f},{h[1]:.1f} L{ex:.1f},{ey:.1f}"
+            out.append(line(d, 10 + OUT, INK) + line(d, 10, TWIG))
+            out.append(shape(f"M{ex - 8:.1f},{ey - 4:.1f} l4,10 l4,-6 l4,8 l4,-10Z", TWIG_L, 2))
+            if stump == "wrap":
+                out.append(shape(blob(ex - 3, ey - 12, 15, 13, seed=5, amp=0.08, n=9), SCARF, 3)
+                           + shape(f"M{ex + 8:.1f},{ey - 14:.1f} q18,6 22,22 l-10,4 q-4,-14 -16,-16Z", SCARF_D, 2.4))
+            else:
+                out.append(shape(blob(ex, ey + 4, 9, 6, seed=3, amp=0.1, n=8), "#1F2A5C", 0))
+            LAST["twig_stump"] = (ex, ey)
+            continue
         s, e, _ = hose(h, a, *TW["leg"], hint=(h[0] + (-50 if i == 0 else 50), h[1] + 44), color=TWIG_D if i == 0 else TWIG, w=10,
                        label=f"الغصين/ساق{i}", min_angle=SK.KNEE_MIN)
         out.append(s + boot((e[0], e[1] + 40), -1 if i == 0 else 1, BOOT_Y if i == 0 else BOOT_G, dots=(i == 1)))
