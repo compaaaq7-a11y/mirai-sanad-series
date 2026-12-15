@@ -146,6 +146,53 @@ def seed_creature(wake=0.0, t=0.0):
     return out
 
 
+def onion_creature(wake=0.0, t=0.0):
+    """البذرة العملاقة بشكل بصلة ذهبية: رأس مدبّب تخرج منه أوراق خضراء تصعد إلى العشّ، وجذور شعرية في الأسفل.
+    wake من 0 (نائمة) إلى 1 (القشرة تنشقّ عن عين متوهّجة)."""
+    SK1, SK2, SKD, SKL = "#D99A4E", "#C07F38", "#8E5A2A", "#F0C383"
+    FLESH = "#F4E9D2"
+    out = ""
+    if wake > 0.3:
+        out += f'<ellipse cx="0" cy="-190" rx="{330 + 50 * wake:.0f}" ry="{260 + 40 * wake:.0f}" fill="{GLOW}" opacity="{0.10 * wake:.2f}"/>'
+    # الأوراق الخضراء الأنبوبية تصعد من الرأس نحو العشّ (هي سيقانه لاحقاً)
+    for i, (x, a) in enumerate(((-26, -30), (-8, -10), (10, 12), (28, 32))):
+        w = 10 * math.sin(t * 2 + i)
+        d = f"M{x * 0.4:.0f},-430 C{x + w:.0f},-470 {x * 2 + a - w:.0f},-520 {x * 3 + a:.0f},-570"
+        out += line(d, 9 + 5, INK) + line(d, 9, "#7FC46A")
+    # الجذور الشعرية في الأسفل
+    for i in range(11):
+        x = -70 + i * 14
+        w = 6 * math.sin(t * 1.5 + i)
+        out += line(f"M{x},14 q{(x) * 0.3 + w:.0f},40 {x * 0.5 + w:.0f},{70 + (i % 3) * 16}", 3.4, "#E8D9B8")
+    out += shape("M-90,0 Q0,30 90,0 Q0,18 -90,0Z", SKD, 3)
+    # البصلة: كمثرى مقلوبة بعنق مدبّب
+    bulb = "M0,-430 C30,-400 40,-360 90,-320 C220,-260 270,-150 230,-60 C190,20 -190,20 -230,-60 C-270,-150 -220,-260 -90,-320 C-40,-360 -30,-400 0,-430Z"
+    out += shape(bulb, SK1, 5)
+    # خطوط القشرة الطولية
+    for k in (-0.75, -0.45, -0.15, 0.15, 0.45, 0.75):
+        out += line(f"M{k * 30:.0f},-410 C{k * 150:.0f},-330 {k * 300:.0f},-180 {k * 200:.0f},6", 2.4 if abs(k) < 0.6 else 1.8, SKD)
+    out += shape("M-150,-260 C-210,-200 -220,-120 -190,-60 C-170,-130 -150,-200 -100,-280Z", SKL, 0)
+    out += shape("M120,-270 C190,-220 230,-140 210,-60 C200,-130 170,-200 110,-250Z", SK2, 0)
+    # قشرة جافة متقشّرة عند العنق
+    out += shape("M-20,-428 L-44,-470 L-8,-440 L4,-480 L14,-434Z", SKL, 2.4)
+    # العين: شقّ في القشرة ينفتح فيظهر لحم البصلة الأبيض ثم العين
+    cx, cy = 0, -170
+    if wake < 0.05:
+        out += line(f"M{cx - 80},{cy} Q{cx},{cy + 26} {cx + 80},{cy}", 7, INK)
+    else:
+        h = 60 * (0.2 + 0.8 * wake)
+        peel = (f"M{cx - 120},{cy} C{cx - 100},{cy - h * 1.2:.0f} {cx + 100},{cy - h * 1.2:.0f} {cx + 120},{cy} "
+                f"C{cx + 100},{cy + h * 1.2:.0f} {cx - 100},{cy + h * 1.2:.0f} {cx - 120},{cy}Z")
+        out += shape(peel, FLESH, 3.4)
+        out += line(f"M{cx - 104},{cy - 6} C{cx - 80},{cy - h:.0f} {cx + 80},{cy - h:.0f} {cx + 104},{cy - 6}", 1.6, "#D8CBB0")
+        out += shape(blob(cx, cy, 80, h * 0.8, seed=2, amp=0.03, n=11), GLOW, 3)
+        out += f'<ellipse cx="{cx + 12 * math.sin(t):.0f}" cy="{cy + 4}" rx="15" ry="{h * 0.6:.0f}" fill="{INK}"/>'
+        out += f'<circle cx="{cx - 4 + 12 * math.sin(t):.0f}" cy="{cy - h * 0.3:.0f}" r="5" fill="{CREAM}"/>'
+        for (x, y, dx) in ((cx - 130, cy - 40, -14), (cx + 130, cy - 40, 14), (cx - 120, cy + 40, -14)):   # قشور مرفوعة
+            out += shape(f"M{x},{y} l{dx * 2},-18 l{dx},22Z", SKL, 2.4)
+    return out
+
+
 def nest_legs(h=1.0, t=0.0, phase=0.0):
     """سيقان رفيعة جداً يقف عليها العشّ (h ارتفاع 0..1)."""
     out = ""
@@ -155,8 +202,8 @@ def nest_legs(h=1.0, t=0.0, phase=0.0):
         knee = (x * 1.3 + sw * 0.5, -L * 0.55)
         foot = (x * 1.5 + sw, 0)
         d = f"M{x},{-L} Q{knee[0]:.0f},{knee[1] - 60:.0f} {knee[0]:.0f},{knee[1]:.0f} L{foot[0]:.0f},{foot[1]:.0f}"
-        out += line(d, 6 + 5, INK) + line(d, 6, SEED_L)
-        out += shape(blob(foot[0], -4, 12, 6, seed=i, amp=.04), SEED_D, 2.4)
+        out += line(d, 7 + 5, INK) + line(d, 7, "#7FC46A")      # سيقان العشّ = أوراق البصلة الخضراء
+        out += shape(blob(foot[0], -4, 12, 6, seed=i, amp=.04), "#5E9E4C", 2.4)
     return out, L
 
 

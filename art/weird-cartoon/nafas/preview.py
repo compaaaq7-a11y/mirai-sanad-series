@@ -44,7 +44,7 @@ b += f'<rect y="{G2}" width="{W}" height="{H - G2}" fill="{SOIL}"/>' + line(f"M0
 for i in range(14):
     x = 80 + i * 140
     b += line(f"M{x},{G2 + 10} q20,80 -10,160 q-20,60 10,120", 2, SOIL_D)
-b += place(seed_creature(0.85, t=0.4), 960, 1060, 1.0)
+b += place(onion_creature(0.85, t=0.4), 960, 1110, 1.0)
 for d in ("M860,560 l-30,40 l20,30", "M1080,560 l40,36 l-10,40", "M980,560 l6,50"):
     b += line(d, 4, GLOW)
 b += place(nest(1.0), 960, G2 + 4, 0.8)
@@ -62,7 +62,7 @@ b += place(draw_twig(Pose(leaves=0.1, look=(-1, -0.2), lid=0.0, pupil=0.18, armL
 scenes["s4"] = b
 
 b = f'<rect width="{W}" height="{H}" fill="{SOIL}"/>'
-b += place(seed_creature(0.0, t=0.2), 500, 700, 1.05) + place(seed_creature(1.0, t=0.9), 1420, 700, 1.05)
+b += place(onion_creature(0.0, t=0.2), 520, 880, 1.25) + place(onion_creature(1.0, t=0.9), 1400, 880, 1.25)
 scenes["seed"] = b
 
 for n, b in scenes.items():
