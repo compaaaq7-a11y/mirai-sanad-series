@@ -308,7 +308,7 @@ def scene_heart(t):
         osc = math.sin(t * 9) if drawing else 0
         pose = Pose(crest=1.0, brow=1 if t < 82.6 else -1, mouth="grit" if drawing else "none",
                     look=(1, -0.5) if not (80.6 < t < 83.4) else (-1, 0), pupil=0.15,
-                    armR=(96 + 8 * osc, -140 + 14 * osc), pencil=-30)
+                    armR=(104 + 6 * osc, -84 + 12 * osc), pencil=-20)
     else:                                                  # يدعو غُصين بجناحه ثم يعبر الباب
         pose = PW(w, crest=0.8, brow=-1, mouth="none", look=(-1, 0) if t < 86.0 else (1, 0), pupil=0.2,
                   armL=(-104, -176 + 12 * math.sin(t * 12)) if t < 86.0 else (-112, -150))
