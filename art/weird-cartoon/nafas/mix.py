@@ -104,6 +104,8 @@ for t, e in ev:
         add(SFX["breath"], t - 0.4, 1.0); add(low_hum(2.0, 49), t, 0.25)
     elif e in ("eye1", "eye2"):
         add(pizz(SC[7] if e == "eye1" else SC[9], 0.4), t, 0.5)
+    elif e == "crouch":
+        add(saw_gliss(500, 380, 0.35), t, 0.2)
     elif e == "jump":
         add(saw_gliss(300, 900, 0.6), t, 0.3); add(SFX["boing"], t, 0.4)
     elif e == "land":

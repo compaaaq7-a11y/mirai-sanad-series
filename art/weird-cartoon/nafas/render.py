@@ -288,7 +288,8 @@ def nest_layer(t):
             look = (math.sin(t * 2.6) * rng(t, 5.2, 5.6), -0.2)
             bp = P(crest=0.2 + 0.7 * rng(t, 6.1, 6.4), lid=lid, lid2=lid2, look=look, mouth="open" if t > 6.1 else "sleep",
                    brow=1 if t > 6.0 else 0, pencil=None, armR=(110, -60), armL=(-100, -120))
-            bird = place(draw_bird(bp, t), x - 30, rim + 96 + 8 * math.sin(t * 0.5), 1.0)
+            crouch = 30 * rng(t, 6.45, 6.85)               # تحفّز قبل القفزة
+            bird = place(draw_bird(bp, t), x - 30, rim + 118 + 8 * math.sin(t * 0.5) + crouch, BK)
             out += f'<clipPath id="rimclip"><rect x="{x - 400}" y="{rim - 600:.0f}" width="800" height="{600 + 10:.0f}"/></clipPath><g clip-path="url(#rimclip)">{bird}</g>'
         out += place(nest(b), x, y, k)
         return (y - 2, out)
@@ -312,19 +313,23 @@ def bird_state(t):
     """يعيد قائمة رسومات (y, svg) لرصّوص."""
     if t < 6.9:
         return []
-    if t < 7.7:                                     # يقفز من العشّ
-        u = rng(t, 6.9, 7.6)
+    if t < 7.75:                                    # قفزة حقيقية: انطلاق عالٍ ← قوس ← هبوط
+        u = min(1.0, (t - 6.9) / 0.7)
         x = lerp(930, 600, u)
-        y = lerp(860, GY, u) - 160 * math.sin(math.pi * u)
-        return [(GY + 50, place(draw_bird(P(crest=1.0, brow=1, mouth="open", armL=(-120, -170), armR=(112, -58), pencil=-40,
-                                              ankles=[(-30, -14), (34, -12)]), t), x, y, BK))]
+        y = lerp(830, GY, u) - 230 * math.sin(math.pi * u)
+        if u >= 1.0:                                # انضغاط عند الهبوط
+            sq = 1 - rng(t, 7.6, 7.75)
+            return [B(600, GY, P(crest=1.0, brow=1, mouth="open", dy=12 * sq, armL=(-120, -120), armR=(112, -58), pencil=-40,
+                                 ankles=[(-40, -4), (44, -4)]), t, flip=True)]
+        return [(GY + 50, place(draw_bird(P(crest=1.0, brow=1, mouth="open", armL=(-124, -186), armR=(112, -58), pencil=-40,
+                                              ankles=[(-24, -26), (30, -24)], tilt=-8), t), x, y, BK, True))]
     if t < 14.0:
         look = (1, 0) if t < 10.5 else (1, -0.1)
         shock = rng(t, 8.3, 8.6)
         pose = P(crest=0.6 + 0.4 * shock, brow=1 if t > 8.3 else 0, mouth="grit" if t > 8.3 else "open", pupil=0.24 - 0.1 * shock,
                  look=look, dy=-7 * shock * (1 - rng(t, 9.2, 9.8)), armL=(-120, -150 - 30 * shock), armR=(118, -62), pencil=-40,
                  ankles=[(-30, -4 - 8 * shock * (1 - rng(t, 9.2, 9.8))), (34, -4 - 8 * shock * (1 - rng(t, 9.2, 9.8)))])
-        return [B(600, GY, pose, t)]
+        return [B(600, GY, pose, t, flip=t < 8.1)]
     if t < 22.0:
         if t < 15.6:                                # يقترب من العشّ
             u = rng(t, 14.0, 15.6)
@@ -337,9 +342,9 @@ def bird_state(t):
         if t < 18.3:                                # الزفير يقذفه للخلف بشقلبة
             u = rng(t, 17.15, 18.2)
             x = lerp(740, 520, u)
-            y = GY - 150 * math.sin(math.pi * u)
-            return [B(x, y, P(crest=0.0, brow=1, mouth="open", pupil=0.12, armL=(-110, -180), armR=(112, -58), pencil=-40,
-                              ankles=[(-30, -14), (32, -14)]), t, rot=-360 * u)]
+            y = GY - 170 * math.sin(math.pi * u)
+            return [B(x, y, P(crest=0.0, brow=1, mouth="open", pupil=0.12, armL=(-120, -190), armR=(112, -58), pencil=-40,
+                              ankles=[(-22, -26), (34, -22)], tilt=-18 * math.sin(math.pi * u)), t)]
         sit = 1 - rng(t, 19.4, 20.4)               # يجلس مذهولاً ثم يقف محرجاً
         return [B(520, GY, P(crest=0.15 + 0.6 * (1 - sit), brow=-1 if t > 20.2 else 1, mouth="grit", look=(1, 0.3),
                              dy=22 * sit, armR=(118, -62), pencil=-40, ankles=[(-40, -4), (44, -4)]), t)]
@@ -488,7 +493,7 @@ SHOTS = [
     (0, 2.0, (960, 780, 1.5), (960, 760, 1.65)),
     (2.0, 5.0, (930, 700, 2.5), (930, 700, 2.6)),
     (5.0, 6.9, (930, 690, 2.9), (930, 690, 2.9)),
-    (6.9, 8.0, (820, 740, 1.35), (800, 740, 1.3)),
+    (6.9, 8.0, (800, 690, 1.1), (780, 700, 1.1)),
     (8.0, 10.0, (960, 720, 0.78), (960, 730, 0.74)),
     (10.0, 12.2, (1720, 680, 1.3), (1400, 680, 1.3)),
     (12.2, 14.0, (980, 720, 1.0), (980, 720, 1.0)),
@@ -582,7 +587,7 @@ def frame(t):
 
 
 EVENTS = sorted([(round(x, 3), "inhale") for x in INHALES if x < 88] + [
-    (0.0, "crickets"), (5.0, "eye1"), (6.0, "eye2"), (6.9, "jump"), (7.6, "land"), (8.3, "reveal"), (10.0, "steps_g"),
+    (0.0, "crickets"), (5.0, "eye1"), (6.0, "eye2"), (6.5, "crouch"), (6.9, "jump"), (7.6, "land"), (8.3, "reveal"), (10.0, "steps_g"),
     (15.6, "lean"), (17.1, "exhale"), (17.6, "tumble_land"), (19.2, "laugh"), (20.4, "huff"), (22.2, "gesture"), (24.0, "gesture"),
     (26.6, "point"), (28.4, "shrug")] + [(round(x, 3), "print") for x in PRINT_T] + [
     (37.2, "tik"), (37.6, "droop"), (38.8, "crest_up"), (40.5, "scribble"), (45.6, "done"), (46.2, "pull"), (48.6, "gone"),
