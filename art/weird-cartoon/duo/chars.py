@@ -221,7 +221,9 @@ def draw_twig(pose=Pose(), t=0.0):
     stump = pose.g("stump", None)                     # None | "raw" | "wrap": الساق اليمنى مقطوعة (وضماد الوشاح)
     for i, (h, a) in enumerate(zip(hips, ank)):
         if i == 1 and stump:
-            ex, ey = h[0] + 14, h[1] + 46
+            dx_, dy_ = a[0] - h[0], a[1] - h[1]
+            dn = math.hypot(dx_, dy_) or 1.0
+            ex, ey = (h[0] + 46 * dx_ / dn, h[1] + 46 * dy_ / dn) if pose.g("stump_dir", False) else (h[0] + 14, h[1] + 46)
             d = f"M{h[0]:.1f},{h[1]:.1f} L{ex:.1f},{ey:.1f}"
             out.append(line(d, 10 + OUT, INK) + line(d, 10, TWIG))
             out.append(shape(f"M{ex - 8:.1f},{ey - 4:.1f} l4,10 l4,-6 l4,8 l4,-10Z", TWIG_L, 2))

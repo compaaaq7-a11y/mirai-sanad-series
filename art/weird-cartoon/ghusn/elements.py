@@ -124,15 +124,13 @@ def jaw(side, k):
 def trap(k=0.0, x=0, y=0, sc=1.0, bait=True, t=0.0, bars=True):
     """المصيدة الحديدية: صفيحة وفكّان وسلسلة ووتد، وفوقها قفص قضبان صغير فيه الحبّة الحمراء."""
     b = ""
-    if bars:                                               # القفص والحبّة خلف القضبان
-        b += line("M0,-10 V-250", 8, STEEL_D)
-        b += shape("M-60,-250 h120 v-120 h-120Z", "none", 0)
+    if bars:                                               # القفص عالياً فوق المصيدة على عمود جانبي، والحبّة داخله
+        b += line("M70,-6 V-450 H0 V-420", 8, STEEL_D)
         if bait:
-            b += line("M0,-370 v40", 2.4, STEEL_D) + berry(0, -310, 20, glow=0.6 + 0.4 * math.sin(t * 3))
+            b += line("M0,-560 v30", 2.4, STEEL_D) + berry(0, -505, 20, glow=0.6 + 0.4 * math.sin(t * 3))
         for i in range(6):
-            xx = -60 + i * 24
-            b += line(f"M{xx},-250 V-370", 5, STEEL_D)
-        b += line("M-66,-250 H66 M-66,-370 H66", 7, STEEL_D)
+            b += line(f"M{-60 + i * 24},-420 V-570", 5, STEEL_D)
+        b += line("M-66,-420 H66 M-66,-570 H66", 7, STEEL_D)
     b += shape("M-40,-6 h80 v10 h-80Z", STEEL_D, 3)                 # الصفيحة
     b += jaw("L", k) + jaw("R", k)
     for i in range(5):                                      # سلسلة إلى وتد
@@ -181,3 +179,38 @@ def sprout(k, x, y, t=0.0):
     # تشقّق الأرض
     b += line("M-40,4 l14,-8 l10,6 l12,-10 l14,8 l12,-6", 3, SOIL)
     return place(b, x, y)
+
+
+def hollow_inside(t=0.0, morning=0.0):
+    """داخل تجويف الشجرة: جدران لحاء دافئة، وفتحة على اليمين تطلّ على الثلج."""
+    b = f'<rect width="{W}" height="{H}" fill="#2A1E1C"/>'
+    b += f'<ellipse cx="960" cy="560" rx="1100" ry="760" fill="#4A3430"/>'
+    r = random.Random(3)
+    for i in range(26):                                   # ألياف اللحاء
+        x = r.randint(0, W)
+        b += line(f"M{x},0 q{r.randint(-40, 40)},540 {r.randint(-20, 20)},{H}", r.choice((2, 3)), "#3A2824")
+    # الفتحة
+    sky = "#FFE8C8" if morning else "#2C3150"
+    b += shape("M1440,920 C1430,700 1500,420 1640,400 C1780,420 1840,700 1830,920Z", sky, 6)
+    if morning:
+        b += f'<path d="M1440,920 C1430,700 1500,420 1640,400 C1780,420 1840,700 1830,920Z" fill="#FFFFFF" opacity="{0.25 * morning:.2f}"/>'
+        b += f'<path d="M1450,900 L900,1080 L1900,1080 L1830,900Z" fill="#FFF1D6" opacity="{0.18 * morning:.2f}"/>'
+    else:
+        for i in range(14):
+            x = 1480 + (i * 37 + t * 30) % 320
+            y = 420 + (i * 71 + t * 60) % 480
+            b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="#FFFFFF" opacity="0.7"/>'
+    b += shape("M1450,920 Q1640,880 1830,920 L1830,940 L1450,940Z", SNOW, 3)
+    b += f'<rect y="{GROUND}" width="{W}" height="{H - GROUND}" fill="#3A2A24"/>' + line(f"M0,{GROUND} H{W}", 4)
+    for i in range(30):                                   # قشّ وأوراق جافّة
+        x, y = r.randint(200, 1400), r.randint(GROUND + 10, H - 20)
+        b += line(f"M{x},{y} l{r.randint(14, 30)},{r.randint(-8, 8)}", 3, "#8A6A44")
+    return b
+
+
+def boot_piece(x, y, k=0.85):
+    """ما بقي في المصيدة: طرف الساق مع الحذاء الأخضر المنقّط."""
+    b = line("M0,-40 L4,-70", 10 + OUT, INK) + line("M0,-40 L4,-70", 10, TWIG)
+    b += shape("M-4,-74 l4,-8 l4,6 l4,-6 l2,8Z", TWIG_L, 2)
+    b += boot((0, 0), 1, BOOT_G, dots=True)
+    return place(b, x, y, k)
