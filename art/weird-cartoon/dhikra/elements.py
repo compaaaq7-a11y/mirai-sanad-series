@@ -134,8 +134,8 @@ def jar(kind="empty", t=0.0, glow=1.0, k=1.0, lid=True):
 def townsfolk(kind=0, t=0.0, smile=1.0, look=(0, 0)):
     """أهل المدينة: «بلّوطيون» بقبّعة بلّوط وابتسامة مرسومة ثابتة وعينين بلا بؤبؤ (نسوا أسماءهم)،
     وعلى صدر كلٍّ منهم بطاقة اسم فارغة."""
-    cols = [("#C98B5A", "#7A4A2E"), ("#9FB874", "#5E7A3A"), ("#D7A3C8", "#8E5A7E")]
-    c, cd = cols[kind % 3]
+    cols = [("#C98B5A", "#7A4A2E"), ("#9FB874", "#5E7A3A"), ("#D7A3C8", "#8E5A7E"), ("#E3C27A", "#9A7A34"), ("#8FB7D6", "#4E7395"), ("#D98C6E", "#8E4A34")]
+    c, cd = cols[kind % 6]
     bob = 3 * math.sin(t * 4 + kind)
     b = ""
     for sx in (-16, 16):                                  # ساقان قصيرتان
@@ -157,34 +157,59 @@ def townsfolk(kind=0, t=0.0, smile=1.0, look=(0, 0)):
 
 
 def guard(t=0.0, arm=0.0, look=(0, 0), lid=0.4, smile=1.0, jar_kind="empty"):
-    """الحارس: «قِفل» طويل كساعة رملية، وجهه فتحة مفتاح يُطلّ منها بؤبؤ واحد، وابتسامة مخيطة،
-    ويده الطويلة تمدّ قارورة فارغة (رسم الدخول = ذكرى واحدة)."""
+    """الحارس: قفل عادي (جسم ذهبي وحلقة فولاذية فوقه)، فتحة المفتاح في وسطه يُطلّ منها بؤبؤ واحد،
+    وابتسامة مخيطة، وساقان، ويد طويلة تمدّ قارورة فارغة (رسم الدخول = ذكرى واحدة)."""
+    GOLD, GOLD_D, STEEL, STEEL_D = "#E0B43C", "#A97F1E", "#B9BCC8", "#7C8090"
     b = ""
     sway = 3 * math.sin(t * 2)
-    for sx in (-30, 30):
-        b += line(f"M{sx},-120 L{sx * 1.3},-6", 10 + OUT, INK) + line(f"M{sx},-120 L{sx * 1.3},-6", 10, "#5C5A7A")
-        b += shape(blob(sx * 1.3 + (8 if sx > 0 else -8), -4, 22, 9, seed=sx, amp=.03), INK, 2)
-    hg = "M-70,-460 Q-80,-420 -40,-330 Q-10,-280 -40,-210 Q-74,-150 -64,-110 L64,-110 Q74,-150 40,-210 Q10,-280 40,-330 Q80,-420 70,-460Z"
-    b += shape(hg, "#8A86B8", 4)
-    b += line("M-50,-440 q-8,60 20,110 M46,-200 q16,40 10,80", 1.4, "#5C5A7A")
-    b += shape(blob(0, -296, 30, 22, seed=7, amp=.04), "#5C5A7A", 3)                                               # الخصر = قفل
-    b += f'<circle cx="0" cy="-298" r="7" fill="{INK}"/>' + line("M0,-298 v14", 5)
-    # الوجه: فتحة مفتاح وبؤبؤ واحد
-    b += shape("M0,-430 a30,30 0 1,1 -0.1,0 M-14,-380 L-24,-330 L24,-330 L14,-380Z", INK, 2)
-    b += shape(blob(0, -402, 22, 22, seed=3, amp=.02), CREAM, 2) + f'<circle cx="{look[0] * 8:.1f}" cy="{-400 + look[1] * 6:.1f}" r="9" fill="{INK}"/>'
+    for sx in (-44, 44):                                  # ساقان
+        b += line(f"M{sx},-110 L{sx * 1.2},-6", 12 + OUT, INK) + line(f"M{sx},-110 L{sx * 1.2},-6", 12, GOLD_D)
+        b += shape(blob(sx * 1.2 + (10 if sx > 0 else -10), -4, 24, 10, seed=sx, amp=.03), INK, 2)
+    # الحلقة الفولاذية (U مقلوبة)
+    sh = "M-78,-300 L-78,-380 Q-78,-470 0,-470 Q78,-470 78,-380 L78,-300"
+    b += line(sh, 44 + OUT, INK) + line(sh, 44, STEEL) + line("M-66,-300 L-66,-376 Q-66,-452 0,-454", 4, "#E6E8F0")
+    # جسم القفل
+    b += shape("M-120,-310 Q-128,-310 -128,-296 L-128,-122 Q-128,-104 -110,-104 L110,-104 Q128,-104 128,-122 L128,-296 Q128,-310 114,-310Z", GOLD, 5)
+    b += line("M-112,-290 h224 M-112,-124 h224", 3, GOLD_D)
+    b += line("M-104,-280 v140", 8, "#F6D878")
+    for (rx, ry) in ((-104, -296), (104, -296), (-104, -118), (104, -118)):
+        b += f'<circle cx="{rx}" cy="{ry}" r="5" fill="{GOLD_D}" stroke="{INK}" stroke-width="1.6"/>'
+    # فتحة المفتاح = الوجه: دائرة فيها عين، وتحتها شقّ
+    b += shape("M0,-282 a34,34 0 1,1 -0.1,0Z", INK, 2) + shape("M-14,-220 L-26,-160 L26,-160 L14,-220Z", INK, 2)
+    b += shape(blob(0, -248, 24, 24, seed=3, amp=.02), CREAM, 2) + f'<circle cx="{look[0] * 9:.1f}" cy="{-246 + look[1] * 7:.1f}" r="10" fill="{INK}"/>'
     if lid:
-        b += f'<path d="M-22,-424 h44 v{44 * lid:.0f} h-44Z" fill="#8A86B8" stroke="{INK}" stroke-width="2"/>'
-    b += line(f"M-44,-356 Q0,{-356 + 24 * smile} 44,-356", 3.4)
-    for i in range(7):
-        x = -36 + i * 12
-        y = -356 + 24 * smile * (1 - ((x / 44) ** 2)) / 2
-        b += line(f"M{x},{y - 6:.0f} v12", 1.6)
-    # الذراع الطويلة تمدّ القارورة
-    hx, hy = 150 + 60 * arm, -260 - 30 * arm + sway
-    b += line(f"M50,-250 Q{(50 + hx) / 2:.0f},{-170:.0f} {hx:.0f},{hy:.0f}", 9 + OUT, INK) + line(f"M50,-250 Q{(50 + hx) / 2:.0f},-170 {hx:.0f},{hy:.0f}", 9, "#8A86B8")
+        b += f'<path d="M-25,-273 h50 v{48 * lid:.0f} h-50Z" fill="{GOLD}" stroke="{INK}" stroke-width="2"/>'
+    # ابتسامة مخيطة على جانبي الشقّ
+    for sx in (-1, 1):
+        b += line(f"M{sx * 34},-176 Q{sx * 70},{-176 + 18 * smile:.0f} {sx * 100},-186", 3.4)
+        for i in range(3):
+            x = sx * (46 + i * 18)
+            b += line(f"M{x},-188 v18", 1.8)
+    # اليد الطويلة تمدّ القارورة، والأخرى على الجانب
+    hx, hy = 220 + 60 * arm, -230 - 30 * arm + sway
+    b += line(f"M124,-220 Q{(124 + hx) / 2:.0f},-130 {hx:.0f},{hy:.0f}", 10 + OUT, INK) + line(f"M124,-220 Q{(124 + hx) / 2:.0f},-130 {hx:.0f},{hy:.0f}", 10, GOLD_D)
     b += place(jar(jar_kind, t, k=0.7), hx, hy + 40)
-    b += shape(blob(hx, hy, 16, 14, seed=2, amp=.05), "#8A86B8", 3)
-    b += line("M-50,-250 Q-90,-180 -70,-140", 9 + OUT, INK) + line("M-50,-250 Q-90,-180 -70,-140", 9, "#8A86B8")
+    b += shape(blob(hx, hy, 16, 14, seed=2, amp=.05), GOLD, 3)
+    b += line("M-124,-220 Q-170,-160 -150,-110", 10 + OUT, INK) + line("M-124,-220 Q-170,-160 -150,-110", 10, GOLD_D)
+    b += shape(blob(-150, -108, 15, 13, seed=5, amp=.05), GOLD, 3)
+    return b
+
+
+def crowd(x0, x1, y, rows=3, t=0.0, seed=1, look=(0, 0), k=0.8, shade=WOOD_D):
+    """مجاميع من أهل المدينة يشاهدون: صفوف، الخلفيّ أصغر وأغمق."""
+    r = random.Random(seed)
+    b = ""
+    for row in range(rows - 1, -1, -1):
+        kk = k * (1 - 0.16 * row)
+        yy = y - row * 70 * k
+        n = int((x1 - x0) / (95 * kk))
+        g = ""
+        for i in range(n):
+            x = x0 + (i + 0.5) * (x1 - x0) / n + r.uniform(-14, 14)
+            g += place(townsfolk(r.randint(0, 5), t + r.random() * 6, look=look), x, yy, kk * r.uniform(0.9, 1.08))
+        b += g
+        if row:                                           # الصفوف الخلفية أغمق (عمق)
+            b += f'<rect x="{x0 - 80}" y="{yy - 220 * kk:.0f}" width="{x1 - x0 + 160}" height="{240 * kk:.0f}" fill="{shade}" opacity="0.22"/>'
     return b
 
 

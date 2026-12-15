@@ -17,22 +17,20 @@ b += place(draw_bird(Pose(crest=0.3, lid=0.55, lid2=0.6, look=(1, -0.3), mouth="
 b += place(draw_twig(Pose(leaves=0.5, look=(-1, 0), lid=0.2, armL=(-80, -190), armR=(70, -200), ankles=[(-34, -40), (34, -40)]), t=0.3), 1560, GROUND + 6, 0.85)
 sc["s1"] = b
 
-# ٢) بوابة المدينة: الحارس يمدّ قارورة فارغة، وأهل المدينة يبتسمون بعيون فارغة
+# ٢) بوابة المدينة: الحارس (قفل) يمدّ قارورة فارغة، وأهل المدينة يتجمّعون ويشاهدون
 b = city_outside(0.5)
-b += place(guard(0.5, arm=0.6, look=(1, 0.3), lid=0.3), 520, GROUND + 6, 1.0)
-for i, x in enumerate((1420, 1530, 1640)):
-    b += place(townsfolk(i, t=i), x, GROUND + 6, 0.9)
-b += place(draw_bird(Pose(crest=0.8, brow=1, mouth="grit", look=(-1, -0.2), pupil=0.18, armR=(104, -70), pencil=-30, armL=(-110, -150)), t=0.5), 1100, GROUND + 6, 1.0, flip=True)
-b += place(draw_twig(Pose(leaves=0.2, look=(-1, 0), lid=0.3, brow=-1, armL=(-70, -160), armR=(60, -150)), t=0.6), 1800, GROUND + 6, 0.75)
+b += crowd(1400, 1920, GROUND + 4, rows=4, t=0.5, seed=3, look=(-1, 0), k=0.75, shade=TREE)
+b += place(guard(0.5, arm=0.5, look=(1, 0.3), lid=0.3), 480, GROUND + 6, 1.0)
+b += place(draw_bird(Pose(crest=0.8, brow=1, mouth="grit", look=(-1, -0.2), pupil=0.18, armR=(104, -70), pencil=-30, armL=(-110, -150)), t=0.5), 1080, GROUND + 6, 1.0, flip=True)
+b += place(draw_twig(Pose(leaves=0.2, look=(-1, 0), lid=0.3, brow=-1, armL=(-70, -160), armR=(60, -150)), t=0.6), 1270, GROUND + 6, 0.75)
 sc["s2"] = b
 
-# ٣) السوق: قوارير ذكريات، ورصّوص يلمس قارورة الفرخ الذي يرسم بالفحم، وغُصين يدير وجهه
+# ٣) السوق: القوارير مرصوفة على رفّ علوي، ورصّوص يمدّ يده نحو قارورة الفرخ، وغُصين يدير وجهه
 b = city_inside(0.7)
-b += shelf(180, 520, ["laugh", "rain", "friend", "empty", "laugh"], 0.7)
-b += shelf(1100, 470, ["rain", "friend", "chick", "empty", "laugh"], 1.2)
-b += place(townsfolk(1, t=1), 260, GROUND + 6, 0.8) + place(townsfolk(2, t=2), 520, GROUND + 6, 0.8)
-b += place(draw_bird(Pose(crest=0.5, brow=1, mouth="none", look=(1, -0.8), pupil=0.2, armR=(96, -120), pencil=-80, armL=(-100, -120), tilt=4), t=0.8), 1220, GROUND + 6, 1.1)
-b += place(draw_twig(Pose(leaves=0.1, look=(1, 0.3), lid=0.8, brow=-1, armL=(-60, -230), armR=(60, -150), tilt=-6), t=0.9), 860, GROUND + 6, 0.85, flip=True)
+b += shelf(60, 330, ["laugh", "rain", "friend", "empty", "laugh", "rain", "chick", "friend", "empty", "laugh", "rain", "friend", "laugh", "empty", "friend"], 0.7)
+b += crowd(60, 700, GROUND - 30, rows=3, t=1.0, seed=5, look=(1, 0), k=0.7)
+b += place(draw_bird(Pose(crest=0.5, brow=1, mouth="none", look=(-0.6, -1), pupil=0.2, armR=(80, -200), pencil=-80, armL=(-100, -120), tilt=-4), t=0.8), 1000, GROUND + 6, 1.1)
+b += place(draw_twig(Pose(leaves=0.1, look=(1, 0.3), lid=0.8, brow=-1, armL=(-60, -230), armR=(60, -150), tilt=-6), t=0.9), 1420, GROUND + 6, 0.85)
 sc["s3"] = b
 
 # ٤) غرفة القلب: رسوم قديمة لهما بتواريخ القمر، وباب ينبض، ورصّوص يرسم باباً ويتردّد
@@ -46,18 +44,21 @@ sc["s4"] = b
 b = dawn_forest(2.0)
 b += place(note(1.0, fade=0.7), 360, 400, 1.0)
 b += place(draw_bird(Pose(crest=0.2, brow=1, mouth="none", look=(1, 0.2), pupil=0.3, armR=(104, -80), pencil=-20, armL=(-110, -140)), t=1.0), 820, GROUND + 6, 1.15)
-b += place(draw_twig(Pose(leaves=0.6, look=(-1, 0.1), lid=0.3, armL=(-100, -170), armR=(60, -180)), t=1.0), 1300, GROUND + 6, 0.85)
-b += place(jar("duo", 1.0, k=0.7), 1220, 760)
+b += place(draw_twig(Pose(leaves=0.6, look=(-1, 0.1), lid=0.3, armL=(-130, -150), armR=(60, -180)), t=1.0), 1300, GROUND + 6, 0.85)
+b += place(jar("duo", 1.0, k=0.9), 1189, 796)
 sc["s5"] = b
 
-# ٦) ورقة الشخصيات الجديدة: الحارس + أهل المدينة + قوارير الذكريات
-b = f'<rect width="{W}" height="{H}" fill="#EFE3C8"/>'
-b += place(guard(0.0, arm=0.0, look=(0.6, 0.2), lid=0.3), 330, 980, 1.25)
-for i in range(3):
-    b += place(townsfolk(i, t=i), 820 + i * 200, 620, 1.2)
-for i, kd in enumerate(["laugh", "rain", "friend", "chick", "duo", "empty"]):
-    b += place(jar(kd, 0.4), 760 + i * 190, 990, 1.1)
-sc["chars"] = b
+# ٦) لقطة الجمهور: مجاميع كثيرة من أهل المدينة البلّوطيين يشاهدون رصّوص وغُصين أمام الحارس، والقوارير على الرفّ العلوي
+b = city_inside(0.2)
+b += shelf(60, 250, ["laugh", "rain", "friend", "chick", "empty", "laugh", "rain", "friend", "empty", "laugh", "rain", "friend", "laugh", "empty", "friend"], 0.2)
+b += f'<rect y="560" width="{W}" height="{GROUND - 560}" fill="{WOOD}"/>' + line(f"M0,560 H{W}", 4)
+for i in range(4):
+    b += line(f"M0,{640 + i * 70} H{W}", 2, WOOD_D)
+b += crowd(30, 1890, 800, rows=4, t=0.3, seed=9, look=(0, 0.6), k=0.68)
+b += place(guard(0.2, arm=0.0, look=(1, 0.4), lid=0.3), 520, GROUND + 6, 0.8)
+b += place(draw_bird(Pose(crest=0.9, brow=1, mouth="grit", look=(-1, 0), pupil=0.15, armR=(104, -70), pencil=-30, armL=(-110, -150)), t=0.5), 1100, GROUND + 6, 0.9, flip=True)
+b += place(draw_twig(Pose(leaves=0.2, look=(-1, -0.2), lid=0.3, armL=(-70, -160), armR=(60, -150)), t=0.6), 1380, GROUND + 6, 0.7)
+sc["crowd"] = b
 
 for n, b in sc.items():
     open(f"{S}/{n}.svg", "w").write(svg(b))
