@@ -1,0 +1,68 @@
+{
+ "engine": "ACE-Step 1.5 turbo (MIT) — بلا غناء، بلا نموذج لغة، 8 خطوات، نصف الدقة على المعالج",
+ "sheet": "cues.json",
+ "bpm": 92,
+ "key": "D minor",
+ "base": "dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+ "lufs": -14.2,
+ "true_peak": -1.5,
+ "duration": 90.0,
+ "cues": [
+  {
+   "name": "سكون",
+   "from": 0,
+   "to": 8.0,
+   "caption": "very quiet eerie night, sparse low drone, single musical saw notes, soft celesta, almost silent, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2101
+  },
+  {
+   "name": "ظل",
+   "from": 8.0,
+   "to": 22.0,
+   "caption": "mysterious and playful, sneaky pizzicato strings walking bass, musical saw melody, bass clarinet answers, light brushed drums, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2102
+  },
+  {
+   "name": "آثار",
+   "from": 22.0,
+   "to": 40.0,
+   "caption": "comedic suspense, tiptoeing pizzicato, bassoon and bass clarinet staccato, ticking woodblock, growing tension, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2103
+  },
+  {
+   "name": "خط",
+   "from": 40.0,
+   "to": 50.0,
+   "caption": "quirky curious, marimba and pizzicato, musical saw glissando, playful then uneasy, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2104
+  },
+  {
+   "name": "البصلة",
+   "from": 50.0,
+   "to": 62.0,
+   "caption": "dark wonder, deep rumbling low strings, slow heartbeat timpani, wordless choir pad, music box notes, rising awe, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2105
+  },
+  {
+   "name": "اقتراب",
+   "from": 62.0,
+   "to": 68.0,
+   "caption": "ominous ostinato, low tremolo strings, distant drum, sparse, suspense, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2106
+  },
+  {
+   "name": "هروب",
+   "from": 68.0,
+   "to": 78.0,
+   "caption": "frantic comedic chase, fast pizzicato runs, brass stabs, galloping drums, musical saw swoops, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2107
+  },
+  {
+   "name": "النقش",
+   "from": 78.0,
+   "to": 90.0,
+   "caption": "mysterious unresolved ending, slow music box melody, musical saw, soft low drone, fading into silence, dark whimsical fairy-tale mystery score, instrumental, eerie musical saw lead melody, pizzicato strings, bass clarinet, soft celesta, low upright bass, brushed drums, clean studio production",
+   "seed": 2108
+  }
+ ]
+}
