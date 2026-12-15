@@ -1,10 +1,10 @@
-"""ورقة الشخصيات الثابتة: بخبخ وشرشور — وضعيات، ومقياس المشاعر (البخار والشعلة)، ولقطة الثنائي."""
-import os, json, subprocess
+"""ورقة الشخصيتين الثابتتين (على نسق reference.png): لقطة كبيرة + ثلاث وضعيات لكل شخصية."""
+import os, json, subprocess, random, math
 from chars import *
 
-S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/duo"
+S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/duo2"
 os.makedirs(S, exist_ok=True)
-W, H = 1920, 1080
+W, H = 1920, 1280
 
 
 def svg(b, w=W, h=H):
@@ -15,52 +15,43 @@ def place(s, x, y, k=1.0, flip=False):
     return f'<g transform="translate({x},{y}) scale({-k if flip else k},{k})">{s}</g>'
 
 
+def space():
+    r = random.Random(3)
+    b = f'<rect width="{W}" height="{H}" fill="{NIGHT}"/>'
+    for i in range(90):
+        x, y = r.randint(0, W), r.randint(0, H)
+        b += f'<circle cx="{x}" cy="{y}" r="{r.choice((1.5, 2, 2.6))}" fill="{CREAM}" opacity="{r.uniform(.3,.8):.2f}"/>'
+    for (x, y, c) in ((90, 140, PINK), (1840, 220, WING), (240, 900, SCARF), (1700, 940, "#B08CF0")):
+        b += line(f"M{x-9},{y} h18 M{x},{y-9} v18", 2.6, c)
+    b += shape(blob(150, 160, 34, 34, seed=2, amp=.03), "#D86A9A", 3) + line("M96,176 Q150,130 206,148", 4, SCARF)
+    b += line("M1720,120 m-40,0 a40,26 0 1,0 80,0 a40,26 0 1,0 -80,0 M1700,120 m-20,0 a20,13 0 1,0 40,0 a20,13 0 1,0 -40,0", 4, WING)
+    b += shape(blob(1770, 520, 26, 20, seed=9, amp=.15), "#D86A9A", 3)
+    b += shape("M900,140 l8,16 18,2 -13,12 4,18 -17,-9 -16,9 4,-18 -13,-12 18,-2Z", SCARF, 2.4)
+    b += line("M930,150 Q1000,110 1080,100 M934,160 Q1004,124 1080,116", 4, PINK)
+    return b
+
+
 SK.REPORT.clear()
-# ١) بخبخ: هادئ، يمشي، يحمل كوبه، غاضب يصفّر، مفاجأة
-bk = [Pose(steam=0.2, lid=0.55),
-      Pose(steam=0.3, ankles=[(-40, -14), (30, -6)], tilt=-6, look=(1, 0), armL=(-100, -60), armR=(100, -70)),
-      Pose(steam=0.25, cup=True, armR=(100, -96), lid=0.6, mouth="smile", look=(0.6, -0.4)),
-      Pose(steam=1.0, lid_up=1.0, lid=0.0, pupil=0.12, mouth="o", armL=(-104, -110), armR=(104, -112), dy=-6)]
-sheet = f'<rect width="{W}" height="{H}" fill="{CREAM}"/>'
-for i, p in enumerate(bk):
-    sheet += line(f"M{40 + i * 470},950 h400", 2, SAGE)
-    sheet += place(draw_bukhbukh(p, t=0.3 + i), 220 + i * 470, 950, 2.2)
-open(f"{S}/bukhbukh.svg", "w").write(svg(sheet))
-
-# ٢) شرشور: هادئ، يمشي، متحمّس (شعلة كبيرة)، خائف (شعلة صغيرة/دخان)
-sh = [Pose(flame=0.35),
-      Pose(flame=0.5, ankles=[(-50, -26), (40, -6)], tilt=6, look=(1, 0), armL=(-70, -190), armR=(80, -170)),
-      Pose(flame=1.0, mouth="grin", lid=0.1, armL=(-50, -320), armR=(56, -318), dy=-10, ankles=[(-20, -24), (26, -16)]),
-      Pose(flame=0.0, mouth="o", lid=0.0, pupil=0.1, look=(-0.8, 0.4), armL=(-30, -170), armR=(34, -170), dy=14, tilt=-6)]
-sheet2 = f'<rect width="{W}" height="{H}" fill="{CREAM}"/>'
-for i, p in enumerate(sh):
-    sheet2 += line(f"M{40 + i * 470},1000 h400", 2, SAGE)
-    sheet2 += place(draw_sharshour(p, t=0.2 + i), 240 + i * 470, 1000, 1.9)
-open(f"{S}/sharshour.svg", "w").write(svg(sheet2))
-
-# ٣) مقياس المشاعر: البخار والشعلة من 0 إلى 1
-sc = f'<rect width="{W}" height="{H}" fill="{CREAM}"/>'
-for i, k in enumerate((0.0, 0.25, 0.5, 0.75, 1.0)):
-    x = 220 + i * 370
-    sc += place(steam(0, 0, k, t=0.4), x - 60, 420, 1.6)
-    sc += place(flame(0, 0, k, t=0.4), x, 900, 1.6)
-    sc += shape(blob(x, 920, 34 * 1.0, 20, seed=i, amp=0.05), PINK, 3)
-open(f"{S}/emotions.svg", "w").write(svg(sc))
-
-# ٤) لقطة الثنائي: شرشور يسخّن كوب بخبخ بشعلته (طولهما الثابت)
-duo = f'<rect width="{W}" height="{H}" fill="#2B2540"/>'
-import random
-_r = random.Random(5)
-for i in range(40):
-    x, y = _r.randint(0, W), _r.randint(0, 520)
-    duo += f'<circle cx="{x}" cy="{y}" r="3" fill="{CREAM}" opacity="0.7"/>'
-duo += shape("M0,880 Q480,840 960,890 T1920,870 L1920,1080 L0,1080Z", SAGE, 4)
-duo += place(draw_bukhbukh(Pose(steam=0.5, cup=True, armR=(104, -96), lid=0.4, mouth="smile", look=(1, -0.5)), t=1.1), 660, 900, 2.3)
-duo += place(draw_sharshour(Pose(flame=0.75, mouth="grin", lid=0.3, look=(-1, 0.5), armL=(-80, -210), armR=(40, -160), tilt=-12), t=1.3), 1330, 900, 1.8)
-open(f"{S}/duo.svg", "w").write(svg(duo))
-
+b = space()
+for x0, x1, y in ((60, 900, 860), (1000, 1860, 860), (60, 900, 1230), (1000, 1860, 1230)):
+    b += f'<ellipse cx="{(x0+x1)/2}" cy="{y}" rx="{(x1-x0)/2.4}" ry="22" fill="#2A1352" opacity="0.8"/>'
+# اللقطة الكبيرة
+b += place(draw_bird(Pose(crest=0.75, look=(0.8, -0.4), armR=(120, -60), pencil=-42, armL=(-118, -164)), t=0.3), 450, 860, 2.6)
+b += place(draw_twig(Pose(look=(-0.3, -0.2), armL=(-90, -250), armR=(96, -210), ankles=[(-60, -40), (70, -40)], tilt=-4, leaves=0.9), t=0.4), 1440, 860, 1.75)
+# وضعيات العصفور: فرح، خائف، غاضب
+bp = [Pose(crest=1.0, lid=0.0, look=(0, -0.3), armL=(-124, -190), pencil=None, armR=(100, -158), ankles=[(-40, -14), (34, -4)], dy=-6),
+      Pose(crest=0.1, look=(-0.4, 0.4), pupil=0.16, mouth="grit", brow=1, armR=(96, -56), pencil=28, armL=(-96, -110), dy=8),
+      Pose(crest=0.9, look=(1, 0), brow=-1, mouth="grit", armR=(100, -66), pencil=-8, armL=(-118, -140), tilt=8, ankles=[(-46, -4), (40, -4)])]
+for i, p in enumerate(bp):
+    b += place(draw_bird(p, t=i), 170 + i * 280, 1230, 0.95)
+# وضعيات الغصين: فرح، حزين، يشير
+tp = [Pose(leaves=1.0, armL=(-70, -330), armR=(74, -330), ankles=[(-50, -54), (40, -40)], look=(0, -0.4)),
+      Pose(leaves=0.0, lid=0.45, look=(-0.3, 0.6), armL=(-30, -150), armR=(36, -150), dy=10, tilt=4),
+      Pose(leaves=0.8, lid=0.3, brow=-1, look=(1, 0), armR=(120, -250), armL=(-60, -170), ankles=[(-52, -40), (44, -40)])]
+for i, p in enumerate(tp):
+    b += place(draw_twig(p, t=i), 1150 + i * 280, 1230, 0.72)
+open(f"{S}/sheet.svg", "w").write(svg(b))
 ok = SK.report("الثنائي")
-names = ["bukhbukh", "sharshour", "emotions", "duo"]
-json.dump([{"svg": f"{S}/{n}.svg", "png": f"{S}/{n}.png", "w": W, "h": H} for n in names], open(f"{S}/m.json", "w"))
+json.dump([{"svg": f"{S}/sheet.svg", "png": f"{S}/sheet.png", "w": W, "h": H}], open(f"{S}/m.json", "w"))
 subprocess.run(["node", "/home/user/mirai-sanad-series/ads/characters/2d/render_svgs.js", f"{S}/m.json"], check=True, stdout=subprocess.DEVNULL)
 print("ok" if ok else "ERR")
