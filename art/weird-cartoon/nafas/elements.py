@@ -1,0 +1,167 @@
+"""عناصر حلقة «العشّ الذي يتنفّس»: الغابة الضبابية، العشّ، الظلّ العملاق، البذرة النائمة، سيقان العشّ، النقش."""
+import math, random, sys
+sys.path.insert(0, "/home/user/mirai-sanad-series/art/weird-cartoon/duo")
+from chars import *
+
+W, H = 1920, 1080
+GROUND = 900
+SKY, SKY2 = "#16203D", "#243256"
+PINE, PINE2 = "#1E2B4C", "#2A3A62"
+MIST = "#8FA3C8"
+SOIL, SOIL_D = "#3B2E4A", "#2A2036"
+NEST, NEST_D, NEST_L = "#C99560", "#9A6B3E", "#E2B786"
+SEED, SEED_D, SEED_L = "#6B4A3A", "#4A3127", "#8E6A55"
+GLOW = "#FFD66B"
+
+
+def place(s, x, y, k=1.0, flip=False, rot=0.0):
+    return f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f}) scale({-k if flip else k},{k})">{s}</g>'
+
+
+def pine(x, y, h, col, seed=0):
+    r = random.Random(seed)
+    w = h * 0.34
+    pts = []
+    for i in range(4):
+        yy = y - h * (i / 4)
+        ww = w * (1 - i / 4.6)
+        pts.append(f"M{x - ww:.0f},{yy:.0f} Q{x:.0f},{yy - h * 0.12:.0f} {x + ww:.0f},{yy:.0f} L{x + r.uniform(-6, 6):.0f},{yy - h * 0.38:.0f}Z")
+    return "".join(f'<path d="{d}" fill="{col}"/>' for d in pts)
+
+
+def forest(t=0.0, moon=(1560, 200)):
+    r = random.Random(11)
+    b = f'<rect width="{W}" height="{H}" fill="{SKY}"/>'
+    b += f'<rect y="380" width="{W}" height="520" fill="{SKY2}" opacity="0.6"/>'
+    for i in range(70):
+        b += f'<circle cx="{r.randint(0, W)}" cy="{r.randint(0, 420)}" r="{r.choice((1.4, 2, 2.6))}" fill="{CREAM}" opacity="{r.uniform(.25, .7):.2f}"/>'
+    mx, my = moon
+    b += f'<circle cx="{mx}" cy="{my}" r="96" fill="{CREAM}" opacity="0.12"/>' + shape(blob(mx, my, 66, 66, seed=3, amp=.02), "#F3E6C4", 3)
+    b += f'<circle cx="{mx - 18}" cy="{my + 10}" r="12" fill="#E2D2AA"/><circle cx="{mx + 20}" cy="{my - 18}" r="7" fill="#E2D2AA"/>'
+    for i in range(16):
+        b += pine(60 + i * 128 + r.randint(-30, 30), 760, r.randint(380, 520), PINE, i)
+    b += f'<rect y="640" width="{W}" height="60" fill="{MIST}" opacity="0.10"/>'
+    for i in range(11):
+        b += pine(r.randint(-40, W + 40), 880, r.randint(300, 420), PINE2, 50 + i)
+    b += shape(f"M0,{GROUND - 20} Q480,{GROUND - 46} 960,{GROUND - 16} T1920,{GROUND - 26} L1920,1080 L0,1080Z", SOIL, 4)
+    for i in range(30):
+        x = r.randint(0, W)
+        b += line(f"M{x},{GROUND + r.randint(10, 160)} q8,-10 16,0", 1.6, SOIL_D)
+    # ضباب منخفض
+    for i in range(4):
+        y = GROUND - 30 + i * 18 + 6 * math.sin(t + i)
+        b += f'<ellipse cx="{(i * 520 + t * 30) % (W + 600) - 300:.0f}" cy="{y:.0f}" rx="420" ry="26" fill="{MIST}" opacity="0.13"/>'
+    # يراعات
+    for i in range(9):
+        fx = r.randint(100, W - 100) + 20 * math.sin(t * 0.7 + i)
+        fy = r.randint(420, 820) + 14 * math.cos(t + i * 2)
+        b += f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="10" fill="{LIME}" opacity="0.18"/><circle cx="{fx:.0f}" cy="{fy:.0f}" r="3.4" fill="{LIME}"/>'
+    return b
+
+
+def nest(breath=0.0, broken=True, seed=4):
+    """عشّ منسوج واسع؛ breath من 0 إلى 1 يرفع ويضخّم السطح كالصدر."""
+    r = random.Random(seed)
+    k = 1 + 0.07 * breath
+    out = f'<g transform="scale({1 + 0.03 * breath:.3f},{k:.3f})">'
+    out += shape("M-190,-10 C-200,-90 -120,-130 0,-128 C120,-130 200,-90 190,-10 C150,14 -150,14 -190,-10Z", NEST, 4.2)
+    out += shape("M-150,-98 C-80,-120 80,-120 150,-98 C90,-84 -90,-84 -150,-98Z", NEST_D, 3)
+    for i in range(26):
+        x0 = r.uniform(-180, 150)
+        y0 = r.uniform(-100, -10)
+        out += line(f"M{x0:.0f},{y0:.0f} q{r.uniform(20, 40):.0f},{r.uniform(-14, 14):.0f} {r.uniform(40, 80):.0f},{r.uniform(-6, 6):.0f}", 2.4, NEST_D)
+    for i in range(10):
+        x0 = r.uniform(-170, 150)
+        out += line(f"M{x0:.0f},{r.uniform(-90, -30):.0f} q20,-8 44,2", 1.6, NEST_L)
+    if broken:   # أعواد مكسورة ناتئة
+        for (x, y, a) in ((-170, -80, -150), (150, -110, -40), (60, -126, -70), (-80, -124, -110)):
+            q = (x + 40 * math.cos(math.radians(a)), y + 40 * math.sin(math.radians(a)))
+            out += line(f"M{x},{y} L{q[0]:.0f},{q[1]:.0f}", 7 + 5, INK) + line(f"M{x},{y} L{q[0]:.0f},{q[1]:.0f}", 7, NEST)
+    out += "</g>"
+    return out
+
+
+def giant_shadow(breath=0.0, stretch=1.0):
+    """ظلّ لا يطابق العشّ: بذرة ضخمة بنتوءات كأرجل."""
+    k = 1 + 0.08 * breath
+    d = blob(0, 0, 520 * stretch * k, 70 * k, seed=9, amp=0.12, n=13)
+    out = f'<path d="{d}" fill="#0C1226" opacity="0.72"/>'
+    for i, x in enumerate((-380, -220, 200, 360)):
+        out += f'<path d="M{x},{20} q{20 if x > 0 else -20},40 {60 if x > 0 else -60},50" fill="none" stroke="#0C1226" stroke-width="18" stroke-linecap="round" opacity="0.72"/>'
+    return out
+
+
+def footprints(pts, k=1.0, col=CREAM):
+    """آثار أقدام صغيرة ثلاثية الأصابع (لا أحد يملكها)."""
+    out = ""
+    n = int(len(pts) * k)
+    for i, (x, y, a) in enumerate(pts[:n]):
+        g = (f'<ellipse cx="0" cy="0" rx="9" ry="6" fill="{col}" opacity="0.55"/>'
+             + "".join(f'<circle cx="{10 + 3 * abs(j)}" cy="{j * 6}" r="3" fill="{col}" opacity="0.55"/>' for j in (-1, 0, 1)))
+        out += f'<g transform="translate({x:.0f},{y:.0f}) rotate({a:.0f})">{g}</g>'
+    return out
+
+
+def seed_creature(wake=0.0, t=0.0):
+    """البذرة العملاقة النائمة تحت العشّ؛ wake من 0 (نائمة) إلى 1 (عين مفتوحة وتوهّج)."""
+    out = ""
+    if wake > 0.3:
+        out += f'<ellipse cx="0" cy="-160" rx="{360 + 60 * wake:.0f}" ry="{220 + 40 * wake:.0f}" fill="{GLOW}" opacity="{0.10 * wake:.2f}"/>'
+    out += shape(blob(0, -160, 330, 200, seed=17, amp=0.05, n=13), SEED, 5)
+    out += shape("M-260,-250 C-120,-330 120,-330 260,-250 C140,-300 -140,-300 -260,-250Z", SEED_L, 0)
+    for x in (-200, -80, 60, 190):
+        out += line(f"M{x},-340 q{-10 if x < 0 else 10},160 0,330", 2.2, SEED_D)
+    # جذير صغير في الأعلى يتلوّى
+    out += stroke2(f"M0,-356 C20,-400 {-20 + 10 * math.sin(t * 3):.0f},-430 {10 + 14 * math.sin(t * 3):.0f},-470", 12, "#8FBF6A")
+    # العين: شقّ نائم يصبح عيناً متوهّجة
+    lid = 1 - wake
+    if wake < 0.05:
+        out += line("M-70,-170 Q0,-140 70,-170", 6)
+    else:
+        out += shape(blob(0, -170, 80, 52 * (0.2 + 0.8 * wake), seed=2, amp=0.03, n=11), GLOW, 4)
+        out += f'<ellipse cx="{10 * math.sin(t):.0f}" cy="-166" rx="14" ry="{36 * wake:.0f}" fill="{INK}"/>'
+        out += line(f"M-86,{-170 - 52 * (0.2 + 0.8 * wake) * 0.6:.0f} Q0,{-170 - 70 * wake:.0f} 86,{-170 - 52 * (0.2 + 0.8 * wake) * 0.6:.0f}", 5)
+    return out
+
+
+def nest_legs(h=1.0, t=0.0, phase=0.0):
+    """سيقان رفيعة جداً يقف عليها العشّ (h ارتفاع 0..1)."""
+    out = ""
+    L = 380 * h
+    for i, x in enumerate((-120, -40, 50, 130)):
+        sw = 30 * math.sin(t * 6 + i * 1.7 + phase)
+        knee = (x * 1.3 + sw * 0.5, -L * 0.55)
+        foot = (x * 1.5 + sw, 0)
+        d = f"M{x},{-L} Q{knee[0]:.0f},{knee[1] - 60:.0f} {knee[0]:.0f},{knee[1]:.0f} L{foot[0]:.0f},{foot[1]:.0f}"
+        out += line(d, 6 + 5, INK) + line(d, 6, SEED_L)
+        out += shape(blob(foot[0], -4, 12, 6, seed=i, amp=.04), SEED_D, 2.4)
+    return out, L
+
+
+def carving(k=1.0):
+    """نقش على جذع: رصّوص بخطوط محفورة، وتحته شمس تُشرق فوق عشّ بسيقان (= الغد)."""
+    C = "#5A3A28"
+    out = shape("M-190,330 C-196,0 -178,-400 -172,-640 L172,-640 C178,-400 196,0 190,330 Z", "#8A5E40", 5)
+    for (x, s) in ((-190, -1), (190, 1)):        # جذور
+        out += shape(f"M{x},{250} C{x + s * 40},{290} {x + s * 90},{316} {x + s * 130},{334} L{x - s * 30},{334}Z", "#8A5E40", 4)
+    for i in range(8):
+        out += line(f"M{-150 + i * 43},-640 q{(-1) ** i * 8},480 0,960", 1.6, "#6E4A32")
+    out += shape(blob(0, -60, 130, 230, seed=32, amp=0.06, n=12), "#B98A62", 3)
+    g = ""
+    # رصّوص محفوراً بخطوط مبسّطة
+    g += f'<circle cx="0" cy="-140" r="62" fill="none" stroke="{C}" stroke-width="7"/>'
+    g += f'<circle cx="-14" cy="-152" r="24" fill="none" stroke="{C}" stroke-width="5"/><circle cx="-10" cy="-150" r="6" fill="{C}"/>'
+    g += f'<circle cx="34" cy="-162" r="13" fill="none" stroke="{C}" stroke-width="4"/>'
+    g += f'<path d="M14,-130 C40,-150 92,-140 104,-112 C80,-110 50,-112 18,-112" fill="none" stroke="{C}" stroke-width="6"/>'
+    g += f'<path d="M0,-202 C10,-240 40,-250 30,-262" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round"/>'
+    g += f'<path d="M-48,-94 Q0,-70 48,-94" fill="none" stroke="{C}" stroke-width="6"/>'
+    g += f'<path d="M-16,-78 L-22,-40 M18,-78 L24,-40 M62,-110 L96,-190" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"/>'
+    # «الغد»: شمس نصف مشرقة فوق خطّ أفق + عشّ بسيقان
+    g += f'<path d="M-90,90 H90" stroke="{C}" stroke-width="5"/>'
+    g += f'<path d="M-40,90 A40,40 0 0,1 40,90" fill="none" stroke="{C}" stroke-width="6"/>'
+    for a in (-150, -120, -90, -60, -30):
+        ra = math.radians(a)
+        g += f'<path d="M{54 * math.cos(ra):.0f},{90 + 54 * math.sin(ra):.0f} L{74 * math.cos(ra):.0f},{90 + 74 * math.sin(ra):.0f}" stroke="{C}" stroke-width="4" stroke-linecap="round"/>'
+    g += f'<path d="M-50,150 Q0,180 50,150 Z M-34,166 L-44,220 M-10,172 L-12,220 M12,172 L14,220 M34,166 L44,220" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"/>'
+    out += f'<g opacity="{k:.2f}">{g}</g>'
+    return out
