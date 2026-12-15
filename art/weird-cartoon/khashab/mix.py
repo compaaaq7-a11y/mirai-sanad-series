@@ -96,6 +96,26 @@ for t, e in EVENTS:
         add(stab(164.81, 0.5, (1, 1.19, 1.41)), t, 0.35)
     elif e == "deflate":
         add(gliss(330, 165, 0.9), t, 0.18)
+    elif e == "frost_inside":
+        add(glassy(1568, 1.2), t, 0.14); add(SFX["sparkle"][:int(0.5 * SR)], t + 0.2, 0.1)
+    elif e == "basket":
+        add(noise_rustle(0.4), t, 0.25); add(pizz(SC[7], 0.3), t, 0.2)
+    elif e == "shake_basket":
+        for i in range(4):
+            add(woodblock(600 + 60 * (i % 2)), t + i * 0.08, 0.15)
+    elif e == "stick_fall":                                 # عود واحد… «طق» صغيرة
+        add(SFX["knock"][:int(0.2 * SR)], t + 0.15, 0.4); add(pizz(SC[12], 0.5), t + 0.15, 0.25)
+    elif e == "basket_drop":
+        add(SFX["knock"], t + 0.35, 0.35); add(gliss(330, 196, 0.7), t + 0.4, 0.12)
+    elif e == "toss_stick":
+        add(SFX["whoosh"][:int(0.5 * SR)], t, 0.2); add(SFX["knock"][:int(0.2 * SR)], t + 0.4, 0.3)
+    elif e == "flint_place":
+        add(SFX["knock"][:int(0.2 * SR)], t + 0.3, 0.3)
+    elif e == "strike":                                     # ضربة الصوّان + شرر
+        add(SFX["metal"][:int(0.25 * SR)], t, 0.55); add(SFX["crack"][:int(0.15 * SR)], t, 0.4)
+        add(SFX["sparkle"][:int(0.4 * SR)], t + 0.03, 0.2); add(pizz(SC[11], 0.25), t, 0.2)
+    elif e == "wisp":
+        add(hiss(0.6, 0.06), t, 1.0); add(pizz(SC[9], 0.6), t, 0.2); add(pizz(SC[12], 0.6), t + 0.3, 0.2)
     elif e in ("scrape", "scrape2"):
         for i in range(6):
             add(SFX["metal"][:int(0.12 * SR)], t + i * 0.16, 0.25)
