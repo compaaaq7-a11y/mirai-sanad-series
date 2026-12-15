@@ -1,0 +1,20 @@
+{
+ "duration": 100.0,
+ "bpm": 84,
+ "key": "A minor",
+ "time_sig": "3",
+ "base": "eerie whimsical waltz score, instrumental, music box and glass harmonica lead melody, pizzicato strings, soft harp arpeggios, muted bassoon, low cello, light triangle, clean studio production",
+ "crossfade": 0.6,
+ "ending": 1.5,
+ "seed": 3301,
+ "cues": [
+  {"name": "يقظة", "from": 0, "to": 13.0, "mood": "very quiet misty dawn, sparse glass harmonica notes, soft harp, almost silent, wondering"},
+  {"name": "النداء", "from": 13.0, "to": 22.0, "mood": "curious tiptoe walk, pizzicato strings, harp arpeggios, music box answers, light and mysterious", "structure": "[Intro]\n[Main Theme]"},
+  {"name": "البوابة", "from": 22.0, "to": 34.0, "mood": "creepy cheerful waltz, music box melody, muted bassoon oom-pah, uncanny smiling mood", "structure": "[Main Theme]"},
+  {"name": "السوق", "from": 34.0, "to": 46.0, "mood": "bustling uncanny market waltz, music box, pizzicato, glass harmonica shimmer, playful but wrong", "structure": "[Main Theme]\n[Build-up]"},
+  {"name": "الذكرى", "from": 46.0, "to": 56.0, "mood": "tender melancholic, solo music box lullaby, soft cello, nostalgic and sad"},
+  {"name": "القلب", "from": 56.0, "to": 77.0, "mood": "dark suspense, slow heartbeat bass drum ostinato, low tremolo strings, glass harmonica dissonance, growing dread", "structure": "[Build-up]\n[Climax]"},
+  {"name": "الباب", "from": 77.0, "to": 88.0, "mood": "urgent climax, fast pizzicato, rising strings, harp glissandos, music box racing", "structure": "[Climax]"},
+  {"name": "النهاية", "from": 88.0, "to": 100.0, "mood": "quiet unresolved ending, slow music box melody, glass harmonica, soft low drone, fading into silence"}
+ ]
+}

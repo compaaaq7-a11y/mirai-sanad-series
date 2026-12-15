@@ -31,7 +31,20 @@ def trunk_tree(x, y, h, w, col, seed=0):
     return f'<path d="{d}" fill="{col}"/>'
 
 
-def dawn_forest(t=0.0):
+def moon_phase(x, y, r, ph, dark):
+    """قمر بطور ph (0 محاق … 1 بدر): دائرة مضيئة يغطّيها ظلّ مُزاح. نفس الدالة للسماء ولرسوم الغرفة."""
+    b = f'<circle cx="{x}" cy="{y}" r="{r}" fill="{CREAM}" stroke="{INK}" stroke-width="{max(1.5, r / 12):.1f}"/>'
+    if ph < 1:
+        UID[0] += 1
+        b += (f'<clipPath id="mp{UID[0]}"><circle cx="{x}" cy="{y}" r="{r}"/></clipPath>'
+              f'<circle cx="{x - 2 * r * ph:.1f}" cy="{y}" r="{r}" fill="{dark}" clip-path="url(#mp{UID[0]})"/>')
+    return b
+
+
+TODAY = 0.45            # طور قمر الليلة (يظهر في سماء الفجر وتحت آخر رسم)
+
+
+def dawn_forest(t=0.0, moon=True):
     r = random.Random(5)
     b = f'<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{DAWN}"/>' \
         f'<stop offset="0.75" stop-color="{DAWN2}"/><stop offset="1" stop-color="{DAWN3}"/></linearGradient></defs>'
@@ -39,8 +52,10 @@ def dawn_forest(t=0.0):
     for i in range(16):                                   # جذوع بعيدة
         b += trunk_tree(r.randint(0, W), GROUND - 40, 900, r.randint(40, 80), "#4F7F77", seed=i)
     b += f'<rect y="{GROUND - 260}" width="{W}" height="260" fill="{DAWN3}" opacity="0.28"/>'
-    for i in range(9):                                    # جذوع قريبة
-        b += trunk_tree(60 + i * 230 + r.randint(-40, 40), GROUND + 10, 1000, r.randint(90, 140), TREE2, seed=40 + i)
+    if moon:                                              # قمر الفجر في فجوة بين الجذوع
+        b += f'<circle cx="1560" cy="170" r="74" fill="{CREAM}" opacity="0.12"/>' + moon_phase(1560, 170, 50, TODAY, DAWN)
+    for i, x in enumerate((60, 290, 520, 750, 980, 1210, 1790)):   # جذوع قريبة
+        b += trunk_tree(x + r.randint(-30, 30), GROUND + 10, 1000, r.randint(90, 130), TREE2, seed=40 + i)
     b += f'<rect y="{GROUND}" width="{W}" height="{H - GROUND}" fill="#2F4A3A"/>' + line(f"M0,{GROUND} H{W}", 4)
     for i in range(30):                                   # طحالب وعشب
         x = r.randint(0, W)
@@ -86,7 +101,7 @@ JARS = {
 }
 
 
-def memory(kind, t=0.0):
+def memory(kind, t=0.0, act=0.0):
     """المشهد الصغير المتحرّك داخل القارورة (بإحداثيات القارورة: المركز 0,-60)."""
     b = ""
     if kind == "laugh":                                   # منقار أم يضحك
@@ -106,15 +121,20 @@ def memory(kind, t=0.0):
         b += shape(blob(-12, -52, 16, 15, seed=9, amp=.05), "#FFD66B", 2.2) + f'<circle cx="-8" cy="-56" r="3" fill="{INK}"/>'
         b += shape("M2,-54 l10,2 l-10,4Z", "#F59A52", 1.6)
         b += line("M4,-44 l14,-18", 4, "#2A2A2A")
-        b += line("M10,-92 q14,-12 26,0 q-6,12 -20,8 M30,-94 l8,-2", 2.2, "#2A2A2A")   # العصفور المرسوم
+        k = 1 + 0.5 * act
+        g = line("M0,0 q14,-12 26,0 q-6,12 -20,8 M20,-2 l8,-2", 2.2 / k, "#2A2A2A") + f'<circle cx="16" cy="-3" r="{1.6 / k:.1f}" fill="#2A2A2A"/>'
+        if act > 0.4:                                     # يلتفت ويضع جناحه على الزجاج
+            g += line(f"M14,6 L{14 + 14 * act:.1f},{-4 - 4 * act:.1f}", 2.4 / k, "#2A2A2A")
+        b += place(g, 10 + 8 * act, -92 + 10 * act, k)
     elif kind == "duo":                                   # رصّوص الصغير يسلّم غُصين قارورة ويضع جناحه على منقاره
         b += shape(blob(-18, -64, 15, 16, seed=3, amp=.04), BIRD, 2.2) + shape("M-8,-66 q12,-6 18,2 q-8,4 -18,2Z", BEAK, 1.6)
         b += line("M18,-40 v-36", 6, TWIG) + shape(blob(18, -82, 8, 9, seed=5, amp=.04), TWIG, 2) + f'<circle cx="19" cy="-82" r="4" fill="{CREAM}"/>'
         b += shape("M-2,-56 h8 v10 h-8Z", GLASS, 1.4)
+        b += line(f"M-28,-56 Q{-20 + 8 * act:.1f},{-60 - 10 * act:.1f} {-12 + 8 * act:.1f},{-60 - 6 * act:.1f}", 3, BIRD_D)   # جناح يرتفع إلى المنقار
     return b
 
 
-def jar(kind="empty", t=0.0, glow=1.0, k=1.0, lid=True):
+def jar(kind="empty", t=0.0, glow=1.0, k=1.0, lid=True, act=0.0, rot=0.0):
     col = JARS[kind][0]
     UID[0] += 1
     cid = f"jar{UID[0]}"
@@ -122,12 +142,12 @@ def jar(kind="empty", t=0.0, glow=1.0, k=1.0, lid=True):
     b = f'<ellipse cx="0" cy="-50" rx="{70 * glow:.0f}" ry="{70 * glow:.0f}" fill="{col}" opacity="{0.22 * glow:.2f}"/>' if kind != "empty" else ""
     b += f'<clipPath id="{cid}"><path d="{body}"/></clipPath>'
     b += f'<path d="{body}" fill="{col}" opacity="0.55"/>'
-    b += f'<g clip-path="url(#{cid})">{memory(kind, t)}</g>'
+    b += f'<g clip-path="url(#{cid})">{memory(kind, t, act)}</g>'
     b += f'<path d="{body}" fill="none" stroke="{INK}" stroke-width="3.4"/>'
     b += line("M-34,-92 v60", 5, CREAM) .replace('stroke="', 'opacity="0.6" stroke="', 1)
     if lid:
         b += shape("M-34,-122 h68 v14 h-68Z", WOOD_L, 3) + line("M-28,-115 h56", 1.2, WOOD_D)
-    return place(b, 0, 0, k)
+    return place(b, 0, 0, k, rot=rot)
 
 
 # ------------------------------------------------------------------ أهل المدينة والحارس (يحتاجون موافقة)
@@ -186,7 +206,7 @@ def guard(t=0.0, arm=0.0, look=(0, 0), lid=0.4, smile=1.0, jar_kind="empty"):
             x = sx * (46 + i * 18)
             b += line(f"M{x},-188 v18", 1.8)
     # اليد الطويلة تمدّ القارورة، والأخرى على الجانب
-    hx, hy = 220 + 60 * arm, -230 - 30 * arm + sway
+    hx, hy = 200 + 40 * arm, -200 + 40 * arm + sway
     b += line(f"M124,-220 Q{(124 + hx) / 2:.0f},-130 {hx:.0f},{hy:.0f}", 10 + OUT, INK) + line(f"M124,-220 Q{(124 + hx) / 2:.0f},-130 {hx:.0f},{hy:.0f}", 10, GOLD_D)
     b += place(jar(jar_kind, t, k=0.7), hx, hy + 40)
     b += shape(blob(hx, hy, 16, 14, seed=2, amp=.05), GOLD, 3)
@@ -208,8 +228,6 @@ def crowd(x0, x1, y, rows=3, t=0.0, seed=1, look=(0, 0), k=0.8, shade=WOOD_D):
             x = x0 + (i + 0.5) * (x1 - x0) / n + r.uniform(-14, 14)
             g += place(townsfolk(r.randint(0, 5), t + r.random() * 6, look=look), x, yy, kk * r.uniform(0.9, 1.08))
         b += g
-        if row:                                           # الصفوف الخلفية أغمق (عمق)
-            b += f'<rect x="{x0 - 80}" y="{yy - 220 * kk:.0f}" width="{x1 - x0 + 160}" height="{240 * kk:.0f}" fill="{shade}" opacity="0.22"/>'
     return b
 
 
@@ -253,36 +271,37 @@ def city_inside(t=0.0):
 def shelf(x, y, kinds, t=0.0, k=1.0):
     b = shape(f"M{x - 20},{y} h{len(kinds) * 120 + 40} v22 h{-(len(kinds) * 120 + 40)}Z", WOOD_L, 3)
     for i, kd in enumerate(kinds):
-        b += place(jar(kd, t + i, k=0.8 * k), x + 60 + i * 120, y)
+        if kd:
+            b += place(jar(kd, t + i, k=0.8 * k), x + 60 + i * 120, y)
     return b
 
 
 # ------------------------------------------------------------------ غرفة القلب
-def heart_room(t=0.0, squeeze=0.0):
-    """قلب الشجرة: جدران تنضغط، رسوم قديمة لشخصيتين تشبهانهما، تحت كلٍّ منها «تاريخ» = طور القمر
-    (هلال ← تربيع ← بدر ...)، وآخرها طور قمر الليلة. وفي الوسط بابٌ ينبض كالقلب."""
-    pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi * 1.1) ** 8
-    b = f'<rect width="{W}" height="{H}" fill="#3A1420"/>'
-    inset = 120 * squeeze
-    b += shape(f"M{inset},{inset} L{W - inset},{inset} L{W - inset},{H - inset} L{inset},{H - inset}Z", "#5A2230", 6)
+DRAW_X = [200, 440, 680, 1240, 1480, 1720]
+DRAW_Y = [250, 330, 250, 330, 250, 330]
+PHASES = [0.05, 0.2, 0.9, 0.7, 0.3, TODAY]
+
+
+def heart_room(t=0.0, squeeze=0.0, pulse_rate=1.1, glow=0.0):
+    """قلب الشجرة: جدران تنضغط، رسوم قديمة لشخصيتين تشبهانهما، تحت كلٍّ منها «تاريخ» = طور القمر،
+    وآخرها طور قمر الليلة (TODAY). وفي الوسط بابٌ ينبض كالقلب."""
+    pulse = (0.5 + 0.5 * math.sin(t * 2 * math.pi * pulse_rate)) ** 6
+    b = f'<rect width="{W}" height="{H}" fill="#24080F"/>'
+    inset = 170 * squeeze
+    b += shape(f"M{inset},{inset * 0.6} L{W - inset},{inset * 0.6} L{W - inset},{H} L{inset},{H}Z", "#5A2230", 6)
     for i in range(10):                                   # عروق على الجدران
-        x = 120 + i * 180
-        b += line(f"M{x},{inset} q30,200 -20,400 q-30,200 10,{H - 2 * inset - 400}", 3, HEART_D)
-    # الرسوم القديمة في صفّين
+        x = inset + 120 + i * (W - 2 * inset - 240) / 9
+        b += line(f"M{x:.0f},{inset * 0.6:.0f} q30,200 -20,400 q-30,200 10,{H - 400:.0f}", 3, HEART_D)
     for i in range(6):
-        x = 220 + i * 260 if i < 3 else 220 + (i - 3) * 260 + 1000
-        x = [200, 440, 680, 1240, 1480, 1720][i]
-        y = 250 if i % 2 == 0 else 330
-        b += shape(f"M{x - 90},{y - 110} h180 v200 h-180Z", PAPER, 3)
-        b += line(f"M{x - 50},{y + 20} q-10,-50 20,-60 q26,0 20,34 q-6,26 -40,26Z M{x - 4},{y - 12} q20,-4 28,6", 2.6, PENCIL)   # رصّوص
-        b += line(f"M{x + 46},{y + 50} v-80 M{x + 46},{y - 40} a12,14 0 1,1 0.1,0", 3, "#6B3E2A")                                  # غُصين
-        ph = i / 5                                         # طور القمر = التاريخ
-        b += f'<circle cx="{x}" cy="{y + 70}" r="13" fill="{CREAM}" stroke="{INK}" stroke-width="2"/>'
-        b += f'<circle cx="{x + 26 * ph - 14:.0f}" cy="{y + 70}" r="13" fill="{PAPER}"/>' if ph < 1 else ""
-    # الباب النابض
+        x = DRAW_X[i] + (inset * 0.8 if DRAW_X[i] < 960 else -inset * 0.8)
+        y = DRAW_Y[i] + inset * 0.3 + 3 * squeeze * math.sin(t * 20 + i)
+        b += shape(f"M{x - 90:.0f},{y - 110:.0f} h180 v200 h-180Z", PAPER, 3)
+        b += line(f"M{x - 50:.0f},{y + 20:.0f} q-10,-50 20,-60 q26,0 20,34 q-6,26 -40,26Z M{x - 4:.0f},{y - 12:.0f} q20,-4 28,6", 2.6, PENCIL)
+        b += line(f"M{x + 46:.0f},{y + 50:.0f} v-80 M{x + 46:.0f},{y - 40:.0f} a12,14 0 1,1 0.1,0", 3, "#6B3E2A")
+        b += moon_phase(round(x), round(y + 70), 14, PHASES[i], PAPER)
     s = 1 + 0.05 * pulse
     door = "M-120,0 L-120,-260 Q-120,-340 0,-360 Q120,-340 120,-260 L120,0Z"
-    b += f'<ellipse cx="960" cy="{GROUND - 180}" rx="{220 * s:.0f}" ry="{260 * s:.0f}" fill="{HEART}" opacity="{0.15 + 0.2 * pulse:.2f}"/>'
+    b += f'<ellipse cx="960" cy="{GROUND - 180}" rx="{220 * s:.0f}" ry="{260 * s:.0f}" fill="{HEART}" opacity="{0.15 + 0.25 * pulse + 0.2 * glow:.2f}"/>'
     g = shape(door, HEART, 5)
     for d in ("M-90,-40 q40,-80 -10,-160 q-20,-60 40,-120", "M80,-20 q-50,-90 0,-170 q30,-50 -20,-110", "M-20,-10 q20,-120 10,-300"):
         g += line(d, 4, HEART_D)
@@ -292,9 +311,25 @@ def heart_room(t=0.0, squeeze=0.0):
     return b
 
 
-def drawn_door(k=1.0, x=0, y=0):
+def cage_drawing(k, x, y, s=1.0):
+    """رسم يظهر وحده على الجدار بخطّ قلم رصّوص: غُصين داخل قفص (k = نسبة الظهور)."""
+    paths = ["M0,0 v-160 M0,-160 a16,18 0 1,1 0.1,0 M-4,-178 a3,3 0 1,1 0.1,0 M0,-196 v-20 l-16,-14 M0,-214 l14,-20 M-16,-230 q-10,-8 -18,0 M14,-234 q6,-12 14,-6",   # غُصين
+             "M-30,-90 l-24,-20 M30,-90 l24,-24 M-10,0 l-16,30 M10,0 l16,30",
+             "M-90,40 Q-90,-260 0,-270 Q90,-260 90,40 Z",                                          # القفص
+             "M-60,40 V-210 M-30,40 V-250 M30,40 V-250 M60,40 V-210 M0,-270 v-30 a14,14 0 1,1 0.1,0"]
+    b = ""
+    for i, d in enumerate(paths):
+        u = max(0.0, min(1.0, k * len(paths) - i))
+        if u > 0:
+            col = "#7A4A2E" if i < 2 else PENCIL
+            b += f'<path d="{d}" fill="none" stroke="{col}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{100 * u:.1f} 100"/>'
+    return place(b, x, y, s)
+
+
+def drawn_door(k=1.0, x=0, y=0, glow=0.0):
     """الباب الذي يرسمه رصّوص بالقلم على الجدار (خطّ مضيء يتقدّم بنسبة k)."""
     d = "M-110,0 L-110,-250 Q-110,-320 0,-330 Q110,-320 110,-250 L110,0"
     L = 1100
-    return place(f'<path d="{d}" fill="none" stroke="{HONEY}" stroke-width="16" opacity="0.35" stroke-dasharray="{L * k:.0f} {L}"/>'
+    fill = f'<path d="{d}Z" fill="{HONEY}" opacity="{0.85 * glow:.2f}"/>' if glow > 0 else ""
+    return place(fill + f'<path d="{d}" fill="none" stroke="{HONEY}" stroke-width="16" opacity="0.35" stroke-dasharray="{L * k:.0f} {L}"/>'
                  f'<path d="{d}" fill="none" stroke="{PAPER}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{L * k:.0f} {L}"/>', x, y)
