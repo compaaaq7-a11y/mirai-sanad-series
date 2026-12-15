@@ -12,6 +12,7 @@ HK, HTK = 0.82, 0.66          # المقاس داخل القاعة
 FY = 900                       # أرض القاعة
 WELL = 960
 RIM = GROUND + 20 - 158       # سطح حافة البئر
+RIMF = GROUND + 20 - 134      # الحافة الأمامية (حيث يقف من يقفز)
 DOOR = (1360, FY)             # الباب المرسوم في القاعة
 SQDOOR = (1440, GY)           # الباب نفسه في الساحة
 CREA = 1580                   # مكان المخلوق في القاعة
@@ -144,22 +145,21 @@ def scene_village(t):
                     armR=(100, -60), pencil=-20)
     elif t < 19.4:                                         # يلتفت إلى غُصين وهو يقرّب عينه
         pose = Pose(crest=0.6, brow=1, mouth="none", look=(1, -0.1), pupil=0.2, armR=(100, -60), pencil=-20)
-    elif t < 19.9:                                         # يقفز إلى الحافة
+    elif t < 19.9:                                         # يقفز إلى منتصف الحافة الأمامية (القلم تحت جناحه)
         u = rng(t, 19.4, 19.9)
-        bx, by = lerp(700, 860, u), lerp(GY, RIM, u) - 70 * math.sin(math.pi * u)
-        pose = Pose(crest=1.0, brow=1, mouth="grit", look=(1, 0.4), pupil=0.15, ankles=[(-30, -24), (34, -24)])
+        bx, by = lerp(700, WELL, u), lerp(GY, RIMF, u) - 80 * math.sin(math.pi * u)
+        pose = Pose(crest=0.8, brow=1, mouth="grit", look=(1, 0.4), pupil=0.15, ankles=[(-30, -24), (34, -24)], pencil=-160, pencil_in="L")
     elif t < 20.4:                                         # ينظر إلى الأسفل حيث يختفي الحبر
-        bx, by = 860, RIM
-        pose = Pose(crest=0.9, brow=1, mouth="none", look=(1, 1), pupil=0.14, tilt=14)
-    else:                                                  # يقفز إلى الداخل
-        u = rng(t, 20.4, 20.9)
-        bx, by = lerp(860, 930, u), RIM - 30 * math.sin(math.pi * min(1, u * 1.6)) + 260 * max(0, u - 0.35)
-        pose = Pose(crest=1.0, brow=1, mouth="open", look=(1, 1), pupil=0.15, ankles=[(-30, -24), (34, -24)])
-    inside = t >= 20.4
-    if t < 21.4:
-        items.append((3 if inside else 2, B(bx, pose, t, y=by, op=1 - rng(t, 20.7, 20.95))))
+        bx, by = WELL, RIMF
+        pose = Pose(crest=0.7, brow=1, mouth="none", look=(0.3, 1), pupil=0.14, pencil=-160, pencil_in="L")
+    else:                                                  # يقفز إلى الداخل: يختفي خلف الحافة الأمامية
+        u = rng(t, 20.4, 20.85)
+        bx, by = WELL, RIMF - 40 * math.sin(math.pi * min(1, u * 2.2)) + 340 * max(0, u - 0.45) / 0.55
+        pose = Pose(crest=1.0, brow=1, mouth="open", look=(0, 1), pupil=0.15, ankles=[(-30, -24), (34, -24)], pencil=-160 + 60 * rng(t, 20.4, 20.55), pencil_in="L")
+    if t < 20.9:
+        items.append((3 if t >= 19.4 else 2, B(bx, pose, t, y=by)))
     # ---------------- غُصين
-    gk = [(0, 530), (11.2, 530), (13.0, 1200), (20.2, 1200), (20.6, 1080)]
+    gk = [(0, 530), (11.2, 530), (13.0, 1250), (20.5, 1250), (20.9, 1190)]
     gx, mv, ph = walking(t, gk, 1.8)
     gy = GY
     w = twig_walk(ph, 0.8) if mv else {}
@@ -170,31 +170,36 @@ def scene_village(t):
         gp = Pose(leaves=0.0, look=(1, 0.3), lid=0.0, pupil=0.18, dy=-10 * pulse(t, 10.5, 10.8), armL=(-60, -160), armR=(70, -170))
     elif t < 13.0:
         gp = PW(w, leaves=0.2, look=(1, 0), lid=0.1)
-    elif t < 20.2:                                         # ينحني ويقرّب عينه من الماء كثيراً (لقطة كوميدية)
+    elif t < 20.5:                                         # ينحني ويقرّب عينه من الماء كثيراً (لقطة كوميدية)
         lean = rng(t, 16.9, 17.5) * (1 - rng(t, 19.0, 19.6))
         gp = Pose(leaves=0.3 + 0.5 * lean, look=(1, 0.6 + 0.4 * lean), lid=0.0, pupil=0.3 - 0.14 * lean, tilt=24 * lean + 4,
                   armR=(110, -150) if 18.6 < t < 19.4 else (84, -190))
         gflip = True
-    elif t < 21.0:                                         # يركض ثم يقفز وعينه مغمضة
+    elif t < 20.9:                                         # ينتظر قليلاً ثم يركض نحو البئر
         gp = PW(w, leaves=1.0, look=(-1, 0.4), lid=0.0, pupil=0.15)
         gflip = True
-        if t > 20.6:
-            u = rng(t, 20.6, 21.0)
-            gx, gy = lerp(1080, 1000, u), lerp(GY, RIM, u) - 60 * math.sin(math.pi * u)
-            gp = Pose(leaves=1.0, look=(-1, 0.4), lid=1.0, ankles=[(-34, -70), (34, -70)])
-    else:
-        u = rng(t, 21.0, 21.35)
-        gx, gy = 1000, RIM + 240 * u
+    elif t < 21.15:                                        # يقفز إلى الحافة بعد أن اختفى رصّوص
+        u = rng(t, 20.9, 21.15)
+        gx, gy = lerp(1190, WELL + 60, u), lerp(GY, RIMF, u) - 60 * math.sin(math.pi * u)
+        gp = Pose(leaves=1.0, look=(-1, 0.6), lid=0.0, pupil=0.12, ankles=[(-34, -70), (34, -70)])
+        gflip = True
+    else:                                                  # يغمض عينه ويقفز
+        u = rng(t, 21.15, 21.4)
+        gx, gy = WELL + 60, RIMF - 30 * math.sin(math.pi * min(1, u * 2.5)) + 360 * max(0, u - 0.4) / 0.6
         gp = Pose(leaves=1.0, lid=1.0, armL=(-70, -320), armR=(80, -320))
         gflip = True
     if t < 21.4:
-        items.append((3 if t >= 21.0 else 1, G(gx, gp, t, y=gy, flip=gflip, op=1 - rng(t, 21.2, 21.38))))
+        items.append((3 if t >= 20.9 else 1, G(gx, gp, t, y=gy, flip=gflip)))
     items.sort(key=lambda i: i[0])
     b += "".join(s for k, s in items if k < 3)
     if t < 11.0:
         b += barrel(400, GY, 1.7)
-    if t >= 20.4:
-        b += "".join(s for k, s in items if k >= 3) + well_front(WELL)
+    top = [s for k, s in items if k >= 3]
+    if top:                                                # من يقف على الحافة أو يقفز: يُقصّ تحت الحافة الأمامية
+        y0, y1 = GROUND + 20 - 152, GROUND + 20 - 128
+        clip = (f'<clipPath id="wc"><path d="M-100,-100 H{W + 100} V{H + 100} H{WELL + 190} V{y0} '
+                f'Q{WELL},{y1 + 22} {WELL - 190},{y0} V{H + 100} H-100Z"/></clipPath>')
+        b += f'<defs>{clip}</defs><g clip-path="url(#wc)">{"".join(top)}</g>'
     return b
 
 
@@ -565,7 +570,7 @@ EVENTS = sorted([
     (0.0, "night"), (0.6, "folk_steps"), (4.4, "door_close"), (4.8, "door_close"),
     (4.6, "bell"), (5.6, "bell"), (6.6, "bell"), (7.6, "bell"),
     (5.4, "windows"), (9.3, "stain"), (10.4, "shock"), (11.0, "walk"), (12.8, "lean"), (15.0, "water"), (17.0, "twig_lean"),
-    (18.7, "ripple"), (19.4, "hop"), (20.4, "dive"), (20.6, "hop"), (21.0, "dive"), (21.4, "hall"), (21.6, "stairs"),
+    (18.7, "ripple"), (19.4, "hop"), (20.4, "dive"), (20.9, "hop"), (21.25, "dive"), (21.4, "hall"), (21.6, "stairs"),
     (24.4, "faces"), (27.6, "rustle"), (30.2, "rise"), (33.0, "eyes"), (35.4, "eyes2"), (36.6, "flick"), (38.8, "point"), (40.6, "point2"),
     (43.0, "hide"), (43.6, "folk_down"), (46.4, "elder_down"), (48.4, "erase"), (49.6, "absorb"), (51.8, "folk_up"),
     (56.4, "feather"), (59.0, "own_feather"), (61.0, "feather_hit"), (62.0, "raise"), (62.6, "hold"), (64.4, "point_up"),
