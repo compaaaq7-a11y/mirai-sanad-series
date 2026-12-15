@@ -380,3 +380,41 @@ def sharp_stone(x, y, rot=0.0, k=1.0):
     b += shape("M-30,-30 L-4,-50 L18,-40 L-6,-30Z", STONE_L, 0)
     b += line("M18,-40 L52,-12", 4, "#E6E2F0")
     return place(b, x, y, k, rot=rot)
+
+
+def basket(x, y, rot=0.0, k=1.0):
+    """سلة حطب منسوجة (مركزها عند المقبض العلوي)."""
+    b = shape("M-56,0 C-60,40 -44,84 -36,90 L36,90 C44,84 60,40 56,0Z", "#7A5A3E", 3.6)
+    for i in range(1, 4):
+        b += line(f"M{-56 + 4 * i},{22 * i} C-20,{22 * i + 8} 20,{22 * i - 6} {56 - 4 * i},{22 * i}", 2.2, "#4E3826")
+    for j in range(-2, 3):
+        b += line(f"M{j * 20},4 L{j * 14},86", 1.6, "#4E3826")
+    b += shape("M-62,-6 C-30,-14 30,-14 62,-6 L60,8 C30,2 -30,2 -60,8Z", "#946E4C", 3.2)
+    b += line("M-40,-4 C-34,-56 34,-56 40,-4", 6 + OUT, INK) + line("M-40,-4 C-34,-56 34,-56 40,-4", 6, "#946E4C")
+    return place(b, x, y, k, rot=rot)
+
+
+def stick(x, y, ang=0.0, k=1.0):
+    """عود حطب صغير: آخر قطعة خشب."""
+    b = shape("M-46,-7 C-20,-11 20,-4 46,-7 L48,6 C20,9 -20,4 -46,7Z", WOOD, 3.2)
+    b += line("M14,-6 l10,-14 l6,4", 3, INK) + shape("M24,-20 l10,-4 l-2,10Z", "#5ED69B", 2)
+    return place(b, x, y, k, rot=ang)
+
+
+def frost_mouth(x, y, k=1.0, a=1.0):
+    """صقيع داخل فم المدفأة: طبقة زرقاء على القاع وجليد يتدلّى من الأسنان."""
+    if a <= 0:
+        return ""
+    b = shape("M-120,-64 Q-60,-112 0,-96 Q60,-114 120,-64Z", FROST, 2.6)
+    b += line("M-90,-80 q20,-8 40,0 M10,-94 q24,-8 46,2", 2, FROST_D)
+    for (tx, ty, h_) in ((-110, -178, 40), (-62, -192, 54), (-18, -216, 34), (32, -190, 60), (78, -188, 42)):
+        b += shape(f"M{tx - 8},{ty} L{tx + 8},{ty} L{tx + 1},{ty + h_}Z", "#DDE6FF", 2)
+    for (sx, sy) in ((-70, -140), (40, -150), (-10, -170), (90, -120)):
+        b += line(f"M{sx - 8},{sy} h16 M{sx},{sy - 8} v16 M{sx - 6},{sy - 6} l12,12 M{sx + 6},{sy - 6} l-12,12", 2, "#DDE6FF")
+    return f'<g opacity="{min(1, a):.2f}">{place(b, x, y, k)}</g>'
+
+
+def spark(x, y, s=1.0, op=1.0):
+    """شرارة نجمية كبيرة واضحة."""
+    d = " ".join(f"{'M' if i == 0 else 'L'}{x + (14 if i % 2 == 0 else 5) * s * math.cos(i * math.pi / 4):.0f},{y + (14 if i % 2 == 0 else 5) * s * math.sin(i * math.pi / 4):.0f}" for i in range(8)) + "Z"
+    return f'<path d="{d}" fill="{FIRE3}" stroke="{FIRE1}" stroke-width="2.4" opacity="{op:.2f}"/>'

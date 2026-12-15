@@ -11,6 +11,10 @@ EY = 884                         # أرض الخارج
 BK, TK = 1.0, 0.85
 CHX = 540                        # الكرسي
 PILE = 1600                      # كومة الصقيع تحت النافذة
+BASK = (665, GY - 232)           # سلة الحطب معلّقة على مسمار
+FLINT = (982, GY - 34)           # حجر الصوّان على حافة فم المدفأة
+STICK = (STOVEX - 20, GY - 80)   # العود الأخير داخل الفم
+STRIKES = (21.0, 21.7, 22.4, 44.6, 45.3, 46.0)
 CAB = (960, 870, 1.0)            # الكوخ من الخارج
 
 
@@ -84,6 +88,20 @@ def G(x, pose, t, y=GY, k=TK, op=1.0, flip=False, rot=0.0):
     return s if op >= 1 else f'<g opacity="{max(0, op):.3f}">{s}</g>'
 
 
+def strike_hit(t):
+    return max([0.0] + [max(0.0, 1 - abs(t - s_) / 0.22) for s_ in STRIKES])
+
+
+def flint_neck(bx, by, flip, k, op=1.0):
+    """حجر الصوّان معلّق بخيط على صدر رصّوص."""
+    d = -1 if flip else 1
+    nx, ny = bx + d * 4 * k, by - 104 * k
+    sx, sy = bx + d * 26 * k, by - 58 * k
+    s_ = line(f"M{nx:.0f},{ny:.0f} Q{(nx + sx) / 2 - d * 10:.0f},{(ny + sy) / 2:.0f} {sx:.0f},{sy - 14 * k:.0f}", 2.6, INK)
+    s_ += sharp_stone(sx, sy, 0, 0.8 * k)
+    return s_ if op >= 1 else f'<g opacity="{max(0, op):.3f}">{s_}</g>'
+
+
 def dusty(t):
     """كم الغبار/السخام على الوجهين."""
     return 0.4 * rng(t, 16.4, 17.2) + 0.3 * rng(t, 25.0, 25.8) + 0.3 * rng(t, 61.6, 62.4)
@@ -133,6 +151,7 @@ def scene_out(t):
         items.append((1, G(tx + sh, P(tw, leaves=0.15, look=(1, -0.1), lid=0.35, pupil=0.2, armL=(-60, -150), armR=armR), t, y=EY, k=0.72, op=top)))
         items.append((2, B(bx + sh, P(bw, crest=0.2, brow=1, mouth="grit", look=(1, 0), lid=0.25, pupil=0.2, armR=(96, -70), pencil=-40), t,
                            y=EY, k=0.85, op=bop)))
+        items.append((2.05, flint_neck(bx + sh, EY, False, 0.85, bop)))
     else:
         if t < 110.0:                                      # يندفعان من الباب المشتعل إلى الأمام
             u = rng(t, 108.7, 109.9)
@@ -199,7 +218,7 @@ def stove_state(t):
     fire = 0.28 * rng(t, 46.8, 47.2) + 0.5 * rng(t, 48.2, 49.6)
     fire = fire * (1 - rng(t, 60.0, 60.4)) + 0.3 * rng(t, 80.0, 80.4) * (1 - 0.5 * rng(t, 104.0, 106.0))
     coal = rng(t, 60.2, 61.0) * (1 - rng(t, 80.0, 80.4))
-    ash = 1.0 if t < 43.6 else 0.0
+    ash = 0.0
     smoke = 0.3 * fire + 0.8 * pulse(t, 60.0, 61.6) + 0.9 * rng(t, 92.0, 93.0) * (1 - rng(t, 96.0, 98.0))
     return door, fuel, fire, coal, ash, smoke
 
@@ -241,9 +260,23 @@ def scene_in(t):
     window = rng(t, 95.0, 95.6)
     b = cabin_in(t, door=max(0, min(1, door_state(t))), window=window, warm=min(1, fire * 1.6 + 0.8 * fl_floor(t)), fire_world=0.0)
     b += stove(STOVEX, GY, 1.0, door=door, fire=fire, coal=coal, t=t, ash=ash, smoke=smoke)
+    b += frost_mouth(STOVEX, GY, 1.0, 1 - rng(t, 46.8, 47.6))
+    if 20.2 <= t < 60.2:                                   # العود الأخير
+        b += stick(*STICK, -8, 0.9)
+        if 22.6 <= t < 25.2:                               # جمرة ضئيلة وخيط دخان… ثم تنطفئ بالنفخ
+            g_ = rng(t, 22.6, 23.0) * (1 - rng(t, 25.0, 25.2))
+            b += ember(STICK[0] + 20, STICK[1] - 4, g_, t, r=7)
+            b += smoke_arms(STICK[0] + 20, STICK[1] - 10, t, 0.3 * g_, n=1)
+    if t < 17.9:                                           # السلة على مسمارها
+        b += line(f"M{BASK[0]},{BASK[1] - 30} l0,-10", 5, INK) + basket(BASK[0], BASK[1], 0, 0.75)
+    elif t >= 19.0 and t < 100:
+        u = rng(t, 19.0, 19.4)
+        b += basket(lerp(700, 690, u), lerp(GY - 220, GY - 40, u * u), 180, 0.75)
     if fuel > 0:                                           # الخشب داخل الفم
         for i, (lx, a) in enumerate(((-40, 12), (30, -16), (0, 4))):
             b += plank(STOVEX + lx, GY - 84 - 10 * i, a, 90, 0.9 * fuel)
+    if fire > 0 and t < 60.4:                              # اللهب فوق الخشب
+        b += flame(STOVEX - 6, GY - 88, 1.05 * fire, t)
     # الكرسي وبقاياه
     if t < 33.3:
         b += chair(CHX, GY, 1.2)
@@ -263,7 +296,7 @@ def scene_in(t):
     tp["bag"] = not (105.4 <= t < 106.8)
     if tmv and (TKEYS_dir(t, TKEYS) < 0):
         tflip = True
-    if 6.0 <= t < 8.6:
+    if 6.0 <= t < 8.6 or 17.4 <= t < 19.8:
         tflip = True
     ty = GY
     trot = 0.0
@@ -304,11 +337,18 @@ def scene_in(t):
         by = GY - 260 * pulse(t, 107.5, 108.2)
     bop = 1 - rng(t, 108.4, 108.7)
     items.append((2, B(bx - shiver, bp, t, flip=bflip, y=by, rot=brot, op=bop)))
+    if t < 20.2:
+        items.append((2.05, flint_neck(bx - shiver, by, bflip, BK, bop)))
+    elif t < 20.6:                                         # ينزعه ويضعه على حافة الفم
+        u = sm(rng(t, 20.2, 20.6))
+        items.append((2.05, sharp_stone(lerp(bx - 26, FLINT[0], u), lerp(by - 58, FLINT[1], u) - 40 * math.sin(math.pi * u), 0, lerp(0.8, 1.1, u))))
     bpos = (bx, by)
     # ---- الغبار والسخام على الوجهين
     da = dusty(t)
     if t < 108.6 and not (86.0 <= t < 89.6):
         items.append((3, dust_on(tx, ty - 250 * TK, TK, t, 2, da) + dust_on(bx, by - 150, 1.0, t, 3, da + 0.4 * rng(t, 61.6, 62.2))))
+    if t >= 20.6:                                          # الصوّان أمام القلم
+        items.append((2.5, sharp_stone(*FLINT, 0, 1.1)))
     items += props(t, tpos, bpos, bflip)
     b += "".join(s for _, s in sorted(items, key=lambda i: i[0]))
     # ---- النار على الأرض، البخار، الدخان، العاصفة
@@ -325,8 +365,6 @@ def scene_in(t):
         if t >= 104.4:
             b += steam(CHX + 60, GY - 120, t, 1.4 * rng(t, 104.4, 104.9))
     b += smoke_room(t, 0.9 * rng(t, 92.0, 95.0) * (1 - 0.7 * rng(t, 95.6, 98.0)) + 0.6 * rng(t, 103.0, 106.0))
-    if 16.2 <= t < 19.0:
-        b += ash_cloud(STOVEX, GY - 180, t, 0.62 * rng(t, 16.2, 16.7) * (1 - rng(t, 17.8, 19.0)))
     if 25.0 <= t < 29.0:
         b += ash_cloud(STOVEX - 40, GY - 200, t, 0.95 * rng(t, 25.0, 25.5) * (1 - rng(t, 27.6, 29.0)))
     if 33.3 <= t < 34.6:
@@ -369,15 +407,34 @@ def twig_pose(t, tw):
     if t < 16.2:                                           # يطلّ داخل المدفأة
         lean = rng(t, 14.0, 14.8)
         return P(leaves=0.8, look=(1, 0.6 * lean), lid=0.0, pupil=0.16, tilt=16 * lean, armL=(-60, -150), armR=(84, -170))
-    if t < 20.0:                                           # مغبّر، خيبة
-        return P(leaves=0.1, look=(1, 0), lid=0.5, pupil=0.2, tilt=16 * (1 - rng(t, 16.8, 17.6)), armL=(-50, -140), armR=(50, -140))
-    if t < 25.0:                                           # ينفخ الرماد
+    if t < 17.4:                                           # فارغة متجمّدة… خيبة
+        return P(leaves=0.1, look=(1, 0.3), lid=0.5, pupil=0.2, tilt=16 * (1 - rng(t, 16.6, 17.2)), armL=(-50, -140), armR=(50, -140))
+    if t < 18.0:                                           # يلتفت إلى سلة الحطب ويأخذها
+        u = rng(t, 17.5, 17.9)
+        return P(leaves=0.5, look=(1, -0.5), lid=0.0, pupil=0.16, armL=(-50, -150), armR=lerp((60, -150), (88, -272), u))
+    if t < 19.0:                                           # يقلبها وينفضها: عود واحد فقط
+        u = rng(t, 18.0, 18.4)
+        shake = 8 * math.sin(t * 30) * rng(t, 18.3, 18.5) * (1 - rng(t, 18.7, 18.9))
+        return P(leaves=0.6, look=(0.8, 0.2) if t < 18.6 else (0.6, 0.9), lid=0.0, pupil=0.16,
+                 armR=(lerp(88, 70, u), lerp(-272, -300, u) + shake), armL=(lerp(-50, 40, rng(t, 18.4, 18.7)), lerp(-150, -190, rng(t, 18.4, 18.7))))
+    if t < 19.8:                                           # يحدّق في العود الوحيد
+        return P(leaves=0.15 + 0.6 * rng(t, 19.5, 19.8), look=(0.6, 0.9), lid=0.45 * (1 - rng(t, 19.5, 19.8)), pupil=0.22,
+                 armR=(50, -150), armL=(40, -190))
+    if t < 20.4:                                           # يرميه في المدفأة
+        throw = rng(t, 19.8, 20.2)
+        return P(leaves=0.8, look=(1, 0.4), pupil=0.16, armL=(-50, -150), armR=lerp((40, -170), (96, -220), throw))
+    if t < 23.6:                                           # يراقب الشرر بلهفة
+        hope = rng(t, 22.6, 23.0)
+        return P(leaves=0.6 + 0.4 * hope, look=(1, 0.6), lid=0.0, pupil=0.16 + 0.04 * hope, tilt=8 + 4 * hope, armL=(-60, -150), armR=(70, -160))
+    if t < 25.0:                                           # ينفخ… بقوة زائدة
         return P(leaves=0.6, look=(1, 0.5), lid=0.0, pupil=0.16, tilt=14 + 3 * math.sin(t * 6), armL=(-60, -150), armR=(70, -160))
     if t < 30.0:                                           # يسعل بصمت
         cough = abs(math.sin(t * 7)) * (1 - rng(t, 28.4, 29.4))
         return P(leaves=0.3, look=(-0.4, 0.4), lid=0.7, lid2=1.0, pupil=0.2, tilt=-6 + 10 * cough, dy=6 * cough, armL=(-40, -170), armR=(40, -170))
     if t < 32.6:
-        return P(tw, leaves=0.7, look=(-1, 0) if t > 30.8 else (-1, 0.3), lid=0.0, pupil=0.16, **hold)
+        # ينظر إلى الكرسي، ثم إلى المدفأة، ثم إلى الكرسي: فكرة!
+        lk = (-1, 0.2) if t < 30.4 else (1, 0.5) if t < 30.75 else (-1, 0)
+        return P(tw, leaves=0.3 + 0.7 * rng(t, 30.6, 30.8), look=lk, lid=0.0, pupil=0.16 - 0.04 * rng(t, 30.6, 30.8), **hold)
     if t < 33.6:                                           # يقفز ويجلس فينهار الكرسي
         return P(leaves=1.0, look=(1, 0.3), lid=0.2, pupil=0.18, dy=40 * rng(t, 33.0, 33.2), ankles=[(-50, -36), (40, -36)], armL=(-80, -220), armR=(80, -220))
     if t < 35.0:                                           # يزحف من تحته
@@ -462,9 +519,14 @@ def bird_pose(t, bw):
     if t < 20.0:
         return P(crest=0.15, brow=1, mouth="none", look=(1, 0.0), lid=0.5, pupil=0.2, tilt=10 * (1 - rng(t, 16.8, 17.6)), pencil=-130, pencil_in="L",
                  armR=(96, -60)), True
-    if t < 25.0:                                           # يحكّ القلم بالحجر
-        dig = math.sin(t * 12)
-        return P(crest=0.7, brow=-1, mouth="grit", look=(1, 0.9), pupil=0.18, armR=(104, -56 + 10 * dig), pencil=34 + 14 * dig, tilt=6), True
+    if t < 20.6:
+        return P(crest=0.15 + 0.7 * rng(t, 19.8, 20.2), brow=1, mouth="none", look=(1, 0.6), lid=0.5 * (1 - rng(t, 19.8, 20.1)), pupil=0.2,
+                 tilt=6 * rng(t, 20.1, 20.4), pencil=-130, pencil_in="L", armR=(96, -60)), True
+    if t < 23.6:                                           # يضرب القلم بحجر الصوّان
+        h = strike_hit(t)
+        return P(crest=0.8, brow=-1, mouth="grit", look=(1, 0.8), pupil=0.18, armR=(104, -80 - 14 * (1 - h)), pencil=lerp(-22, 10, h), tilt=4), True
+    if t < 25.0:
+        return P(crest=0.9, brow=1, mouth="none", look=(1, 0.6), pupil=0.18, tilt=4, armR=(100, -80), pencil=-130, pencil_in="L"), True
     if t < 30.0:
         cough = abs(math.sin(t * 7 + 1)) * (1 - rng(t, 28.4, 29.4))
         return P(crest=0.4, brow=1, mouth="none", look=(1, 0.4), lid=0.7, lid2=1.0, pupil=0.2, tilt=-8 + 10 * cough, dy=5 * cough,
@@ -486,9 +548,9 @@ def bird_pose(t, bw):
         return P(crest=1.0, brow=1, mouth="open", look=(1, -0.4), pupil=0.1, tilt=-12 * f, dy=6 * f, armR=(100, -110), pencil=-130, pencil_in="L"), True
     if t < 44.2:
         return P(bw, crest=0.8, brow=1, mouth="none", look=(1, 0.2), pupil=0.18, armR=(110, -90) if t > 43.4 else (100, -80), pencil=-130, pencil_in="L"), t >= 43.2
-    if t < 47.0:                                           # يحكّ الفحم حتى الشرارة
-        dig = math.sin(t * 14)
-        return P(crest=0.8, brow=-1, mouth="grit", look=(1, 0.8), pupil=0.18, armR=(104, -56 + 10 * dig), pencil=34 + 14 * dig, tilt=6), True
+    if t < 47.0:                                           # الصوّان مرة أخرى حتى تشتعل
+        h = strike_hit(t)
+        return P(crest=0.8, brow=-1, mouth="grit", look=(1, 0.8), pupil=0.18, armR=(104, -80 - 14 * (1 - h)), pencil=lerp(-22, 10, h), tilt=4), True
     if t < 48.4:
         return P(crest=1.0, brow=1, mouth="none", look=(1, 0.5), pupil=0.2, tilt=12, armR=(100, -70), pencil=-130, pencil_in="L"), True
     if t < 51.0:
@@ -562,22 +624,35 @@ def props(t, tpos, bpos, bflip):
             u = rng(t, 43.4, 44.0)
             items.append((2.5, plank(lerp(th[0], STOVEX - 20, u), lerp(th[1], GY - 110, u) - 120 * math.sin(math.pi * u), -20 + 200 * u, 100)
                           + plank(lerp(bh[0], STOVEX + 20, u), lerp(bh[1], GY - 110, u) - 120 * math.sin(math.pi * u), 20 - 200 * u, 100)))
-    # الحجر وشرر الفحم
-    for a, b_ in ((20.0, 25.0), (44.4, 47.0)):
-        if a <= t < b_:
-            tip = LAST.get("pencil_tip_w", (bx - 140, GY - 20))
-            items.append((1.5, sharp_stone(tip[0] - 6, max(GY - 6, tip[1] + 30), 0, 0.7)))
-            if a > 40 and t > 45.6:                         # شرر
-                for i in range(5):
-                    u = ((t - 45.6) * 2.2 + i / 5) % 1.0
-                    items.append((3, f'<circle cx="{tip[0] - 100 * u - 10 * i:.0f}" cy="{tip[1] - 60 * u + 30 * u * u:.0f}" r="5" fill="{FIRE3}" stroke="{FIRE1}" stroke-width="2" opacity="{1 - u:.2f}"/>'))
-            elif int(t * 6) % 3 == 0:                       # غبار رمادي بلا شرر
-                items.append((3, f'<circle cx="{tip[0] - 20:.0f}" cy="{GY - 30:.0f}" r="9" fill="{ASH}" opacity="0.7"/>'))
+    # السلة في يد غُصين، والعود الوحيد يسقط في يده الأخرى ثم يُرمى
+    if 17.9 <= t < 19.0:
+        rot = 180 * sm(rng(t, 18.0, 18.4))
+        items.append((2.4, basket(th[0], th[1] + 30 * math.cos(math.radians(rot)), rot, 0.75)))
+    tl = LAST["twig_handL_w"]
+    if 18.5 <= t < 19.8:
+        u = rng(t, 18.5, 18.75)
+        sx, sy = lerp((th[0], th[1] + 40), tl, u)
+        items.append((2.6, stick(sx, sy - 6, lerp(60, -10, u), 0.9)))
+    if 19.8 <= t < 20.2:
+        u = rng(t, 19.8, 20.2)
+        items.append((2.6, stick(lerp(th[0], STICK[0], u), lerp(th[1], STICK[1], u) - 140 * math.sin(math.pi * u), -8 + 360 * u, 0.9)))
+    # شرر الصوّان: نجوم كبيرة تطير إلى الخشب داخل الفم
+    for s_ in STRIKES:
+        if s_ <= t < s_ + 0.55:
+            u = rng(t, s_, s_ + 0.55)
+            for i in range(7):
+                ang = math.radians(200 + i * 14)
+                r_ = 60 + 150 * u + 12 * i
+                px = FLINT[0] - 6 + r_ * math.cos(ang) * (0.6 + 0.07 * i)
+                py = FLINT[1] - 40 + r_ * math.sin(ang) * 0.5 + 120 * u * u
+                items.append((3, spark(px, py, 1.1 - 0.5 * u, 1 - u * u)))
+            if u < 0.3:
+                items.append((3, f'<circle cx="{FLINT[0]}" cy="{FLINT[1] - 40}" r="{30 * (1 - u / 0.3):.0f}" fill="{FIRE3}" opacity="0.6"/>'))
     # نفخ الرماد
-    if 20.4 <= t < 25.0:
+    if 23.6 <= t < 25.0:
         hx, hy = tx + 70, GY - 250 * TK
         for i in range(3):
-            u = ((t - 20.4) * 1.5 + i / 3) % 1.0
+            u = ((t - 23.6) * 1.5 + i / 3) % 1.0
             items.append((3, line(f"M{hx + 60 * u:.0f},{hy + 20 * i + 30 * u:.0f} q20,-8 40,0", 3, FROST_D).replace("<path", f'<path opacity="{1 - u:.2f}"', 1)))
     # الوشاح في المدفأة ثم مشتعلاً على ظهره
     if 76.6 <= t < 80.6:
@@ -624,11 +699,14 @@ SHOTS = [
     (6.0, 8.6, "in", (560, 640, 1.4), (500, 640, 1.45)),            # يدفعان الباب
     (8.6, 10.0, "in", (580, 700, 1.7), (580, 700, 1.75)),           # يلتصقان من البرد
     (10.0, 13.0, "in", (960, 540, 1.0), (960, 540, 1.0)),           # المدفأة
-    (13.0, 16.2, "in", (960, 700, 1.7), (960, 700, 1.8)),           # يفتح ويطلّ
-    (16.2, 18.4, "in", (960, 720, 1.5), (960, 720, 1.5)),           # غبار
-    (18.4, 20.0, "in", (960, 700, 1.9), (960, 700, 1.9)),           # خيبة
-    (20.0, 22.6, "in", (1060, 780, 2.0), (1060, 780, 2.0)),         # القلم بالحجر
-    (22.6, 25.0, "in", (860, 720, 1.9), (880, 720, 1.9)),           # النفخ
+    (13.0, 15.0, "in", (960, 700, 1.7), (960, 700, 1.8)),           # يفتح ويطلّ
+    (15.0, 16.6, "in", (960, 770, 3.2), (960, 770, 3.4)),           # في الداخل: فارغة متجمّدة
+    (16.6, 17.4, "in", (900, 680, 1.6), (900, 680, 1.6)),           # خيبة
+    (17.4, 19.0, "in", (760, 640, 1.9), (760, 640, 1.9)),           # سلة الحطب
+    (19.0, 19.8, "in", (700, 740, 2.8), (700, 740, 2.9)),           # عود واحد فقط
+    (19.8, 20.6, "in", (900, 680, 1.6), (900, 680, 1.6)),           # يرميه في المدفأة
+    (20.6, 23.6, "in", (990, 800, 2.4), (990, 800, 2.5)),           # الصوّان والشرر
+    (23.6, 25.0, "in", (860, 720, 1.9), (880, 720, 1.9)),           # النفخ
     (25.0, 28.0, "in", (960, 640, 1.3), (960, 640, 1.3)),           # سحابة رماد، سعال
     (28.0, 30.0, "in", (960, 700, 1.7), (960, 700, 1.7)),
     (30.0, 32.4, "in", (800, 600, 1.15), (700, 600, 1.15)),         # الكرسي
@@ -637,7 +715,7 @@ SHOTS = [
     (36.4, 40.0, "in", (560, 700, 1.6), (560, 700, 1.65)),          # شدّ وجذب
     (40.0, 41.8, "in", (560, 700, 1.4), (560, 700, 1.4)),           # ينكسر
     (41.8, 44.4, "in", (960, 600, 1.1), (960, 600, 1.1)),           # إلى المدفأة
-    (44.4, 47.0, "in", (1060, 780, 2.0), (1060, 780, 2.1)),         # الشرارة
+    (44.4, 47.0, "in", (990, 800, 2.4), (990, 800, 2.5)),           # الصوّان مرة أخرى
     (47.0, 48.4, "in", (960, 760, 2.4), (960, 760, 2.5)),           # شعلة ضئيلة
     (48.4, 51.0, "in", (960, 680, 1.5), (960, 680, 1.55)),          # فرح
     (51.0, 53.4, "in", (900, 640, 1.2), (900, 640, 1.2)),           # تدافع
@@ -715,10 +793,11 @@ def frame(t):
 
 EVENTS = sorted([
     (0.0, "wind"), (1.0, "walk_cold"), (4.4, "door_creak"), (6.0, "door_bang"), (7.2, "push_door"), (8.4, "door_shut"), (8.6, "shiver"),
-    (10.2, "notice"), (10.8, "tiptoe"), (13.2, "grate"), (14.2, "peek"), (16.2, "ash_puff"), (17.6, "deflate"),
-    (20.0, "scrape"), (20.4, "blow"), (25.0, "ash_burst"), (25.4, "cough"), (30.4, "notice2"), (30.8, "walk2"), (32.6, "hop"),
+    (10.2, "notice"), (10.8, "tiptoe"), (13.2, "grate"), (14.2, "peek"), (15.0, "frost_inside"), (16.6, "deflate"),
+    (17.6, "basket"), (18.4, "shake_basket"), (18.6, "stick_fall"), (19.0, "basket_drop"), (19.8, "toss_stick"), (20.3, "flint_place"),
+    (21.0, "strike"), (21.7, "strike"), (22.4, "strike"), (22.6, "wisp"), (23.6, "blow"), (25.0, "ash_burst"), (25.4, "cough"), (30.4, "notice2"), (30.8, "walk2"), (32.6, "hop"),
     (33.3, "chair_break"), (33.8, "crawl"), (35.0, "stare"), (36.2, "tug"), (40.0, "snap"), (41.6, "walk3"), (43.4, "toss"),
-    (44.4, "scrape2"), (45.6, "sparks"), (46.8, "ignite"), (48.4, "joy"), (51.0, "bump"), (52.2, "push_back"), (53.4, "glare"),
+    (44.6, "strike"), (45.3, "strike"), (46.0, "strike"), (46.8, "ignite"), (48.4, "joy"), (51.0, "bump"), (52.2, "push_back"), (53.4, "glare"),
     (55.6, "share"), (57.0, "relax"), (60.0, "fizzle"), (61.0, "grate"), (61.5, "smoke_face"), (62.2, "wave"), (65.0, "coal"),
     (67.0, "look_each"), (70.0, "scarf_look"), (71.4, "hug_scarf"), (73.0, "point_wind"), (74.2, "point_fire"), (75.6, "sigh"),
     (76.6, "scarf_in"), (78.6, "smolder"), (80.0, "whoosh_fire"), (80.4, "yank"), (80.8, "chase"), (85.4, "dive"), (86.0, "splat"),
