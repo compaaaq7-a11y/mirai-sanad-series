@@ -1,0 +1,32 @@
+{
+  "approved": true,
+  "categoryId": "1",
+  "privacy": "public",
+  "madeForKids": false,
+  "lang": "ar",
+  "audioLang": "ar",
+  "video": "art/weird-cartoon/nafas/out/nafas.mp4",
+  "thumbnail": "art/weird-cartoon/nafas/out/thumbnail.jpg",
+  "title": "لا تنم في هذا العشّ… شيءٌ يتنفّس تحتك 👁️🧅",
+  "description": "📌 اكتب «🧅» في التعليقات إذا عرفت من نقش صورة رصّوص على الشجرة\n\nفي ليلة ساكنة، يكتشف رصّوص أن عشّه يتنفّس… وأن ظلّه أكبر منه بعشر مرات. ومع صديقه غُصين يلحقان آثار أقدام لا صاحب لها، حتى يصلا إلى سرّ تحت الأرض.\n\nهل تحميهما البصلة… أم تنتظر الغد؟\n\n🔔 اشترك لتعرف ماذا سيحدث غداً — حلقة جديدة من رصّوص وغُصين كل أسبوع\n\n#رسم_خيالي #رصوص_وغصين #weirdcartoon",
+  "tags": [
+    "رسم خيالي",
+    "رصوص وغصين",
+    "كرتون غامض",
+    "عش يتنفس",
+    "بصلة عملاقة",
+    "رسوم متحركة",
+    "قصة قصيرة",
+    "weird cartoon",
+    "surreal animation",
+    "mystery cartoon",
+    "rubber hose",
+    "short animated story"
+  ],
+  "localizations": {
+    "en": {
+      "title": "Don't sleep in this nest… something is breathing under you 👁️🧅",
+      "description": "On a still night, Rassous finds out his nest is breathing — and its shadow is ten times bigger. With his friend Ghusain they follow footprints that belong to no one… down to a secret under the ground."
+    }
+  }
+}
