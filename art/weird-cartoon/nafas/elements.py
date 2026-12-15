@@ -103,24 +103,46 @@ def footprints(pts, k=1.0, col=CREAM):
 
 
 def seed_creature(wake=0.0, t=0.0):
-    """البذرة العملاقة النائمة تحت العشّ؛ wake من 0 (نائمة) إلى 1 (عين مفتوحة وتوهّج)."""
+    """البذرة العملاقة: حبّة دوّار الشمس (سوداء بخطوط بيضاء) نائمة تحت العشّ.
+    wake من 0 (نائمة: شقّ مغلق) إلى 1 (القشرة تنشقّ وتظهر عين متوهّجة)."""
+    SB, SB2, ST = "#2A2630", "#3C3644", "#EDE6D6"
     out = ""
     if wake > 0.3:
-        out += f'<ellipse cx="0" cy="-160" rx="{360 + 60 * wake:.0f}" ry="{220 + 40 * wake:.0f}" fill="{GLOW}" opacity="{0.10 * wake:.2f}"/>'
-    out += shape(blob(0, -160, 330, 200, seed=17, amp=0.05, n=13), SEED, 5)
-    out += shape("M-260,-250 C-120,-330 120,-330 260,-250 C140,-300 -140,-300 -260,-250Z", SEED_L, 0)
-    for x in (-200, -80, 60, 190):
-        out += line(f"M{x},-340 q{-10 if x < 0 else 10},160 0,330", 2.2, SEED_D)
-    # جذير صغير في الأعلى يتلوّى
-    out += stroke2(f"M0,-356 C20,-400 {-20 + 10 * math.sin(t * 3):.0f},-430 {10 + 14 * math.sin(t * 3):.0f},-470", 12, "#8FBF6A")
-    # العين: شقّ نائم يصبح عيناً متوهّجة
-    lid = 1 - wake
+        out += f'<ellipse cx="0" cy="-150" rx="{420 + 60 * wake:.0f}" ry="{200 + 40 * wake:.0f}" fill="{GLOW}" opacity="{0.10 * wake:.2f}"/>'
+    # جذور رفيعة تصعد من البذرة نحو العشّ (هي سيقانه لاحقاً)
+    for i, x in enumerate((-120, -40, 50, 130)):
+        w = 10 * math.sin(t * 2 + i)
+        d = f"M{x * 0.8:.0f},-290 C{x + w:.0f},-360 {x * 1.2 - w:.0f},-420 {x * 1.3:.0f},-470"
+        out += line(d, 5 + 4, INK) + line(d, 5, SEED_L)
+    # القشرة: قطرة أفقية (الطرف المستدير يساراً، المدبّب يميناً)
+    shell = "M-360,-150 C-360,-260 -220,-300 -40,-290 C120,-282 260,-220 380,-150 C260,-80 120,-18 -40,-10 C-220,0 -360,-40 -360,-150Z"
+    out += shape(shell, SB, 5)
+    # الخطوط البيضاء الطولية المميّزة لبذرة دوّار الشمس
+    for k in (-0.62, -0.3, 0.0, 0.3, 0.62):
+        y0 = -150 + k * 130
+        out += (f'<path d="M-330,{-150 + k * 100:.0f} C-200,{y0 - 10:.0f} 120,{y0 + k * 20:.0f} 360,-150" fill="none" '
+                f'stroke="{ST}" stroke-width="{16 - abs(k) * 10:.0f}" stroke-linecap="round" opacity="0.92"/>')
+    out += f'<path d="M-300,-240 C-160,-282 60,-280 200,-230" fill="none" stroke="{SB2}" stroke-width="10" stroke-linecap="round"/>'
+    out += f'<path d="M-30,-280 q20,4 40,0" fill="none" stroke="{CREAM}" stroke-width="6" stroke-linecap="round" opacity="0.6"/>'
+    # الجذير الأخضر يخرج من الطرف المدبّب ويتلوّى
+    out += stroke2(f"M372,-152 C420,-170 {440 + 10 * math.sin(t * 3):.0f},-230 {420 + 16 * math.sin(t * 3):.0f},-280", 12, "#8FBF6A")
+    out += leaf((420 + 16 * math.sin(t * 3), -280), -60, 30)
+    # العين: شقّ في القشرة ينفتح
+    cx, cy = -60, -150
     if wake < 0.05:
-        out += line("M-70,-170 Q0,-140 70,-170", 6)
+        out += line(f"M{cx - 80},{cy} Q{cx},{cy + 26} {cx + 80},{cy}", 7, INK)
+        out += line(f"M{cx - 80},{cy} Q{cx},{cy + 26} {cx + 80},{cy}", 3, "#5A5262")
     else:
-        out += shape(blob(0, -170, 80, 52 * (0.2 + 0.8 * wake), seed=2, amp=0.03, n=11), GLOW, 4)
-        out += f'<ellipse cx="{10 * math.sin(t):.0f}" cy="-166" rx="14" ry="{36 * wake:.0f}" fill="{INK}"/>'
-        out += line(f"M-86,{-170 - 52 * (0.2 + 0.8 * wake) * 0.6:.0f} Q0,{-170 - 70 * wake:.0f} 86,{-170 - 52 * (0.2 + 0.8 * wake) * 0.6:.0f}", 5)
+        h = 56 * (0.2 + 0.8 * wake)
+        crack = (f"M{cx - 104},{cy} L{cx - 80},{cy - h * 0.6:.0f} L{cx - 50},{cy - h * 0.8:.0f} L{cx - 10},{cy - h:.0f} L{cx + 30},{cy - h * 0.85:.0f} "
+                 f"L{cx + 70},{cy - h * 0.55:.0f} L{cx + 104},{cy} L{cx + 70},{cy + h * 0.55:.0f} L{cx + 30},{cy + h * 0.85:.0f} L{cx - 10},{cy + h:.0f} "
+                 f"L{cx - 50},{cy + h * 0.8:.0f} L{cx - 80},{cy + h * 0.6:.0f}Z")
+        out += shape(crack, INK, 0)
+        out += shape(blob(cx, cy, 86, h * 0.82, seed=2, amp=0.03, n=11), GLOW, 3)
+        out += f'<ellipse cx="{cx + 12 * math.sin(t):.0f}" cy="{cy + 4}" rx="15" ry="{h * 0.62:.0f}" fill="{INK}"/>'
+        out += f'<circle cx="{cx - 4 + 12 * math.sin(t):.0f}" cy="{cy - h * 0.3:.0f}" r="5" fill="{CREAM}"/>'
+        for (x, y) in ((cx - 116, cy - 30), (cx + 112, cy + 26), (cx - 20, cy - h - 20)):
+            out += line(f"M{x},{y} l{-14 if x < cx else 14},-10", 3, GLOW)
     return out
 
 
