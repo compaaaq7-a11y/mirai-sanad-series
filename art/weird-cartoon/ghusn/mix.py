@@ -52,7 +52,7 @@ def drag(dur, g=0.2):
 
 bed(SFX["wind"], 0.0, 53.6, 0.12, 2.0)
 bed(low_hum(20.0, 41), 54.0, 74.0, 0.07, 2.0)
-bed(SFX["wind"], 74.2, 100.0, 0.07, 2.0)
+bed(SFX["wind"], 74.2, 90.0, 0.07, 2.0)
 
 for t, e in json.load(open(f"{S}/events.json")):
     if e == "drag":
@@ -112,8 +112,8 @@ for t, e in json.load(open(f"{S}/events.json")):
         add(noise_rustle(1.2), t, 0.3)
     elif e == "tie":
         add(noise_rustle(0.4), t, 0.35); add(pizz(SC[7], 0.6), t + 0.2, 0.25)
-    elif e == "escape":
-        steps(t, 30, 0.38, 0.2); hops(t + 0.2, 22, 0.5, 0.14)
+    elif e == "escape":                                   # خطوات رصّوص + احتكاك الزلّاجة بالثلج
+        steps(t, 28, 0.4, 0.2); add(drag(11.2, 0.12), t, 1.0)
     elif e == "stumble":
         add(SFX["knock"], t, 0.5); add(gliss(330, 196, 0.5), t, 0.2); add(stab(146.83, 0.5, (1, 1.19, 1.5)), t, 0.4)
     elif e == "enter":
@@ -139,6 +139,12 @@ for t, e in json.load(open(f"{S}/events.json")):
             add(woodblock(700), t + i * 0.35, 0.25)
     elif e == "realize":
         add(stab(146.83, 1.2, (1, 1.19, 1.41)), t, 0.6); add(timp(1.6, 37), t, 0.6)
+    elif e == "leaf_fall":
+        add(gliss(587, 294, 1.4), t, 0.12); add(pizz(SC[9], 0.9), t, 0.18); add(pizz(SC[7], 1.0), t + 0.8, 0.18)
+    elif e == "berry_drop":
+        add(SFX["pop"], t + 0.45, 0.35); add(woodblock(600), t + 0.5, 0.2)
+    elif e == "topple":
+        add(SFX["knock"], t + 0.55, 0.6); add(timp(1.6, 37), t + 0.55, 0.7)
     elif e == "hug":
         add(gliss(294, 220, 2.0), t, 0.08)
     elif e == "dig":
@@ -156,6 +162,14 @@ for t, e in json.load(open(f"{S}/events.json")):
         add(SFX["sparkle"], t, 0.35); add(gliss(294, 587, 2.6), t, 0.12)
         for i, k in enumerate((7, 9, 11, 12)):
             add(pizz(SC[k], 0.9), t + 0.6 + i * 0.6, 0.22)
+    elif e == "joy":
+        for i in range(12):
+            add(SFX["boing"][:int(0.4 * SR)], t + i * 0.75, 0.12); add(pizz(SC[7 + (i % 5)], 0.4), t + i * 0.75, 0.18)
+    elif e == "flowers":
+        for i in range(5):
+            add(SFX["pop"], t + [0, 0.5, 1.2, 2.0, 2.6][i], 0.25); add(SFX["sparkle"][:int(0.5 * SR)], t + [0, 0.5, 1.2, 2.0, 2.6][i], 0.12)
+    elif e == "wave":
+        add(noise_rustle(2.0), t, 0.2); add(glassy(1175, 1.5), t + 0.5, 0.12)
     elif e == "sad_smile":
         add(pizz(SC[9], 0.9), t, 0.2); add(pizz(SC[7], 1.2), t + 0.5, 0.2)
     elif e == "alone":

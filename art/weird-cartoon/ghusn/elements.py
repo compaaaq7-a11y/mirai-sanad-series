@@ -17,7 +17,7 @@ SNOW, SNOW_D, SNOW_S = "#F3F5F8", "#C9D2DE", "#A9B5C6"
 BARK, BARK_D = "#3E3640", "#2A242C"
 STEEL, STEEL_D, STEEL_L = "#7E8794", "#545B66", "#B5BCC6"
 BERRY, BERRY_D = "#E0303A", "#9E1C28"
-INKC = "#1F2A5C"                    # الحبر النيلي (بدل الدم)
+INKC = "#C8102E"                    # الدم الأحمر (طلب المستخدم لهذه الحلقة)
 SOIL = "#6B4A3A"
 
 
@@ -140,7 +140,21 @@ def trap(k=0.0, x=0, y=0, sc=1.0, bait=True, t=0.0, bars=True):
 
 
 def sharp_stone(x, y, rot=0.0, k=1.0):
-    return place(shape("M-30,10 L-18,-22 L6,-34 L34,-6 L20,12Z", "#8E8A96", 3) + line("M-10,-16 L14,-4", 1.4, "#5E5A66"), x, y, k, rot=rot)
+    """حجر صوّان كبير بحافّة حادّة لامعة — واضح في اليد."""
+    b = shape("M-44,16 L-30,-30 L-4,-50 L18,-40 L52,-12 L34,18Z", "#7C7886", 3.6)
+    b += shape("M-30,-30 L-4,-50 L18,-40 L-6,-30Z", "#A9A5B4", 0)
+    b += line("M18,-40 L52,-12", 4, "#F2F4F8") + line("M-20,-6 L12,4 M-8,-20 L20,-14", 1.6, "#55515F")
+    return place(b, x, y, k, rot=rot)
+
+
+def sled(x, y, k=1.0, tilt=0.0):
+    """زلّاجة خشبية صغيرة: ألواح فوق مزلجين مقوّسين، وحبل من مقدّمتها."""
+    b = shape("M-150,0 L140,0 Q178,0 182,-34 L170,-36 Q166,-12 140,-12 L-150,-12Z", "#5A3E2E", 3)
+    for xx in (-120, -40, 40, 120):
+        b += shape(f"M{xx - 8},-12 h16 v-22 h-16Z", "#5A3E2E", 2.4)
+    b += shape("M-160,-34 L150,-34 Q162,-34 162,-46 L162,-54 L-160,-54Z", "#A8774E", 3.4)
+    b += line("M-140,-44 H140", 1.4, "#7A5236")
+    return place(b, x, y, k, rot=tilt)
 
 
 def hollow_tree(x=1200, y=GROUND, night=0.0):
@@ -162,14 +176,14 @@ def mound(x, y, k=1.0, dug=1.0):
     return place(b, x, y)
 
 
-def sprout(k, x, y, t=0.0):
+def sprout(k, x, y, t=0.0, leaves=True):
     """الغصن الأخضر: يخرج بورقتَي غُصين وطرف الوشاح الأصفر مربوط حوله."""
     if k <= 0:
         return ""
     h = 150 * min(1.0, k)
     sway = 3 * math.sin(t * 2)
     b = shape(f"M-6,0 C-8,{-h * 0.5:.0f} {-4 + sway:.0f},{-h * 0.8:.0f} {sway:.0f},{-h:.0f} L{8 + sway:.0f},{-h:.0f} C8,{-h * 0.7:.0f} 8,{-h * 0.4:.0f} 6,0Z", "#6FAE5A", 3.4)
-    if k > 0.5:
+    if k > 0.5 and leaves:
         lk = min(1.0, (k - 0.5) * 2)
         b += leaf((sway, -h + 6), -150 + 10 * math.sin(t * 2.5), 46 * lk)
         b += leaf((4 + sway, -h + 2), -40 - 10 * math.sin(t * 2.5), 42 * lk)

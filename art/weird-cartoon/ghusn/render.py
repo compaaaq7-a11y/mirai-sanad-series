@@ -80,11 +80,16 @@ def B(x, pose, t, flip=False, y=GY, k=BK, op=1.0):
     return s if op >= 1 else f'<g opacity="{max(0, op):.3f}">{s}</g>'
 
 
-def G(x, pose, t, y=GY, k=TK, op=1.0, flip=False, rot=0.0):
+def G(x, pose, t, y=GY, k=TK, op=1.0, flip=False, rot=0.0, grey=0.0):
+    pose["bag"] = False                                    # بلا الحقيبة الوردية في هذه الحلقة (كانت غير مفهومة)
+    pose["blood"] = INKC
     s = place(draw_twig(pose, t), x, y, k, flip, rot)
     for nm in ("twig_handR", "twig_handL"):
         hx, hy = LAST[nm]
         LAST[nm + "_w"] = (x + (-hx if flip else hx) * k, y + hy * k)
+    if grey > 0:                                           # لون الموت: يبهت الغصن
+        s = (f'<filter id="gr{int(grey * 100)}"><feColorMatrix type="saturate" values="{1 - 0.8 * grey:.2f}"/></filter>'
+             f'<g filter="url(#gr{int(grey * 100)})">{s}</g>')
     return s if op >= 1 else f'<g opacity="{max(0, op):.3f}">{s}</g>'
 
 
@@ -168,7 +173,7 @@ def scene_trap(t):
             p = lerp(BERRY_REST, (hx, hy + 8), rng(t, 41.0, 41.5))
         items.append((2.6, berry(p[0], p[1], 14)))
     # ---------------- رصّوص
-    bk = [(0, 300), (3.0, 300), (6.0, 700), (7.4, 700), (8.6, 900), (9.6, 900), (10.4, 1660), (15.2, 1660), (15.8, BRX1), (38.0, BRX1), (38.6, 1600)]
+    bk = [(0, 300), (3.0, 300), (6.0, 700), (7.4, 700), (8.6, 900), (9.6, 900), (10.4, 1660), (15.2, 1660), (15.8, BRX1), (38.0, BRX1), (38.6, 1640)]
     bx, mv, ph = walking(t, bk, 1.6 if t < 9 else 2.4)
     w = bird_walk(ph, 0.9) if mv else {}
     shiver = 2.2 * math.sin(t * 47) if t < 8.6 else 0
@@ -231,27 +236,38 @@ HOLLOW = 1640
 
 
 def scene_escape(t):
+    """رصّوص يجرّ غُصين على زلّاجة خشبية بحبل مربوط حول خصره."""
     b = winter_forest(t, dusk=0.95, seed=9)
     b += place(hollow_tree(0, 0), HOLLOW, GY, 0.8)
     stumbles = (44.6, 47.8, 50.8)
-    bx, mv, ph = walking(t, [(42.0, 320), (53.2, 1560)], 1.5)
+    bx, mv, ph = walking(t, [(42.0, 520), (53.2, 1560)], 1.3)
     stop = 0.0
-    for s in stumbles:
-        stop = max(stop, pulse(t, s, s + 0.9))
-    gx = bx - 215
-    items = []
-    gy_off = 26 * stop
-    hop = twig_hop(ph) if mv and stop < 0.3 else dict(ankles=[(-8, -40), (0, 0)])
-    gp = PW(hop, leaves=0.1, look=(1, 0.2), lid=0.4 + 0.4 * stop, pupil=0.2, stump="wrap", tilt=-10 * stop,
-            armR=(86, -170) if stop < 0.3 else (76, -164), armL=(-70, -170))
+    for s_ in stumbles:
+        stop = max(stop, pulse(t, s_, s_ + 0.9))
     op = 1 - rng(t, 53.2, 53.9)
-    items.append((1, G(gx, gp, t, y=GY + gy_off, op=op)))
-    w = bird_walk(ph, 0.7) if mv else {}
-    pose = PW(w, crest=0.5 + 0.4 * stop, brow=1, mouth="grit" if stop > 0.3 else "none", look=(-1, 0.4) if stop > 0.2 else (1, 0.1),
-              pupil=0.18, scarf=False, armL=(-112, -150 + 60 * stop), armR=(100, -70), pencil=-40, tilt=-5 * stop)
-    items.append((2, B(bx, pose, t, op=op)))
-    b += "".join(s for _, s in sorted(items, key=lambda i: i[0]))
+    SK_ = 1.1
+    sx = bx - 385 + 30 * stop                               # الزلّاجة تتوقّف لحظة التعثّر فيقترب الحبل
+    jolt = 3 * math.sin(t * 9) * (1 if mv and stop < 0.3 else 0)
+    items = []
     b += footprints(300, max(300, bx - 60), GY + 6, 18, 0.45)
+    b += line(f"M300,{GY + 2} H{sx - 160:.0f}", 3, "#C9D0DA")         # أثر المزلجين
+    sl = sled(sx, GY + 2, SK_, jolt * 0.2)
+    gp = Pose(leaves=0.1, look=(-0.2, -1) if stop < 0.3 else (0.6, -0.6), lid=0.45 + 0.3 * stop, pupil=0.2, stump="wrap",
+              armR=(70, -150), armL=(-60, -160), dy=0, ankles=[(-34, -40), (0, 0)])
+    tw = G(sx - 165, gp, t, y=GY + 2 - 54 * SK_ - 14 + jolt, rot=90)          # ممدّد على الزلّاجة، رأسه نحو رصّوص
+    # رصّوص أمامها، والحبل من خصره إلى مقدّمة الزلّاجة
+    w = bird_walk(ph, 0.7) if mv and stop < 0.3 else {}
+    pose = PW(w, crest=0.5 + 0.4 * stop, brow=1 if stop < 0.3 else -1, mouth="grit", look=(-1, 0.4) if stop > 0.2 else (1, 0.1),
+              pupil=0.18, scarf=False, armL=(-112, -150), armR=(100, -70), pencil=-150, pencil_in="L", tilt=5 - 9 * stop)
+    bd = B(bx, pose, t)
+    rx0, ry0 = sx + 176 * SK_, GY + 2 - 40 * SK_
+    rx1, ry1 = bx - 44, GY - 96
+    sag = 26 * (1 - 0.6 * (1 if mv and stop < 0.3 else 0)) + 30 * stop
+    rope = f"M{rx0:.0f},{ry0:.0f} Q{(rx0 + rx1) / 2:.0f},{(ry0 + ry1) / 2 + sag:.0f} {rx1:.0f},{ry1:.0f}"
+    rope_s = line(rope, 5 + OUT, INK) + line(rope, 5, "#C9A46A")
+    belt = line(f"M{bx - 50:.0f},{GY - 100} Q{bx:.0f},{GY - 84} {bx + 50:.0f},{GY - 104}", 6 + OUT, INK) + line(f"M{bx - 50:.0f},{GY - 100} Q{bx:.0f},{GY - 84} {bx + 50:.0f},{GY - 104}", 6, "#C9A46A")
+    body = sl + tw + rope_s + bd + belt
+    b += body if op >= 1 else f'<g opacity="{max(0, op):.3f}">{body}</g>'
     return b
 
 
@@ -275,11 +291,29 @@ def scene_hollow(t):
         gp = Pose(leaves=0.2, look=(1, 0.3), lid=0.45, pupil=0.2, armL=(-70, -170), armR=lerp((76, -164), (80, -160), pulse(t, 59.0, 61.0)))
     elif t < 63.0:
         gp = Pose(leaves=0.25, look=(1, 0.2), lid=0.4, pupil=0.2, armL=(-70, -170), armR=lerp((76, -164), (78, -160), rng(t, 61.4, 62.4)))
-    else:                                                  # يغلق أصابعه على الحبّة ويغمض عينه
-        gp = Pose(leaves=0.25 * (1 - rng(t, 63.4, 65.0)), look=(1, 0.2), lid=rng(t, 63.0, 64.2), lid2=1.0, pupil=0.2,
-                  armL=(-70, -170), armR=(78, -160))
-    gp.update(stump="wrap", dy=46, tilt=-6, ankles=[(-60, -30), (0, 0)])
-    items.append((1, G(TWX, gp, t, y=GY + 4)))
+    else:                                                  # ينظر إلى رصّوص النائم، يبتسم، ثم تنطفئ عينه
+        lid = rng(t, 64.4, 65.4)
+        gp = Pose(leaves=0.4 * (1 - rng(t, 64.4, 65.2)), look=(1, 0.3), lid=max(0.4 * rng(t, 63.4, 63.9), lid), lid2=1.0, pupil=0.2,
+                  armL=(-70, -170), armR=lerp((78, -160), (40, -140), rng(t, 65.6, 66.0)),
+                  leaves_on=2 - (t >= 65.0) - (t >= 65.8))
+    slump = rng(t, 65.0, 66.0)
+    topple = rng(t, 69.0, 69.6)                            # يهزّه رصّوص… فيسقط على جنبه بلا حركة
+    grey = rng(t, 64.8, 66.8)
+    if topple <= 0:
+        gp.update(stump="wrap", dy=46 + 10 * slump, tilt=-6 - 10 * slump, ankles=[(-60, -30), (0, 0)])
+        items.append((1, G(TWX, gp, t, y=GY + 4, grey=grey)))
+    else:
+        lp = Pose(leaves=0.0, look=(0, 0), lid=1.0, lid2=1.0, stump="wrap", armL=(-60, -160), armR=(70, -150), leaves_on=0,
+                  dy=56 * (1 - topple), tilt=-16 * (1 - topple), ankles=[(-60, -30), (0, 0)] if topple < 0.5 else [(-34, -40), (0, 0)])
+        items.append((1, G(TWX, lp, t, y=lerp(GY + 4, GY - 16, topple), rot=-84 * topple, grey=1.0)))
+    # الورقتان تسقطان من رأسه وتبقيان على الأرض
+    for i, (t0, x0, y0, a0) in enumerate(((65.0, TWX - 30, GY - 270, -150), (65.8, TWX + 22, GY - 290, -90))):
+        if t >= t0:
+            u = rng(t, t0, t0 + 1.4)
+            x = x0 + 30 * math.sin(u * 7) * (1 - u) + 40 * u * (1 if i else -1)
+            y = lerp(y0, GY - 2, u)
+            col = "#9AA86A" if u >= 1 else LEAF
+            items.append((0.8, leaf((x, y), a0 + 200 * u, 40, col)))
     # الحبّة ونصفاها
     hand = LAST["twig_handR_w"]
     if t < 55.4:
@@ -299,8 +333,12 @@ def scene_hollow(t):
             p = lerp((960, GY - 26), (hand[0] + 4, hand[1] + 6), u)
             if t < 63.4:
                 items.append((3, berry(p[0] - 8, p[1], 18, half="L") + berry(p[0] + 8, p[1], 18, half="R")))
-            else:                                          # الأصابع مغلقة عليها: يظهر طرف أحمر فقط
+            elif t < 65.6:                                 # الأصابع مغلقة عليها: يظهر طرف أحمر فقط
                 items.append((3, f'<circle cx="{hand[0] + 2:.0f}" cy="{hand[1] + 6:.0f}" r="8" fill="{BERRY}" stroke="{INK}" stroke-width="2"/>'))
+            else:                                          # تنفتح يده… وتسقط الحبّة على الأرض
+                u = rng(t, 65.6, 66.1)
+                hx0, hy0 = 846, GY - 150
+                items.append((3, berry(hx0 + 30 * u, lerp(hy0, GY - 10, u), 18, half="L") + berry(hx0 + 60 * u, lerp(hy0, GY - 10, u), 18, half="R")))
     # ---------------- رصّوص جالس (وجهه إلى اليسار)
     if t < 56.4:
         pose = Pose(crest=0.4, brow=1, mouth="none", look=(1, 0.5), pupil=0.2, armR=(110, -60), pencil=10)
@@ -312,24 +350,31 @@ def scene_hollow(t):
         pose = Pose(crest=0.4, brow=1, mouth="none", look=(1, 0.4), pupil=0.2, armR=(110, -60), pencil=-130, pencil_in="L")
     elif t < 63.0:                                         # يضعها في يده
         pose = Pose(crest=0.5, brow=1, mouth="none", look=(1, 0.2), pupil=0.2, armR=lerp((110, -60), (118, -90), pulse(t, 61.2, 63.0)), pencil=-130, pencil_in="L")
-    elif t < 66.4:                                         # ينام
-        lid = rng(t, 64.6, 65.8)
+    elif t < 66.4:                                         # ينام من التعب
+        lid = rng(t, 63.0, 63.8)
         pose = Pose(crest=0.3, brow=0, mouth="none", look=(1, 0.2), lid=lid, pupil=0.2, tilt=-4 * lid, pencil=-130, pencil_in="L")
-    elif t < 68.0:                                         # يستيقظ
+    elif t < 67.6:                                         # يستيقظ
         pose = Pose(crest=0.3 + 0.3 * rng(t, 66.6, 67.2), brow=0, mouth="none", look=(1, 0.2), lid=1 - rng(t, 66.4, 67.0), pupil=0.2,
                     pencil=-130, pencil_in="L")
-    elif t < 69.8:                                         # يهزّه برفق
-        sh = 10 * math.sin(t * 14)
-        pose = Pose(crest=0.6, brow=1, mouth="none", look=(1, 0.2), pupil=0.18, armR=(118, -110 + sh), pencil=-130, pencil_in="L")
+    elif t < 69.8:                                         # يقترب ويهزّه
+        sh = 10 * math.sin(t * 14) * (1 - rng(t, 68.9, 69.1))
+        pose = Pose(crest=0.6, brow=1, mouth="none", look=(1, 0.3 + 0.5 * rng(t, 69.0, 69.6)), pupil=0.18, armR=(118, -110 + sh),
+                    pencil=-130, pencil_in="L")
     elif t < 71.0:                                         # يفهم: العرف يذبل
-        pose = Pose(crest=0.6 - 0.55 * rng(t, 69.8, 70.8), brow=1, mouth="none", look=(1, 0.3), pupil=0.12, armR=(110, -90), pencil=-130, pencil_in="L")
-    else:                                                  # يحتضنه طويلاً
-        pose = Pose(crest=0.05, brow=1, mouth="none", look=(1, 0.6), lid=0.7, pupil=0.2, tilt=12 * rng(t, 71.0, 72.0),
-                    armR=(126, -120), pencil=-130, pencil_in="L")
+        pose = Pose(crest=0.6 - 0.55 * rng(t, 69.8, 70.8), brow=1, mouth="open" if t < 70.4 else "none", look=(1, 0.8), pupil=0.12,
+                    armR=(110, -90), pencil=-130, pencil_in="L")
+    else:                                                  # ينحني فوقه ويبكي
+        pose = Pose(crest=0.05, brow=1, mouth="none", look=(1, 0.8), lid=1.0, lid2=1.0, pupil=0.2, tilt=12 * rng(t, 71.0, 72.0),
+                    armR=(112, -60), pencil=-130, pencil_in="L")
     pose["scarf"] = False
-    bx = BRX if t < 70.6 else lerp(BRX, 1010, rng(t, 70.6, 71.6))
+    bx = kf(t, [(66.4, BRX), (67.6, BRX), (68.2, 1040), (70.6, 1040), (71.6, 1000)])
     if 57.0 <= t < 63.0:
         bx = BRX - 60
+    if t >= 71.4:                                          # دموع
+        for i in range(3):
+            u = ((t - 71.4) * 0.8 + i / 3) % 1.0
+            ex, ey = bx + 14 * 0.95 - 30, GY + 4 - 150 * 0.95
+            items.append((3, f'<path d="M{ex:.0f},{ey + 160 * u:.0f} q-6,10 0,14 q6,-4 0,-14Z" fill="#7FC8F0" stroke="{INK}" stroke-width="1.6" opacity="{1 - u:.2f}"/>'))
     items.append((2, B(bx, pose, t, flip=True, y=GY + 4, k=0.95)))
     b += "".join(s for _, s in sorted(items, key=lambda i: i[0]))
     return b
@@ -347,26 +392,35 @@ def scene_grave(t):
         b += f'<ellipse cx="{MX}" cy="{GY + 8}" rx="{110 * hole:.0f}" ry="{18 * hole:.0f}" fill="#3A2820" stroke="{INK}" stroke-width="3"/>'
         b += shape(blob(MX - 190, GY - 4, 50 * hole, 22 * hole, seed=4, amp=.15), SOIL, 3)
     if t < 76.6:                                           # غُصين ممدّد على الثلج
-        b += G(MX + 380, Pose(leaves=0.0, lid=1.0, lid2=1.0, stump="wrap", look=(0, 0), armL=(-60, -160), armR=(70, -150), dy=0),
-               t, y=GY - 16, rot=90)
+        b += G(MX + 380, Pose(leaves=0.0, lid=1.0, lid2=1.0, stump="wrap", look=(0, 0), armL=(-60, -160), armR=(70, -150), dy=0, leaves_on=0),
+               t, y=GY - 16, rot=90, grey=1.0)
     if t >= 76.6:
         b += mound(MX, GY + 10, rng(t, 76.6, 77.4))
+    grow = rng(t, 85.8, 89.0) + 0.9 * rng(t, 89.4, 93.0)       # 0→1 غصن صغير، 1→1.9 يكبر ويورق
+    joy = rng(t, 89.4, 91.0)
+    if joy > 0:                                            # تشرق الشمس ويتوقّف الحزن
+        b += f'<rect width="{W}" height="{H}" fill="#FFE2A0" opacity="{0.22 * joy:.3f}"/>'
+        b += f'<circle cx="1560" cy="260" r="{90 + 10 * math.sin(t * 2):.0f}" fill="#FFD966" opacity="{0.8 * joy:.2f}"/>'
     if t >= 85.6:
-        b += place(sprout(rng(t, 85.8, 89.0), 0, 0, t), MX, GY - 66, 1.6)
+        b += place(sprout2(grow, t, joy), MX, GY - 66, 1.6)
         if t < 86.8:                                       # تشقّق وحبيبات تراب
             for i in range(6):
-                a = i / 6 * math.pi
+                a_ = i / 6 * math.pi
                 d = 60 * rng(t, 85.6, 86.6)
-                b += f'<circle cx="{MX + d * math.cos(a) * 1.4:.0f}" cy="{GY - 66 - d * math.sin(a):.0f}" r="5" fill="{SOIL}"/>'
+                b += f'<circle cx="{MX + d * math.cos(a_) * 1.4:.0f}" cy="{GY - 66 - d * math.sin(a_):.0f}" r="5" fill="{SOIL}"/>'
+    for i, (fx, t0) in enumerate(((MX - 150, 91.0), (MX + 140, 91.5), (MX - 260, 92.2), (MX + 210, 93.0), (MX - 60, 93.6))):
+        if t >= t0:                                        # أزهار صغيرة حول القبر
+            u = rng(t, t0, t0 + 0.5)
+            b += place(flower(u, t + i), fx, GY + 12 - (40 if abs(fx - MX) < 100 else 0), 1.0)
     # الحبّة فوق التراب
     if t >= 79.6:
         u = rng(t, 79.6, 80.4)
         items.append((3, berry(lerp(MX + 160, MX + 46, u), lerp(GY - 130, GY - 72, u), 14)))
-    # ---------------- رصّوص
-    bk = [(74.0, MX + 120), (78.4, MX + 120), (79.0, MX + 160), (80.6, MX + 160), (84.4, 1360), (85.4, 1360), (92.0, 1360), (100.0, 2200)]
-    bx, mv, ph = walking(t, bk, 1.0 if t < 92 else 1.2)
+    # ---------------- رصّوص: يبقى واقفاً عند القبر
+    bk = [(74.0, MX + 120), (78.4, MX + 120), (79.0, MX + 160), (80.6, MX + 160), (82.0, MX + 300)]
+    bx, mv, ph = walking(t, bk, 1.0)
     w = bird_walk(ph, 0.6) if mv else {}
-    flip = True
+    hop = 0.0
     if t < 76.6:                                           # يحفر بقلمه
         dig = math.sin(t * 9)
         pose = Pose(crest=0.1, brow=1, mouth="grit", look=(1, 0.9), pupil=0.2, armR=(106, -50 + 12 * dig), pencil=60 + 20 * dig, tilt=14)
@@ -375,25 +429,53 @@ def scene_grave(t):
     elif t < 80.6:                                         # يضع الحبّة فوق التراب
         pose = PW(w, crest=0.05, brow=1, mouth="none", look=(1, 0.7), pupil=0.22, armR=lerp((96, -70), (112, -50), pulse(t, 79.0, 80.6)),
                   pencil=-130, pencil_in="L", tilt=8)
-    elif t < 84.4:                                         # يغادر ببطء
-        flip = False
-        pose = PW(w, crest=0.05, brow=1, mouth="none", look=(1, 0.6), lid=0.4, pupil=0.22, pencil=-130, pencil_in="L", tilt=6)
-    elif t < 85.4:                                         # يسمع التشقّق… يتوقّف
-        flip = False
-        pose = Pose(crest=0.3, brow=1, mouth="none", look=(1, 0), pupil=0.16, pencil=-130, pencil_in="L")
-    elif t < 92.0:                                         # يلتفت ويرى الغصن؛ يبتسم بحزن
-        smile = rng(t, 89.4, 90.4)
-        pose = Pose(crest=0.3 + 0.4 * smile, brow=1, mouth="none", look=(1, 0.3), lid=0.35 * smile, pupil=0.2 + 0.04 * smile,
-                    pencil=-130, pencil_in="L", tilt=-4 * smile)
-    else:                                                  # يكمل طريقه وحيداً
-        flip = False
-        pose = PW(w, crest=0.4, brow=1, mouth="none", look=(1, 0.1), lid=0.2, pupil=0.2, pencil=-130, pencil_in="L")
+    elif t < 84.6:                                         # يقف عند قبره صامتاً، رأسه منحنٍ
+        pose = PW(w, crest=0.05, brow=1, mouth="none", look=(1, 0.8), lid=0.7, lid2=0.7, pupil=0.22, pencil=-130, pencil_in="L", tilt=6)
+    elif t < 85.8:                                         # يسمع التشقّق
+        pose = Pose(crest=0.3 + 0.5 * rng(t, 84.6, 85.0), brow=1, mouth="none", look=(1, 0.6), pupil=0.14, pencil=-130, pencil_in="L")
+    elif t < 89.4:                                         # يرى الغصن يخرج… دهشة
+        pose = Pose(crest=0.8, brow=1, mouth="open", look=(1, 0.5 - 0.9 * rng(t, 86.0, 89.0)), pupil=0.14, pencil=-130, pencil_in="L",
+                    armR=(100, -70))
+    else:                                                  # فرح: يقفز ويرفع جناحيه — غُصين عاد
+        hop = 46 * abs(math.sin((t - 89.4) * 4.2)) * (1 - rng(t, 98.2, 99.0))
+        pose = Pose(crest=1.0, brow=1, mouth="open", look=(1, -0.3), pupil=0.2, lid=0.15, pencil=-130, pencil_in="L",
+                    armR=(104, -84), armL=(-112, -170))
     pose["scarf"] = False
-    items.append((2, B(bx, pose, t, flip=flip)))
+    items.append((2, B(bx, pose, t, flip=True, y=GY - hop)))
     b += "".join(s for _, s in sorted(items, key=lambda i: i[0]))
-    if t > 80.6:
-        b += footprints(MX + 200, max(MX + 200, bx - 50), GY + 8, 14, 0.45)
     return b
+
+
+def sprout2(g, t, joy):
+    """غصن غُصين يعود: ساق خضراء بفرعين وورقتيه وطرف الوشاح، ثم يكبر ويورق ويلوّح."""
+    if g <= 0:
+        return ""
+    k1 = min(1.0, g)
+    out = sprout(k1, 0, 0, t, leaves=g <= 1.0)
+    if g > 1:
+        e = g - 1                                          # 0→0.9
+        h = 150 + 110 * e
+        wave = (18 * math.sin(t * 5)) * joy
+        stem = f"M-6,-140 C-8,{-h + 60:.0f} -2,{-h + 20:.0f} 0,{-h:.0f} L10,{-h:.0f} C10,{-h + 30:.0f} 8,{-h + 70:.0f} 6,-140Z"
+        out += shape(stem, "#6FAE5A", 3.4)
+        out += stroke2(f"M4,{-h + 10:.0f} C-10,{-h - 14:.0f} -24,{-h - 24:.0f} -38,{-h - 26:.0f}", 7, "#6FAE5A")
+        out += stroke2(f"M6,{-h + 6:.0f} C16,{-h - 20:.0f} 24,{-h - 36:.0f} 30,{-h - 50:.0f}", 7, "#6FAE5A")
+        out += leaf((-38, -h - 26), -150 - wave, 46 + 8 * e)
+        out += leaf((30, -h - 50), -80 + wave, 44 + 8 * e)
+        for i, (yy, side) in enumerate(((-170, -1), (-200, 1), (-230, -1))):
+            if e > 0.2 + 0.2 * i and -h < yy:
+                out += leaf((4, yy), (-160 if side < 0 else -20) + 8 * math.sin(t * 3 + i), 30 * min(1, (e - 0.2 - 0.2 * i) * 3))
+    return out
+
+
+def flower(u, t):
+    if u <= 0:
+        return ""
+    s = f'<g transform="scale({u:.2f})">' + line("M0,0 L0,-30", 4, "#5C9A4A")
+    for i in range(5):
+        a = i * 72 + 10 * math.sin(t)
+        s += f'<circle cx="{10 * math.cos(math.radians(a)):.1f}" cy="{-36 + 10 * math.sin(math.radians(a)):.1f}" r="8" fill="#FFB3C7" stroke="{INK}" stroke-width="2"/>'
+    return s + f'<circle cx="0" cy="-36" r="6" fill="{SCARF}" stroke="{INK}" stroke-width="2"/></g>'
 
 
 # ================================================================== الكاميرا واللقطات
@@ -428,19 +510,20 @@ SHOTS = [
     (56.4, 59.2, "hollow", (960, 780, 2.2), (960, 780, 2.3)),       # يقسمها، يدفع نصفه
     (59.2, 61.4, "hollow", (860, 700, 2.0), (860, 700, 2.0)),       # يعيده
     (61.4, 63.4, "hollow", (900, 740, 2.4), (900, 740, 2.5)),       # يضعها في يده
-    (63.4, 66.0, "hollow", (760, 680, 2.6), (760, 680, 2.8)),       # يغمض عينه
+    (63.4, 65.0, "hollow", (800, 700, 2.4), (780, 690, 2.6)),       # ينظر إلى رصّوص النائم ويبتسم، ثم يغمض عينه
+    (65.0, 66.0, "hollow", (840, 740, 1.6), (840, 740, 1.65)),      # تسقط الورقتان وتنفتح يده
     (66.0, 68.0, "hollow", (960, 560, 1.0), (960, 560, 1.0)),       # الصباح
     (68.0, 69.8, "hollow", (1000, 680, 1.8), (1000, 680, 1.8)),
-    (69.8, 71.0, "hollow", (760, 620, 3.0), (760, 620, 3.1)),       # العين لا تتحرّك
-    (71.0, 74.0, "hollow", (860, 680, 1.7), (860, 680, 1.85)),      # يحتضنه طويلاً
+    (69.8, 71.0, "hollow", (620, 820, 2.6), (620, 820, 2.8)),       # ممدّد بلا حركة، الورقتان على الأرض
+    (71.0, 74.0, "hollow", (800, 720, 1.7), (800, 720, 1.85)),      # ينحني فوقه ويبكي
     (74.0, 76.6, "grave", (900, 700, 1.4), (900, 700, 1.45)),       # يحفر
     (76.6, 78.4, "grave", (880, 640, 1.2), (880, 640, 1.2)),        # القبر
     (78.4, 80.6, "grave", (820, 790, 2.6), (820, 790, 2.7)),        # الحبّة فوق التراب
-    (80.6, 84.4, "grave", (960, 540, 1.0), (980, 540, 1.0)),        # يغادر ببطء
-    (84.4, 85.8, "grave", (1360, 720, 2.6), (1360, 720, 2.6)),      # يسمع
-    (85.8, 89.4, "grave", (MX, 740, 2.4), (MX, 700, 2.6)),          # الغصن يخرج
-    (89.4, 92.0, "grave", (1340, 720, 2.6), (1340, 720, 2.8)),      # يبتسم بحزن
-    (92.0, 100.0, "grave", (960, 560, 1.05), (960, 540, 1.0)),      # يكمل وحيداً
+    (80.6, 84.6, "grave", (MX + 160, 760, 1.8), (MX + 160, 760, 1.9)),   # يقف عند القبر صامتاً
+    (84.6, 85.8, "grave", (MX + 280, 720, 2.4), (MX + 280, 720, 2.4)),   # يسمع التشقّق
+    (85.8, 89.4, "grave", (MX, 760, 2.2), (MX + 20, 640, 1.8)),          # الغصن يخرج بورقتيه ووشاحه
+    (89.4, 92.0, "grave", (MX + 150, 680, 1.5), (MX + 150, 660, 1.45)),  # فرح: يقفز
+    (92.0, 100.0, "grave", (MX + 120, 640, 1.3), (MX + 120, 560, 1.0)),  # الغصن يكبر ويلوّح، والشمس تشرق
 ]
 SCENES = dict(trap=scene_trap, escape=scene_escape, hollow=scene_hollow, grave=scene_grave)
 
@@ -494,9 +577,9 @@ EVENTS = sorted([
     (20.0, "dusk"), (22.6, "stone"), (25.6, "away"), (28.0, "no"), (30.6, "smile"), (34.0, "raise"), (34.8, "eyes_shut"),
     (CUT, "crack"), (37.0, "open"), (37.3, "cage_fall"), (38.6, "scarf"), (40.6, "tie"), (42.0, "escape"), (44.6, "stumble"),
     (47.8, "stumble"), (50.8, "stumble"), (53.4, "enter"), (54.0, "hollow"), (54.6, "berry_out"), (56.4, "split"), (57.4, "push"),
-    (59.2, "push_back"), (61.4, "give"), (63.4, "close"), (64.6, "sleep"), (66.0, "morning"), (68.0, "shake"), (69.8, "realize"),
-    (71.0, "hug"), (74.0, "dig"), (76.6, "mound"), (79.6, "place_berry"), (80.6, "leave"), (84.6, "ground_crack"), (85.8, "sprout"),
-    (89.4, "sad_smile"), (92.0, "alone"), (99.2, "end")])
+    (59.2, "push_back"), (61.4, "give"), (63.4, "close"), (65.0, "leaf_fall"), (65.6, "berry_drop"), (69.0, "topple"), (63.0, "sleep"), (66.0, "morning"), (68.2, "shake"), (69.8, "realize"),
+    (71.0, "hug"), (74.0, "dig"), (76.6, "mound"), (79.6, "place_berry"), (84.6, "ground_crack"), (85.8, "sprout"),
+    (89.4, "joy"), (91.0, "flowers"), (92.0, "wave"), (99.2, "end")])
 
 
 if __name__ == "__main__":

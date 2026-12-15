@@ -8,12 +8,50 @@
  "ending": 1.5,
  "seed": 5501,
  "cues": [
-  {"name": "البرد", "from": 0, "to": 8.0, "mood": "cold wind, slow lonely piano notes, music box, fragile and hungry"},
-  {"name": "المصيدة", "from": 8.0, "to": 20.0, "mood": "sudden shock hit, frantic piano clusters, metallic tension, panic", "structure": "[Build-up]"},
-  {"name": "الحجر", "from": 20.0, "to": 37.0, "mood": "dark dusk, low strings drone, slow heartbeat, unbearable decision, grave and quiet"},
-  {"name": "الهرب", "from": 37.0, "to": 54.0, "mood": "limping escape through snow, determined piano ostinato, strings rising, hope against cold", "structure": "[Build-up]"},
-  {"name": "التجويف", "from": 54.0, "to": 66.0, "mood": "tender night, warm soft piano lullaby, music box, intimate and sad"},
-  {"name": "الصباح", "from": 66.0, "to": 84.0, "mood": "grief, solo piano lament, slow bowed strings, heartbreaking silence between notes"},
-  {"name": "الغصن", "from": 84.0, "to": 100.0, "mood": "bittersweet rebirth, music box melody returns, glockenspiel sparkle, gentle strings swell, fading alone into snow", "structure": "[Outro]"}
+  {
+   "name": "البرد",
+   "from": 0,
+   "to": 8.0,
+   "mood": "cold wind, slow lonely piano notes, music box, fragile and hungry"
+  },
+  {
+   "name": "المصيدة",
+   "from": 8.0,
+   "to": 20.0,
+   "mood": "sudden shock hit, frantic piano clusters, metallic tension, panic",
+   "structure": "[Build-up]"
+  },
+  {
+   "name": "الحجر",
+   "from": 20.0,
+   "to": 37.0,
+   "mood": "dark dusk, low strings drone, slow heartbeat, unbearable decision, grave and quiet"
+  },
+  {
+   "name": "الهرب",
+   "from": 37.0,
+   "to": 54.0,
+   "mood": "pulling a wooden sled through deep snow, steady determined piano ostinato, strings rising, hope against cold",
+   "structure": "[Build-up]"
+  },
+  {
+   "name": "التجويف",
+   "from": 54.0,
+   "to": 66.0,
+   "mood": "tender night, warm soft piano lullaby, music box, intimate and sad"
+  },
+  {
+   "name": "الصباح",
+   "from": 66.0,
+   "to": 82.0,
+   "mood": "grief, solo piano lament, slow bowed strings, heartbreaking silence between notes"
+  },
+  {
+   "name": "الغصن",
+   "from": 82.0,
+   "to": 100.0,
+   "mood": "quiet wonder turning into joyful rebirth, bright music box and glockenspiel melody, warm plucked strings, hopeful sunrise, happy reunion, uplifting and warm",
+   "structure": "[Outro]"
+  }
  ]
 }

@@ -231,7 +231,7 @@ def draw_twig(pose=Pose(), t=0.0):
                 out.append(shape(blob(ex - 3, ey - 12, 15, 13, seed=5, amp=0.08, n=9), SCARF, 3)
                            + shape(f"M{ex + 8:.1f},{ey - 14:.1f} q18,6 22,22 l-10,4 q-4,-14 -16,-16Z", SCARF_D, 2.4))
             else:
-                out.append(shape(blob(ex, ey + 4, 9, 6, seed=3, amp=0.1, n=8), "#1F2A5C", 0))
+                out.append(shape(blob(ex, ey + 4, 9, 6, seed=3, amp=0.1, n=8), pose.g("blood", "#1F2A5C"), 0))
             LAST["twig_stump"] = (ex, ey)
             continue
         s, e, _ = hose(h, a, *TW["leg"], hint=(h[0] + (-50 if i == 0 else 50), h[1] + 44), color=TWIG_D if i == 0 else TWIG, w=10,
@@ -250,10 +250,11 @@ def draw_twig(pose=Pose(), t=0.0):
     g.append(line("M-20,-158 Q0,-146 20,-158", 9 + OUT, INK) + line("M-20,-158 Q0,-146 20,-158", 9, SCARF))
     sw = 4 * math.sin(t * 4)
     bx, by = -34 + sw * 0.4, -150
-    g.append(line(f"M-18,-154 L{bx + 8},{by - 22}", 4, INK))
-    g.append(shape(blob(bx, by, 22, 26, seed=13, amp=0.06, n=10), BAG, 3.4))
-    g.append(line(f"M{bx - 12},{by - 14} q-4,14 2,30 M{bx},{by - 20} q-2,18 1,40 M{bx + 12},{by - 14} q4,14 -2,30", 1.6, BAG_D))
-    g.append(shape(blob(bx, by - 26, 13, 7, seed=4, amp=0.05, n=8), BAG_D, 2.6) + shape(blob(bx + 2, by - 34, 4, 4, seed=1, amp=0.02, n=7), BAG_D, 2))
+    if pose.g("bag", True):                          # الحقيبة الوردية (اختيارية لحلقة بعينها)
+        g.append(line(f"M-18,-154 L{bx + 8},{by - 22}", 4, INK))
+        g.append(shape(blob(bx, by, 22, 26, seed=13, amp=0.06, n=10), BAG, 3.4))
+        g.append(line(f"M{bx - 12},{by - 14} q-4,14 2,30 M{bx},{by - 20} q-2,18 1,40 M{bx + 12},{by - 14} q4,14 -2,30", 1.6, BAG_D))
+        g.append(shape(blob(bx, by - 26, 13, 7, seed=4, amp=0.05, n=8), BAG_D, 2.6) + shape(blob(bx + 2, by - 34, 4, 4, seed=1, amp=0.02, n=7), BAG_D, 2))
     # العقدة = الرأس بعين واحدة كبيرة
     g.append(shape(blob(0, -286, 34, 38, seed=21, amp=0.05, n=10), TWIG, 4))
     g.append(shape(blob(0, -286, 28, 31, seed=22, amp=0.04, n=10), TWIG_D, 2))
@@ -269,8 +270,12 @@ def draw_twig(pose=Pose(), t=0.0):
     g.append(stroke2("M0,-344 C10,-366 18,-382 26,-396", 9, TWIG))
     g.append(stroke2("M18,-380 L34,-384", 6, TWIG))
     sway = 5 * math.sin(t * 2.5)
-    g.append(leaf((-38, -372), -150 - 40 * (1 - k) + sway, 50))
-    g.append(leaf((26, -396), -90 + 60 * (1 - k) - sway, 46))
+    LAST["twig_leaf_pts"] = ((-38, -372 + dy), (26, -396 + dy))
+    nl = pose.g("leaves_on", 2)                       # عدد الأوراق الباقية على رأسه (2، 1، 0)
+    if nl >= 1:
+        g.append(leaf((-38, -372), -150 - 40 * (1 - k) + sway, 50))
+    if nl >= 2:
+        g.append(leaf((26, -396), -90 + 60 * (1 - k) - sway, 46))
     out.append(f'<g transform="translate(0,{dy}) rotate({tilt} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     # الذراع الأمامية
     s1 = T((10, -236))
