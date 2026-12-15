@@ -1,0 +1,32 @@
+{
+  "approved": true,
+  "categoryId": "1",
+  "privacy": "public",
+  "madeForKids": false,
+  "lang": "ar",
+  "audioLang": "ar",
+  "video": "art/weird-cartoon/ghusn/out/ghusn.mp4",
+  "thumbnail": "art/weird-cartoon/ghusn/out/thumbnail.jpg",
+  "title": "آخر غصن 🌱",
+  "description": "📌 اكتب «🌱» في التعليقات إذا فرحت بعودة غُصين\n\nشتاء قاسٍ، وحبّة توت واحدة داخل مصيدة. يعلق غُصين، ويحاول رصّوص كل شيء… حتى يتخذ غُصين قراراً لا رجعة فيه. حلقة صامتة بلا كلمة واحدة عن الصداقة والثمن والنجاة.\n\nأحياناً ينجو أحدنا لأن شخصاً آخر دفع الثمن؛ والنجاة لا تمحو الخسارة، بل تجبرنا على حملها معنا.\n\n🔔 اشترك لتشاهد حلقة جديدة من رصّوص وغُصين\n\n#رسم_خيالي #رصوص_وغصين #weirdcartoon",
+  "tags": [
+    "رسم خيالي",
+    "رصوص وغصين",
+    "آخر غصن",
+    "كرتون صامت",
+    "قصة مؤثرة",
+    "صداقة وتضحية",
+    "رسوم متحركة",
+    "قصة قصيرة",
+    "weird cartoon",
+    "silent animation",
+    "sad animated short",
+    "friendship and sacrifice"
+  ],
+  "localizations": {
+    "en": {
+      "title": "The Last Twig 🌱",
+      "description": "A harsh winter and a single berry inside a trap. Ghusain gets caught, Rassous tries everything… until Ghusain makes a choice he can't take back. A wordless short about friendship, sacrifice and survival — sometimes one of us survives because someone else paid the price."
+    }
+  }
+}
