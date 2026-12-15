@@ -146,7 +146,66 @@ def seed_creature(wake=0.0, t=0.0):
     return out
 
 
-def onion_creature(wake=0.0, t=0.0):
+ROOT, ROOT_D = "#EADCBC", "#B8A57E"
+
+
+def weird_roots(grow=0.3, t=0.0, n=7):
+    """جذور غريبة تنمو وتُنبت: تتلوّى كالأفاعي، أطرافها أيادٍ صغيرة وحلزونات وعيون وبُصيلات،
+    وتنبت على طولها براعم خضراء. grow من 0 (قصيرة) إلى 1 (طويلة ممتدّة)."""
+    out = ""
+    for r in range(n):
+        side = (r - (n - 1) / 2) / ((n - 1) / 2)            # -1..1
+        L = (90 + 520 * grow) * (0.75 + 0.25 * math.cos(r * 2.1))
+        steps = 40
+        pts = []
+        for k in range(steps + 1):
+            u = k / steps
+            ang = math.radians(90 - side * (30 + 50 * u))       # تتّجه للأسفل ثم تنفرش جانباً
+            wig = 26 * math.sin(u * 7 + t * 2.2 + r * 1.3) * u
+            x = side * 40 + math.cos(ang) * L * u + wig * math.sin(ang)
+            y = math.sin(ang) * L * u * 0.8 + wig * 0.3 * math.cos(ang) + 10
+            pts.append((x, y))
+        d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in pts)
+        w = 22 - r % 3 * 3
+        out += line(d, w + 5, INK) + line(d, w, ROOT)
+        out += line(d, 1.2, ROOT_D)
+        # براعم خضراء تنبت على طول الجذر كلما نما
+        for j, u in enumerate((0.35, 0.55, 0.75)):
+            if grow > u * 0.9:
+                k = int(u * steps)
+                x, y = pts[k]
+                g = min(1.0, (grow - u * 0.9) * 4)
+                s_ = 1 if j % 2 else -1
+                out += leaf((x, y), -90 + s_ * 40 + 8 * math.sin(t * 3 + j), 46 * g)
+        # الطرف الغريب
+        tx, ty = pts[-1]
+        px, py = pts[-3]
+        a = math.degrees(math.atan2(ty - py, tx - px))
+        kind = r % 4
+        if kind == 0:      # يد صغيرة بثلاثة أصابع تقبض على التراب
+            for da in (-40, 0, 40):
+                aa = math.radians(a + da + 10 * math.sin(t * 4 + r))
+                q = (tx + math.cos(aa) * 34, ty + math.sin(aa) * 34)
+                out += line(f"M{tx:.0f},{ty:.0f} L{q[0]:.0f},{q[1]:.0f}", 12 + 5, INK) + line(f"M{tx:.0f},{ty:.0f} L{q[0]:.0f},{q[1]:.0f}", 12, ROOT)
+        elif kind == 1:    # حلزون ملتفّ
+            sp = ""
+            for k in range(30):
+                th = k / 30 * 4 * math.pi + math.radians(a)
+                rr = 36 * (1 - k / 30)
+                sp += f"{'M' if k == 0 else 'L'}{tx + rr * math.cos(th):.0f},{ty + rr * math.sin(th):.0f} "
+            out += line(sp, 10 + 5, INK) + line(sp, 10, ROOT)
+        elif kind == 2:    # عين صغيرة ترمش
+            blink = 0.9 if (t * 0.7 + r) % 3 < 0.15 else 0.0
+            out += eye(tx, ty, 26, (math.cos(math.radians(a)), 0.2), blink, 0.4, CREAM, ROOT, seed=r)
+        else:              # بُصيلة صغيرة متوهّجة (بصلة رضيعة)
+            g = (f'<circle cx="0" cy="0" r="22" fill="{GLOW}" opacity="0.25"/>'
+                 + shape("M0,-22 C8,-14 16,-10 16,2 C16,14 -16,14 -16,2 C-16,-10 -8,-14 0,-22Z", "#D99A4E", 3)
+                 + line("M-6,-8 q2,8 0,16 M6,-8 q-2,8 0,16", 1.2, "#8E5A2A"))
+            out += f'<g transform="translate({tx:.0f},{ty:.0f}) scale(1.7)">{g}</g>'
+    return out
+
+
+def onion_creature(wake=0.0, t=0.0, roots=0.3):
     """البذرة العملاقة بشكل بصلة ذهبية: رأس مدبّب تخرج منه أوراق خضراء تصعد إلى العشّ، وجذور شعرية في الأسفل.
     wake من 0 (نائمة) إلى 1 (القشرة تنشقّ عن عين متوهّجة)."""
     SK1, SK2, SKD, SKL = "#D99A4E", "#C07F38", "#8E5A2A", "#F0C383"
@@ -159,11 +218,7 @@ def onion_creature(wake=0.0, t=0.0):
         w = 10 * math.sin(t * 2 + i)
         d = f"M{x * 0.4:.0f},-430 C{x + w:.0f},-470 {x * 2 + a - w:.0f},-520 {x * 3 + a:.0f},-570"
         out += line(d, 9 + 5, INK) + line(d, 9, "#7FC46A")
-    # الجذور الشعرية في الأسفل
-    for i in range(11):
-        x = -70 + i * 14
-        w = 6 * math.sin(t * 1.5 + i)
-        out += line(f"M{x},14 q{(x) * 0.3 + w:.0f},40 {x * 0.5 + w:.0f},{70 + (i % 3) * 16}", 3.4, "#E8D9B8")
+    out += weird_roots(roots, t)
     out += shape("M-90,0 Q0,30 90,0 Q0,18 -90,0Z", SKD, 3)
     # البصلة: كمثرى مقلوبة بعنق مدبّب
     bulb = "M0,-430 C30,-400 40,-360 90,-320 C220,-260 270,-150 230,-60 C190,20 -190,20 -230,-60 C-270,-150 -220,-260 -90,-320 C-40,-360 -30,-400 0,-430Z"
