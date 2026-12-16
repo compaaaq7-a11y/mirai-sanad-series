@@ -127,8 +127,8 @@ def twig_lantern(t, k=TK, raise_=False):
 
 
 # ================================================================== ٠–١٢ الغابة: الجذع والعينان، والبرج من بعيد
-LOG = (560, GY - 10, 1.1)
-EYES = (560 - 206 * 1.1, GY - 10 - 84 * 1.1)
+LOG = (1150, GY - 60, 0.95)
+EYES = (LOG[0] - 206 * LOG[2], LOG[1] - 84 * LOG[2])
 
 
 def path_eyes(t):
@@ -137,30 +137,34 @@ def path_eyes(t):
 
 def scene_path(t):
     b = ash_world(t)
-    b += shape(f"M1330,{FY - 20} C1500,700 1800,690 1920,700 L1920,{H} L1330,{H}Z", "#2B2338", 4)
-    b += bell_tower(1650, 720, 0.4, t)
-    b += f'<circle cx="{1650 + 64}" cy="{720 - 133}" r="{60 + 6 * math.sin(t * 3):.0f}" fill="{GLOW}" opacity="0.18"/>'
+    b += shape(f"M1460,{FY - 20} C1560,700 1800,690 1920,700 L1920,{H} L1460,{H}Z", "#2B2338", 4)
+    b += bell_tower(1740, 720, 0.4, t)
+    b += f'<circle cx="{1740 + 64}" cy="{720 - 133}" r="{60 + 6 * math.sin(t * 3):.0f}" fill="{GLOW}" opacity="0.18"/>'
     b += wind_lines(900, 520, t, 4, 140, 0.35)
     b += hollow_log(*LOG[:2], LOG[2], eyes=path_eyes(t), t=t)
-    BK_ = [(2.5, -150.0), (5.6, 800.0), (9.6, 800.0), (12.0, 1700.0)]
-    TK_ = [(2.5, -300.0), (5.8, 1060.0), (9.6, 1060.0), (12.0, 1900.0)]
+    if t >= 9.4:                                     # لقطة العينين تتبعانهما (هما خارج الإطار)
+        b += ash_fall(t, 70)
+        return b
+    BK_ = [(2.5, -250.0), (5.6, 360.0), (9.7, 360.0)]
+    TK_ = [(2.5, -420.0), (5.8, 540.0), (9.7, 540.0)]
+    ly = FY
     bx, tx = kf(t, BK_, ease=False), kf(t, TK_, ease=False)
-    rest = 5.8 <= t < 9.4
+    rest = 5.8 <= t < 9.0
     # غُصين: يجلس، ثم يرفع الفانوس الفارغ نحو البرج
     if rest:
-        up = pulse(t, 7.0, 9.2)
-        tp = P(leaves=0.6 + 0.4 * up, look=(1, -0.6 * up), pupil=0.16, dy=46 * (1 - rng(t, 8.6, 9.3)), ankles=[(-60, -30), (40, -30)],
+        up = pulse(t, 6.6, 8.8)
+        tp = P(leaves=0.6 + 0.4 * up, look=(1, -0.6 * up), pupil=0.16, dy=46 * (1 - rng(t, 8.4, 9.0)), ankles=[(-60, -30), (40, -30)],
                armL=(-60, -150), armR=lerp((60, -150), (40, -330), up))
     else:
         tp = P(twig_walk(tx * 0.05, 0.7) if moving(t, TK_) else {}, leaves=0.6, look=(1, 0), pupil=0.18, armL=(-60, -150), armR=(60, -150))
-    b += G(tx, tp, t)
+    b += G(tx, tp, t, y=ly)
     b += twig_lantern(t)
     # رصّوص
     if rest:
         bp = P(crest=0.4, brow=1, mouth="none", look=(1, -0.5) if t > 7.2 else (-1, 0.1), pupil=0.18, **STD)
     else:
         bp = P(bird_walk(bx * 0.05, 0.8) if moving(t, BK_) else {}, crest=0.6, brow=1, mouth="none", look=(1, 0), pupil=0.18, **STD)
-    b += B(bx, bp, t)
+    b += B(bx, bp, t, y=ly)
     b += ash_fall(t, 70)
     return b
 
@@ -350,16 +354,25 @@ def wolf_state(t):
     if t < 81.0:
         return 600, False, dict(mouth=0.7 * pulse(t, 79.6, 80.8), head=6, crouch=0.6, hurt=0.4)
     if t < 82.55:
-        x = kf(t, [(81.0, 600.0), (82.3, 800.0)], ease=False)
-        return x, False, dict(gait=x * 0.03, run=1.0, mouth=0.9, head=8)
-    if t < 90.0:
-        r = pulse(t, 82.55, 83.6)
-        x = kf(t, [(82.55, 800.0), (83.4, 640.0)])
-        return x, False, dict(recoil=r, hurt=0.8, mouth=0.4 + 0.5 * pulse(t, 86.0, 87.5), head=-10 * r, limp=1.0, crouch=0.5 * (t > 84))
-    if t < 93.0:
-        return 650, False, dict(hurt=0.8, mouth=0.8 * pulse(t, 91.0, 92.4), head=-12 * pulse(t, 91.0, 92.4), limp=1.0, crouch=0.4)
-    x = kf(t, [(93.0, 650.0), (97.0, -400.0)], ease=False)
-    return x, True, dict(gait=t * 4, hurt=0.8, limp=1.0, glow=1 - rng(t, 95.6, 96.6))
+        x = kf(t, [(81.0, 600.0), (82.3, 870.0)], ease=False)
+        return x, False, dict(gait=x * 0.03, run=1.0 - rng(t, 82.2, 82.5), mouth=0.9, head=8)
+    if t < 83.6:                                     # الجرس على رأسه: يترنّح
+        r = pulse(t, 82.55, 83.4)
+        return 870, False, dict(recoil=r, hurt=1.0, mouth=0.9 * pulse(t, 82.6, 83.3), head=-22 * r + 6 * math.sin(t * 18), crouch=0.6)
+    x = kf(t, [(83.6, 870.0), (86.0, -800.0)], ease=False)       # يهرب مذعوراً من صوت الجرس وألم رأسه
+    return x, True, dict(gait=x * 0.03, run=1.0, hurt=1.0, head=-18, mouth=0.4, crouch=0.3)
+
+
+def dizzy(t):
+    if not (82.6 < t < 84.6):
+        return ""
+    hx, hy = WOLF_LAST["nose_w"]
+    cx, cy = hx - 110 if not t >= 83.6 else hx + 110, hy - 90
+    out = ""
+    for i in range(3):
+        a = t * 7 + i * 2.1
+        out += f'<circle cx="{cx + 70 * math.cos(a):.0f}" cy="{cy + 22 * math.sin(a):.0f}" r="11" fill="{GLOW}" stroke="{INK}" stroke-width="3"/>'
+    return out
 
 
 def rift(t):
@@ -406,32 +419,20 @@ def yard_twig(t):
         sw = kf(t, [(43.6, -90.0), (44.1, -150.0), (44.4, -200.0), (45.2, -170.0)])
         s = G(x, P(leaves=1.0, brow=-1, look=(1, -0.1), pupil=0.12, armL=(70, -220), armR=lerp((60, -230), (100, -190), rng(t, 44.1, 44.4))), t, flip=True)
         return s + held_pencil(LAST["twig_handR_w"], sw, 0.8)
-    if t < 46.1:                                     # يُطرح جانباً
-        x, y = arc(t, 45.2, 46.1, (1150, FY), (1850, FY), 200)
+    if t < 45.8:                                     # يُطرح مسافة قصيرة
+        x, y = arc(t, 45.2, 45.8, (1150, FY), (1560, FY - 10), 120)
         return G(x, P(leaves=0.3, brow=-1, look=(1, 0), lid=0.6, pupil=0.2, armL=(-90, -200), armR=(90, -200), ankles=[(-50, -60), (40, -50)]),
-                 t, y=y, flip=True, rot=-80 * rng(t, 45.2, 46.1))
-    lying = dict(ankles=[(-50, -40), (40, -40)])
-    if t < 56.0:                                     # مطروح مذهول
-        return G(1850, P(lying, leaves=0.2, brow=1, look=(1, 0.2), lid=0.6, pupil=0.2, armL=(-80, -190), armR=(70, -180)),
-                 t, y=FY - 10, flip=True, rot=-80)
-    if t < 61.0:                                     # يمدّ يده نحو صديقه… ولا تصل
-        r = pulse(t, 56.4, 58.4) + pulse(t, 58.6, 60.6)
-        return G(1850, P(lying, leaves=0.3, brow=1, look=(1, -0.2), lid=0.3 * (1 - r), pupil=0.18,
-                         armL=lerp((-80, -190), (-8, -330), r), armR=(70, -180)), t, y=FY - 10, flip=True, rot=-80)
-    if t < 61.8:                                     # يرى الحبل
-        u = rng(t, 61.0, 61.6)
-        return G(1850, P(lying, leaves=0.3 + 0.7 * u, brow=1, look=(1, -0.6), pupil=0.14, armL=(-80, -190), armR=(70, -180)),
-                 t, y=FY - 10, flip=True, rot=-80)
-    if t < 64.0:                                     # يزحف على الأرض نحو الحبل
-        x = kf(t, [(61.8, 1850.0), (64.0, 1690.0)])
-        c = math.sin(t * 6)
-        return G(x, P(lying, leaves=1.0, brow=-1, look=(1, -0.3), pupil=0.14,
-                      armL=(-10 + 20 * c, -330), armR=(10 - 20 * c, -322)),
-                 t, y=FY - 10, flip=True, rot=-80)
-    if t < 64.6:                                     # يمسك الحبل وينهض عليه
-        u = rng(t, 64.0, 64.6)
-        return G(lerp(1690, ROPE_X - 10, u), P(leaves=1.0, brow=-1, look=(-1, -0.4), pupil=0.12, armL=(-6, -320), armR=(22, -306)),
-                 t, y=lerp(FY - 10, FY, u), flip=u < 0.5, rot=-80 * (1 - u) if u < 0.5 else 0)
+                 t, y=y, flip=True, rot=-80 * rng(t, 45.2, 45.8))
+    if t < 46.3:                                     # يرتطم… ويهزّ رأسه
+        return G(1560, P(ankles=[(-50, -40), (40, -40)], leaves=0.4, brow=1, look=(1, 0.2 * math.sin(t * 20)), lid=0.3, pupil=0.2,
+                         armL=(-80, -190), armR=(70, -180)), t, y=FY - 10, flip=True, rot=-80)
+    if t < 46.8:                                     # ينهض فوراً
+        u = rng(t, 46.3, 46.8)
+        return G(1560, P(leaves=0.4 + 0.6 * u, brow=-1, look=(1, -0.2), pupil=0.14, dy=46 * (1 - u), ankles=[(-60, -30), (40, -30)],
+                         armL=(-60, -150), armR=(60, -150)), t, y=lerp(FY - 10, FY, u), flip=True, rot=-80 * (1 - u) ** 2)
+    if t < 64.6:                                     # يركض إلى الحبل
+        x = kf(t, [(46.8, 1560.0), (47.4, ROPE_X - 10.0)], ease=False)
+        return G(x, P(twig_walk(x * 0.05, 1.0), run_arms(x * 0.05), leaves=1.0, brow=-1, look=(-1, -0.6), pupil=0.12), t, flip=True)
     if t < 71.0:                                     # يتسلّق الحبل وساقه ترتجف
         y = kf(t, [(64.6, FY + 0.0), (70.0, FY - 300.0)])
         c = math.sin(t * 6)
@@ -512,7 +513,6 @@ def scene_yard(t):
             b += f'<circle cx="{tx}" cy="{BELL_TOP:.0f}" r="{r_:.0f}" fill="none" stroke="{GLOW}" stroke-width="7" opacity="{0.8 * (1 - ph) * (1 - rng(t, 74.0, 75.0)):.2f}"/>'
     if 49.6 < t < 60.0:
         b += tower_shadow(t)
-    b += rift(t)
     if t >= 82.55:
         b += f'<rect x="0" y="{FY + 10}" width="0" height="0"/>'
     # القلم على الأرض
@@ -528,7 +528,7 @@ def scene_yard(t):
     b += wolf(wx, FY, WK, wfl, t, **kw)
     if 41.3 <= t < 72.2:
         jx, jy = WOLF_LAST["jaw_w"]
-        flail = 1.0 - rng(t, 56.0, 64.0)
+        flail = 1.0 - 0.8 * rng(t, 64.6, 70.0)
         b += bird_in_jaw(jx, jy, t, flail=flail)
     elif t < 40.9:                                   # يصل راكضاً إلى البرج
         bx = kf(t, [(40.4, 760.0), (40.9, 1010.0)], ease=False)
@@ -546,16 +546,29 @@ def scene_yard(t):
         bx = kf(t, [(80.5, 1010.0), (81.6, 1460.0)]) if t < 84.0 else 1460
         if t < 84.0:
             b += limp_bird(bx, FY - 10, BK, -84, t, lid=0.8)
+    b += dizzy(t)
     # الجرس يسقط
     if bell_fall:
-        u = min(1.0, (t - 82.1) / 0.45)
-        by = lerp(BELL_TOP, FY + 20 - 214 * 0.62 * tk, u * u)
-        bx_ = lerp(tx, 1330, u)
-        b += bell(bx_, by, 0.62 * tk, -12 * u)
+        bk = 0.62 * tk
+        HEAD = (1240, 300)                           # فوق رأس الذئب لحظة الارتطام
+        LAND = (1000, FY + 20 - 214 * bk)
+        if t < 82.55:
+            u = (t - 82.1) / 0.45
+            bx_, by, rot = lerp(tx, HEAD[0], u), lerp(BELL_TOP, HEAD[1], u * u), -12 * u
+        elif t < 83.1:
+            bx_, by = arc(t, 82.55, 83.1, HEAD, LAND, 120)
+            rot = -12 - 60 * rng(t, 82.55, 83.1)
+        else:
+            bx_, by, rot = LAND[0], LAND[1], -72 + 6 * math.sin(t * 30) * (1 - rng(t, 83.1, 84.0))
+        b += bell(bx_, by, bk, rot)
         if t < 83.0:
             b += line(f"M{bx_:.0f},{by + 150:.0f} Q{bx_ + 30:.0f},{by + 260:.0f} {bx_ + 60:.0f},{min(FY, by + 360):.0f}", 8, ROPE)
-        if t >= 82.55:
-            b += ash_cloud(1300, FY - 60, t, 1.0 * (1 - rng(t, 83.0, 86.0)))
+        if 82.55 <= t < 85.5:                        # رنين الجرس
+            for i in range(3):
+                ph = ((t - 82.55) * 1.1 + i / 3) % 1.0
+                b += f'<circle cx="{bx_:.0f}" cy="{by + 100:.0f}" r="{80 + ph * 420:.0f}" fill="none" stroke="{GLOW}" stroke-width="7" opacity="{0.8 * (1 - ph) * (1 - rng(t, 84.6, 85.5)):.2f}"/>'
+        if t >= 83.1:
+            b += ash_cloud(1000, FY - 60, t, 1.0 * (1 - rng(t, 83.4, 86.0)))
     # غُصين
     if 40.0 <= t < 94.0:
         b += yard_twig(t)
@@ -703,9 +716,9 @@ SCENES = dict(path=scene_path, tower=scene_tower, bridge=scene_bridge,
 # ================================================================== الكاميرا
 SHOTS = [
     (0.0, 2.6, "path", (520, 700, 1.6), (EYES[0], EYES[1], 3.6)),  # الخطّاف: الجذع، والعينان تنفتحان + زمجرة
-    (2.6, 5.8, "path", (300, 640, 1.2), (640, 660, 1.3)),          # يمشيان بالفانوس الفارغ نحو الجذع
-    (5.8, 9.4, "path", (960, 620, 1.0), (980, 600, 1.05)),         # يرتاحان بجانب الجذع؛ العينان خلفهما؛ الفانوس نحو البرج
-    (9.4, 12.0, "path", (1000, 640, 1.1), (1300, 620, 1.15)),      # يكملان، والعينان تتبعانهما
+    (2.6, 5.8, "path", (100, 640, 1.2), (400, 660, 1.3)),          # يمشيان بالفانوس الفارغ نحو الجذع
+    (5.8, 9.4, "path", (960, 620, 1.0), (960, 600, 1.02)),         # يرتاحان بجانب الجذع؛ العينان خلفهما؛ الفانوس نحو البرج
+    (9.4, 12.0, "path", (EYES[0] + 60, EYES[1], 2.6), (EYES[0], EYES[1], 3.2)),      # يكملان، والعينان تتبعانهما
     (12.0, 16.0, "bridge", (500, 620, 1.2), (850, 620, 1.25)),      # عبور الجسر بحذر
     (16.0, 20.0, "bridge", (900, 560, 1.0), (1150, 560, 1.05)),     # عينان في الظلام خلفهما
     (20.0, 21.8, "tower", (960, 560, 1.3), (1060, 480, 1.7)),       # يصلان إلى البرج
@@ -717,7 +730,7 @@ SHOTS = [
     (37.2, 39.0, "bridge", (1000, 640, 1.2), (1100, 640, 1.2)),     # يسحبه، والذئب على الضفة الأخرى
     (39.0, 40.4, "bridge", (1100, 560, 1.0), (1300, 560, 1.0)),     # يركضان نحو البرج، والذئب يقفز الفجوة
     (40.4, 44.0, "yard", (900, 620, 1.2), (960, 600, 1.25)),        # يمسكه من الوشاح، القلم يسقط
-    (44.0, 50.0, "yard", (1100, 640, 1.2), (1100, 620, 1.15)),      # ضربة القلم ثم يُطرح غُصين
+    (44.0, 47.4, "yard", (1150, 640, 1.2), (1250, 640, 1.2)),      # ضربة القلم ثم يُطرح غُصين
     (50.0, 56.0, "yard", (1530, 650, 2.4), (1520, 640, 2.3)),       # الظلّ على جدار البرج
     (56.0, 60.0, "yard", (1250, 640, 1.1), (1350, 660, 1.15)),      # الذئب يمسكه، وغُصين مطروح يمدّ يده
     (60.0, 64.6, "yard", (1560, 720, 1.35), (1500, 700, 1.3)),      # يرى الحبل ويزحف
@@ -766,12 +779,35 @@ def overlays(t):
 
 
 def shake(t):
-    s = 6 * pulse(t, 28.6, 29.4) + 8 * pulse(t, 33.0, 33.6) + 5 * pulse(t, 41.2, 41.7) + 6 * pulse(t, 44.4, 44.8) + 4 * pulse(t, 46.0, 46.4) \
+    s = 6 * pulse(t, 28.6, 29.4) + 8 * pulse(t, 33.0, 33.6) + 5 * pulse(t, 41.2, 41.7) + 6 * pulse(t, 44.4, 44.8) + 4 * pulse(t, 45.8, 46.2) \
         + 7 * pulse(t, 71.5, 72.6) + 14 * pulse(t, 82.55, 83.6) + 3 * pulse(t, 1.0, 1.6)
     return (s * math.sin(t * 61), s * math.cos(t * 47))
 
 
+CUTS = [(47.4, 64.6), (90.0, 94.0)]           # مقاطع حُذفت لتقصير الانتظار
+DUR = 120.0 - sum(b - a for a, b in CUTS)
+
+
+def old_t(t):
+    for a, b in CUTS:
+        if t >= a:
+            t += b - a
+    return t
+
+
+def new_t(t):
+    """الزمن القديم ← الزمن الجديد (None إن كان داخل مقطع محذوف)."""
+    d = 0.0
+    for a, b in CUTS:
+        if a <= t < b:
+            return None
+        if t >= b:
+            d += b - a
+    return t - d
+
+
 def frame(t):
+    t = old_t(t)
     s = shot(t)
     world = SCENES[s[2]](t)
     cx, cy, z = camera(t, s)
@@ -786,11 +822,11 @@ EVENTS = sorted([
     (24.3, "drip"), (24.6, "hop"), (26.4, "wake"), (27.0, "look"), (28.6, "growl_big"), (29.0, "gasp"), (30.6, "growl"), (31.6, "swing"),
     (31.8, "run"), (32.8, "thud_soft"), (33.1, "thud_soft"), (33.4, "bridge_break"), (33.8, "catch"), (35.0, "growl"), (37.2, "pull"),
     (38.4, "run"), (39.0, "leap"), (40.4, "chase"), (41.2, "snap"), (41.5, "feathers"),
-    (42.0, "pencil_drop"), (42.5, "pencil_land"), (42.4, "run"), (43.3, "pick"), (44.4, "hit"), (45.2, "swipe"), (46.0, "thud"),
-    (48.0, "shake"), (50.0, "shadow"), (56.4, "crawl"), (61.0, "notice"), (61.8, "crawl"), (64.6, "climb"), (70.0, "swing"),
+    (42.0, "pencil_drop"), (42.5, "pencil_land"), (42.4, "run"), (43.3, "pick"), (44.4, "hit"), (45.2, "swipe"), (45.8, "thud"), (46.3, "stand"), (46.8, "run"),
+    (64.6, "climb"), (70.0, "swing"),
     (71.5, "bell"), (72.2, "release"), (72.8, "thud_soft"), (73.2, "slide"), (74.0, "run"), (75.0, "hug"), (79.6, "growl"),
-    (80.5, "drag"), (81.0, "chase"), (81.9, "yank"), (82.1, "snap_rope"), (82.55, "bell_crash"), (82.7, "rift"), (84.0, "lift"),
-    (85.0, "walk_heavy"), (86.0, "growl"), (91.0, "growl_big"), (93.0, "limp_away"), (94.0, "walk_heavy"), (99.0, "enter"),
+    (80.5, "drag"), (81.0, "chase"), (81.9, "yank"), (82.1, "snap_rope"), (82.55, "bell_crash"), (82.6, "bell"), (82.8, "growl_big"), (83.1, "thud"), (83.6, "chase"), (84.0, "lift"),
+    (85.0, "walk_heavy"), (94.0, "walk_heavy"), (99.0, "enter"),
     (100.0, "night"), (101.0, "tend"), (104.6, "night"), (106.2, "noise"), (109.3, "night"), (109.8, "tend"), (112.6, "wake"),
     (114.2, "stand"), (116.0, "look"), (117.0, "walk_slow"), (117.4, "eyes"), (119.2, "end")])
 
@@ -818,5 +854,6 @@ if __name__ == "__main__":
             frame(i / FPS)
         SK.report("أثر الدم (كل 0.1 ث)")
     elif mode == "--events":
+        EVENTS = [(round(new_t(a), 3), e) for a, e in EVENTS if new_t(a) is not None]
         json.dump(EVENTS, open(f"{S}/events.json", "w"))
         print(len(EVENTS))
