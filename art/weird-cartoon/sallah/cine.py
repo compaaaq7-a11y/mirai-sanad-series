@@ -33,7 +33,7 @@ def defs(su):
             + f'<linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix("#FFF8D6", "#FFD08A", su)}" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF8D6" stop-opacity="0"/></linearGradient>'
             + f'<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix("#8CC46E", "#C9A85A", su)}"/><stop offset="0.35" stop-color="{mix("#5E9E4E", "#8C7A3A", su)}"/><stop offset="1" stop-color="{mix("#3C6E36", "#4E3E22", su)}"/></linearGradient>'
             + f'<linearGradient id="pud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky2}"/><stop offset="1" stop-color="{sky0}"/></linearGradient>'
-            + f'<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix("#BFE8F2", "#FFD39A", su)}"/><stop offset="1" stop-color="{mix("#4E9CC0", "#B86A44", su)}"/></linearGradient>'
+            + f'<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix("#9FDCF0", "#FFD39A", su * su)}"/><stop offset="1" stop-color="{mix("#2E7FB0", "#B86A44", su * su)}"/></linearGradient>'
             + '<radialGradient id="vig" cx="0.5" cy="0.48" r="0.72"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0E1420" stop-opacity="0.45"/></radialGradient>'
             + "</defs>")
 
@@ -98,12 +98,19 @@ def scene(t=0.0, su=0.0, kind="clearing"):
     b += P(f"M0,{GROUND - 34} C420,{GROUND - 54} 900,{GROUND - 24} 1320,{GROUND - 44} C1600,{GROUND - 54} 1800,{GROUND - 34} 1920,{GROUND - 40} L1920,{H} L0,{H}Z", "url(#gnd)")
     b += E(960, GROUND - 30, 1100, 40, mix("#D8F0C0", "#FFD8A0", su), 0.45, "b14")
     # ممرّ ترابي رطب وبِرك تعكس السماء
-    b += P(f"M-20,{GROUND + 40} C500,{GROUND + 10} 1100,{GROUND + 60} 1940,{GROUND + 20} L1940,{GROUND + 110} C1200,{GROUND + 150} 600,{GROUND + 100} -20,{GROUND + 140}Z", mix("#8A7458", "#7A5A3A", su), 0.85, "b2")
+    if kind != "stream":
+        b += P(f"M-20,{GROUND + 40} C500,{GROUND + 10} 1100,{GROUND + 60} 1940,{GROUND + 20} L1940,{GROUND + 110} C1200,{GROUND + 150} 600,{GROUND + 100} -20,{GROUND + 140}Z", mix("#8A7458", "#7A5A3A", su), 0.85, "b2")
     if kind == "stream":
-        b += P(f"M-20,{GROUND + 100} C400,{GROUND + 70} 800,{GROUND + 140} 1200,{GROUND + 100} C1500,{GROUND + 70} 1700,{GROUND + 120} 1940,{GROUND + 90} L1940,{GROUND + 170} C1600,{GROUND + 200} 1200,{GROUND + 160} 800,{GROUND + 200} C400,{GROUND + 170} 100,{GROUND + 190} -20,{GROUND + 180}Z", "url(#water)", 0.95, "b2")
-        for i in range(10):
-            x = (i * 210 + t * 70) % 2000 - 40
-            b += E(x, GROUND + 130 + 14 * (i % 3), 40, 3, "#FFFFFF", 0.6, "b2")
+        Y0 = GROUND + 46
+        b += P(f"M-20,{Y0 - 10} C500,{Y0 - 26} 1100,{Y0 + 4} 1940,{Y0 - 16} L1940,{Y0 + 8} C1100,{Y0 + 26} 500,{Y0 - 4} -20,{Y0 + 14}Z", mix("#6E5A40", "#5A4028", su), 0.9, "b2")
+        b += P(f"M-20,{Y0} C500,{Y0 - 16} 1100,{Y0 + 14} 1940,{Y0 - 6} L1940,{H + 20} L-20,{H + 20}Z", "url(#water)", 0.97, "b2")
+        for i in range(16):
+            x = (i * 137 + t * (60 + 20 * (i % 3))) % 2100 - 90
+            yy = Y0 + 30 + 26 * (i % 5)
+            b += E(x, yy, 46 + 14 * (i % 3), 3.2, "#FFFFFF", 0.55, "b2")
+        for i in range(6):
+            x = 160 + i * 330
+            b += E(x, Y0 + 2, 70, 5, "#FFFFFF", 0.35 + 0.2 * math.sin(t * 2 + i), "b2")
     for i, (px, py, rx) in enumerate(((380, GROUND + 70, 120), (1000, GROUND + 92, 160), (1560, GROUND + 60, 110))):
         if kind == "stream":
             break

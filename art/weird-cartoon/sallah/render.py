@@ -554,70 +554,100 @@ def scene_collapse(t):
 
 
 # ================================================================== ٧) الخلاف والمصالحة 185–220
+R_SEAT = dict(dy=49, ankles=[(26, -12), (44, -12)], armL=(14, -52), armR=(40, -54))
+G_SEAT = dict(dy=68, ankles=[(40, -12), (58, -12)], armL=(30, -84), armR=(50, -84))
+R_STAND = dict(dy=0, armL=(-52, -78), armR=(60, -78), ankles=[(-20, -12), (22, -12)])
+G_STAND = dict(dy=0, armL=(-40, -150), armR=(44, -150), ankles=[(-16, -12), (18, -12)])
+
+
+def mixpose(p0, p1, u):
+    out = {}
+    for k_ in set(p0) | set(p1):
+        a_, b_ = p0.get(k_), p1.get(k_)
+        if a_ is None or b_ is None:
+            out[k_] = b_ if u > 0.5 else a_
+        elif isinstance(a_, list):
+            out[k_] = [lerp(x, y, u) for x, y in zip(a_, b_)]
+        else:
+            out[k_] = lerp(a_, b_, u)
+    return out
+
+
+def seat_stone(x, w, h, seed):
+    return shape(blob(x, FY - h / 2 + 4, w, h / 2 + 4, seed=seed, amp=0.08, n=10), "#9C968C", 3) + \
+        f'<ellipse cx="{x - w * 0.3:.0f}" cy="{FY - h + 10:.0f}" rx="{w * 0.4:.0f}" ry="5" fill="#C9C3B8" opacity="0.7"/>'
+
+
+RX, GX = 880, 1080          # مكانا الجلوس على حجرين عند الجدول
+MEET = (980, FY - 190)      # نقطة التقاء اليدين في المصافحة
+
+
 def scene_stream(t):
     b = cine_scene(t, 0.4, "stream")
-    # ثمار سقطت بعيداً عن الحيوانات الصغيرة
-    for i, x in enumerate((260, 330)):
+    for x in (260, 330):                          # ثمار سقطت بعيداً
         b += fruit(x, FY - 20, 1.0)
     b += hedgehog(160, FY + 8, 0.9, t=t)
+    b += seat_stone(RX, 56, 50, 3) + seat_stone(GX + 10, 64, 72, 7)
+    shake_ = rng(t, 214.0, 214.5) * (1 - rng(t, 216.6, 217.0))
+    my = MEET[1] + 10 * math.sin((t - 214.5) * 9) * (rng(t, 214.5, 214.7) * (1 - rng(t, 216.0, 216.4)))
     # رصّوص
     if t < 189.0:
-        x = kf(t, [(185.0, 500.0), (189.0, 900.0)], ease=False)
+        x = kf(t, [(185.0, 500.0), (189.0, RX)], ease=False)
         b += R(x, P(r_walk(x), mouth="sad", lid=0.4, look=(0.3, 0.8), tilt=4), t)
     elif t < 213.0:
         sit = rng(t, 189.0, 190.0)
-        look = (0.6, 0.6)
+        look = (0.4, 0.7)
+        if 198 < t < 207:
+            look = (0.6, -0.3) if t > 203 else (0.4, 0.3)
         if 207 < t < 210:
             look = (0.2, 0.2)
         if t >= 210.0:
             look = (-0.8, 0.1)
-        b += R(900, P(dy=58 * sit, ankles=[lerp((-20, -12), (40, -12), sit), lerp((22, -12), (58, -12), sit)], armL=(-10, -60), armR=(56, -64),
-                      mouth="sad" if t < 208 else ("o" if t > 210.4 else "flat"), lid=0.45 if t < 207 else 0.1, look=look, tilt=6 * (1 - rng(t, 207.0, 208.0)),
-                      browA=3 if t < 207 else 0), t, flip=t > 210, rot=0)
-        if t > 210.6:
-            b += ""
+        b += R(RX, P(mixpose(R_STAND, R_SEAT, sit), mouth="sad" if t < 208 else ("o" if t > 210.4 else "flat"), lid=0.45 if t < 207 else 0.1, look=look,
+                     tilt=8 * (1 - rng(t, 207.0, 208.0)) * sit, browA=3 if t < 207 else 0), t, flip=t > 210)
     elif t < 217.0:
         up = rng(t, 213.0, 213.8)
-        shake_h = rng(t, 214.2, 214.8)
-        sm_ = rng(t, 215.0, 216.6)
-        b += R(900, P(dy=58 * (1 - up), ankles=[lerp((40, -12), (-20, -12), up), lerp((58, -12), (22, -12), up)], armR=lerp((60, -78), (78, -120), shake_h),
-                      mouth="smile" if sm_ > 0.5 else "flat", lid=0.2 * (1 - sm_), look=(0.6, 0)), t)
+        hand = ((MEET[0] - RX) / KR, (my - FY) / KR)
+        b += R(RX, P(mixpose(R_SEAT, R_STAND, up), armR=lerp((40, -54), hand, shake_) if up > 0.9 else (40, -54),
+                     mouth="smile" if t > 215.4 else "flat", lid=0.2 * (1 - rng(t, 215.0, 216.0)), look=(0.6, -0.3)), t)
     else:
-        x = kf(t, [(217.0, 900.0), (220.0, 400.0)], ease=False)
+        x = kf(t, [(217.0, RX), (220.0, 400.0)], ease=False)
         b += R(x, P(r_walk(x), mouth="smile", look=(-0.6, 0)), t, flip=True)
     # غُصين
     if t < 194.0:
         pass
     elif t < 197.4:
-        x = kf(t, [(194.0, 1700.0), (197.4, 1190.0)], ease=False)
+        x = kf(t, [(194.0, 1700.0), (197.4, GX)], ease=False)
         b += G(x, P(g_walk(x), lid=0.2, look=(-0.6, 0.3), mouth="flat"), t, flip=True)
     elif t < 213.0:
         sit = rng(t, 197.4, 198.4)
-        b += G(1190, P(dy=96 * sit, ankles=[lerp((-16, -12), (70, -12), sit), lerp((18, -12), (92, -12), sit)], armL=(40, -110), armR=(60, -108),
-                       lid=0.2, look=(-0.6, 0.2) if t < 210 else (-0.8, 0), mouth="smile"), t, flip=True)
+        b += G(GX, P(mixpose(G_STAND, G_SEAT, sit), lid=0.2, look=(-0.6, 0.2) if t < 210 else (-0.8, 0), mouth="smile",
+                     armR=(70, -150) if 210.4 < t < 212.6 else G_SEAT["armR"]), t, flip=True)
     elif t < 217.0:
         up = rng(t, 213.2, 214.0)
-        shake_h = rng(t, 214.2, 214.8)
-        b += G(1080, P(dy=96 * (1 - up), ankles=[lerp((70, -12), (-16, -12), up), lerp((92, -12), (18, -12), up)], armR=lerp((44, -150), (76, -170), shake_h),
-                       lid=0.15, look=(-0.6, 0), mouth="smile"), t, flip=True)
+        hand = ((GX - MEET[0]) / KG, (my - FY) / KG)
+        b += G(GX, P(mixpose(G_SEAT, G_STAND, up), armR=lerp((44, -150), hand, shake_) if up > 0.9 else (50, -84),
+                     lid=0.15, look=(-0.6, -0.2), mouth="smile"), t, flip=True)
     else:
-        x = kf(t, [(217.0, 1080.0), (220.0, 620.0)], ease=False)
+        x = kf(t, [(217.0, GX), (220.0, 620.0)], ease=False)
         b += G(x, P(g_walk(x), lid=0.15, mouth="smile"), t, flip=True)
     b += foreground(t, 0.4)
     return b
 
 
 # ================================================================== ٨) خطة جديدة 220–255
-def small_build(x, prog, test=False, t=0.0):
-    """سلة صغيرة متينة تُبنى: القاعدة ثم الأغصان الأفقية."""
-    rows = int(4 * prog)
-    g = shape("M-70,0 L70,0 L64,-8 L-64,-8Z", "#8C5A2B", 3)
-    if prog > 0.15:
-        g += shape(f"M-60,{-8} L60,-8 L{60 + 14 * prog:.0f},{-60 * prog:.0f} L{-60 - 14 * prog:.0f},{-60 * prog:.0f}Z", "#B5793F", 3)
-        for r in range(rows):
-            yy = -14 - r * 12
-            g += line(f"M{-58 - 3 * r},{yy} L{58 + 3 * r},{yy}", 4, "#8C5A2B")
-    return f'<g transform="translate({x:.1f},{FY + 6})">{g}</g>'
+SB_ID = [0]
+
+
+def small_build(x, prog, test=False, t=0.0, k=1.0):
+    """سلة صغيرة منسوجة متينة تُبنى من القاع إلى الأعلى (prog 0..1)، والمقبض في الآخر."""
+    if prog >= 0.999:
+        return basket(x, FY + 6, k)
+    SB_ID[0] += 1
+    cid = f"sbc{SB_ID[0]}"
+    top = -(12 + 104 * prog) * k
+    return (f'<clipPath id="{cid}"><rect x="{x - 90 * k:.0f}" y="{FY + 6 + top:.0f}" width="{180 * k:.0f}" height="{-top + 10:.0f}"/></clipPath>'
+            f'<g clip-path="url(#{cid})">{basket(x, FY + 6, k)}</g>')
 
 
 def scene_plan(t):
@@ -631,9 +661,9 @@ def scene_plan(t):
     if t < 227.0:                                     # (أ) قرب الجدول: غُصين يثبّت القاعدة ورصّوص يضع الأغصان الأفقية
         prog = rng(t, 220.6, 226.0)
         b += small_build(960, prog, t=t)
-        b += G(800, P(dy=60, ankles=[(-40, -12), (52, -12)], tilt=10, armR=(110, -60), armL=(90, -70), lid=0.2, look=(0.6, 0.8), mouth="smile"), t)
+        b += G(870, P(dy=92, ankles=[(-34, -12), (36, -12)], tilt=12, armR=(70 + 6 * math.sin(t * 5), -70), armL=(60, -60), lid=0.2, look=(0.6, 0.8), mouth="smile"), t)
         c = math.sin(t * 4)
-        b += R(1120, P(armR=(40 + 20 * c, -40), armL=(-50, -78), dy=20, mouth="grin", look=(-0.6, 0.6)), t, flip=True)
+        b += R(1060, P(armR=(50 + 16 * c, -70), armL=(-50, -78), dy=16, tilt=8, mouth="grin", look=(-0.6, 0.6)), t, flip=True)
         if c > 0:
             sv, _ = stick(LAST["R_hR"], 180, 70, 6)
             b += sv
