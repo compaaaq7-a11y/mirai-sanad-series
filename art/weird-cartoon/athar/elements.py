@@ -320,3 +320,25 @@ def wall_shadow(svg_inner, op=0.85):
 
 
 SHADOW_DEFS = ('<defs><filter id="shd" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.03  0 0 0 0 0.07  0 0 0 1 0"/></filter></defs>')
+
+
+# ================================================================== الفانوس (هدف الرحلة)
+def lantern(x, y, k=1.0, lit=0.0, t=0.0, swing=0.0):
+    """فانوس زجاجي صغير يُحمل من حلقته (x,y = الحلقة). lit: الزهرة المتوهجة بداخله."""
+    b = ""
+    if lit > 0:
+        g = lit * (0.85 + 0.15 * math.sin(t * 5))
+        b += f'<circle cx="0" cy="62" r="{90 * g:.0f}" fill="{GLOW}" opacity="{0.22 * g:.2f}"/>'
+        b += f'<circle cx="0" cy="62" r="{160 * g:.0f}" fill="{GLOW}" opacity="{0.08 * g:.2f}"/>'
+    b += line("M-10,0 Q0,-16 10,0", 3.4, IRON_D)
+    b += shape("M-22,8 L22,8 L16,22 L-16,22Z", IRON_D, 3)
+    b += shape("M-24,22 L24,22 L24,104 L-24,104Z", "#BFE6F2" if lit <= 0 else "#FFF3C0", 3.4).replace('fill="', 'fill-opacity="0.55" fill="', 1)
+    if lit > 0:
+        for a in range(0, 360, 72):
+            p = _r((0, 52), a, (0, 64))
+            b += shape(blob(p[0], p[1], 6, 8, seed=a, amp=0.05), GLOW, 2)
+        b += f'<circle cx="0" cy="64" r="4" fill="#FFF6C8"/>'
+        b += line("M0,72 q-2,14 0,28", 2.4, LEAF_D)
+    b += line("M-24,22 L-24,104 M24,22 L24,104 M0,22 L0,104", 2.2, IRON_D)
+    b += shape("M-28,104 L28,104 L22,116 L-22,116Z", IRON_D, 3)
+    return place(b, x, y, k, rot=swing)
