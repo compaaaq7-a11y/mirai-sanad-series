@@ -1,0 +1,20 @@
+{
+ "duration": 120.0,
+ "bpm": 96,
+ "key": "D minor",
+ "time_sig": "4",
+ "base": "dark fairy-tale chase score, instrumental, low cellos, taiko drums, bowed bass, eerie choir pads, glockenspiel, solo violin, gothic storybook animation, clean studio production",
+ "crossfade": 0.5,
+ "ending": 1.5,
+ "seed": 7713,
+ "cues": [
+  {"name": "الطريق", "from": 0, "to": 10.0, "mood": "mysterious eerie wind, sparse glockenspiel, low drone, something watching"},
+  {"name": "الذئب", "from": 10.0, "to": 20.0, "mood": "creeping suspense, low cello ostinato, heartbeat drum, dread rising"},
+  {"name": "المطاردة", "from": 20.0, "to": 40.0, "mood": "fast frantic chase, pounding taiko, racing strings, brass stabs", "structure": "[Build-up]"},
+  {"name": "الهجوم", "from": 40.0, "to": 60.0, "mood": "terrifying dark climax, dissonant strings, heavy drums, despair", "structure": "[Climax]"},
+  {"name": "الجرس", "from": 60.0, "to": 80.0, "mood": "desperate rising hope, determined strings climbing, triumphant bell-like brass at the end", "structure": "[Build-up]"},
+  {"name": "الهرب", "from": 80.0, "to": 100.0, "mood": "heavy impact then aftermath, limping menace fading away, breathless relief"},
+  {"name": "العلاج", "from": 100.0, "to": 114.0, "mood": "tender night lullaby, solo violin and soft glockenspiel, slow and tired, gentle hope"},
+  {"name": "النهاية", "from": 114.0, "to": 120.0, "mood": "warm bittersweet dawn, quiet hopeful theme, fading into wind", "structure": "[Outro]"}
+ ]
+}

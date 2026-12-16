@@ -1,0 +1,52 @@
+{
+ "approved": false,
+ "file": "art/weird-cartoon/athar/out/athar.mp4",
+ "thumbnail": "art/weird-cartoon/athar/out/thumbnail.jpg",
+ "title_options": [
+  "1 جرس… 1 حبل… وذئب جائع 🐺",
+  "أثر الدم 🩸",
+  "رنّ الجرس… فأفلت الذئب رصّوص 🔔"
+ ],
+ "title": "1 جرس… 1 حبل… وذئب جائع 🐺",
+ "description": "📌 قطرة دم واحدة على الثلج… كانت كافية ليشمّ الذئب أثرهما.\n\nفي غابة سوداء تحت قمر أخضر، يمشي رصّوص وغُصين نحو برج جرس مهجور ليغرسا بذرة مضيئة. خدشٌ صغير يترك أثراً أحمر… وعينان خضراوان تفتحان في جذع مجوّف. مطاردة، جسر يتحطّم، وحبل جرس متصدّع هو الأمل الوحيد. حلقة صامتة بلا كلمة واحدة: عن صديق لا يترك صديقه، وعن جرحٍ يحتاج ليالي ليُشفى.\n\n🔔 اشترك لتشاهد حلقة جديدة من رصّوص وغُصين\n\n#رسم_خيالي #رصوص_وغصين #weirdcartoon",
+ "search_queries": [
+  "كرتون ذئب مخيف قصير",
+  "رسوم متحركة صامتة حزينة عن الصداقة",
+  "silent animated short wolf"
+ ],
+ "tags": [
+  "رسم خيالي",
+  "رصوص وغصين",
+  "أثر الدم",
+  "كرتون ذئب",
+  "كرتون صامت",
+  "قصة صداقة",
+  "رسوم متحركة مظلمة",
+  "قصة قصيرة",
+  "weird cartoon",
+  "silent animation",
+  "dark fairy tale animation",
+  "wolf cartoon",
+  "animated short"
+ ],
+ "categoryId": "1",
+ "madeForKids": false,
+ "localizations": {
+  "en": {
+   "title": "1 Bell… 1 Rope… and a Hungry Wolf 🐺",
+   "description": "One drop of blood on the snow was enough for the wolf to catch their scent. In a black forest under a green moon, Rassous and Ghusain head for an abandoned bell tower — a chase, a breaking bridge, and a cracked bell rope as the only hope. A wordless dark fairy tale about a friend who never lets go, and a wound that takes many nights to heal."
+  }
+ },
+ "pinned_comment": "لو كنت مكان غُصين… هل كنت ستشدّ الحبل؟ 🔔👇",
+ "short_plan": {
+  "source": "70.0–80.0 من الحلقة (الجرس يرنّ، الذئب يفلت رصّوص، غُصين يضمّه)",
+  "format": "عمودي 9:16، قصّ على البرج والجرس، بلا نص",
+  "loop": "يبدأ بغُصين متدلّياً على الحبل وينتهي بالضمّة، ثم يعود إلى الحبل",
+  "title": "رنّ الجرس… فأفلت الذئب رصّوص 🔔"
+ },
+ "skill_notes": {
+  "yt-package": "عناوين مفحوصة بـ title.py: 100 / 76 / 76. «3 ثوانٍ» رُفض لأنه رقم مختلق. نص الصورة المصغّرة «لا تلتفت» لا يكرر العنوان.",
+  "yt-script": "الخطّاف البصري في أول ثانيتين: قطرة دم تسقط على الثلج ثم عينان خضراوان في الجذع مع زمجرة. hookscore منخفض لأن الأداة مصمّمة للخطّاف المنطوق.",
+  "arabic_checks": "فحص «الحشو في البداية» والتكرار غير صالح للعربية في الأدوات؛ رُوجعا يدوياً."
+ }
+}
