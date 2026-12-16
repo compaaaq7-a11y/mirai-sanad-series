@@ -39,7 +39,7 @@ def repair_shop(t=0.0, fluor=1.0, counter=True):
         x = 1050 + i * 54
         b += L(f"M{x},{290} L{x},{350 + 30 * (i % 3)}", 2) + f'<circle cx="{x}" cy="290" r="5" fill="none" stroke="{LN}" stroke-width="1.6"/>'
     b += L("M1060,440 q60,-40 120,0 q60,40 120,0", 2, 0.7)        # سلك ملفوف
-    b += f'<text x="1280" y="250" font-family="DejaVu Sans" font-weight="bold" font-size="34" fill="{LN}" text-anchor="middle" direction="rtl">صيانة هواتف</text>'
+    b += f'<text x="1280" y="250" font-family="DejaVu Sans" font-weight="bold" font-size="34" fill="{LN}" text-anchor="middle" direction="rtl">صيانة هواتف</text><text x="1280" y="285" font-family="DejaVu Sans" font-style="italic" font-size="22" fill="#B9B7B2" text-anchor="middle">Phone Repair</text>'
     if counter:
         b += shop_counter()
     b += floor_lines() if not counter else ''
@@ -55,7 +55,8 @@ def shop_counter():
     b += shelf_phones(380, FLOOR - 130, 6, 110, 1.1)
     # الهاتف المستعمل المعروض ببطاقة سعر
     b += phone((1450, FLOOR - 120), 0, 1.5, screen=0.35, ui=False)
-    b += R(1500, FLOOR - 160, 80, 40, 1, 2, BG, 4) + f'<text x="1540" y="{FLOOR - 132}" font-family="DejaVu Sans" font-size="20" fill="{LN}" text-anchor="middle">مستعمل</text>'
+    b += R(1494, FLOOR - 176, 110, 62, 1, 2, BG, 4) + f'<text x="1549" y="{FLOOR - 152}" font-family="DejaVu Sans" font-size="18" fill="{LN}" text-anchor="middle">مستعمل Used</text>' \
+         f'<text x="1549" y="{FLOOR - 124}" font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="{LN}" text-anchor="middle">$120</text>'
     b += floor_lines()
     return b
 
@@ -115,8 +116,8 @@ def closed_building(t=0.0):
     b += R(820, FLOOR - 300, 280, 300, 1, 4, "#0D0D10")
     for i in range(14):
         b += L(f"M{830 + i * 19},{FLOOR - 290} L{830 + i * 19},{FLOOR - 6}", 2, 0.7)
-    b += R(780, FLOOR - 400, 360, 70, 1, 2.4, BG, 6)
-    b += f'<text x="960" y="{FLOOR - 354}" font-family="DejaVu Sans" font-weight="bold" font-size="30" fill="{LN}" text-anchor="middle" direction="rtl">المدخل من الجهة الأخرى ←</text>'
+    b += R(720, FLOOR - 640, 480, 100, 1, 2.4, BG, 6)
+    b += f'<text x="960" y="{FLOOR - 594}" font-family="DejaVu Sans" font-weight="bold" font-size="28" fill="{LN}" text-anchor="middle" direction="rtl">المدخل من الجهة الأخرى ←</text><text x="960" y="{FLOOR - 556}" font-family="DejaVu Sans" font-style="italic" font-size="22" fill="#B9B7B2" text-anchor="middle">← Entrance on the other side</text>'
     b += floor_lines()
     return b
 
@@ -133,6 +134,7 @@ def store(t=0.0):
         for k in range(3):
             b += phone((x - 70 + k * 70, FLOOR - 370), 0, 1.6, screen=0.95, ui=True)
         b += glow(x, FLOOR - 370, 160, 60, 0.25)
+        b += f'<text x="{x}" y="{FLOOR - 290}" font-family="DejaVu Sans" font-weight="bold" font-size="26" fill="{LN}" text-anchor="middle">${899 + 100 * (i % 2)}</text>'
     b += floor_lines(FLOOR, 0.35)
     for i in range(4):
         b += f'<rect x="{180 + i * 460}" y="{FLOOR + 8}" width="200" height="90" fill="#FFFFFF" opacity="0.07" filter="url(#g8)"/>'
@@ -199,26 +201,56 @@ def maze(t=0.0, prog=1.0):
 
 
 # ------------------------------------------------------------------ لقطات قريبة
+def banknote(v, s=1.0):
+    """ورقة نقدية واضحة: قيمتها بالدولار في الوسط والزوايا."""
+    w, h = 220 * s, 100 * s
+    g = f'<rect x="{-w / 2:.0f}" y="{-h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{6 * s:.0f}" fill="#E8E6E0" stroke="{INK}" stroke-width="3"/>'
+    g += f'<rect x="{-w / 2 + 12 * s:.0f}" y="{-h / 2 + 10 * s:.0f}" width="{w - 24 * s:.0f}" height="{h - 20 * s:.0f}" rx="4" fill="none" stroke="#8A8884" stroke-width="2"/>'
+    g += f'<ellipse cx="0" cy="0" rx="{30 * s:.0f}" ry="{34 * s:.0f}" fill="none" stroke="#8A8884" stroke-width="2"/>'
+    g += f'<text x="0" y="{13 * s:.0f}" font-family="DejaVu Sans" font-weight="bold" font-size="{36 * s:.0f}" fill="{INK}" text-anchor="middle">${v}</text>'
+    for sx, sy in ((-1, -1), (1, 1)):
+        g += f'<text x="{sx * (w / 2 - 30 * s):.0f}" y="{sy * (h / 2 - 22 * s) + 8 * s:.0f}" font-family="DejaVu Sans" font-weight="bold" font-size="{20 * s:.0f}" fill="#5A5854" text-anchor="middle">{v}</text>'
+    return g
+
+
+def coin(v=1, s=1.0):
+    r = 30 * s
+    return (f'<circle cx="0" cy="0" r="{r:.0f}" fill="#CFCDC8" stroke="{INK}" stroke-width="3"/><circle cx="0" cy="0" r="{r - 6 * s:.0f}" fill="none" stroke="#8A8884" stroke-width="1.5"/>'
+            f'<text x="0" y="{9 * s:.0f}" font-family="DejaVu Sans" font-weight="bold" font-size="{24 * s:.0f}" fill="{INK}" text-anchor="middle">{v}</text>')
+
+
+def price_card(x, y, ar, en, op=1.0, warn=False):
+    """بطاقة توضيح المال: سطر عربي وتحته ترجمة إنجليزية."""
+    if op <= 0:
+        return ""
+    w = max(640, 25 * len(ar) + 80, 17 * len(en) + 80)
+    g = f'<g opacity="{op:.2f}"><rect x="{x - w / 2}" y="{y - 62}" width="{w}" height="124" rx="14" fill="#000" fill-opacity="0.82" stroke="{LN}" stroke-width="{4 if warn else 2.4}"/>'
+    g += f'<text x="{x}" y="{y - 6}" font-family="DejaVu Sans" font-weight="bold" font-size="44" fill="{LN}" text-anchor="middle" direction="rtl">{ar}</text>'
+    g += f'<text x="{x}" y="{y + 40}" font-family="DejaVu Sans" font-style="italic" font-size="30" fill="#B9B7B2" text-anchor="middle">{en}</text></g>'
+    return g
+
+
 def cu_money(t=0.0, piles=0.0, labels=0.0, move=0.0):
-    """أعلى الطاولة: نقود قليلة تُقسَّم إلى أربع كومات بأسماء الفواتير."""
+    """أعلى الطاولة: نقود قليلة تُقسَّم إلى أربع كومات بأسماء الفواتير ومبالغها."""
     b = base() + f'<rect x="160" y="80" width="1600" height="920" rx="30" fill="#0E0E11" stroke="{LN}" stroke-width="3"/>'
-    names = ["أجرة المواصلات", "الطعام", "الإيجار", "الهاتف"]
-    counts = [2, 3, 5, 1]
+    names = [("أجرة المواصلات", "Transport", "$40"), ("الطعام", "Food", "$150"), ("الإيجار", "Rent", "$600"), ("الهاتف", "Phone", "$ ؟")]
+    notes = [[20, 20], [50, 50, 50], [100, 100, 100, 100, 100, 100], []]
     k = 0
-    for i, (nm, c) in enumerate(zip(names, counts)):
+    for i, ((nm, en, amt), ns) in enumerate(zip(names, notes)):
         px, py = 360 + i * 400, 560
-        for j in range(c):
+        for j, v in enumerate(ns):
             sx, sy = 960 + (k % 4) * 30 - 60, 520 + (k // 4) * 24
             u = max(0.0, min(1.0, piles * 1.4 - k * 0.04))
             x, y = sx + (px - sx) * u, sy + (py - j * 16 - sy) * u
-            b += f'<g transform="translate({x:.0f},{y:.0f}) rotate({-8 + 6 * ((k * 37) % 5)})"><rect x="-110" y="-50" width="220" height="100" rx="6" fill="#E8E6E0" stroke="{INK}" stroke-width="3"/>' \
-                 f'<rect x="-96" y="-38" width="192" height="76" rx="4" fill="none" stroke="#8A8884" stroke-width="2"/><circle cx="0" cy="0" r="22" fill="none" stroke="#8A8884" stroke-width="2"/></g>'
+            b += f'<g transform="translate({x:.0f},{y:.0f}) rotate({-8 + 6 * ((k * 37) % 5)})">{banknote(v, 1.2)}</g>'
             k += 1
+        if not ns:                                   # كومة الهاتف فارغة
+            b += f'<rect x="{px - 130}" y="{py - 60}" width="260" height="120" rx="8" fill="none" stroke="#5A5854" stroke-width="3" stroke-dasharray="12 10"/>'
         if labels > 0:
             o = max(0.0, min(1.0, labels * 4 - i))
-            b += f'<text x="{px}" y="{py + 150}" font-family="DejaVu Sans" font-weight="bold" font-size="36" fill="{LN}" text-anchor="middle" direction="rtl" opacity="{o:.2f}">{nm}</text>'
-    for i in range(3):
-        b += f'<circle cx="{820 + i * 60}" cy="{880}" r="20" fill="#CFCDC8" stroke="{INK}" stroke-width="2"/>'
+            b += f'<text x="{px}" y="{py + 140}" font-family="DejaVu Sans" font-weight="bold" font-size="36" fill="{LN}" text-anchor="middle" direction="rtl" opacity="{o:.2f}">{nm}</text>'
+            b += f'<text x="{px}" y="{py + 182}" font-family="DejaVu Sans" font-style="italic" font-size="28" fill="#B9B7B2" text-anchor="middle" opacity="{o:.2f}">{en}</text>'
+            b += f'<text x="{px}" y="{py + 240}" font-family="DejaVu Sans" font-weight="bold" font-size="44" fill="{LN}" text-anchor="middle" opacity="{o:.2f}">{amt}</text>'
     return b
 
 
@@ -229,11 +261,11 @@ def cu_notebook(t=0.0, rows=None, prog=1.0, title="ميزانية الشهر"):
     for i in range(16):
         b += f'<circle cx="490" cy="{130 + i * 54}" r="9" fill="#0A0A0C"/>'
         b += f'<path d="M520,{200 + i * 46} L1420,{200 + i * 46}" stroke="#C7C5BF" stroke-width="2"/>'
-    b += f'<text x="1400" y="170" font-family="DejaVu Sans" font-weight="bold" font-size="44" fill="#151517" text-anchor="start" direction="rtl">{title}</text>'
+    b += f'<text x="1400" y="170" font-family="DejaVu Sans" font-weight="bold" font-size="38" fill="#151517" text-anchor="start" direction="rtl">{title}</text>'
     for i, (a_, v) in enumerate(rows):
         o = max(0.0, min(1.0, prog * len(rows) - i))
-        b += (f'<text x="1400" y="{238 + i * 92}" font-family="DejaVu Sans" font-size="40" fill="#151517" text-anchor="start" direction="rtl" opacity="{o:.2f}">{a_}</text>'
-              f'<text x="560" y="{238 + i * 92}" font-family="DejaVu Sans" font-size="40" fill="#151517" opacity="{o:.2f}">{v}</text>')
+        b += (f'<text x="1400" y="{238 + i * 92}" font-family="DejaVu Sans" font-size="32" fill="#151517" text-anchor="start" direction="rtl" opacity="{o:.2f}">{a_}</text>'
+              f'<text x="560" y="{238 + i * 92}" font-family="DejaVu Sans" font-weight="bold" font-size="40" fill="#151517" opacity="{o:.2f}">{v}</text>')
     return b + "</g>"
 
 
@@ -261,7 +293,7 @@ def cu_map(t=0.0, trace=0.0):
     for j in range(7):
         b += f'<path d="M300,{240 + j * 110} L1630,{260 + j * 110}" stroke="#B9B7B2" stroke-width="{6 if j % 2 == 0 else 2}"/>'
     b += f'<path d="M760,180 L760,940" stroke="#B9B7B2" stroke-width="2" stroke-dasharray="10 10"/>'
-    b += f'<circle cx="1300" cy="420" r="28" fill="none" stroke="#151517" stroke-width="5"/><text x="1300" y="380" font-family="DejaVu Sans" font-size="30" fill="#151517" text-anchor="middle" direction="rtl">مبنى الواحة</text>'
+    b += f'<circle cx="1300" cy="420" r="28" fill="none" stroke="#151517" stroke-width="5"/><text x="1300" y="380" font-family="DejaVu Sans" font-size="30" fill="#151517" text-anchor="middle" direction="rtl">مبنى الواحة · Oasis</text>'
     px, py = 500 + 700 * trace, 820 - 300 * trace + 120 * math.sin(trace * 6)
     b += f'<path d="M500,820 Q{(500 + px) / 2},{(820 + py) / 2 - 80} {px:.0f},{py:.0f}" fill="none" stroke="#151517" stroke-width="4" stroke-dasharray="14 10"/>'
     b += f'<path d="M{px:.0f},{py:.0f} l-10,190 l70,0 l-30,-190Z" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>'

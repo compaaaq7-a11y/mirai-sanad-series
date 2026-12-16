@@ -3,7 +3,7 @@ python3 render.py --still 1,9,30 | --frames A B | --check"""
 import math, sys, os, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import people as PP
-from people import draw, place, walk, subtitle, phone, phone_in_hand, SK, LAST, INK, WHITE
+from people import draw, place, walk, subtitle, subtitle_en, phone, phone_in_hand, SK, LAST, INK, WHITE
 import city as C
 import places as PL
 
@@ -51,29 +51,29 @@ def P(*ws, **kw):
 
 # ------------------------------------------------------------------ الحوار (ترجمة سينمائية بلا أصوات)
 SUB = [
-    (16.0, 18.6, "R", "…لا. ليس اليوم."),
-    (32.0, 35.6, "R", "ألو؟… ألو؟"),
-    (41.4, 44.6, "R", "عفواً… كم الساعة؟"),
-    (49.2, 54.2, "R", "هاتفي مات، والمقابلة اليوم. لا أستطيع شراء هاتف جديد."),
-    (55.2, 59.2, "G", "لا تشترِ أول شيء تراه. سنجد حلاً."),
-    (69.6, 73.8, "T", "الإصلاح مكلف… وقد لا ينجح."),
-    (83.0, 87.4, "T", "يمكنني إصلاحه، لكنك قد تدفع أكثر من قيمته."),
-    (88.6, 93.0, "R", "كل شيء أملكه تقريباً موجود داخله."),
-    (110.0, 112.8, "R", "أستطيع أن أقترض من…"),
-    (113.2, 118.6, "G", "الهاتف مهم، لكنه ليس أهم من أن نخسر الشهر كله."),
-    (160.6, 165.0, "VM", "رسالة صوتية، 9:52 ص: «تمّ تأجيل مقابلتك… اتصل بنا لتحديد موعد جديد.»"),
-    (179.6, 182.8, "R", "سأبدو كأنني فشلت."),
-    (183.6, 189.6, "G", "الفشل ليس أن تشتري الأرخص. الفشل أن تشتري ما لا تستطيع دفعه."),
-    (193.0, 195.6, "R", "…هل يمكنني تجربته؟"),
-    (203.6, 208.8, "T", "أشتري القديم كقطع غيار، وأخفّض لك سعر المستعمل قليلاً."),
-    (243.6, 249.0, "R", "تعطّل هاتفي وفاتني الموعد. أعتذر… أحتاج هذه الفرصة."),
-    (250.0, 255.0, "EMP", "«يمكن إعادة جدولة المقابلة غداً في التاسعة. احضر في الوقت المحدد.»"),
-    (276.4, 279.0, "R", "ألو… نعم، أنا في الطريق."),
+    (16.0, 18.6, "R", "…لا. ليس اليوم.", "No… not today."),
+    (32.0, 35.6, "R", "ألو؟… ألو؟", "Hello?… Hello?"),
+    (41.4, 44.6, "R", "عفواً… كم الساعة؟", "Excuse me… what time is it?"),
+    (49.2, 54.2, "R", "هاتفي مات، والمقابلة اليوم. لا أستطيع شراء هاتف جديد.", "My phone died, and the interview is today. I can't afford a new phone."),
+    (55.2, 59.2, "G", "لا تشترِ أول شيء تراه. سنجد حلاً.", "Don't buy the first thing you see. We'll find a way."),
+    (69.6, 73.8, "T", "الإصلاح مكلف… وقد لا ينجح.", "Repairs are expensive… and it might not work."),
+    (83.0, 87.4, "T", "يمكنني إصلاحه، لكنك قد تدفع أكثر من قيمته.", "I can fix it, but you might pay more than it's worth."),
+    (88.6, 93.0, "R", "كل شيء أملكه تقريباً موجود داخله.", "Almost everything I own is inside it."),
+    (110.0, 112.8, "R", "أستطيع أن أقترض من…", "I could borrow from…"),
+    (113.2, 118.6, "G", "الهاتف مهم، لكنه ليس أهم من أن نخسر الشهر كله.", "The phone matters, but not more than losing the whole month."),
+    (160.6, 165.0, "VM", "رسالة صوتية، 9:52 ص: «تمّ تأجيل مقابلتك… اتصل بنا لتحديد موعد جديد.»", "Voicemail, 9:52 AM: “Your interview has been postponed… please call us to reschedule.”"),
+    (179.6, 182.8, "R", "سأبدو كأنني فشلت.", "I'll look like I failed."),
+    (183.6, 189.6, "G", "الفشل ليس أن تشتري الأرخص. الفشل أن تشتري ما لا تستطيع دفعه.", "Failure isn't buying the cheaper one. Failure is buying what you can't pay for."),
+    (193.0, 195.6, "R", "…هل يمكنني تجربته؟", "…Can I try it?"),
+    (203.6, 208.8, "T", "أشتري القديم كقطع غيار، وأخفّض لك سعر المستعمل قليلاً.", "I'll buy your old one for parts, and lower the used one's price a little."),
+    (243.6, 249.0, "R", "تعطّل هاتفي وفاتني الموعد. أعتذر… أحتاج هذه الفرصة.", "My phone broke and I missed the appointment. I'm sorry… I need this chance."),
+    (250.0, 255.0, "EMP", "«يمكن إعادة جدولة المقابلة غداً في التاسعة. احضر في الوقت المحدد.»", "“We can reschedule the interview for tomorrow at nine. Be on time.”"),
+    (276.4, 279.0, "R", "ألو… نعم، أنا في الطريق.", "Hello… yes, I'm on my way."),
 ]
 
 
 def talk(t, who):
-    for a, b, w, _ in SUB:
+    for a, b, w, *_ in SUB:
         if w == who and a + 0.1 <= t < b - 0.3:
             return 0.3 + 0.6 * abs(math.sin(t * 12))
     return 0.0
@@ -188,9 +188,9 @@ def s2(t):
     if t < 45.0:
         b = C.bus(t)
         if 38.0 <= t < 41.0:                      # اللوحة الإعلانية
-            b += C.ad_board(960, 330, ["المقابلة: 10:30", "مبنى الواحة — الطابق 7"])
+            b += C.ad_board(960, 330, ["المقابلة: 10:30 — Interview", "مبنى الواحة، ط7 — Oasis Bldg, Fl. 7"])
         else:
-            b += C.ad_board(1380, 70, ["المقابلة: 10:30", "مبنى الواحة — الطابق 7"])
+            b += C.ad_board(1380, 70, ["المقابلة: 10:30 — Interview", "مبنى الواحة، ط7 — Oasis Bldg, Fl. 7"])
         sway = 6 * math.sin(t * 1.3)
         for i, (gx, gw) in enumerate(((330, "G"), (1240, "R"), (1500, "G"))):
             b += ghost(gx + sway, gw, t, i, 0.95, i == 2)
@@ -237,13 +237,12 @@ def s3(t):
             b += C.glow(1450, PL.FLOOR - 120, 120, 120, 0.2)
     else:                                       # لقطة قريبة: النقود القليلة على الزجاج
         b = PL.base() + f'<rect x="0" y="300" width="{W}" height="780" fill="#0D0D10" stroke="{C.LN}" stroke-width="3"/>'
-        for i in range(3):
-            x = 760 + i * 46 + 10 * rng(t, 75.5 + i * 0.6, 76.2 + i * 0.6)
-            b += f'<g transform="translate({x:.0f},{620 - i * 10}) rotate({-6 + i * 7})"><rect x="-150" y="-70" width="300" height="140" rx="8" fill="#E8E6E0" stroke="{INK}" stroke-width="3"/>' \
-                 f'<circle cx="0" cy="0" r="34" fill="none" stroke="#8A8884" stroke-width="3"/></g>'
+        for i, v in enumerate((20, 10, 5)):
+            x = 760 + i * 70 + 10 * rng(t, 75.5 + i * 0.6, 76.2 + i * 0.6)
+            b += f'<g transform="translate({x:.0f},{600 - i * 14}) rotate({-6 + i * 7})">{PL.banknote(v, 1.35)}</g>'
         for i in range(4):
-            b += f'<circle cx="{1180 + i * 70}" cy="{720 + (i % 2) * 30}" r="30" fill="#CFCDC8" stroke="{INK}" stroke-width="3"/>'
-        b += f'<g transform="translate(560,520) rotate(-10)"><rect x="-200" y="-120" width="400" height="240" rx="20" fill="#3A3836" stroke="{C.LN}" stroke-width="3"/>' \
+            b += f'<g transform="translate({1180 + i * 70},{720 + (i % 2) * 30})">{PL.coin(1, 1.0)}</g>'
+        b += f'<g transform="translate(330,540) rotate(-10)"><rect x="-200" y="-120" width="400" height="240" rx="20" fill="#3A3836" stroke="{C.LN}" stroke-width="3"/>' \
              f'<path d="M-200,-40 L200,-40" stroke="{C.LN}" stroke-width="2"/></g>'
     return b + C.finish()
 
@@ -270,7 +269,7 @@ def s4(t):
         b = cafe_scene(t, rface="worried" if t < 113 else "sad_smile", gface="talk" if 113.2 < t < 118.6 else "neutral",
                        rl=(-0.7, 0.4) if t > 113 else (-0.7, 0.0))
     elif t < 124.0:
-        b = PL.cu_notebook(t, [("أجرة المواصلات", "40"), ("الطعام", "150"), ("الإيجار", "600"), ("الهاتف", "؟")], rng(t, 119.2, 123.0))
+        b = PL.cu_notebook(t, [("أجرة المواصلات · Transport", "$40"), ("الطعام · Food", "$150"), ("الإيجار · Rent", "$600"), ("الهاتف · Phone", "$ ؟")], rng(t, 119.2, 123.0), "ميزانية الشهر · Monthly budget")
     elif t < 127.0:
         b = cafe_scene(t, rface="tired", rl=(0.2, 0.9))
     else:
@@ -395,11 +394,11 @@ def s8(t):
         breath = pulse(t, 256.0, 258.6)
         b = station_scene(t, dict(face="calm", nod=-6 * breath, look=(0.6, 0)), dict(face="sad_smile", look=(0.8, -0.1)))
     elif t < 263.0:
-        b = PL.cu_notebook(t, [("مقابلة: غداً", "9:00")], rng(t, 259.4, 261.6), "مواعيد")
+        b = PL.cu_notebook(t, [("مقابلة: غداً · Interview: tomorrow", "9:00")], rng(t, 259.4, 261.6), "مواعيد · Appointments")
     elif t < 266.0:
         b = station_scene(t, dict(face="sad_smile", look=(-0.7, 0.4)), dict(face="neutral", look=(0.4, 0.8), notebook=True, hands=[(40, -260), (80, -250)]))
     else:
-        b = PL.cu_notebook(t, [("أجرة المواصلات", "40"), ("الطعام", "150"), ("الإيجار", "600"), ("قسط الهاتف (1/6)", "35")], 0.75 + 0.25 * rng(t, 266.4, 268.6))
+        b = PL.cu_notebook(t, [("أجرة المواصلات · Transport", "$40"), ("الطعام · Food", "$150"), ("الإيجار · Rent", "$600"), ("قسط الهاتف 1/6 · Phone installment", "$15")], 0.75 + 0.25 * rng(t, 266.4, 268.6), "ميزانية الشهر · Monthly budget")
     return b + C.finish()
 
 
@@ -420,9 +419,11 @@ def s9(t):
         if 281.0 <= t:
             op = rng(t, 281.2, 282.2)
             b += f'<rect width="{W}" height="{H}" fill="#000" opacity="{0.55 * op:.2f}"/>'
-            for i, tl in enumerate(("أحياناً لا تستطيع شراء ما تريد…", "لكن يمكنك اختيار ما يساعدك على الاستمرار.")):
+            for i, (tl, te) in enumerate((("أحياناً لا تستطيع شراء ما تريد…", "Sometimes you can't buy what you want…"),
+                                          ("لكن يمكنك اختيار ما يساعدك على الاستمرار.", "but you can choose what helps you keep going."))):
                 o2 = rng(t, 281.4 + 1.2 * i, 282.4 + 1.2 * i)
-                b += f'<text x="960" y="{500 + 100 * i}" font-family="DejaVu Sans" font-weight="bold" font-size="56" fill="#F3F2EE" text-anchor="middle" direction="rtl" opacity="{o2:.2f}">{tl}</text>'
+                b += f'<text x="960" y="{420 + 170 * i}" font-family="DejaVu Sans" font-weight="bold" font-size="54" fill="#F3F2EE" text-anchor="middle" direction="rtl" opacity="{o2:.2f}">{tl}</text>'
+                b += f'<text x="960" y="{480 + 170 * i}" font-family="DejaVu Sans" font-style="italic" font-size="36" fill="#B9B7B2" text-anchor="middle" opacity="{o2:.2f}">{te}</text>'
         return b + C.finish()
     b = PL.base()
     S_ = f'fill="{WHITE}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"'
@@ -483,15 +484,30 @@ def camera(t):
     return cx, cy, z
 
 
+MONEY = [
+    (76.4, 82.0, 960, 150, "معه 39 دولاراً فقط", "He has only $39", False),
+    (78.2, 82.0, 960, 310, "الإصلاح: نحو 110 دولارات", "Repair: about $110", True),
+    (82.4, 86.0, 960, 150, "هاتف مستعمل: 120 دولاراً", "Used phone: $120", False),
+    (175.2, 179.4, 960, 150, "الجديد 899 دولاراً، والمستعمل 120", "New: $899  ·  Used: $120", False),
+    (209.0, 214.4, 960, 150, "المستعمل: من 120 إلى 90 دولاراً", "Used phone: $120 → $90", False),
+    (209.8, 214.4, 960, 310, "يُدفع على 6 أقساط، 15 دولاراً للقسط", "Paid in 6 installments of $15", False),
+]
+
+
 def overlays(t):
     out = ""
-    for a, b, who, text in SUB:
+    for a, b, who, text, en in SUB:
         if a <= t < b:
             op = rng(t, a, a + 0.3) * (1 - rng(t, b - 0.3, b))
             size = 38 if len(text) < 50 else 32
             if who in ("VM", "EMP"):
-                out += f'<rect x="200" y="930" width="1520" height="90" rx="10" fill="#000" opacity="{0.5 * op:.2f}"/>'
-            out += subtitle(text, op, 990, size)
+                out += f'<rect x="140" y="905" width="1640" height="150" rx="10" fill="#000" opacity="{0.55 * op:.2f}"/>'
+            out += subtitle(text, op, 965, size)
+            out += subtitle_en(en, op, 1020, 30 if len(en) < 70 else 26)
+    # بطاقات توضيح المال (ثابتة على الشاشة)
+    for a, b, x, y, ar, en, warn in MONEY:
+        if a <= t < b:
+            out += PL.price_card(x, y, ar, en, rng(t, a, a + 0.6) * (1 - rng(t, b - 0.5, b)), warn)
     fade = max(1 - rng(t, 0.0, 1.0), rng(t, 288.6, 290.0))
     for a in (30.0, 60.0, 95.0, 130.0, 165.0, 200.0, 235.0, 270.0):
         fade = max(fade, pulse(t, a - 0.5, a + 0.5))

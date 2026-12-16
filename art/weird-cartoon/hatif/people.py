@@ -374,6 +374,13 @@ def place(svg, x, y, k=1.0, flip=False):
     return f'<g transform="translate({x:.1f},{y:.1f}) scale({-k if flip else k:.3f},{k:.3f})">{svg}</g>'
 
 
+def subtitle_en(text, op=1.0, y=1030, size=30):
+    """سطر الترجمة الإنجليزية تحت العربية."""
+    text = text.replace("&", "&amp;")
+    return (f'<text x="960" y="{y}" font-family="DejaVu Sans" font-style="italic" font-size="{size}" fill="#CFCDC8" stroke="#000" stroke-width="6" paint-order="stroke" '
+            f'text-anchor="middle" opacity="{op:.2f}">{text}</text>')
+
+
 def subtitle(text, op=1.0, y=990, size=40):
     """ترجمة سينمائية أسفل الشاشة للحوار القليل."""
     return (f'<text x="960" y="{y}" font-family="DejaVu Sans" font-size="{size}" fill="#F3F2EE" stroke="#000" stroke-width="7" paint-order="stroke" '
