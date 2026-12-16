@@ -98,7 +98,7 @@ def wounds_at(t):
 
 
 def cut_at(t):
-    return 1.0 if t >= 15.0 else 0.0
+    return 1.0 if t >= 23.4 else 0.0
 
 
 def limp_bird(x, y, k, rot, t, lid=0.9, flip=False):
@@ -115,181 +115,57 @@ def run_arms(ph, a=1.0):
     return dict(armL=(-60 - 20 * a * s, -170 + 10 * a * s), armR=(60 + 20 * a * s, -170 - 10 * a * s))
 
 
-# ================================================================== ٠–٢ الخطّاف
-def scene_hook(t):
-    b = ash_world(t)
-    b += claw_print(880, GY + 40, 1.3, -10)
-    y = kf(t, [(0.1, 500.0), (0.7, GY - 6.0)], ease=False)
-    if t < 0.7:
-        b += blood_drop(700, y, 2.0, fall=True)
-    else:
-        b += blood_drop(700, GY - 6, 2.4 * (0.6 + 0.4 * rng(t, 0.7, 0.85)))
-        for i, dx in enumerate((-40, -20, 26, 44)):
-            sp = rng(t, 0.7, 0.9)
-            b += blood_drop(700 + dx * sp, GY - 6 - 18 * pulse(t, 0.7, 0.95) * (i % 2 + 0.5), 0.6)
-    b += hollow_log(1350, GY - 10, 1.4, eyes=rng(t, 0.95, 1.4), t=t)
-    b += ash_fall(t, 90)
-    return b
+# ================================================================== الفانوس (هدف الرحلة)
+def lantern_lit(t):
+    return rng(t, 26.2, 26.8)
 
 
-# ================================================================== ٢–١٠ الطريق إلى برج الجرس
-BW_PATH = [(2.0, 220.0), (9.6, 1000.0), (10, 1000.0)]
-TW_PATH = [(2.0, 60.0), (6.3, 560.0), (7.2, 600.0), (9.8, 860.0), (10, 860.0)]
+def twig_lantern(t, k=TK, raise_=False):
+    """الفانوس معلّق من يد غُصين اليمنى (بعد رسمه مباشرة)."""
+    hx, hy = LAST["twig_handR_w"]
+    return lantern(hx, hy, 0.9 * k / 0.8, lantern_lit(t), t, swing=4 * math.sin(t * 3))
+
+
+# ================================================================== ٠–١٢ الغابة: الجذع والعينان، والبرج من بعيد
+LOG = (560, GY - 10, 1.1)
+EYES = (560 - 206 * 1.1, GY - 10 - 84 * 1.1)
+
+
+def path_eyes(t):
+    return max(rng(t, 0.8, 1.4) * (1 - 0.4 * rng(t, 2.0, 2.6)), 0.0) if t < 2.6 else 0.6 + 0.3 * rng(t, 9.4, 10.4)
 
 
 def scene_path(t):
     b = ash_world(t)
-    b += shape("M1200,880 C1400,760 1800,740 1920,760 L1920,900 L1200,900Z", "#2B2338", 4)
-    b += bell_tower(1650, 800, 0.42, t)
-    b += wind_lines(500, 560, t, 5, 160, 0.5)
-    bx = kf(t, BW_PATH, ease=False)
-    tx = kf(t, TW_PATH, ease=False)
-    # غُصين يتعثّر عند 6.3
-    trip = pulse(t, 6.3, 7.4)
-    tw = twig_walk(tx * 0.045, 0.9 * (1 - trip)) if moving(t, TW_PATH) else {}
-    tp = P(tw, leaves=0.7, look=(1, 0.1 + 0.5 * trip), lid=0.1, pupil=0.18, brow=-1 if trip > 0.3 else 0,
-           armL=(-60 - 40 * trip, -150 - 60 * trip), armR=(60 + 40 * trip, -150 - 60 * trip))
-    if trip > 0:
-        tp["tilt"] = 5 * trip
+    b += shape(f"M1330,{FY - 20} C1500,700 1800,690 1920,700 L1920,{H} L1330,{H}Z", "#2B2338", 4)
+    b += bell_tower(1650, 720, 0.4, t)
+    b += f'<circle cx="{1650 + 64}" cy="{720 - 133}" r="{60 + 6 * math.sin(t * 3):.0f}" fill="{GLOW}" opacity="0.18"/>'
+    b += wind_lines(900, 520, t, 4, 140, 0.35)
+    b += hollow_log(*LOG[:2], LOG[2], eyes=path_eyes(t), t=t)
+    BK_ = [(2.5, -150.0), (5.6, 800.0), (9.6, 800.0), (12.0, 1700.0)]
+    TK_ = [(2.5, -300.0), (5.8, 1060.0), (9.6, 1060.0), (12.0, 1900.0)]
+    bx, tx = kf(t, BK_, ease=False), kf(t, TK_, ease=False)
+    rest = 5.8 <= t < 9.4
+    # غُصين: يجلس، ثم يرفع الفانوس الفارغ نحو البرج
+    if rest:
+        up = pulse(t, 7.0, 9.2)
+        tp = P(leaves=0.6 + 0.4 * up, look=(1, -0.6 * up), pupil=0.16, dy=46 * (1 - rng(t, 8.6, 9.3)), ankles=[(-60, -30), (40, -30)],
+               armL=(-60, -150), armR=lerp((60, -150), (40, -330), up))
+    else:
+        tp = P(twig_walk(tx * 0.05, 0.7) if moving(t, TK_) else {}, leaves=0.6, look=(1, 0), pupil=0.18, armL=(-60, -150), armR=(60, -150))
     b += G(tx, tp, t)
-    bw = bird_walk(bx * 0.05, 0.9)
-    shield = 0.5 + 0.5 * math.sin(t * 3)
-    b += B(bx, P(bw, crest=0.6, brow=1, mouth="none", look=(1, 0.3), pupil=0.18, armR=(96, -116), armL=(-30 + 8 * shield, -150),
-                 pencil=-130, pencil_in="L"), t)
-    hx, hy = LAST["bird_hand_w"]
-    b += glow_seed(hx + 6, hy - 14, 1.0, t)
-    b += ash_fall(t, 80)
-    return b
-
-
-# ================================================================== ١٠–٢٥ البرج: الرف، الخدش، العينان، ثم الذئب
-TOWER = (900, GY - 20, 1.3)
-LEDGE_Y = 500
-SK_ = 0.62     # حجم العصفور في مشهد البرج
-SG_ = 0.66
-WK_T = 0.75
-
-
-def tower_bird(t):
-    """الموضع والوضعية في مشهد البرج: (x, y, pose, flip)."""
-    wc = cut_at(t)
-    if t < 11.6:
-        x = kf(t, [(10.0, 820.0), (11.6, 1000.0)], ease=False)
-        return x, FY, P(bird_walk(x * 0.08, 0.9), crest=0.6, look=(1, -0.4), pupil=0.18, armR=(96, -116), pencil=-130, pencil_in="L"), False
-    if t < 12.4:
-        x, y = arc(t, 11.6, 12.4, (1000, FY), (1060, LEDGE_Y), 120)
-        return x, y, P(crest=1.0, look=(1, -0.6), pupil=0.16, armR=(96, -116), armL=(-110, -170), pencil=-130, pencil_in="L",
-                       ankles=[(-24, -20), (28, -20)]), False
-    if t < 15.0:                                   # يغرس البذرة قرب الزهرة المضيئة
-        reach = rng(t, 12.6, 13.6) * (1 - rng(t, 14.2, 14.8))
-        return 1060, LEDGE_Y, P(crest=0.8, brow=1, mouth="none", look=(1, -0.3 + 0.4 * reach), pupil=0.16,
-                                armR=lerp((96, -116), (110, -84), reach), pencil=-130, pencil_in="L"), False
-    if t < 16.2:                                   # خدش على الحافة الحادة
-        fl = pulse(t, 15.0, 15.6)
-        return 1060, LEDGE_Y, P(crest=1.0, brow=1, mouth="open", look=(-1, 0.4), pupil=0.12, tilt=-5 * fl,
-                                armR=(96, -116), armL=lerp((-112, -150), (-40, -150), rng(t, 15.2, 15.8)), pencil=-130, pencil_in="L",
-                                wing_cut=wc), False
-    if t < 17.0:
-        x, y = arc(t, 16.2, 17.0, (1060, LEDGE_Y), (1180, FY), 60)
-        return x, y, P(crest=0.8, brow=1, mouth="grit", look=(1, 0.6), pupil=0.16, armR=(96, -116), armL=(-40, -150),
-                       pencil=-130, pencil_in="L", wing_cut=wc, ankles=[(-24, -20), (28, -20)]), False
-    if t < 23.0:                                   # يحمل جناحه وينظر إليه
-        return 1180, FY, P(crest=0.4, brow=1, mouth="none", look=(-1, 0.3), pupil=0.2, armR=(96, -116), armL=(-40, -150),
-                           pencil=-130, pencil_in="L", wing_cut=wc), t > 18.6
-    if t < 23.8:                                   # يرى الذئب: فزع
-        return 1180, FY - 30 * pulse(t, 23.0, 23.5), P(crest=1.0, brow=1, mouth="open", look=(-1, 0), pupil=0.1, armR=(96, -116),
-                                                       armL=(-110, -170), pencil=-130, pencil_in="L", wing_cut=wc), True
-    x = kf(t, [(23.8, 1180.0), (25.0, 2100.0)], ease=False)
-    return x, FY, P(bird_walk(x * 0.06, 0.8), crest=1.0, brow=1, mouth="open", look=(1, 0), pupil=0.12, armR=(96, -116),
-                    armL=(-110, -160), pencil=-130, pencil_in="L", wing_cut=wc), False
-
-
-def tower_twig(t):
-    if t < 23.0:
-        lk = (-1, -0.9) if t < 17 else (-1, 0.3) if t < 18.6 else (-1, 0)
-        return 1300, FY, P(leaves=0.6, look=lk, pupil=0.18, armL=(-60, -170), armR=(60, -150)), False
-    if t < 23.8:
-        return 1300, FY, P(leaves=1.0, brow=1, look=(-1, 0), pupil=0.1, armL=(-90, -220), armR=(90, -220)), False
-    x = kf(t, [(23.8, 1300.0), (25.0, 2200.0)], ease=False)
-    return x, FY, P(twig_walk(x * 0.05, 1.0), run_arms(x * 0.05), leaves=1.0, brow=1, look=(1, 0), pupil=0.12), False
-
-
-def scene_tower(t):
-    b = ash_world(t)
-    tx, ty, tk = TOWER
-    b += bell_tower(tx, ty, tk, t, glow_flower=1.0)
-    if 13.6 < t:                                   # البذرة مغروسة: توهّج إضافي
-        g = rng(t, 13.6, 14.4)
-        b += f'<circle cx="{tx + 136 * tk:.0f}" cy="{ty - 330 * tk:.0f}" r="{60 * g:.0f}" fill="{GLOW}" opacity="{0.25 * g:.2f}"/>'
-        b += glow_seed(tx + 136 * tk, ty - 318 * tk, 0.6, t)
-    # الجذع المجوّف وأثر المخلب
-    eyes = rng(t, 18.4, 19.0) * (1 - rng(t, 20.0, 20.4))
-    b += hollow_log(300, GY - 10, 1.0, eyes=eyes, t=t)
-    b += claw_print(560, GY + 30, 0.9, -14)
-    # قطرة الدم من الجناح
-    if 15.3 <= t < 16.0:
-        b += blood_drop(1050, kf(t, [(15.3, 530.0), (16.0, FY + 14.0)], ease=False), 1.1, fall=True)
-    if t >= 16.0:
-        b += blood_drop(1050, FY + 14, 1.3)
-    if 15.0 <= t < 15.5:                           # ومضة الخدش
-        a = 1 - rng(t, 15.0, 15.5)
-        b += line("M1010,470 l60,40 M1020,490 l50,34", 6, BLOOD).replace("<path", f'<path opacity="{a:.2f}"', 2)
-    # الذئب يخرج من الجذع ويشمّ الأثر
-    if t >= 20.0:
-        wx = kf(t, [(20.0, 160.0), (23.0, 700.0), (24.2, 700.0), (25.0, 1600.0)], ease=False)
-        snf = 1.0 if t < 23.0 else 0.0
-        b += wolf(wx, FY, WK_T, False, t, gait=wx * 0.03, run=rng(t, 24.2, 24.6), sniff=snf, crouch=0.3 * snf,
-                  mouth=0.7 * pulse(t, 23.0, 23.9), head=-10 * pulse(t, 23.0, 23.9))
-    x, y, p, fl = tower_twig(t)
-    b += G(x, p, t, y=y, k=SG_, flip=fl)
-    x, y, p, fl = tower_bird(t)
-    b += B(x, p, t, fl, y, SK_)
-    if t < 12.6:
-        hx, hy = LAST["bird_hand_w"]
-        b += glow_seed(hx + 4, hy - 8, 0.6, t)
+    b += twig_lantern(t)
+    # رصّوص
+    if rest:
+        bp = P(crest=0.4, brow=1, mouth="none", look=(1, -0.5) if t > 7.2 else (-1, 0.1), pupil=0.18, **STD)
+    else:
+        bp = P(bird_walk(bx * 0.05, 0.8) if moving(t, BK_) else {}, crest=0.6, brow=1, mouth="none", look=(1, 0), pupil=0.18, **STD)
+    b += B(bx, bp, t)
     b += ash_fall(t, 70)
     return b
 
 
-# ================================================================== ٢٥–٣٠ المطاردة في الممر الحجري
-PILLARS = [220, 640, 1060, 1480, 1900]
-
-
-def pillar(x, y, rot=0.0):
-    p = shape("M-50,0 L-44,-520 L44,-524 L50,0Z", "#3A3050", 4.4)
-    for i in range(6):
-        p += line(f"M-44,{-80 - i * 80} L44,{-84 - i * 80}", 2.4, "#2A2238")
-    p += shape("M-70,-520 L70,-530 L64,-560 L-66,-556Z", "#4A3E62", 3.6)
-    return place(p, x, y, 1.0, rot=rot)
-
-
-def scene_passage(t):
-    b = f'<rect width="{W}" height="{H}" fill="#1A1426"/>'
-    for i in range(7):                               # جدار خلفي بأقواس مظلمة
-        cx = 140 + i * 280
-        b += shape(f"M{cx - 90},{FY - 20} L{cx - 90},{FY - 300} C{cx - 90},{FY - 420} {cx + 90},{FY - 420} {cx + 90},{FY - 300} L{cx + 90},{FY - 20}Z", "#0B0814", 3.4)
-    b += shape(f"M0,0 L{W},0 L{W},150 C1400,190 500,190 0,150Z", "#120D1C", 4)
-    b += ash_ground(t, FY - 10)
-    tx = kf(t, [(25.0, 200.0), (30.0, 1800.0)], ease=False)
-    bx = tx + 110
-    wx = kf(t, [(25.0, -500.0), (30.0, 1350.0)], ease=False)
-    for i, px in enumerate(PILLARS):
-        if i == 2:
-            rot = 70 * rng(t, 28.6, 29.3) ** 2
-            b += pillar(px, FY + 10, rot)
-            if 29.3 <= t:
-                b += ash_cloud(px + 300, FY - 40, t, 0.6 * (1 - rng(t, 29.3, 30.0)))
-        else:
-            b += pillar(px, FY + 10)
-    b += wolf(wx, FY, 1.0, False, t, gait=t * 9, run=1.0, mouth=0.6 + 0.3 * math.sin(t * 6), head=6)
-    b += G(tx, P(twig_walk(t * 11, 1.0), run_arms(t * 11), leaves=1.0, brow=1, look=(-1, 0) if 27.0 < t < 27.8 else (1, 0), pupil=0.12), t)
-    b += B(bx, P(bird_walk(t * 13, 0.8), crest=1.0, brow=1, mouth="open", look=(1, 0), pupil=0.12, armR=(96, -116),
-                 armL=(-110, -160), pencil=-130, pencil_in="L", wing_cut=1.0), t)
-    b += ash_fall(t, 40)
-    return b
-
-
-# ================================================================== ٣٠–٤٠ الجسر المتآكل
+# ================================================================== ١٢–٢٠ عبور الجسر، و٣٠–٤٠ الذئب على الجسر
 def bridge_y(x, t):
     if x < 620:
         return BY
@@ -299,65 +175,154 @@ def bridge_y(x, t):
 def scene_bridge(t):
     b = ash_world(t, ground=False)
     b += chasm(620, 1300, BY)
-    brk = rng(t, 33.0, 33.9)
-    b += bell_tower(1720, BY + 6, 0.6, t)                  # البرج على الضفة البعيدة: وجهتهما
-    b += bridge(620, 1300, BY, t, broken=brk, gap=(0.42, 0.6))
-    wx = kf(t, [(30.0, -700.0), (33.0, -420.0), (38.5, 240.0), (39.4, 240.0), (40.1, 1050.0), (40.4, 1300.0)])
-    leap = pulse(t, 39.4, 40.1)
-    b += wolf(wx, BY - 70 * leap, 0.95, False, t, gait=wx * 0.03, crouch=0.8 * (1 - leap), mouth=0.3 + 0.5 * rng(t, 38.6, 39.2),
-              leap=leap, head=4)
+    b += bell_tower(1720, BY + 6, 0.6, t, glow_flower=0.0 if t > 22.8 else 1.0)
+    brk = rng(t, 33.4, 34.2)
+    b += bridge(620, 1300, BY, t, broken=brk, gap=(0.15, 0.85))
+    if t < 20.0:                                     # العبور بحذر، وعينان تتبعانهما في ظلام الضفة الخلفية
+        b += wolf(140, BY - 130, 0.5, False, t, eyes_only=True, glow=rng(t, 15.5, 16.5))
+        bx = kf(t, [(12.0, 60.0), (19.8, 1500.0)], ease=False)
+        tx = bx - 150
+        sway = 2 * math.sin(t * 2.4)
+        b += B(bx, P(bird_walk(bx * 0.05, 0.5), crest=0.9, brow=1, mouth="grit", look=(1, 0.5), pupil=0.16, **STD), t, y=bridge_y(bx, t), k=0.85, rot=sway)
+        b += G(tx, P(twig_walk(tx * 0.05, 0.5), leaves=0.6, brow=1, look=(1, 0.4), pupil=0.16, armL=(-70, -170), armR=(60, -150)), t, y=bridge_y(tx, t), rot=sway)
+        b += twig_lantern(t)
+        return b + ash_fall(t, 60)
+    # 30–40: الذئب يأتي
+    if t < 31.6:
+        wx = kf(t, [(30.0, -400.0), (31.6, 300.0)], ease=False)
+        b += wolf(wx, BY, 0.95, False, t, gait=wx * 0.03, mouth=0.6 * pulse(t, 30.5, 31.4), crouch=0.3)
+    elif t < 33.4:
+        wx = kf(t, [(31.6, 300.0), (33.4, 700.0)])
+        b += wolf(wx, bridge_y(wx + 60, t), 0.95, False, t, gait=wx * 0.03, crouch=0.5, mouth=0.3)
+    elif t < 39.0:
+        wx = kf(t, [(33.4, 700.0), (33.8, 520.0)])
+        b += wolf(wx, BY, 0.95, False, t, crouch=0.8, mouth=0.3 + 0.5 * pulse(t, 35.0, 36.4), head=4 * math.sin(t * 2))
+    else:
+        wx = kf(t, [(39.0, 520.0), (39.8, 1380.0), (40.4, 1900.0)])
+        lp = pulse(t, 39.0, 39.8)
+        b += wolf(wx, BY - 90 * lp, 0.95, False, t, gait=wx * 0.03, run=1.0, leap=lp, mouth=0.8)
+    # الفانوس على الأرض أثناء الأزمة
+    if 31.8 <= t < 38.6:
+        b += lantern(1500, BY - 116 * 0.9, 0.9, 1.0, t)
     # غُصين
-    if t < 32.4:
-        tx = kf(t, [(30.0, 150.0), (32.4, 820.0)], ease=False)
-        b += G(tx, P(twig_walk(tx * 0.05, 1.0), run_arms(tx * 0.05), leaves=1.0, brow=1, look=(1, 0), pupil=0.12), t, y=bridge_y(tx, t))
-    elif t < 33.0:
-        b += G(820, P(leaves=1.0, brow=1, look=(1, 0.4), pupil=0.12, armL=(-70, -170), armR=(70, -170)), t, y=bridge_y(820, t))
-    elif t < 37.0 or t < 38.4:
-        pull = rng(t, 37.0, 38.4)
-        tilt = 16 * (1 - pull)
-        b += G(830, P(leaves=1.0, brow=-1, look=(1, 0.8 - 0.6 * pull), pupil=0.12, tilt=tilt, dy=40,
-                     armL=lerp((64, -162), (60, -200), pull), armR=lerp((82, -164), (70, -190), pull),
-                     ankles=[(-80, -36), (20, -36)]), t, y=bridge_y(830, t))
-    elif t < 38.9:                                   # يلتفت فيرى الذئب
-        b += G(800, P(leaves=1.0, brow=1, look=(-1, 0), pupil=0.1, armL=(-90, -200), armR=(90, -200)), t, y=bridge_y(800, t), flip=t > 38.5)
-    elif t < 39.5:                                   # يقفز فوق الفجوة
-        x, y = arc(t, 38.9, 39.5, (800, bridge_y(800, t)), (1180, bridge_y(1180, t)), 140)
-        b += G(x, P(leaves=1.0, brow=1, look=(1, 0.3), pupil=0.12, armL=(-90, -220), armR=(90, -220), ankles=[(-50, -60), (40, -70)]), t, y=y)
-    else:                                            # يركضان نحو البرج
-        x = kf(t, [(39.5, 1180.0), (40.4, 1560.0)], ease=False)
-        b += G(x, P(twig_walk(x * 0.05, 1.0), run_arms(x * 0.05), leaves=1.0, brow=1, look=(1, 0), pupil=0.12), t, y=bridge_y(x, t))
-    # رصّوص
-    if t < 33.0:
-        bx = kf(t, [(30.0, 260.0), (32.4, 920.0), (33.0, 930.0)])
-        bw = bird_walk(bx * 0.06, 0.8) if t < 32.4 else {}
-        b += B(bx, P(bw, crest=1.0, brow=1, mouth="open", look=(1, 0) if t < 32.4 else (1, 0.6), pupil=0.12, armR=(96, -116),
-                     armL=(-110, -160), pencil=-130, pencil_in="L", wing_cut=1.0), t, y=bridge_y(bx, t), k=0.85)
+    if t < 31.8:
+        b += G(1660, P(leaves=1.0, brow=1, look=(-1, 0), pupil=0.1, armL=(-80, -210), armR=(60, -150)), t, y=BY, flip=t > 30.6)
+        b += twig_lantern(t)
+    elif t < 33.4:
+        tx = kf(t, [(31.8, 1660.0), (32.8, 1300.0)])
+        b += G(tx, P(twig_walk(tx * 0.05, 1.0) if t < 32.8 else {}, run_arms(tx * 0.05), leaves=1.0, brow=1, look=(-1, 0.3), pupil=0.12),
+               t, y=bridge_y(tx, t), flip=True)
     elif t < 38.4:
+        pull = rng(t, 37.2, 38.4)
+        b += G(1300, P(leaves=1.0, brow=-1, look=(1, 0.8 - 0.6 * pull), pupil=0.12, tilt=16 * (1 - pull), dy=40,
+                       armL=lerp((64, -162), (60, -200), pull), armR=lerp((82, -164), (70, -190), pull),
+                       ankles=[(-80, -36), (20, -36)]), t, y=BY, flip=True)
+    else:
+        tx = kf(t, [(38.4, 1300.0), (40.4, 1950.0)], ease=False)
+        b += G(tx, P(twig_walk(tx * 0.05, 1.0), run_arms(tx * 0.05), leaves=1.0, brow=1, look=(1, 0), pupil=0.12), t, y=BY)
+        b += twig_lantern(t)
+    # رصّوص
+    if t < 31.8:
+        b += B(1560, P(crest=1.0, brow=1, mouth="open", look=(-1, 0), pupil=0.1, armR=(96, -116), armL=(-110, -170), pencil=-130,
+                       pencil_in="L", wing_cut=1.0), t, y=BY, k=0.85, flip=t > 30.7)
+    elif t < 33.4:                                   # يركض إلى طرف الجسر ويهزّه ليوقف الذئب
+        bx = kf(t, [(31.8, 1560.0), (32.7, 1180.0)])
+        st = pulse(t, 32.8, 33.1) + pulse(t, 33.1, 33.4)
+        b += B(bx, P(bird_walk(bx * 0.06, 0.8) if t < 32.7 else {}, crest=1.0, brow=-1, mouth="grit", look=(-1, 0.3), pupil=0.12,
+                     armR=(96, -116), armL=(-110, -170), pencil=-130, pencil_in="L", wing_cut=1.0, tilt=-8 * st),
+               t, y=bridge_y(bx, t), k=0.85, flip=True)
+    elif t < 38.4:                                   # يسقط ويتدلّى من وشاحه، وغُصين ممسك به
         hx, hy = LAST["twig_handR_w"]
-        drop = rng(t, 33.0, 33.4)
-        L = 90 + 240 * drop * (1 - rng(t, 37.0, 38.4))
+        drop = rng(t, 33.4, 33.8)
+        L = 90 + 240 * drop * (1 - rng(t, 37.2, 38.4))
         sway = 8 * math.sin(t * 4)
-        bxx, byy = hx + 50 + sway * 0.6, hy + L + 118 * 0.85
-        if t < 33.4:
-            bxx, byy = lerp((930, bridge_y(930, t)), (bxx, byy), drop)
+        bxx, byy = hx - 50 + sway * 0.6, hy + L + 118 * 0.85
+        if t < 33.8:
+            bxx, byy = lerp((1180, bridge_y(1180, t)), (bxx, byy), drop)
         else:
-            b += line(f"M{hx:.0f},{hy:.0f} Q{hx + 14:.0f},{hy + L / 2:.0f} {bxx:.0f},{byy - 118 * 0.85:.0f}", 16 + OUT, INK)
-            b += line(f"M{hx:.0f},{hy:.0f} Q{hx + 14:.0f},{hy + L / 2:.0f} {bxx:.0f},{byy - 118 * 0.85:.0f}", 16, SCARF)
+            d = f"M{hx:.0f},{hy:.0f} Q{hx - 14:.0f},{hy + L / 2:.0f} {bxx:.0f},{byy - 118 * 0.85:.0f}"
+            b += line(d, 16 + OUT, INK) + line(d, 16, SCARF)
         fl = 10 * math.sin(t * 9)
         b += B(bxx, P(crest=1.0, brow=1, mouth="open", look=(-1, -0.7), pupil=0.1, armR=(70, -150 + fl), armL=(-60, -170 - fl),
                       pencil=-130, pencil_in="L", wing_cut=1.0, wounds=wounds_at(t), ankles=[(-30, -10), (34, -20)]),
-               t, y=byy, k=0.85, rot=sway - 6)
-    elif t < 38.8:
-        b += B(890, P(crest=1.0, brow=1, mouth="open", look=(-1, 0), pupil=0.1, armR=(96, -116), armL=(-110, -170),
-                      pencil=-130, pencil_in="L", wing_cut=1.0, wounds=wounds_at(t)), t, flip=t > 38.6, y=bridge_y(890, t), k=0.85)
-    elif t < 39.4:
-        x, y = arc(t, 38.8, 39.4, (890, bridge_y(890, t)), (1270, bridge_y(1270, t)), 160)
-        b += B(x, P(crest=1.0, brow=1, mouth="open", look=(1, 0.2), pupil=0.1, armR=(96, -116), armL=(-110, -170),
-                    pencil=-130, pencil_in="L", wing_cut=1.0, wounds=wounds_at(t), ankles=[(-24, -20), (28, -20)]), t, y=y, k=0.85)
+               t, y=byy, k=0.85, rot=sway - 6, flip=True)
     else:
-        x = kf(t, [(39.4, 1270.0), (40.4, 1660.0)], ease=False)
-        b += B(x, P(bird_walk(x * 0.06, 0.8), crest=1.0, brow=1, mouth="open", look=(1, 0), pupil=0.12, armR=(96, -116),
-                    armL=(-110, -160), pencil=-130, pencil_in="L", wing_cut=1.0, wounds=wounds_at(t)), t, y=bridge_y(x, t), k=0.85)
+        bx = kf(t, [(38.4, 1380.0), (40.4, 2000.0)], ease=False)
+        b += B(bx, P(bird_walk(bx * 0.06, 0.8), crest=1.0, brow=1, mouth="open", look=(1, 0), pupil=0.12, armR=(96, -116),
+                     armL=(-110, -160), pencil=-130, pencil_in="L", wing_cut=1.0, wounds=wounds_at(t)), t, y=BY, k=0.85)
+    b += ash_fall(t, 70)
+    return b
+
+
+# ================================================================== ٢٠–٣٠ البرج: يقطف الزهرة للفانوس، ويُخدش جناحه
+TOWER = (900, GY - 20, 1.3)
+LEDGE_Y = 500
+SK_, SG_ = 0.62, 0.66
+
+
+def tower_bird(t):
+    wc = cut_at(t)
+    hold = dict(armR=(96, -116), pencil=-130, pencil_in="L")
+    if t < 21.0:
+        x = kf(t, [(20.0, 700.0), (21.0, 1000.0)], ease=False)
+        return x, FY, P(bird_walk(x * 0.08, 0.8), crest=0.6, look=(1, -0.4), pupil=0.18, **hold), False
+    if t < 21.8:
+        x, y = arc(t, 21.0, 21.8, (1000, FY), (1060, LEDGE_Y), 120)
+        return x, y, P(crest=1.0, look=(1, -0.6), pupil=0.16, armL=(-110, -170), ankles=[(-24, -20), (28, -20)], **hold), False
+    if t < 23.4:                                     # يقطف الزهرة المتوهجة
+        reach = rng(t, 22.0, 22.6) * (1 - rng(t, 22.8, 23.2))
+        return 1060, LEDGE_Y, P(crest=0.8, brow=1, mouth="none", look=(1, -0.3 + 0.4 * reach), pupil=0.16,
+                                armR=lerp((96, -116), (110, -84), reach), pencil=-130, pencil_in="L"), False
+    if t < 24.6:                                     # الحافة الحادة تخدش جناحه
+        fl = pulse(t, 23.4, 24.0)
+        return 1060, LEDGE_Y, P(crest=1.0, brow=1, mouth="open", look=(-1, 0.4), pupil=0.12, tilt=-5 * fl,
+                                armL=lerp((-112, -150), (-40, -150), rng(t, 23.6, 24.2)), wing_cut=wc, **hold), False
+    if t < 25.4:
+        x, y = arc(t, 24.6, 25.4, (1060, LEDGE_Y), (1120, FY), 60)
+        return x, y, P(crest=0.8, brow=1, mouth="grit", look=(1, 0.6), pupil=0.16, armL=(-40, -150), wing_cut=wc,
+                       ankles=[(-24, -20), (28, -20)], **hold), False
+    if t < 26.6:                                     # يضع الزهرة في الفانوس
+        r = pulse(t, 25.6, 26.6)
+        return 1120, FY, P(crest=0.8, brow=1, mouth="none", look=(1, 0.2), pupil=0.16, armL=(-40, -150), armR=lerp((96, -116), (120, -90), r),
+                           pencil=-130, pencil_in="L", wing_cut=wc), False
+    if t < 28.6:                                     # فرح بالضوء
+        j = abs(math.sin((t - 26.6) * 5)) * (1 - rng(t, 27.8, 28.4))
+        return 1120, FY - 24 * j, P(crest=1.0, brow=-1, mouth="open", look=(1, -0.4), pupil=0.22, armL=(-110, -170), wing_cut=wc, **hold), False
+    return 1120, FY, P(crest=1.0, brow=1, mouth="open", look=(-1, 0), pupil=0.1, armL=(-110, -170), wing_cut=wc, **hold), True
+
+
+def tower_twig(t):
+    if t < 21.0:
+        x = kf(t, [(20.0, 820.0), (21.0, 1240.0)], ease=False)
+        return x, P(twig_walk(x * 0.05, 0.8), leaves=0.6, look=(1, 0), pupil=0.18, armL=(-60, -150), armR=(60, -150)), False
+    if t < 26.8:
+        lk = (-1, -0.9) if t < 24.4 else (-1, 0.4)
+        return 1240, P(leaves=0.8, look=lk, pupil=0.16, armL=(-60, -170), armR=(60, -150)), False
+    if t < 28.6:
+        up = rng(t, 26.8, 27.4)
+        return 1240, P(leaves=1.0, brow=-1, look=(-1, -0.5), pupil=0.22, armL=(-80, -200), armR=lerp((60, -150), (40, -330), up)), False
+    return 1240, P(leaves=1.0, brow=1, look=(-1, 0), pupil=0.1, armL=(-90, -220), armR=(60, -150)), True
+
+
+def scene_tower(t):
+    b = ash_world(t)
+    tx, ty, tk = TOWER
+    b += bell_tower(tx, ty, tk, t, glow_flower=0.0 if t > 22.8 else 1.0)
+    if 23.7 <= t < 24.3:
+        b += blood_drop(1050, kf(t, [(23.7, 530.0), (24.3, FY + 14.0)], ease=False), 1.1, fall=True)
+    if t >= 24.3:
+        b += blood_drop(1050, FY + 14, 1.3)
+    if 23.4 <= t < 23.9:
+        a = 1 - rng(t, 23.4, 23.9)
+        b += line("M1010,470 l60,40 M1020,490 l50,34", 6, BLOOD).replace("<path", f'<path opacity="{a:.2f}"', 2)
+    x, p, fl = tower_twig(t)
+    b += G(x, p, t, k=SG_, flip=fl)
+    b += twig_lantern(t, SG_)
+    x, y, p, fl = tower_bird(t)
+    b += B(x, p, t, fl, y, SK_)
+    if 22.8 <= t < 26.2:                             # الزهرة في يده
+        hx, hy = LAST["bird_hand_w"]
+        b += glow_seed(hx + 4, hy - 8, 0.7, t)
     b += ash_fall(t, 70)
     return b
 
@@ -505,6 +470,7 @@ def yard_twig(t):
 def carry(x, t, flip=False, y=FY, k=TK):
     s = G(x, P(twig_walk(x * 0.03, 0.5), leaves=1.0, brow=1, look=(1, 0.2), pupil=0.14, tilt=5, armL=(60, -172), armR=(80, -176)), t, y=y, k=k, flip=flip)
     d = -1 if flip else 1
+    s += lantern(x - d * 30 * k / 0.8, y - 170 * k / 0.8, 0.8 * k / 0.8, 1.0, t, swing=6 * math.sin(t * 4))
     s += limp_bird(x + d * 85 * k / 0.8, y - 105 * k / 0.8, 0.68 * k / 0.8, -84 * d, t, flip=flip)
     return s
 
@@ -536,7 +502,9 @@ def scene_yard(t):
     tx, ty, tk = TWR
     bell_fall = t >= 82.1
     swing = 16 * math.sin((t - 71.5) * 7) * pulse(t, 71.5, 75.0) if t > 71.5 else 0.0
-    b += bell_tower(tx, ty, tk, t, bell_on=not bell_fall, swing=swing, rope_len=0 if bell_fall else 520, rope_sway=sway_at(t), glow_flower=1.0)
+    b += bell_tower(tx, ty, tk, t, bell_on=not bell_fall, swing=swing, rope_len=0 if bell_fall else 520, rope_sway=sway_at(t), glow_flower=0.0)
+    if 40.9 <= t < 84.0:                             # الفانوس المضيء على الأرض
+        b += lantern(1250, FY + 12 - 116 * 0.9, 0.9, 1.0, t)
     if 71.5 < t < 75.0:                              # موجات رنين الجرس
         for i in range(3):
             ph = ((t - 71.5) * 0.9 + i / 3) % 1.0
@@ -678,6 +646,7 @@ def scene_hollow(t):
     lid = (0.95, 0.8, kf(t, [(109.3, 0.75), (112.4, 0.75), (113.6, 0.35)]))[n]
     b += limp_bird(820, 900, 1.0, -88, t, lid=lid)
     b += bandage(700, 870, 1.1, -70)
+    b += lantern(1010, 760, 1.1, 1.0, t)
     moss = (1.0, 0.7, 0.45)[n] * (0.85 + 0.15 * math.sin(t * 2))
     b += glow_moss(520, 960, moss) + glow_moss(1080, 970, 0.7 * moss)
     sit = dict(dy=46, ankles=[(-60, -30), (40, -30)])
@@ -713,6 +682,7 @@ def scene_end(t):
     bx, tx = 900 + dx, 1080 + dx
     tw = twig_walk(dx * 0.05, 0.4) if mv else {}
     b += G(tx, P(tw, leaves=0.8, look=(-1, 0.3), lid=0.3, pupil=0.2, armL=(-80, -190 + 40 * (1 - stand)), armR=(60, -150)), t)
+    b += twig_lantern(t)
     bw = bird_walk(dx * 0.06, 0.4) if mv else {}
     pose = P(bw, crest=0.2 + 0.4 * stand, brow=1, mouth="none", look=(1, -0.3) if look else (1, 0.1), lid=0.6 - 0.2 * stand, pupil=0.2,
              tilt=4 * stand, armR=(100, -70), pencil=-40, armL=(-60, -170), wounds=wounds_at(t), wing_cut=1.0)
@@ -726,26 +696,26 @@ def scene_end(t):
     return b
 
 
-SCENES = dict(hook=scene_hook, path=scene_path, tower=scene_tower, passage=scene_passage, bridge=scene_bridge,
+SCENES = dict(path=scene_path, tower=scene_tower, bridge=scene_bridge,
               yard=scene_yard, wall=scene_wall, carry=scene_carry, hollow=scene_hollow, end=scene_end)
 
 
 # ================================================================== الكاميرا
 SHOTS = [
-    (0.0, 1.0, "hook", (700, 770, 2.4), (700, 790, 2.5)),          # قطرة دم تسقط على الثلج
-    (1.0, 2.0, "hook", (1290, 740, 2.0), (1300, 740, 2.3)),         # عينان تنفتحان في الجذع + زمجرة
-    (2.0, 6.0, "path", (500, 700, 1.4), (760, 690, 1.45)),          # يمشيان، رصّوص يحمي البذرة
-    (6.0, 10.0, "path", (900, 620, 1.15), (1150, 580, 1.2)),        # غُصين يتعثّر، البرج على التل
-    (10.0, 14.6, "tower", (960, 560, 1.3), (1060, 480, 1.8)),       # الرف والزهرة
-    (14.6, 17.0, "tower", (1070, 520, 2.0), (1080, 700, 1.7)),      # الخدش وقطرة الدم
-    (17.0, 20.0, "tower", (520, 760, 1.6), (380, 760, 1.9)),        # أثر المخلب وعينان في الجذع
-    (20.0, 23.0, "tower", (520, 720, 1.4), (820, 700, 1.35)),       # الذئب يشمّ الأثر
-    (23.0, 25.0, "tower", (1000, 620, 1.1), (1300, 620, 1.1)),      # زمجرة، فزع، هرب
-    (25.0, 30.0, "passage", (500, 600, 1.25), (1500, 600, 1.25)),   # الممر الحجري
-    (30.0, 33.0, "bridge", (900, 600, 1.0), (900, 620, 1.05)),      # الجسر
-    (33.0, 37.0, "bridge", (880, 820, 1.6), (860, 800, 1.7)),       # يتدلّى من وشاحه
-    (37.0, 38.8, "bridge", (700, 640, 1.2), (640, 640, 1.3)),       # الذئب خلفهما
-    (38.8, 40.4, "bridge", (1000, 560, 1.0), (1200, 560, 1.0)),     # يقفزان الفجوة ويركضان نحو البرج، والذئب يقفز خلفهما
+    (0.0, 2.6, "path", (520, 700, 1.6), (EYES[0], EYES[1], 3.6)),  # الخطّاف: الجذع، والعينان تنفتحان + زمجرة
+    (2.6, 5.8, "path", (300, 640, 1.2), (640, 660, 1.3)),          # يمشيان بالفانوس الفارغ نحو الجذع
+    (5.8, 9.4, "path", (960, 620, 1.0), (980, 600, 1.05)),         # يرتاحان بجانب الجذع؛ العينان خلفهما؛ الفانوس نحو البرج
+    (9.4, 12.0, "path", (1000, 640, 1.1), (1300, 620, 1.15)),      # يكملان، والعينان تتبعانهما
+    (12.0, 16.0, "bridge", (500, 620, 1.2), (850, 620, 1.25)),      # عبور الجسر بحذر
+    (16.0, 20.0, "bridge", (900, 560, 1.0), (1150, 560, 1.05)),     # عينان في الظلام خلفهما
+    (20.0, 21.8, "tower", (960, 560, 1.3), (1060, 480, 1.7)),       # يصلان إلى البرج
+    (21.8, 24.6, "tower", (1070, 500, 2.0), (1080, 620, 1.7)),      # يقطف الزهرة، الخدش، قطرة الدم
+    (24.6, 28.6, "tower", (1140, 700, 1.7), (1170, 690, 1.85)),     # الفانوس يضيء
+    (28.6, 30.0, "tower", (1000, 640, 1.2), (980, 640, 1.25)),      # زمجرة: يلتفتان
+    (30.0, 33.4, "bridge", (1000, 600, 1.0), (1000, 620, 1.02)),    # الذئب يعبر الجسر، ورصّوص يهزّه
+    (33.4, 37.2, "bridge", (1240, 820, 1.6), (1240, 800, 1.7)),     # الجسر ينهار، يتدلّى من وشاحه
+    (37.2, 39.0, "bridge", (1000, 640, 1.2), (1100, 640, 1.2)),     # يسحبه، والذئب على الضفة الأخرى
+    (39.0, 40.4, "bridge", (1100, 560, 1.0), (1300, 560, 1.0)),     # يركضان نحو البرج، والذئب يقفز الفجوة
     (40.4, 44.0, "yard", (900, 620, 1.2), (960, 600, 1.25)),        # يمسكه من الوشاح، القلم يسقط
     (44.0, 50.0, "yard", (1100, 640, 1.2), (1100, 620, 1.15)),      # ضربة القلم ثم يُطرح غُصين
     (50.0, 56.0, "yard", (1530, 650, 2.4), (1520, 640, 2.3)),       # الظلّ على جدار البرج
@@ -811,10 +781,11 @@ def frame(t):
 
 
 EVENTS = sorted([
-    (0.0, "wind"), (0.7, "drip"), (1.0, "growl"), (2.0, "walk"), (6.3, "trip"), (10.0, "walk"), (11.6, "hop"), (13.6, "plant"),
-    (15.0, "scratch"), (16.0, "drip"), (16.2, "hop"), (18.4, "eyes"), (20.0, "sniff"), (23.0, "growl_big"), (23.4, "gasp"),
-    (23.8, "run"), (25.0, "chase"), (28.6, "pillar"), (29.3, "crash"), (30.0, "run"), (33.0, "bridge_break"), (33.4, "catch"),
-    (36.0, "growl"), (37.0, "pull"), (38.6, "turn"), (38.9, "hop"), (39.4, "leap"), (40.4, "chase"), (41.2, "snap"), (41.5, "feathers"),
+    (0.0, "wind"), (1.0, "growl"), (2.6, "walk"), (5.8, "notice"), (7.0, "look"), (7.6, "eyes"), (9.4, "walk"), (12.0, "walk_slow"),
+    (12.6, "swing"), (15.6, "eyes"), (16.4, "walk_slow"), (17.0, "swing"), (20.0, "walk"), (21.0, "hop"), (22.4, "plant"), (23.4, "scratch"),
+    (24.3, "drip"), (24.6, "hop"), (26.4, "wake"), (27.0, "look"), (28.6, "growl_big"), (29.0, "gasp"), (30.6, "growl"), (31.6, "swing"),
+    (31.8, "run"), (32.8, "thud_soft"), (33.1, "thud_soft"), (33.4, "bridge_break"), (33.8, "catch"), (35.0, "growl"), (37.2, "pull"),
+    (38.4, "run"), (39.0, "leap"), (40.4, "chase"), (41.2, "snap"), (41.5, "feathers"),
     (42.0, "pencil_drop"), (42.5, "pencil_land"), (42.4, "run"), (43.3, "pick"), (44.4, "hit"), (45.2, "swipe"), (46.0, "thud"),
     (48.0, "shake"), (50.0, "shadow"), (56.4, "crawl"), (61.0, "notice"), (61.8, "crawl"), (64.6, "climb"), (70.0, "swing"),
     (71.5, "bell"), (72.2, "release"), (72.8, "thud_soft"), (73.2, "slide"), (74.0, "run"), (75.0, "hug"), (79.6, "growl"),
