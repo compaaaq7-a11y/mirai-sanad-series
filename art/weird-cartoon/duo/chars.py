@@ -110,6 +110,8 @@ def draw_bird(pose=Pose(), t=0.0):
     if pose.g("pencil_in", "R") == "L":                 # القلم مدسوس تحت الجناح الخلفي
         out.append(pencil(e, pose.g("pencil", -130)))
     out.append(s + wing(e, ang + pose.g("wingL_rot", 0), 1.0))
+    if pose.g("wing_cut", 0.0) > 0:                    # خدش الجناح من الحافة المكسورة
+        out.append(f'<path d="M{e[0] - 10:.1f},{e[1] - 12:.1f} l18,14 M{e[0] - 4:.1f},{e[1] - 20:.1f} l18,14" stroke="#E0182E" stroke-width="4.5" stroke-linecap="round" fill="none"/>')
     g = []
     # ذيل وشاح يرفرف خلفه
     fl = 8 * math.sin(t * 6)
@@ -156,6 +158,15 @@ def draw_bird(pose=Pose(), t=0.0):
     if pose.g("scarf", True):
         g.append(shape("M-70,-104 Q0,-62 70,-104 L74,-80 Q0,-36 -74,-80Z", SCARF, 3.6))
         g.append(line("M-56,-84 Q0,-54 58,-86", 1.3, SCARF_D))
+    wd = pose.g("wounds", 0.0)                          # آثار دم كرتونية (اختيارية؛ 0 = التصميم الثابت)
+    if wd > 0:
+        n = 2 + int(3 * min(1, wd))
+        for j, (cx, cy, rx, ry) in enumerate(((-64, -142, 16, 11), (-22, -94, 14, 8), (30, -90, 11, 7), (-54, -200, 11, 8), (-36, -72, 12, 8))[:n]):
+            g.append(shape(blob(cx, cy, rx, ry, seed=90 + j, amp=0.3), "#E0182E", 2.2))
+        for j in range(1 + int(2 * min(1, wd))):           # خدوش مخالب حمراء داكنة
+            g.append(f'<path d="M{-78 + 12 * j},{-176 + 8 * j} l26,30" stroke="#8E0A1C" stroke-width="5.5" stroke-linecap="round" fill="none"/>')
+        if wd > 0.6:                                       # قطرة تسيل من الوشاح
+            g.append('<path d="M-22,-86 q4,14 0,24" stroke="#E0182E" stroke-width="6" stroke-linecap="round" fill="none"/>')
     out.append(f'<g transform="translate(0,{dy}) rotate({tilt} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     # القلم ثم اليد الأمامية فوقه
     s1 = T((58, -96))

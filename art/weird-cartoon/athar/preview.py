@@ -30,7 +30,7 @@ sc["s2"] = b
 # ٣) (10–20) البرج: رصّوص على الرف يلتقط الزهرة المتوهجة، ويخدش جناحه فتسقط قطرة عند المدخل
 b = ash_world(2.0)
 b += bell_tower(900, GY - 20, 1.3, 2.0)
-b += B(Pose(crest=0.9, brow=1, mouth="open", look=(1, -0.3), pupil=0.14, armR=(96, -120), pencil=-130, pencil_in="L"), 1060, GY - 20 - 372, 0.62)
+b += B(Pose(crest=0.9, brow=1, mouth="open", look=(1, -0.3), pupil=0.14, armR=(96, -120), pencil=-130, pencil_in="L", wing_cut=1.0), 1060, GY - 20 - 372, 0.62)
 b += G(Pose(leaves=0.8, look=(1, -0.8), pupil=0.18, armL=(-60, -150), armR=(70, -220)), 640, GY - 20, 0.72)
 b += blood_drop(1120, GY - 200, 1.4, fall=True) + blood_drop(1110, GY - 8, 1.5)
 b += ash_fall(2.0, 70)
@@ -43,7 +43,7 @@ b += bridge(620, 1300, GY - 160, 3.4, broken=0.5, gap=(0.0, 0.62))
 b += G(Pose(leaves=1.0, brow=-1, look=(1, 0.8), pupil=0.12, tilt=16, dy=40, armL=(96, -120), armR=(104, -110), ankles=[(-80, -36), (20, -36)]), 520, GY - 160, 0.8)
 hx, hy = 600, GY - 230
 b += line(f"M{hx},{hy} Q{hx + 20},{hy + 60} {hx + 10},{hy + 120}", 18 + OUT, INK) + line(f"M{hx},{hy} Q{hx + 20},{hy + 60} {hx + 10},{hy + 120}", 18, SCARF)
-b += B(Pose(crest=1.0, brow=1, mouth="open", look=(-1, -0.7), pupil=0.1, armR=(-30, -180), pencil=-130, pencil_in="L"), hx + 20, hy + 290, 0.85, rot=-8)
+b += B(Pose(crest=1.0, brow=1, mouth="open", look=(-1, -0.7), pupil=0.1, armR=(-30, -180), pencil=-130, pencil_in="L", wing_cut=1.0, wounds=0.3), hx + 20, hy + 290, 0.85, rot=-8)
 b += wolf(1560, GY - 160, 0.95, True, 3.4, crouch=0.8, mouth=0.6, head=10)
 b += ash_fall(3.4, 70)
 sc["s4"] = b
@@ -57,7 +57,7 @@ b += ash_ground(5.2, GY - 30)
 sh = wolf(760, GY - 40, 1.45, False, 5.2, mouth=0.3, head=-14)
 jx, jy = WOLF_LAST["jaw_w"]
 sh += line(f"M{jx},{jy} L{jx + 6},{jy + 60}", 22, INK)
-sh += B(Pose(crest=1.0, brow=1, mouth="open", look=(-1, 0.4), pupil=0.1, armR=(60, -170), pencil_in="X"), jx + 90, jy + 200, 1.2, rot=-14)
+sh += B(Pose(crest=1.0, brow=1, mouth="open", look=(-1, 0.4), pupil=0.1, armR=(60, -170), pencil_in="X", wounds=1.0), jx + 90, jy + 200, 1.2, rot=-14)
 b += shadow_of(sh)
 for i, (fx, fy, a) in enumerate(((1230, 520, 30), (1340, 420, -40), (1420, 610, 70), (1160, 700, -20))):
     b += feather(fx, fy, a, 1.3)
@@ -73,7 +73,7 @@ for r_ in (130, 210, 300):
     b += f'<circle cx="1380" cy="{GY - 20 - 600}" r="{r_}" fill="none" stroke="{GLOW}" stroke-width="7" opacity="{0.9 - r_ / 420:.2f}"/>'
 b += G(Pose(leaves=1.0, brow=-1, look=(1, -0.4), pupil=0.12, armL=(30, -250), armR=(40, -262), ankles=[(-50, -60), (20, -70)]), 1300, GY - 140, 0.8, rot=-24)
 b += wolf(520, GY - 10, 1.0, False, 7.4, mouth=1.0, recoil=0.8, head=-24, hurt=0.6)
-b += B(Pose(crest=0.3, brow=1, mouth="open", look=(-1, 0.5), lid=0.4, pupil=0.16, armR=(80, -150), pencil_in="X"), 920, GY - 160, 0.85, rot=40)
+b += B(Pose(crest=0.3, brow=1, mouth="open", look=(-1, 0.5), lid=0.4, pupil=0.16, armR=(80, -150), pencil_in="X", wounds=1.0, wing_cut=1.0), 920, GY - 160, 0.85, rot=40)
 b += feather(880, GY - 330, 20) + feather(960, GY - 400, -30)
 sc["s6"] = b
 
@@ -83,7 +83,7 @@ b += shape("M140,1080 C120,700 300,300 960,280 C1620,300 1800,700 1780,1080Z", "
 b += f'<ellipse cx="900" cy="820" rx="560" ry="260" fill="{MOSS_L}" opacity="0.12"/>'
 b += shape("M300,1080 C320,880 620,820 960,820 C1300,820 1600,880 1620,1080Z", "#3A2C48", 4)
 b += shape(blob(780, 900, 170, 40, seed=3, amp=0.1), "#5E4E3A", 3)            # فراش من ألياف
-b += B(Pose(crest=0.1, brow=1, mouth="none", look=(1, 0.2), lid=0.85, pupil=0.2, armR=(70, -110), pencil=-130, pencil_in="L"), 760, 900, 1.0)
+b += B(Pose(crest=0.1, brow=1, mouth="none", look=(1, 0.2), lid=0.85, pupil=0.2, armR=(70, -110), pencil=-130, pencil_in="L", wounds=0.5), 760, 900, 1.0)
 b += bandage(800, 790, 1.0, -20)
 b += glow_moss(560, 950, 1.0) + glow_moss(1080, 960, 0.7)
 b += G(Pose(leaves=0.4, brow=1, look=(1, -0.3), lid=0.4, pupil=0.22, dy=46, ankles=[(-60, -30), (40, -30)], armL=(-60, -150), armR=(70, -160)), 1200, 930, 0.95, flip=True)
