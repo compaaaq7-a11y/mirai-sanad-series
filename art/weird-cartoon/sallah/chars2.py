@@ -178,32 +178,41 @@ def draw_ghusain(p=P(), t=0.0):
     out.append(s + hand(e, ang, G_DARK, 0.9))
     LAST["g_handL"] = e
     g = []
-    # ذيل الوشاح خلفه
     wv = 6 * math.sin(t * 3)
-    g.append(shape(f"M-10,-246 C-30,-236 -44,-214 {-50 + wv:.1f},-190 L{-38 + wv:.1f},-186 C-32,-206 -22,-226 -4,-238Z", SCARF, 2.8))
-    # الجذع الطويل النحيف
-    g.append(shape("M-13,-126 C-16,-170 -12,-226 -10,-252 L10,-252 C12,-226 16,-170 13,-126 Q0,-120 -13,-126Z", G_BODY, 3.6))
-    g.append(line("M-3,-140 q-3,-40 1,-96 M6,-170 q2,-24 -1,-40", 1.2, G_DARK))
-    g.append(line("M13,-180 L26,-192", 6 + OUT, INK) + line("M13,-180 L26,-192", 6, G_BODY))
-    # الرأس: عقدة مستديرة
-    hx, hy = 2, -282
-    g.append(shape(blob(hx, hy, 28, 30, seed=5, amp=0.04, n=10), G_HEAD, 3.6))
-    lk = p.g("look", (0.4, 0.0))
-    lid, pup = p.g("lid", 0.25), p.g("pupil", 0.4)
-    g.append(eye(hx - 4, hy - 6, 9, lk, lid, pup, CREAM, G_HEAD, seed=21))
-    g.append(eye(hx + 14, hy - 6, 8.5, lk, lid, pup, CREAM, G_HEAD, seed=22))
-    ba = p.g("browA", 0.0)
-    g.append(brow(hx - 4, hy - 20, 7, ba, 3.2) + brow(hx + 14, hy - 20, 7, -ba, 3.2))
-    g.append(mouth(hx + 6, hy + 12, p.g("mouth", "smile"), 0.65, p.g("talk", 0.0)))
-    # الورقتان الصغيرتان
+    # ذيل الوشاح خلفه
+    g.append(shape(f"M-12,-240 C-32,-230 -46,-208 {-52 + wv:.1f},-184 L{-40 + wv:.1f},-180 C-34,-200 -24,-220 -6,-232Z", SCARF, 2.8))
+    # فرع جانبي صغير بورقة، وبقايا فرع مكسور
+    g.append(line("M12,-176 Q26,-186 36,-206", 7 + OUT, INK) + line("M12,-176 Q26,-186 36,-206", 7, G_BODY))
+    g.append(leaf(36, -206, -70 + 4 * math.sin(t * 2), 18))
+    g.append(line("M-12,-204 L-24,-212", 7 + OUT, INK) + line("M-12,-204 L-24,-212", 7, G_BODY))
+    g.append(shape(blob(-25, -212, 4.5, 4.5, seed=2, amp=0.02, n=7), G_HEAD, 2))
+    # الجسم: غصن ملتوٍ مدبّب، يتّسع قليلاً عند الوجه ثم يتفرّع
+    body = ("M-14,-126 C-17,-150 -10,-170 -13,-196 C-16,-214 -10,-226 -16,-246 C-22,-266 -20,-290 -8,-304 "
+            "L-6,-306 C2,-314 12,-312 18,-302 C26,-288 22,-262 16,-246 C12,-228 16,-210 12,-192 C9,-170 16,-150 13,-126 Q0,-119 -14,-126Z")
+    g.append(shape(body, G_BODY, 3.6))
+    # ظلّ جانبي وتجاعيد اللحاء والعُقَد
+    g.append(f'<path d="M6,-130 C10,-150 4,-172 8,-194 C12,-212 8,-228 12,-246 C16,-262 18,-284 12,-298 C18,-290 22,-268 16,-246 C12,-228 16,-210 12,-192 C9,-170 16,-150 13,-128Z" fill="{G_DARK}" opacity="0.35"/>')
+    g.append(line("M-6,-136 q-4,-22 0,-44 M2,-150 q3,-20 -1,-40 M-8,-206 q-3,-14 2,-30", 1.4, G_DARK))
+    # الطرف العلوي يتفرّع إلى غصينين يحملان الورقتين
     k = p.g("leaves", 1.0)
     sway = 5 * math.sin(t * 2.4)
-    g.append(line(f"M{hx},{hy - 28} L{hx - 2},{hy - 42}", 5 + OUT, INK) + line(f"M{hx},{hy - 28} L{hx - 2},{hy - 42}", 5, G_BODY))
-    g.append(leaf(hx - 2, hy - 42, -130 - 30 * (1 - k) + sway, 24))
-    g.append(leaf(hx - 2, hy - 42, -60 + 30 * (1 - k) - sway, 22))
-    # الوشاح الأصفر حول العنق
-    g.append(shape("M-16,-256 C-8,-262 10,-262 18,-256 L16,-242 C8,-238 -8,-238 -16,-242Z", SCARF, 3))
-    g.append(line("M-12,-249 L14,-249", 1.6, SCARF_D))
+    for d_, lx, ly, ang, ln in (("M-4,-304 Q-12,-322 -22,-332", -22, -332, -150 - 30 * (1 - k) + sway, 24),
+                                ("M8,-306 Q14,-324 24,-336", 24, -336, -40 + 30 * (1 - k) - sway, 22)):
+        g.append(line(d_, 6 + OUT, INK) + line(d_, 6, G_BODY))
+        g.append(leaf(lx, ly, ang, ln))
+    # الوجه على الغصن نفسه
+    hx, hy = 3, -272
+    lk = p.g("look", (0.4, 0.0))
+    lid, pup = p.g("lid", 0.25), p.g("pupil", 0.42)
+    g.append(eye(hx - 6, hy - 6, 9, lk, lid, pup, CREAM, G_BODY, seed=21))
+    g.append(eye(hx + 11, hy - 6, 8.5, lk, lid, pup, CREAM, G_BODY, seed=22))
+    ba = p.g("browA", 0.0)
+    g.append(brow(hx - 6, hy - 20, 7, ba, 3.2) + brow(hx + 11, hy - 20, 7, -ba, 3.2))
+    g.append(mouth(hx + 3, hy + 12, p.g("mouth", "smile"), 0.6, p.g("talk", 0.0)))
+    g.append(f'<circle cx="{hx - 12}" cy="{hy + 6}" r="4" fill="#E8826A" opacity="0.45"/>')
+    # الوشاح الأصفر
+    g.append(shape("M-18,-250 C-8,-256 12,-256 20,-250 L18,-236 C8,-232 -8,-232 -18,-236Z", SCARF, 3))
+    g.append(line("M-14,-243 L16,-243", 1.6, SCARF_D))
     out.append(f'<g transform="translate(0,{dy:.1f}) rotate({tilt:.1f} {piv[0]} {piv[1]})">{"".join(g)}</g>')
     s1 = T((8, -238))
     s, e, ang, _ = limb(s1, T(p.g("armR", (44, -150))), *GL["arm"], hint=(s1[0] + 40, s1[1] + 40), color=G_BODY, w=8, label="غُصين/ذراع1")
@@ -213,27 +222,41 @@ def draw_ghusain(p=P(), t=0.0):
 
 
 # ================================================================== الحيوانات والأدوات
-def rabbit(x, y, k=1.0, flip=False, t=0.0, clap=0.0, ears=1.0, mouth_k="smile", talk=0.0, look=(0.3, 0)):
-    """أرنب صغير جالس. clap يصفّق، ears=0 أذنان متدلّيتان."""
+def rabbit(x, y, k=1.0, flip=False, t=0.0, clap=0.0, ears=1.0, mouth_k="smile", talk=0.0, look=(0.3, 0), hop=0.0):
+    """أرنب بري جالس من الجانب (الوجه نحو اليمين): ساق خلفية كبيرة بقدم طويلة، كفّان صغيران، أنف وشوارب، ذيل قطني."""
+    FUR, FUR_D, BELLY = "#B9A48C", "#8E7A64", "#EFE6D6"
     g = []
     c = math.sin(t * 16) * clap
-    for i, (bx, ang) in enumerate(((-10, -100 + 8 * (1 - ears)), (12, -78 - 30 * (1 - ears)))):
+    # الأذنان الطويلتان للخلف
+    for i, (bx, ang) in enumerate(((22, -112 - 10 * (1 - ears)), (32, -98 - 40 * (1 - ears)))):
         a = math.radians(ang)
-        tip = (bx + 70 * math.cos(a), -96 + 70 * math.sin(a))
-        g.append(shape(f"M{bx - 9},-92 Q{tip[0] - 14:.1f},{(tip[1] - 92) / 2:.1f} {tip[0]:.1f},{tip[1]:.1f} Q{tip[0] + 14:.1f},{(tip[1] - 92) / 2:.1f} {bx + 9},-92Z", "#E9E2D6", 3))
-        g.append(line(f"M{bx},-96 L{bx + 48 * math.cos(a):.1f},{-96 + 48 * math.sin(a):.1f}", 5, "#F2A7B5"))
-    g.append(shape(blob(0, -38, 34, 38, seed=4, amp=0.05, n=10), "#E9E2D6", 3.2))
-    g.append(shape(blob(-30, -16, 12, 11, seed=2, amp=0.05, n=8), CREAM, 2.6))
-    g.append(shape(blob(4, -92, 30, 26, seed=9, amp=0.04, n=10), "#E9E2D6", 3.2))
-    g.append(eye(-4, -96, 7, look, 0.0, 0.5, CREAM, "#E9E2D6", seed=31) + eye(14, -96, 7, look, 0.0, 0.5, CREAM, "#E9E2D6", seed=32))
-    g.append(shape(blob(24, -84, 4, 3, seed=1, amp=0.02, n=7), "#F28AA0", 1.6))
-    g.append(mouth(20, -76, mouth_k, 0.45, talk))
-    for s in (-1, 1):
-        px = 10 + s * (10 - 6 * c) + 4
-        g.append(shape(blob(px, -44, 7, 9, seed=s + 5, amp=0.05, n=8), "#E9E2D6", 2.6))
-    g.append(shape(blob(-12, -4, 14, 7, seed=6, amp=0.04, n=8), "#E9E2D6", 2.6) + shape(blob(20, -4, 14, 7, seed=7, amp=0.04, n=8), "#E9E2D6", 2.6))
+        tip = (bx + 66 * math.cos(a), -88 + 66 * math.sin(a))
+        mx, my = (bx + tip[0]) / 2, (-88 + tip[1]) / 2
+        nx, ny = -math.sin(a) * 11, math.cos(a) * 11
+        g.append(shape(f"M{bx - 7},-86 Q{mx + nx:.1f},{my + ny:.1f} {tip[0]:.1f},{tip[1]:.1f} Q{mx - nx:.1f},{my - ny:.1f} {bx + 7},-90Z", FUR if i else FUR_D, 2.8))
+        g.append(line(f"M{bx + 2},-92 L{bx + 44 * math.cos(a):.1f},{-90 + 44 * math.sin(a):.1f}", 4, "#E7B9B0"))
+    # الذيل القطني
+    g.append(shape(blob(-44, -22, 11, 10, seed=3, amp=0.12, n=9), BELLY, 2.4))
+    # الجسم الكمثري
+    g.append(shape("M-40,-4 C-52,-30 -38,-62 -6,-70 C14,-74 30,-66 34,-48 C38,-30 30,-8 18,0 Z", FUR, 3))
+    g.append(shape("M8,-60 C24,-56 30,-36 22,-8 C16,-14 10,-34 8,-60Z", BELLY, 0))
+    # الساق الخلفية الكبيرة والقدم الطويلة
+    g.append(shape(blob(-18, -24, 22, 20, seed=6, amp=0.05, n=9), FUR_D, 2.6))
+    g.append(shape("M-36,-6 C-30,-12 6,-12 14,-6 C18,-2 14,2 8,2 L-34,2 C-40,2 -40,-4 -36,-6Z", FUR, 2.6))
+    # الكفّان الأماميان
+    for s_ in (0, 1):
+        px = 20 + 8 * s_ + 5 * c * (1 if s_ else -1)
+        g.append(shape(blob(px, -6 - 30 * clap, 6, 9, seed=s_ + 7, amp=0.05, n=8), FUR if s_ else FUR_D, 2.2))
+    # الرأس البيضاوي بخطم
+    g.append(shape("M10,-96 C22,-112 52,-110 62,-90 C68,-80 64,-68 54,-64 C40,-58 18,-62 10,-74 C6,-82 6,-90 10,-96Z", FUR, 3))
+    g.append(shape("M44,-78 C54,-80 62,-76 62,-70 C58,-64 48,-64 42,-68Z", BELLY, 0))
+    g.append(shape(blob(63, -84, 4, 3.4, seed=1, amp=0.02, n=7), "#D9788C", 1.6))
+    g.append(mouth(58, -72, mouth_k, 0.32, talk))
+    g.append(line("M60,-78 l20,-6 M60,-76 l22,0 M60,-74 l20,6", 1.1))
+    g.append(eye(38, -90, 7.5, look, 0.0, 0.62, "#2A1E14", FUR, seed=31))
+    g.append(f'<circle cx="{40 + look[0] * 3:.1f}" cy="-93" r="2" fill="{CREAM}"/>')
     sx = -k if flip else k
-    return f'<g transform="translate({x:.1f},{y:.1f}) scale({sx:.3f},{k:.3f})">{"".join(g)}</g>'
+    return f'<g transform="translate({x:.1f},{y - 30 * hop * k:.1f}) scale({sx:.3f},{k:.3f})">{"".join(g)}</g>'
 
 
 def squirrel(x, y, k=1.0, flip=False, t=0.0, hop=0.0):
@@ -252,14 +275,30 @@ def squirrel(x, y, k=1.0, flip=False, t=0.0, hop=0.0):
     return f'<g transform="translate({x:.1f},{y - 20 * hop:.1f}) scale({sx:.3f},{k:.3f})">{"".join(g)}</g>'
 
 
-def hedgehog(x, y, k=1.0, flip=False, t=0.0):
+def hedgehog(x, y, k=1.0, flip=False, t=0.0, curl=0.0):
+    """قنفذ: ظهر مستدير مغطّى بأشواك كثيفة، وجه مدبّب فاتح بأنف أسود، أرجل صغيرة (الوجه نحو اليمين)."""
     g = []
-    sp = " ".join(f"L{-40 + 10 * i},{-34 - 14 * (i % 2) - 8 * math.sin(i):.1f}" for i in range(9))
-    g.append(shape(f"M-46,-6 {sp} L46,-16 L40,-4Z", "#7A5A44", 2.8))
-    g.append(shape(blob(30, -16, 18, 13, seed=2, amp=0.04, n=9), "#E8C9A0", 2.8))
-    g.append(f'<circle cx="47" cy="-18" r="4" fill="{INK}"/>')
-    g.append(eye(32, -22, 4.5, (0.5, 0), 0.0, 0.6, CREAM, "#E8C9A0", seed=51))
-    g.append(shape(blob(-18, -2, 8, 4, seed=3, amp=0.03, n=7), "#5E4434", 2) + shape(blob(16, -2, 8, 4, seed=4, amp=0.03, n=7), "#5E4434", 2))
+    # الوجه والبطن الفاتح
+    g.append(shape("M10,-34 C26,-40 44,-30 56,-18 C62,-14 62,-8 56,-6 C40,-2 20,-2 6,-4Z", "#E2C49A", 2.8))
+    g.append(shape(blob(60, -13, 4.5, 4, seed=1, amp=0.02, n=7), INK, 1.4))
+    g.append(f'<circle cx="34" cy="-24" r="3.6" fill="{INK}"/><circle cx="35" cy="-25.4" r="1.1" fill="{CREAM}"/>')
+    g.append(shape(blob(22, -34, 5, 4.4, seed=3, amp=0.03, n=7), "#C9A47A", 1.8))
+    # الظهر المستدير بالأشواك (ثلاث طبقات)
+    dome = "M-50,-4 C-56,-30 -40,-58 -8,-62 C16,-64 30,-50 28,-30 C26,-16 20,-6 14,-2Z"
+    g.append(shape(dome, "#6E5440", 2.8))
+    for layer, (r0, col, n) in enumerate(((1.0, "#5A4232", 22), (0.82, "#7E624A", 18), (0.62, "#93765A", 14))):
+        for i in range(n):
+            a = math.pi * (0.98 - 0.96 * i / (n - 1))
+            cx_, cy_ = -14, -6
+            rx, ry = 40 * r0, 54 * r0
+            px, py = cx_ + rx * math.cos(a), cy_ - ry * math.sin(a)
+            ox, oy = math.cos(a) * 16, -math.sin(a) * 16
+            tx, ty = px + ox * 1.2 - 5, py + oy * 1.2
+            g.append(f'<path d="M{px - 4:.1f},{py:.1f} L{tx:.1f},{ty:.1f} L{px + 4:.1f},{py:.1f}Z" fill="{col}" stroke="{INK}" stroke-width="1.4" stroke-linejoin="round"/>')
+            g.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="1.4" fill="#E8DCC8"/>')
+    # الأرجل الصغيرة
+    for fx in (-30, -4, 18):
+        g.append(shape(blob(fx, -1, 6, 4, seed=fx, amp=0.03, n=7), "#4E3A2C", 1.6))
     sx = -k if flip else k
     return f'<g transform="translate({x:.1f},{y:.1f}) scale({sx:.3f},{k:.3f})">{"".join(g)}</g>'
 
