@@ -471,6 +471,7 @@ def yard_twig(t):
 def carry(x, t, flip=False, y=FY, k=TK):
     s = G(x, P(twig_walk(x * 0.03, 0.5), leaves=1.0, brow=1, look=(1, 0.2), pupil=0.14, tilt=5, armL=(60, -172), armR=(80, -176)), t, y=y, k=k, flip=flip)
     d = -1 if flip else 1
+    s += pencil((x - d * 46 * k / 0.8, y - 150 * k / 0.8), -105 if d > 0 else -75, L=210 * k / 0.8, W=34 * k / 0.8)   # القلم معه
     s += lantern(x - d * 30 * k / 0.8, y - 170 * k / 0.8, 0.8 * k / 0.8, 1.0, t, swing=6 * math.sin(t * 4))
     s += limp_bird(x + d * 85 * k / 0.8, y - 105 * k / 0.8, 0.68 * k / 0.8, -84 * d, t, flip=flip)
     return s
@@ -518,7 +519,7 @@ def scene_yard(t):
     # القلم على الأرض
     if 42.5 <= t < 43.4:
         b += pencil(PEN, 170)
-    elif 45.8 <= t:
+    elif 45.8 <= t < 84.6:                           # يلتقطه غُصين قبل أن يحمل صديقه
         b += pencil((1470, FY + 14), 196)
     if 42.0 <= t < 42.5:
         u = (t - 42.0) / 0.5
@@ -642,6 +643,19 @@ def scene_carry(t):
 NIGHTS = (100.0, 104.6, 109.3, 114.0)
 
 
+def hollow_bg(t, dawn=0.0):
+    b = f'<rect width="{W}" height="{H}" fill="#120C1E"/>'
+    b += shape("M700,380 C760,200 1160,200 1220,380Z", "#2A1E44", 3)
+    if dawn:
+        b += f'<path d="M700,380 C760,200 1160,200 1220,380Z" fill="#E8C47A" opacity="{0.35 * dawn:.2f}"/>'
+        b += f'<path d="M760,380 L1160,380 L1300,900 L620,900Z" fill="#E8C47A" opacity="{0.08 * dawn:.3f}"/>'
+    b += shape("M140,1080 C120,700 300,300 960,280 C1620,300 1800,700 1780,1080Z M700,380 C760,200 1160,200 1220,380Z", "#2A1F38", 6).replace("<path", '<path fill-rule="evenodd"', 1)
+    b += f'<ellipse cx="900" cy="820" rx="560" ry="260" fill="{MOSS_L}" opacity="0.12"/>'
+    b += shape("M300,1080 C320,880 620,820 960,820 C1300,820 1600,880 1620,1080Z", "#3A2C48", 4)
+    b += shape(blob(800, 930, 210, 40, seed=3, amp=0.1), "#5E4E3A", 3)
+    return b
+
+
 def scene_hollow(t):
     n = 0 if t < NIGHTS[1] else 1 if t < NIGHTS[2] else 2
     u = (t - NIGHTS[n]) / (NIGHTS[n + 1] - NIGHTS[n])
@@ -684,28 +698,39 @@ def scene_hollow(t):
 
 # ================================================================== ١١٤–١٢٠ يقف أخيراً متّكئاً
 def scene_end(t):
-    b = ash_world(t)
-    b += f'<ellipse cx="1500" cy="300" rx="700" ry="400" fill="#E8C47A" opacity="{0.05 + 0.05 * rng(t, 114, 118):.3f}"/>'
-    b += hollow_log(240, GY - 50, 0.9, eyes=pulse(t, 117.4, 118.8), t=t, flip=True)
-    walk = [(117.0, 0.0), (119.8, 220.0)]
+    """الشفاء والنهوض داخل الكهف، ثم يخرجان معاً."""
+    b = hollow_bg(t, dawn=0.4 + 0.6 * rng(t, 114.0, 118.0))
+    b += glow_moss(520, 960, 0.4) + glow_moss(1080, 970, 0.3)
+    b += wolf(330, 700, 0.5, False, t, eyes_only=True, glow=pulse(t, 117.4, 118.8))   # عينان في ظلام الكهف
+    walk = [(117.0, 0.0), (119.8, 420.0)]
     dx = kf(t, walk, ease=False)
     mv = moving(t, walk)
     stand = rng(t, 114.2, 115.8)
     look = 116.0 < t < 117.0
-    bx, tx = 900 + dx, 1080 + dx
+    bx, tx = 820 + dx, 1120 + dx
+    bk, gk, fy = 1.0, 0.95, 935
+    if t < 116.6:
+        b += lantern(1010, 760, 1.1, 1.0, t)
+    b += pencil((1440, 900), -70) if t < 116.2 else ""
     tw = twig_walk(dx * 0.05, 0.4) if mv else {}
-    b += G(tx, P(tw, leaves=0.8, look=(-1, 0.3), lid=0.3, pupil=0.2, armL=(-80, -190 + 40 * (1 - stand)), armR=(60, -150)), t)
-    b += twig_lantern(t)
+    if t < 116.2:
+        tp = P(leaves=0.8, look=(-1, 0.3), lid=0.3, pupil=0.2, armL=(-80, -190 + 40 * (1 - stand)), armR=(60, -150))
+    else:
+        tp = P(tw, leaves=0.9, look=(1, 0.1) if mv else (-1, 0.3), pupil=0.2, armL=(-60, -150), armR=(60, -150))
+    b += G(tx, tp, t, y=fy, k=gk, flip=t < 116.2)
+    if t >= 116.6:
+        b += twig_lantern(t, gk)
     bw = bird_walk(dx * 0.06, 0.4) if mv else {}
     pose = P(bw, crest=0.2 + 0.4 * stand, brow=1, mouth="none", look=(1, -0.3) if look else (1, 0.1), lid=0.6 - 0.2 * stand, pupil=0.2,
              tilt=4 * stand, armR=(100, -70), pencil=-40, armL=(-60, -170), wounds=wounds_at(t), wing_cut=1.0)
+    if t < 116.2:
+        pose = P(pose, pencil_in="X")
     if stand < 1:
         pose = P(crest=0.2, brow=1, mouth="none", look=(1, 0.1), lid=0.6, pupil=0.2, armR=(70, -40 - 30 * stand), armL=(-60, -56),
                  pencil_in="X", wounds=wounds_at(t), wing_cut=1.0, ankles=[(-34, -10), (30, -14)])
-    b += B(bx, pose, t, rot=-84 * (1 - stand))
+    b += B(bx, pose, t, y=fy, k=bk, rot=-84 * (1 - stand))
     if stand > 0.9:
-        b += bandage(bx - 62 * BK / 0.9, FY - 140 * BK / 0.9, 0.8, -40)
-    b += ash_fall(t, 40)
+        b += bandage(bx - 62 * bk / 0.9, fy - 140 * bk / 0.9, 0.8, -40)
     return b
 
 
@@ -745,7 +770,7 @@ SHOTS = [
     (100.0, 104.6, "hollow", (900, 640, 1.1), (880, 650, 1.15)),    # الليلة الأولى
     (104.6, 109.3, "hollow", (960, 600, 1.0), (960, 620, 1.05)),    # الليلة الثانية
     (109.3, 114.0, "hollow", (860, 760, 1.3), (840, 780, 1.45)),    # الليلة الثالثة: يفتح عينيه
-    (114.0, 120.0, "end", (960, 660, 1.35), (1080, 600, 1.15)),     # يقف ويمشيان
+    (114.0, 120.0, "end", (900, 760, 1.3), (1080, 700, 1.15)),     # يقف ويمشيان
 ]
 
 
