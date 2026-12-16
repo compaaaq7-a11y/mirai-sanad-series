@@ -4,7 +4,7 @@ import sys, subprocess, numpy as np
 
 exec(open("/home/user/mirai-sanad-series/art/weird-cartoon/bir/mix.py").read().split("SC = [")[0])
 sys.path.insert(0, "/home/user/mirai-sanad-series/art/weird-cartoon/athar")
-from render import EVENTS
+from render import EVENTS, CUTS, DUR as NDUR
 
 S = "/tmp/claude-0/-home-user-mirai-sanad-series/99ecd4d2-c959-5016-99da-d7e40d273049/scratchpad/athar"
 DUR = 120
@@ -191,15 +191,35 @@ for t, e in EVENTS:
 
 track = track[:int(DUR * SR)]
 track = track / (np.abs(track).max() + 1e-9) * 0.85
-track.astype(np.float32).tofile(f"{S}/sfx.f32")
 m = load(None, path=f"{S}/music/athar.wav")[:int(DUR * SR)]
 m = np.pad(m, (0, int(DUR * SR) - len(m)))
 tt = np.arange(int(DUR * SR)) / SR
 g = np.clip(1 - 0.45 * ((tt > 100.5) & (tt < 113.5)), 0.5, 1)     # موسيقى أهدأ في ليالي العلاج
-(m * 0.7 * g).astype(np.float32).tofile(f"{S}/mus.f32")
+m = m * 0.7 * g
+
+
+def cut(x, xf=0.15):
+    """يحذف المقاطع المقصوصة من الحلقة (CUTS) بتلاشٍ متقاطع قصير."""
+    n = int(xf * SR)
+    keep, t0 = [], 0.0
+    for a, b in CUTS:
+        keep.append((t0, a)); t0 = b
+    keep.append((t0, DUR))
+    out = x[int(keep[0][0] * SR):int(keep[0][1] * SR)].copy()
+    for a, b in keep[1:]:
+        seg = x[int(a * SR) - n:int(b * SR)].copy()
+        r = np.linspace(0, 1, n)
+        out[-n:] = out[-n:] * (1 - r) + seg[:n] * r
+        out = np.concatenate([out, seg[n:]])
+    return out[:int(NDUR * SR)]
+
+
+track = cut(track); m = cut(m)
+track.astype(np.float32).tofile(f"{S}/sfx.f32")
+m.astype(np.float32).tofile(f"{S}/mus.f32")
 raw = ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i"]
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + raw + [f"{S}/sfx.f32"] + raw + [f"{S}/mus.f32"] +
                ["-filter_complex", "[0:a]volume=0.75[s];[1:a]volume=1.0[m];[m][s]amix=inputs=2:normalize=0:duration=longest,"
-                "aformat=channel_layouts=stereo,atrim=0:120,afade=t=in:d=0.3,afade=t=out:st=119.2:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=11[o]",
+                f"aformat=channel_layouts=stereo,atrim=0:{NDUR:.2f},afade=t=in:d=0.3,afade=t=out:st={NDUR - 0.8:.2f}:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=11[o]",
                 "-map", "[o]", "-ar", "48000", f"{S}/mix.wav"], check=True)
 print("ok")
