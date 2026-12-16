@@ -13,6 +13,7 @@ SHADE = "#DEDCD6"        # ظلال الطيّات
 GREY = "#B9B7B2"         # القميص والبنطال الرمادي
 HAIR = "#4E4C49"
 LAST = {}
+GLS = [""]
 
 
 def f(p):
@@ -207,16 +208,21 @@ def face(c, p, t, who):
 def head(c, p, t, who, nod=0.0):
     x, y = c
     g = ""
-    if who == "R":
+    if who in ("R", "T"):
         g += shape(f"M{x - 32},{y + 4} C{x - 36},{y - 30} {x - 14},{y - 48} {x + 10},{y - 46} C{x + 34},{y - 44} {x + 40},{y - 20} {x + 36},{y + 2} "
                    f"C{x + 36},{y + 22} {x + 30},{y + 38} {x + 12},{y + 42} C{x - 6},{y + 44} {x - 22},{y + 34} {x - 26},{y + 18}Z", WHITE)
         g += shape(f"M{x - 14},{y + 2} q-10,-4 -8,8 q2,10 10,6Z", WHITE, 2)               # الأذن
         # شعر قصير أشعث
-        hp = (f"M{x - 34},{y + 8} C{x - 44},{y - 14} {x - 40},{y - 40} {x - 24},{y - 50} C{x - 22},{y - 60} {x - 8},{y - 62} {x - 2},{y - 56} "
+        hp = (f"M{x - 30},{y - 4} C{x - 34},{y - 30} {x - 16},{y - 50} {x + 8},{y - 48} C{x + 30},{y - 46} {x + 38},{y - 34} {x + 36},{y - 24} C{x + 22},{y - 34} {x},{y - 34} {x - 18},{y - 24} C{x - 22},{y - 16} {x - 24},{y - 8} {x - 24},{y + 2}Z") if who == "T" else \
+             (f"M{x - 34},{y + 8} C{x - 44},{y - 14} {x - 40},{y - 40} {x - 24},{y - 50} C{x - 22},{y - 60} {x - 8},{y - 62} {x - 2},{y - 56} "
               f"C{x + 4},{y - 64} {x + 18},{y - 62} {x + 22},{y - 52} C{x + 32},{y - 54} {x + 40},{y - 44} {x + 38},{y - 34} C{x + 44},{y - 28} {x + 42},{y - 20} {x + 36},{y - 18} "
               f"C{x + 30},{y - 28} {x + 18},{y - 30} {x + 8},{y - 26} C{x + 2},{y - 22} {x - 4},{y - 24} {x - 8},{y - 28} C{x - 16},{y - 18} {x - 20},{y - 6} {x - 22},{y + 8}Z")
         g += shape(hp, HAIR, 2.6)
         g += line(f"M{x - 26},{y - 34} q10,-10 22,-12 M{x + 2},{y - 46} q10,-2 18,6 M{x - 30},{y - 10} q2,-12 8,-18", 1.2, "#8E8C88")
+        if who == "T":  # نظّارة الفنّي
+            g2 = f'<circle cx="{x + 2}" cy="{y - 2}" r="9" fill="none" stroke="{INK}" stroke-width="2.2"/><circle cx="{x + 23}" cy="{y - 2}" r="10" fill="none" stroke="{INK}" stroke-width="2.2"/>'
+            g2 += line(f"M{x + 11},{y - 3} L{x + 13},{y - 3} M{x - 7},{y - 3} L{x - 16},{y - 6}", 2)
+            GLS[0] = g2
     else:
         hair_back = (f"M{x - 10},{y - 50} C{x - 36},{y - 50} {x - 50},{y - 20} {x - 48},{y + 16} C{x - 48},{y + 38} {x - 46},{y + 56} {x - 40},{y + 66} "
                      f"L{x - 32},{y + 58} L{x - 26},{y + 68} L{x - 18},{y + 56} L{x - 10},{y + 62} C{x - 12},{y + 40} {x - 16},{y + 20} {x - 18},{y + 4}Z")
@@ -229,7 +235,9 @@ def head(c, p, t, who, nod=0.0):
         g += shape(f"M{x - 30},{y + 6} C{x - 34},{y - 30} {x - 10},{y - 56} {x + 14},{y - 50} C{x + 34},{y - 44} {x + 42},{y - 26} {x + 38},{y - 14} "
                    f"C{x + 30},{y - 26} {x + 16},{y - 30} {x + 4},{y - 34} C{x - 6},{y - 26} {x - 14},{y - 14} {x - 18},{y + 4} C{x - 22},{y + 10} {x - 28},{y + 12} {x - 30},{y + 6}Z", HAIR, 2.4)
         g += line(f"M{x - 4},{y - 44} q-14,8 -20,30 M{x + 10},{y - 46} q14,2 24,16 M{x - 40},{y + 10} q2,24 6,46", 1.2, "#8E8C88")
-    g += face(c, p, t, who)
+    g += face(c, p, t, "R" if who == "T" and False else who)
+    if who == "T":
+        g += GLS[0]
     return f'<g transform="rotate({nod:.1f} {x:.1f} {y + 40:.1f}) translate({x:.1f},{y + 40:.1f}) scale(1.1) translate({-x:.1f},{-y - 40:.1f})">{g}</g>'
 
 
@@ -255,7 +263,7 @@ def walk(x, who="R", run=0.0, k=1.0):
 
 
 def draw(who, p, t=0.0):
-    rg = RIG[who]
+    rg = RIG["R" if who == "T" else who]
     dy, tilt = p.g("dy", 0.0), p.g("tilt", 0.0)
     piv = (0, rg["hipY"])
     T = lambda q: xf(q, dy, tilt, piv)
@@ -287,22 +295,25 @@ def draw(who, p, t=0.0):
         tb = T((-30, rg["hipY"] - 30))
         out += shape(f"M{tb[0] - 30:.1f},{tb[1] - 34:.1f} L{tb[0] + 22:.1f},{tb[1] - 34:.1f} L{tb[0] + 28:.1f},{tb[1] + 36:.1f} L{tb[0] - 34:.1f},{tb[1] + 36:.1f}Z", FAR, 2.2)
     # الجذع: سترة عمل (رصّوص) أو معطف طويل (غُصين)
-    if who == "R":
+    if who in ("R", "T"):
         top = [T(q) for q in ((-50, -470), (-8, -482), (22, -482), (58, -466), (56, -300), (50, -282), (-46, -282), (-52, -300))]
         d = f"M{f(top[0])} L{f(top[1])} L{f(top[2])} L{f(top[3])} C{f(T((64, -420)))} {f(T((60, -350)))} {f(top[4])} L{f(top[5])} L{f(top[6])} L{f(top[7])} C{f(T((-58, -360)))} {f(T((-58, -420)))} {f(top[0])}Z"
         out += shape(d, WHITE, 2.8)
         out += shape(f"M{f(T((-6, -480)))} L{f(T((8, -446)))} L{f(T((20, -480)))}Z", GREY, 2)       # قميص رمادي
         out += line(f"M{f(T((-10, -482)))} L{f(T((0, -458)))} L{f(T((8, -446)))} M{f(T((22, -482)))} L{f(T((18, -458)))} L{f(T((8, -446)))}", 2)   # الياقة
         out += line(f"M{f(T((8, -446)))} L{f(T((8, -290)))}", 1.8)                                    # السحّاب
-        for px in (-34, 26):
+        for px in ((-34, 26) if who == "R" else ()):
             out += line(f"M{f(T((px, -420)))} L{f(T((px + 22, -420)))} L{f(T((px + 22, -396)))} L{f(T((px, -396)))}Z M{f(T((px, -412)))} L{f(T((px + 22, -412)))}", 1.4)
         out += line(f"M{f(T((-40, -300)))} L{f(T((56, -300)))}", 1.4)
         out += line(f"M{f(T((-30, -360)))} q14,6 26,2", 1.0, "#8A8884")
-        # حزام الحقيبة المتقاطع والحقيبة على الورك البعيد
-        out += line(f"M{f(T((34, -470)))} L{f(T((-30, -320)))}", 7 + 4.4, INK) + line(f"M{f(T((34, -470)))} L{f(T((-30, -320)))}", 7, "#5A5856")
-        bg = T((-30, -300))
-        out += shape(f"M{bg[0] - 28:.1f},{bg[1] - 22:.1f} L{bg[0] + 16:.1f},{bg[1] - 22:.1f} L{bg[0] + 18:.1f},{bg[1] + 18:.1f} L{bg[0] - 30:.1f},{bg[1] + 18:.1f}Z", "#9A9894", 2.4)
-        out += shape(f"M{bg[0] - 28:.1f},{bg[1] - 22:.1f} L{bg[0] + 16:.1f},{bg[1] - 22:.1f} L{bg[0] + 14:.1f},{bg[1] - 2:.1f} L{bg[0] - 26:.1f},{bg[1] - 2:.1f}Z", "#B3B1AC", 2)
+        if who == "T":   # مريلة عمل رمادية
+            out += shape(f"M{f(T((-30, -440)))} L{f(T((40, -440)))} L{f(T((50, -250)))} L{f(T((-40, -250)))}Z", "#C9C7C2", 2.4)
+            out += line(f"M{f(T((-30, -440)))} L{f(T((-6, -478)))} M{f(T((40, -440)))} L{f(T((22, -478)))} M{f(T((-10, -330)))} l40,0", 2)
+        if who == "R":
+                out += line(f"M{f(T((34, -470)))} L{f(T((-30, -320)))}", 7 + 4.4, INK) + line(f"M{f(T((34, -470)))} L{f(T((-30, -320)))}", 7, "#5A5856")
+        bg = T((-30, -300)) if who == "R" else None
+        if bg: out += shape(f"M{bg[0] - 28:.1f},{bg[1] - 22:.1f} L{bg[0] + 16:.1f},{bg[1] - 22:.1f} L{bg[0] + 18:.1f},{bg[1] + 18:.1f} L{bg[0] - 30:.1f},{bg[1] + 18:.1f}Z", "#9A9894", 2.4)
+        if bg: out += shape(f"M{bg[0] - 28:.1f},{bg[1] - 22:.1f} L{bg[0] + 16:.1f},{bg[1] - 22:.1f} L{bg[0] + 14:.1f},{bg[1] - 2:.1f} L{bg[0] - 26:.1f},{bg[1] - 2:.1f}Z", "#B3B1AC", 2)
     else:
         hemY = max(knees[0][1], knees[1][1]) + 30
         hl = min(knees[0][0], knees[1][0]) - 34
@@ -323,7 +334,7 @@ def draw(who, p, t=0.0):
     nk = T((10, rg["shY"] - 10))
     hc = T((10 + p.g("headX", 0), rg["headY"]))
     out += line(f"M{f(nk)} L{hc[0] - 2:.1f},{hc[1] + 30:.1f}", 20 + 5, INK) + line(f"M{f(nk)} L{hc[0] - 2:.1f},{hc[1] + 30:.1f}", 20, WHITE)
-    if who == "R":
+    if who in ("R", "T"):
         out += line(f"M{f(T((-8, -480)))} L{f(T((0, -458)))} M{f(T((22, -480)))} L{f(T((18, -458)))}", 2)
     out += head(hc, p, t, who, p.g("nod", 0.0) + tilt * 0.3)
     # دفتر غُصين مضموم إلى الصدر
@@ -331,20 +342,31 @@ def draw(who, p, t=0.0):
         nb = T((20, -370))
         out += f'<g transform="translate({f(nb)}) rotate(-8)"><rect x="-26" y="-34" width="52" height="68" rx="3" fill="{SHADE}" stroke="{INK}" stroke-width="2.4"/>' + \
                "".join(f'<circle cx="-22" cy="{-28 + i * 10}" r="2" fill="none" stroke="{INK}" stroke-width="1.2"/>' for i in range(7)) + "</g>"
-    # الذراع القريبة
+    # الذراع القريبة (عند الأذن: الهدف نسبةً إلى الرأس، والمرفق إلى الأسفل)
+    ph = p.g("phone", None)
+    if ph in ("ear", "handset"):
+        hands = [hands[0], (hc[0] - 26, hc[1] + 30)]
+        if ph == "ear":
+            out += phone((hc[0] - 30, hc[1] + 6), 18, 1.05, screen=0.0)
+        else:
+            hx, hy = hc[0] - 30, hc[1] + 6
+            out += f'<g transform="translate({hx:.1f},{hy:.1f}) rotate(14)"><path d="M-9,-40 C-16,-40 -16,-24 -8,-22 L-6,22 C-14,24 -14,40 -6,40 L8,40 C14,38 14,26 6,22 L4,-22 C12,-24 12,-40 6,-40Z" fill="#26262A" stroke="#F3F2EE" stroke-width="2"/></g>'
+        LAST.setdefault(who, {})["ear"] = (hc[0] - 10, hc[1] + 40)
     a_svg, jN, eN = limb(shN, hands[1], rg["up"], rg["fore"], (shN[0] - 6, shN[1] + 320), aw[0], aw[1], WHITE, f"{who}/ذراع1", 25)
     out += a_svg
     cuff = (eN[0] + (jN[0] - eN[0]) * 0.18, eN[1] + (jN[1] - eN[1]) * 0.18)
     ang = math.degrees(math.atan2(eN[1] - jN[1], eN[0] - jN[0]))
-    ph = p.g("phone", None)
-    if ph == "near":
+    if ph in ("ear", "handset"):
+        hsvg, tipN = hand(eN, ang, WHITE)
+        out += hsvg
+    elif ph == "near":
         tipN = eN
         out += phone_in_hand(eN, 1.25, p.g("phoneAng", -8.0), WHITE, cracked=(who == "R" and p.g("cracked", True)), screen=p.g("screen", 0.0), dead=p.g("dead", False))
     else:
         hsvg, tipN = hand(eN, ang, WHITE)
         out += hsvg
     out += line(f"M{cuff[0] - 10 * math.sin(math.radians(ang)):.1f},{cuff[1] + 10 * math.cos(math.radians(ang)):.1f} L{cuff[0] + 10 * math.sin(math.radians(ang)):.1f},{cuff[1] - 10 * math.cos(math.radians(ang)):.1f}", 1.6)
-    LAST[who] = dict(hand=[tipF, tipN], head=hc, knees=knees)
+    LAST[who] = dict(LAST.get(who, {}), hand=[tipF, tipN], head=hc, knees=knees)
     return out
 
 
