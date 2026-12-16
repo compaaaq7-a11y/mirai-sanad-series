@@ -1,0 +1,34 @@
+{
+  "approved": true,
+  "categoryId": "1",
+  "privacy": "public",
+  "madeForKids": false,
+  "lang": "ar",
+  "audioLang": "ar",
+  "video": "art/weird-cartoon/athar/out/athar.mp4",
+  "thumbnail": "art/weird-cartoon/athar/out/thumbnail.jpg",
+  "title": "أثر الدم 🩸",
+  "description": "📌 كرتون صامت قصير: ذئب جائع يشمّ قطرة دم على الثلج… ورصّوص وغُصين ليس معهما إلا جرس واحد وحبل واحد.\nرسوم متحركة بلا كلام عن صداقة لا تترك صديقها، وجرحٍ يحتاج ثلاث ليالٍ ليُشفى.\n\nفي غابة سوداء تحت قمر أخضر، يمشي رصّوص وغُصين نحو برج جرس مهجور ليغرسا بذرة مضيئة. خدشٌ صغير يترك أثراً أحمر، وعينان خضراوان تنفتحان في جذع مجوّف. مطاردة في ممرّ حجري، وجسر يتحطّم، وجرس متصدّع هو الأمل الوحيد.\n\n🔔 اشترك لتشاهد حلقة جديدة من رصّوص وغُصين\n\n#رسم_خيالي #رصوص_وغصين #weirdcartoon",
+  "tags": [
+    "رسم خيالي",
+    "رصوص وغصين",
+    "أثر الدم",
+    "كرتون ذئب",
+    "كرتون صامت",
+    "كرتون صامت قصير",
+    "رسوم متحركة عن الصداقة",
+    "رسوم متحركة بلا كلام",
+    "ذئب",
+    "weird cartoon",
+    "silent animation",
+    "wolf cartoon",
+    "animated short",
+    "dark fairy tale"
+  ],
+  "localizations": {
+    "en": {
+      "title": "Blood Trail 🩸",
+      "description": "One drop of blood on the snow was enough for the wolf to catch their scent. In a black forest under a green moon, Rassous and Ghusain head for an abandoned bell tower — a chase, a breaking bridge, and a cracked bell rope as the only hope. A wordless dark fairy tale about a friend who never lets go, and a wound that takes many nights to heal."
+    }
+  }
+}
