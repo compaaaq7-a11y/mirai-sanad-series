@@ -1,0 +1,14 @@
+{
+  "duration": 95.0,
+  "bpm": 92, "key": "A minor", "time_sig": "4",
+  "base": "whimsical quirky cartoon score, instrumental, pizzicato strings, celesta, light woodwinds, clean production, no vocals",
+  "crossfade": 1.2, "ending": 2.5, "seed": 4471,
+  "cues": [
+    {"name": "ليل", "from": 0, "to": 12.2, "mood": "sneaky curious night, tiptoe pizzicato, celesta, playful mischief, quiet", "bpm": 100},
+    {"name": "عنوان", "from": 12.2, "to": 17, "mood": "suspended question, soft celesta chord, held strings, wonder"},
+    {"name": "صباح", "from": 17, "to": 35, "mood": "bright happy morning, bouncy ukulele and whistle, cheerful dance, light percussion", "key": "C major", "bpm": 112},
+    {"name": "بركة", "from": 35, "to": 65, "mood": "quiet worried pond, sparse marimba, soft low clarinet, slow tension, empty and still", "bpm": 76},
+    {"name": "عتاب", "from": 65, "to": 78, "mood": "awkward guilty pause, slow bassoon, hesitant pizzicato, comic sadness", "bpm": 72},
+    {"name": "اختيار", "from": 78, "to": 95, "mood": "thoughtful night dilemma, gentle music box melody, soft strings, open unresolved ending", "bpm": 80, "structure": "[Main Theme]\n[Outro]"}
+  ]
+}
