@@ -1,0 +1,14 @@
+{
+  "duration": 105.0,
+  "bpm": 90, "key": "D minor", "time_sig": "4",
+  "base": "epic cinematic eastern martial arts score, instrumental, erhu, guzheng, bamboo flute, taiko drums, warm strings, clean production, no vocals",
+  "crossfade": 1.2, "ending": 3.0, "seed": 7314,
+  "cues": [
+    {"name": "فجر", "from": 0, "to": 10, "mood": "calm misty dawn, solo bamboo flute, soft guzheng, peaceful anticipation", "bpm": 72},
+    {"name": "سقوط", "from": 10, "to": 24, "mood": "struggle and failure, sad erhu melody, soft low drums, determination slowly rising", "bpm": 76},
+    {"name": "تدريب", "from": 24, "to": 52, "mood": "energetic training montage, driving taiko rhythm, fast guzheng, motivational and building", "bpm": 118},
+    {"name": "أيام", "from": 52, "to": 64, "mood": "time passing day into night, reflective erhu over steady pulse, quiet perseverance, hopeful", "bpm": 96},
+    {"name": "نزال", "from": 64, "to": 90, "mood": "epic duel, powerful taiko and strings, tense then heroic, intense percussion hits", "bpm": 124},
+    {"name": "قمة", "from": 90, "to": 105, "mood": "triumphant sunrise on mountain peak, soaring strings and flute, inspiring heroic finale", "bpm": 92, "key": "D major", "structure": "[Main Theme]\n[Outro]"}
+  ]
+}
