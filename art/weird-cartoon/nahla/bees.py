@@ -167,7 +167,7 @@ def draw_snail(t=0.0, look=(-0.6, 0.0), lid=0.5, mood="flat", stretch=0.0, hold_
 
 
 TRUNK = "#7A5234"
-LEAF = ("#3F8F3A", "#4FA444", "#5DB84F", "#2F7A2E")
+TREE_LEAF = ("#3F8F3A", "#4FA444", "#5DB84F", "#2F7A2E")
 
 
 def big_tree(t=0.0):
@@ -177,7 +177,7 @@ def big_tree(t=0.0):
     # تاج خلفي داكن
     for i, (cx, cy, rx, ry) in enumerate(((-700, -900, 420, 300), (-200, -980, 460, 300), (300, -860, 380, 260),
                                           (-1100, -700, 320, 240), (650, -620, 300, 200))):
-        s += shape(blob(cx + sw, cy, rx, ry, seed=60 + i, amp=0.09), LEAF[3], 4)
+        s += shape(blob(cx + sw, cy, rx, ry, seed=60 + i, amp=0.09), TREE_LEAF[3], 4)
     # الجذع والجذور
     s += shape("M-700,330 C-640,250 -600,120 -610,-200 C-615,-420 -640,-560 -700,-700 L-420,-700 "
                "C-460,-560 -470,-420 -460,-200 C-455,80 -420,250 -330,330 Z", TRUNK, 4.5)
@@ -190,11 +190,11 @@ def big_tree(t=0.0):
     for i, (cx, cy, rx, ry) in enumerate(((-900, -620, 260, 180), (-560, -760, 320, 220), (-150, -720, 340, 210),
                                           (230, -680, 300, 200), (520, -520, 220, 150), (-1180, -460, 200, 140),
                                           (-380, -560, 230, 150), (60, -560, 220, 140), (300, -470, 140, 90))):
-        s += shape(blob(cx + sw * (1 + i % 3), cy, rx, ry, seed=80 + i, amp=0.1), LEAF[i % 3], 4)
+        s += shape(blob(cx + sw * (1 + i % 3), cy, rx, ry, seed=80 + i, amp=0.1), TREE_LEAF[i % 3], 4)
     # أوراق صغيرة متدلّية
     for i in range(14):
         lx, ly = -1150 + i * 120, -430 + 60 * math.sin(i * 1.7)
-        s += shape(blob(lx + sw * 2, ly, 34, 20, seed=120 + i, amp=0.12), LEAF[(i + 1) % 3], 2.5)
+        s += shape(blob(lx + sw * 2, ly, 34, 20, seed=120 + i, amp=0.12), TREE_LEAF[(i + 1) % 3], 2.5)
     return s
 
 

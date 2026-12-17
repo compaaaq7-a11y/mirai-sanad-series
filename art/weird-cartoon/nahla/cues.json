@@ -1,0 +1,15 @@
+{
+  "duration": 125.0,
+  "bpm": 96, "key": "F major", "time_sig": "4",
+  "base": "warm whimsical cartoon score, instrumental, pizzicato strings, celesta, flute, light acoustic guitar, clean production, no vocals",
+  "crossfade": 1.2, "ending": 3.0, "seed": 5207,
+  "cues": [
+    {"name": "خروج", "from": 0, "to": 12, "mood": "bright cheerful morning wake up, bouncy pizzicato, playful flute, hopeful", "bpm": 108},
+    {"name": "حقل", "from": 12, "to": 30, "mood": "joyful flight over flowers, happy dance, ukulele and whistle, light percussion", "bpm": 116, "key": "C major"},
+    {"name": "إصابة", "from": 30, "to": 46, "mood": "sudden wind gust then shock, tense strings, falling glissando, silence and sad solo clarinet", "bpm": 84, "key": "D minor"},
+    {"name": "قلق", "from": 46, "to": 64, "mood": "worried waiting at sunset into night, slow soft strings, lonely celesta, gentle anxiety", "bpm": 70, "key": "D minor"},
+    {"name": "شفاء", "from": 64, "to": 94, "mood": "rain then kindness, tender warm acoustic guitar and soft strings, slowly growing hope, gentle training montage", "bpm": 88},
+    {"name": "عودة", "from": 94, "to": 110, "mood": "brave liftoff, rising uplifting strings, soaring flute, triumphant hopeful build", "bpm": 104},
+    {"name": "فرح", "from": 110, "to": 125, "mood": "joyful reunion celebration, happy dance, warm full strings and celesta, heartwarming finale", "bpm": 112, "structure": "[Main Theme]\n[Outro]"}
+  ]
+}
