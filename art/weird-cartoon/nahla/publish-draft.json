@@ -1,0 +1,50 @@
+{
+ "approved": false,
+ "categoryId": "1",
+ "privacy": "public",
+ "madeForKids": false,
+ "lang": "ar",
+ "audioLang": "ar",
+ "video": "art/weird-cartoon/nahla/out/nahla-final.mp4",
+ "thumbnail": "art/weird-cartoon/nahla/out/thumbnail.jpg",
+ "thumbnail_text": "هل تطير؟ / Will she fly?",
+ "title_options": [
+  "نحلة بجناح ممزّق | The Bee Who Lost Her Wing",
+  "حلزون أنقذ نحلة | A Snail Saved This Bee",
+  "الخلية انتظرتها كل ليلة | Her Hive Waited Every Night",
+  "سقطت… والحلزون بقي | She Fell. A Snail Stayed.",
+  "أبطأ صديق أنقذ أسرع نحلة | The Slowest Friend",
+  "جناح مكسور وطريق طويل | Lost Wing, Long Way Home",
+  "ماذا تحتاج نحلة جريحة؟ | What a Hurt Bee Needs",
+  "ليلة لم تنم فيها الخلية | The Night the Hive Couldn't Sleep",
+  "نحلة وحلزون وورقة | A Bee, a Snail and a Leaf Bandage",
+  "عادت شَهدة! | Shahda Came Home"
+ ],
+ "title": "نحلة بجناح ممزّق | The Bee Who Lost Her Wing",
+ "description": "📌 حكاية صامتة: النحلة «شَهدة» تخرج من خليتها، فتمزّق الريح جناحها على غصن شائك وتسقط بعيداً عن البيت. أصدقاؤها ينتظرونها حتى الليل… وحلزون بطيء يقرّر أن يبقى معها.\nA silent story: Shahda the bee leaves her hive, a gust tears her wing on a thorny branch, and she falls far from home. Her friends wait into the night… and a slow snail decides to stay.\n\n0:00 الخروج من الخلية · Leaving the hive\n0:12 الحقل والزهور · The flower field\n0:30 الجناح الممزّق · The torn wing\n0:46 قلق الأصدقاء · Friends waiting\n1:04 المطر والحلزون · Rain and the snail\n1:34 الطيران من جديد · Flying again\n1:50 العودة والفرح · Coming home\n\nمن يبقى معك حين تسقط؟ اكتب في التعليقات 👇\nWho stayed with you when you fell? Tell us below.\n🔔 اشترك لتشاهد حكايات «الرسم الخيالي» القادمة · Subscribe for more\n\n#الرسم_الخيالي #نحلة #كرتون_صامت #Bee #AnimatedShort",
+ "tags": [
+  "نحلة",
+  "النحلة شهدة",
+  "خلية النحل",
+  "حلزون",
+  "قصة صداقة",
+  "كرتون صامت",
+  "رسم خيالي",
+  "قصص مؤثرة",
+  "bee",
+  "bee story",
+  "snail",
+  "silent animation",
+  "animated short",
+  "friendship story",
+  "cartoon"
+ ],
+ "chapters_check": "0:00 بداية، 7 فصول، أقصرها 12 ث",
+ "pinned_comment": "لو كنت مكان الحلزون… هل كنت ستبقى مع شَهدة طوال تلك الأيام؟ 🐌🐝\nIf you were the snail… would you have stayed all those days?",
+ "localizations": {
+  "en": {
+   "title": "The Bee Who Lost Her Wing | A Silent Story",
+   "description": "A silent animated story: Shahda the bee tears her wing and falls far from her hive. Her friends wait into the night, and a slow snail stays to help her heal.\n\n#Bee #AnimatedShort #Friendship"
+  }
+ }
+}
