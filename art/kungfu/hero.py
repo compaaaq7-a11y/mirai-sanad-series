@@ -18,16 +18,16 @@ def P(x, y):
     return f"{x:.1f},{y:.1f}"
 
 
-def limb(x, y, a1, a2, l1, l2, w, col):
-    """طرف بمفصلين: a1 زاوية من الأسفل (موجب = للأمام +x)، a2 انثناء نسبي. يرجع (svg, النهاية)."""
+def limb(x, y, a1, a2, l1, l2, w, col, kind="leg"):
+    """طرف بمفصل طبيعي: عظمتان مستقيمتان بعرض واحد ومفصل مستدير ناعم (بلا نتوء ولا خط).
+    a1 زاوية من الأسفل (موجب = للأمام +x)، a2 انثناء نسبي: الركبة تنثني للخلف فقط، والمرفق للأمام فقط."""
+    a2 = min(a2, 0) if kind == "leg" else max(a2, 0)
     r1 = math.radians(a1)
     kx, ky = x + l1 * math.sin(r1), y + l1 * math.cos(r1)
     r2 = math.radians(a1 + a2)
     ex, ey = kx + l2 * math.sin(r2), ky + l2 * math.cos(r2)
-    # منحنى ناعم يمرّ قرب المفصل دون زاوية ظاهرة
-    cx, cy = 2 * kx - (x + ex) / 2, 2 * ky - (y + ey) / 2
-    cx, cy = kx + (cx - kx) * 0.55, ky + (cy - ky) * 0.55
-    d = f'<path d="M{P(x, y)} Q{P(cx, cy)} {P(ex, ey)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+    d = (f'<path d="M{P(x, y)} L{P(kx, ky)} L{P(ex, ey)}" fill="none" stroke="{col}" stroke-width="{w}" '
+         f'stroke-linecap="round" stroke-linejoin="round"/>')
     return d, (ex, ey), (kx, ky)
 
 
@@ -50,9 +50,9 @@ def figure(pose=None, t=0.0, col=TEAL, dark=None, light=TEAL_L, band=True, belt=
     d, footL, _ = limb(HIPW * 0.3, 0, p["hl"][0], p["hl"][1], TH, SH, LEG_W, col)
     near.append(d)
     # الذراعان
-    d, handR, _ = limb(sx - 6, sy + 14, p["ar"][0], p["ar"][1], UA, LA, ARM_W, dark)
+    d, handR, _ = limb(sx - 6, sy + 14, p["ar"][0], p["ar"][1], UA, LA, ARM_W, dark, "arm")
     far.append(d)
-    d, handL, _ = limb(sx + 6, sy + 14, p["al"][0], p["al"][1], UA, LA, ARM_W, col)
+    d, handL, _ = limb(sx + 6, sy + 14, p["al"][0], p["al"][1], UA, LA, ARM_W, col, "arm")
     near.append(d)
     # الجذع: شكل مستدير بين الكتفين والوركين
     ux, uy = math.cos(lean), math.sin(lean)            # اتجاه عرضي
