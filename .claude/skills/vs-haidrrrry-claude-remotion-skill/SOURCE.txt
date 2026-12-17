@@ -1,0 +1,5 @@
+https://github.com/haidrrrry/claude-remotion-skill
+license: MIT
+security_grade: reviewed locally (text-only: SKILL.md, references, theme.ts)
+kind: motion-graphics
+source: uploaded zip claude-remotion-skill-main

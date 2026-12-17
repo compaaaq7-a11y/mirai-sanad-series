@@ -523,6 +523,7 @@
 | general | vs-chenyuxiaojin-cyxj-remotion-starter-cyxj-remotion-overlay | chenyuxiaojin/cyxj-remotion-starter | MIT | 用 Claude Code 指挥 Remotion 出视频的工作台脚手架:三层架构 + hooks 守规矩 + skills 编排流程 / by 陈与小金 |
 | general | vs-chenyuxiaojin-cyxj-remotion-starter-cyxj-remotion-produce | chenyuxiaojin/cyxj-remotion-starter | MIT | 用 Claude Code 指挥 Remotion 出视频的工作台脚手架:三层架构 + hooks 守规矩 + skills 编排流程 / by 陈与小金 |
 | general | vs-cmak34-claude-remotion-skill | cmak34/claude-remotion-skill | MIT | Claude Skill - Generate video using remotion. |
+| motion-graphics | vs-haidrrrry-claude-remotion-skill | haidrrrry/claude-remotion-skill | MIT | Remotion motion graphics: design rules and motion patterns that make videos look less generic. |
 | general | vs-codepawl-creator-generalist-2d-generalist | codepawl/creator-generalist | MIT | AI agent skills to be professional at 2D and 3D |
 | general | vs-codepawl-creator-generalist-2dg | codepawl/creator-generalist | MIT | AI agent skills to be professional at 2D and 3D |
 | general | vs-codepawl-creator-generalist-3d-generalist | codepawl/creator-generalist | MIT | AI agent skills to be professional at 2D and 3D |
