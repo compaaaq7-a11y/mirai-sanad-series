@@ -55,7 +55,7 @@ def leg(x, y, sp, t, k=1.0, col=STRIPE):
 
 
 def draw_bee(kind="shahda", t=0.0, flap=None, look=(0.6, 0.1), lid=0.3, mood="flat", hurt=0.0, wrap=0.0,
-             armL=None, armR=None, tilt=0.0, squash=0.0, tear=0.0, blush=0.0):
+             armL=None, armR=None, tilt=0.0, squash=0.0, tear=0.0, blush=0.0, pollen=0.0, scarf=None):
     """mood: flat | smile | worried | cry | joy | sleep.  hurt 0..1 تمزّق الجناح الأمامي، wrap ضماد الورقة."""
     K = KINDS[kind]
     _ID[0] += 1
@@ -85,7 +85,9 @@ def draw_bee(kind="shahda", t=0.0, flap=None, look=(0.6, 0.1), lid=0.3, mood="fl
     for i in range(6):
         a = i * 1.05
         b += line(f"M{K['th'] * 0.5 * math.cos(a):.1f},{K['th'] * 0.5 * math.sin(a):.1f} l{4 * math.cos(a + 1):.1f},{4 * math.sin(a + 1):.1f}", 1.2, YEL_D)
-    if kind == "shahda":     # الوشاح الوردي
+    if pollen > 0:           # أكياس اللقاح على الرجل الخلفية
+        b += f'<circle cx="-22" cy="{K["th"] * 0.7 + 22:.1f}" r="{3 + 7 * pollen:.1f}" fill="#FF9F1C" stroke="{INK}" stroke-width="2"/>'
+    if (kind == "shahda") if scarf is None else scarf:     # الوشاح الوردي
         b += shape(f"M{K['th'] * 0.4},-{K['th'] * 0.9} Q{K['th'] + 10},-4 {K['th'] * 0.5},{K['th'] * 0.8} L{K['th'] * 0.2},{K['th'] * 0.5} Q{K['th'] * 0.7},-4 {K['th'] * 0.1},-{K['th'] * 0.6}Z", SCARF_P, 2.6)
         fl = 5 * math.sin(t * 6)
         b += shape(f"M{K['th'] * 0.3},-{K['th'] * 0.7} q-30,{-10 + fl:.1f} -46,{6 + fl:.1f} l8,10 q14,{-8 + fl:.1f} 36,-6Z", SCARF_PD, 2.4)
@@ -107,7 +109,7 @@ def draw_bee(kind="shahda", t=0.0, flap=None, look=(0.6, 0.1), lid=0.3, mood="fl
         b += line(f"M{bx:.1f},{by:.1f} Q{bx + cur * 4:.1f},{by - 18 * an:.1f} {tx:.1f},{ty:.1f}", 2.6, STRIPE)
         b += line(f"M{tx:.1f},{ty:.1f} a5,5 0 1 {1 if cur > 0 else 0} {cur * 7:.1f},2", 2.6, STRIPE)
     # العيون غير المتساوية
-    l = 1.0 if mood == "sleep" else (0.05 if mood == "joy" else lid)
+    l = 1.0 if mood == "sleep" else (0.05 if mood == "joy" else (min(lid, 0.12) if mood in ("smile", "flat") and lid <= 0.3 else lid))
     b += eye(hx - 2, hy - 4, K["e1"], look=look, lid=l, pupil=0.36, fill=CREAM, lidcol=YEL)
     b += eye(hx + K["e1"] * 0.9 + 4, hy + 2, K["e2"], look=look, lid=min(1, l + 0.1), pupil=0.42, fill=CREAM, lidcol=YEL)
     if mood == "sleep":
@@ -164,10 +166,43 @@ def draw_snail(t=0.0, look=(-0.6, 0.0), lid=0.5, mood="flat", stretch=0.0, hold_
     return b
 
 
+TRUNK = "#7A5234"
+LEAF = ("#3F8F3A", "#4FA444", "#5DB84F", "#2F7A2E")
+
+
+def big_tree(t=0.0):
+    """شجرة ضخمة: جذع عريض بجذور، فرع أفقي تتدلّى منه الخلية، وتاج كثيف عالٍ (أحداثيات الخلية)."""
+    sw = 4 * math.sin(t * 0.9)
+    s = ""
+    # تاج خلفي داكن
+    for i, (cx, cy, rx, ry) in enumerate(((-700, -900, 420, 300), (-200, -980, 460, 300), (300, -860, 380, 260),
+                                          (-1100, -700, 320, 240), (650, -620, 300, 200))):
+        s += shape(blob(cx + sw, cy, rx, ry, seed=60 + i, amp=0.09), LEAF[3], 4)
+    # الجذع والجذور
+    s += shape("M-700,330 C-640,250 -600,120 -610,-200 C-615,-420 -640,-560 -700,-700 L-420,-700 "
+               "C-460,-560 -470,-420 -460,-200 C-455,80 -420,250 -330,330 Z", TRUNK, 4.5)
+    s += line("M-560,300 Q-575,120 -560,-80", 3, "#5C3C24") + line("M-500,250 Q-512,40 -505,-260", 3, "#5C3C24")
+    s += line("M-610,-260 Q-700,-420 -900,-560", 40, TRUNK) + line("M-470,-420 Q-380,-600 -260,-760", 34, TRUNK)
+    # الفرع الحامل للخلية
+    s += shape(f"M-470,-300 C-250,-350 0,-345 330,{-372 + sw:.0f} L340,{-350 + sw:.0f} C0,-318 -250,-320 -465,-255 Z", TRUNK, 4)
+    s += line(f"M120,-340 Q200,-400 260,{-450 + sw:.0f}", 10, TRUNK)
+    # تاج أمامي فاتح وكثيف
+    for i, (cx, cy, rx, ry) in enumerate(((-900, -620, 260, 180), (-560, -760, 320, 220), (-150, -720, 340, 210),
+                                          (230, -680, 300, 200), (520, -520, 220, 150), (-1180, -460, 200, 140),
+                                          (-380, -560, 230, 150), (60, -560, 220, 140), (300, -470, 140, 90))):
+        s += shape(blob(cx + sw * (1 + i % 3), cy, rx, ry, seed=80 + i, amp=0.1), LEAF[i % 3], 4)
+    # أوراق صغيرة متدلّية
+    for i in range(14):
+        lx, ly = -1150 + i * 120, -430 + 60 * math.sin(i * 1.7)
+        s += shape(blob(lx + sw * 2, ly, 34, 20, seed=120 + i, amp=0.12), LEAF[(i + 1) % 3], 2.5)
+    return s
+
+
 def hive(x, y, k=1.0, t=0.0, glow=0.0):
     """خلية معلّقة بغصن: طبقات بيضاوية وفتحة سداسية."""
     s = f'<g transform="translate({x},{y}) scale({k})">'
-    s += line("M-260,-330 Q0,-300 260,-340", 18, "#6B4A30") + line("M0,-318 L0,-250", 8, "#6B4A30")
+    s += big_tree(t)
+    s += line("M0,-322 L0,-250", 8, "#6B4A30")
     for i, (w, hh) in enumerate(((120, 30), (150, 34), (170, 36), (165, 34), (140, 30), (100, 26))):
         yy = -240 + i * 52
         s += shape(blob(0, yy, w, hh + 12, seed=20 + i, amp=0.03), "#F2C766" if i % 2 else "#E8B44C", 3.4)
