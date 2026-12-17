@@ -148,7 +148,8 @@ def dust(t, n=70, seed=1, area=(0, 0, W, H), col="#CFEFF0", speed=1.0, frozen=Fa
             a = math.atan2(y - by, x - bx)
             d = 700 * (1 - (1 - u) ** 3)
             x += math.cos(a) * d * rnd.uniform(0.4, 1); y += math.sin(a) * d * rnd.uniform(0.4, 1)
-        x = (x - x0) % (x1 - x0) + x0; y = (y - y0) % (y1 - y0) + y0
+        if not burst:
+            x = (x - x0) % (x1 - x0) + x0; y = (y - y0) % (y1 - y0) + y0
         op = 0.25 + 0.55 * abs(math.sin(t * 0.8 + i * 1.7))
         o += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{col}" opacity="{op:.2f}"/>'
     return o
@@ -184,14 +185,14 @@ def flare(x, y, w=1600, col="#7FD8FF", op=0.6):
 
 
 def dark_bg(t, light=0.0):
-    o = f'<rect width="{W}" height="{H}" fill="{lg("dk", [(0, "#03060A"), (0.6, "#071419"), (1, "#020406")])}"/>'
+    o = f'<rect x="-900" y="-900" width="{W + 1800}" height="{H + 1800}" fill="{lg("dk", [(0, "#03060A"), (0.6, "#071419"), (1, "#020406")])}"/>'
     o += f'<ellipse cx="540" cy="1180" rx="900" ry="520" fill="{TEAL}" opacity="{0.18 + 0.2 * light:.2f}" filter="url(#b90)"/>'
     return o
 
 
 def floor(y=1500, col="#0A171C"):
-    return (f'<rect y="{y}" width="{W}" height="{H - y}" fill="{lg("fl", [(0, "#0D2228"), (1, "#020507")])}"/>'
-            f'<rect y="{y}" width="{W}" height="3" fill="#2F6E78" opacity="0.5"/>')
+    return (f'<rect x="-900" y="{y}" width="{W + 1800}" height="{H - y + 900}" fill="{lg("fl", [(0, "#0D2228"), (1, "#020507")])}"/>'
+            f'<rect x="-900" y="{y}" width="{W + 1800}" height="3" fill="#2F6E78" opacity="0.5"/>')
 
 
 def reflection(svg_subject, x, y, sc):
@@ -201,21 +202,21 @@ def reflection(svg_subject, x, y, sc):
 
 def sunrise_bg(t, u=1.0):
     """منظر الشروق الذهبي الواسع: سماء متدرّجة، شمس بوهج، جبال بعيدة وضباب."""
-    o = f'<rect width="{W}" height="{H}" fill="{lg("sky", [(0, "#0F2E3A"), (0.35, "#3E5A6A"), (0.62, "#E79A55"), (0.75, "#FFD27A"), (1, "#7A4A2A")])}"/>'
+    o = f'<rect x="-900" y="-900" width="{W + 1800}" height="{H + 1800}" fill="{lg("sky", [(0, "#0F2E3A"), (0.35, "#3E5A6A"), (0.62, "#E79A55"), (0.75, "#FFD27A"), (1, "#7A4A2A")])}"/>'
     sy = 1180 - 40 * u
     o += f'<circle cx="540" cy="{sy:.0f}" r="520" fill="{rg("sunb", "#FFD9A0", 0.7)}"/>'
     o += f'<circle cx="540" cy="{sy:.0f}" r="120" fill="#FFF4D6" filter="url(#b12)"/>'
     for k, (yy, col, amp, seed) in enumerate([(1250, "#8C5A43", 70, 2), (1330, "#5E3A2E", 110, 5), (1440, "#3A2420", 150, 9)]):
         rnd = random.Random(seed)
-        pts = [(-60, yy)]
-        x = -60
-        while x < W + 60:
+        pts = [(-900, yy)]
+        x = -900
+        while x < W + 900:
             x += rnd.uniform(90, 200)
             pts.append((x, yy - rnd.uniform(0, amp)))
-        d = "M" + " L".join(f"{a:.0f},{b:.0f}" for a, b in pts) + f" L{W + 60},{H} L-60,{H} Z"
+        d = "M" + " L".join(f"{a:.0f},{b:.0f}" for a, b in pts) + f" L{W + 900},{H + 900} L-900,{H + 900} Z"
         o += f'<path d="{d}" fill="{col}"/>'
-        o += f'<rect y="{yy - 40}" width="{W}" height="120" fill="#FFD9A0" opacity="{0.18 - k * 0.04:.2f}" filter="url(#b40)"/>'
-    o += f'<rect y="1440" width="{W}" height="480" fill="{lg("gnd", [(0, "#3A2420"), (1, "#140B08")])}"/>'
+        o += f'<rect x="-900" y="{yy - 40}" width="{W + 1800}" height="120" fill="#FFD9A0" opacity="{0.18 - k * 0.04:.2f}" filter="url(#b40)"/>'
+    o += f'<rect x="-900" y="1440" width="{W + 1800}" height="1400" fill="{lg("gnd", [(0, "#3A2420"), (1, "#140B08")])}"/>'
     return o
 
 
