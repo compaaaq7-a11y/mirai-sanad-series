@@ -172,6 +172,26 @@ track = track / (np.abs(track).max() + 1e-9) * 0.85
 cmd = ["ffmpeg", "-v", "error", "-i", f"{S}/music/lice.wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
 m = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32)[:int(DUR * SR)]
 m = np.pad(m, (0, int(DUR * SR) - len(m)))
+# سدّ فجوات الصمت بين مقاطع الموسيقى بنسخ ما قبلها بتلاشٍ ناعم
+m = m.astype(np.float64)
+blk = int(0.05 * SR)
+rms = np.array([np.sqrt(np.mean(m[i:i + blk] ** 2)) for i in range(0, len(m) - blk, blk)])
+quiet = rms < 10 ** (-40 / 20)
+i = 0
+while i < len(quiet):
+    if quiet[i]:
+        j = i
+        while j < len(quiet) and quiet[j]:
+            j += 1
+        if (j - i) * blk > 0.2 * SR and i * blk > 4 * SR:
+            a, b = i * blk - int(0.15 * SR), j * blk + int(0.15 * SR)
+            n = b - a
+            src = m[a - int(3 * SR):a - int(3 * SR) + n].copy()
+            w = np.ones(n); f = int(0.15 * SR)
+            w[:f] = np.linspace(0, 1, f); w[-f:] = np.linspace(1, 0, f)
+            m[a:b] = m[a:b] * (1 - w) + src * w
+        i = j
+    i += 1
 track.astype(np.float32).tofile(f"{S}/sfx.f32")
 (m * 0.7).astype(np.float32).tofile(f"{S}/mus.f32")
 raw = ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i"]
