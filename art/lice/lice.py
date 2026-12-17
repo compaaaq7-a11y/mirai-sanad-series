@@ -61,6 +61,9 @@ def eyes(expr, t, look=(0.0, 0.0)):
     blink = (t * 0.37) % 4 < 0.12
     for s in (-1, 1):
         cx, cy = 21 * s, -108
+        if expr == "sleep":
+            o += f'<path d="M{cx - 12},{cy} Q{cx},{cy + 10} {cx + 12},{cy}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+            continue
         if expr in ("happy", "laugh"):
             o += f'<path d="M{cx - 12},{cy + 4} Q{cx},{cy - 12} {cx + 12},{cy + 4}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
             continue
@@ -90,6 +93,8 @@ def mouth(expr, t):
         w = 10 if expr in ("shock", "scared") else 16
         return (f'<ellipse cx="0" cy="{y + 2}" rx="{w}" ry="{h / 2 + 2:.1f}" fill="#7A2340" stroke="{INK}" stroke-width="2.5"/>'
                 f'<ellipse cx="0" cy="{y + h / 4 + 3:.1f}" rx="{w * 0.55:.1f}" ry="{h / 5:.1f}" fill="#F27A8A"/>')
+    if expr == "sleep":
+        return f'<ellipse cx="0" cy="{y}" rx="6" ry="{5 + 2 * math.sin(t * 2):.1f}" fill="#7A2340"/>'
     if expr == "smug":
         return f'<path d="M-10,{y} Q4,{y + 6} 14,{y - 5}" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
     if expr == "dizzy":
