@@ -1,0 +1,16 @@
+{
+  "duration": 95.0,
+  "bpm": 120, "key": "F major", "time_sig": "4",
+  "base": "funny festive cartoon party score, instrumental, tuba, clarinet, pizzicato strings, accordion, xylophone, playful percussion, clean production, no vocals",
+  "crossfade": 1.0, "ending": 2.5, "seed": 9182,
+  "cues": [
+    {"name": "غرفة", "from": 0, "to": 9, "mood": "lazy sleepy messy room, slow comic tuba and clarinet, curious tiptoe", "bpm": 84},
+    {"name": "إيقاظ", "from": 9, "to": 21, "mood": "fanfare wake up, royal comic trumpet announcement, excited bouncy build", "bpm": 112},
+    {"name": "مطبخ", "from": 21, "to": 30, "mood": "busy cartoon kitchen, quick plucky pizzicato, playful xylophone, mischievous", "bpm": 128},
+    {"name": "حفلة", "from": 30, "to": 62, "mood": "wild silly party dance, fast polka with accordion and tuba, wobbly drunk-like comic swing, slapstick", "bpm": 138},
+    {"name": "زلزال", "from": 62, "to": 69, "mood": "sudden panic, comic tremolo strings and timpani rumble, scurrying", "bpm": 120, "key": "D minor"},
+    {"name": "عودة", "from": 69, "to": 75, "mood": "even wilder party dance, faster polka, joyful chaos", "bpm": 150},
+    {"name": "مشط", "from": 75, "to": 85, "mood": "giant machine approaching, comic villain march, heavy brass, chase panic", "bpm": 132, "key": "D minor"},
+    {"name": "ختام", "from": 85, "to": 95, "mood": "bubbly relaxing vacation ending, cheerful ukulele and xylophone, light and funny", "bpm": 104, "structure": "[Main Theme]\n[Outro]"}
+  ]
+}

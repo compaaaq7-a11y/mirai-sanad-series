@@ -493,12 +493,12 @@ def s11(t):
         j = abs(math.sin(t * 16 + i)) * (60 if jp else 25) * (0 < run < 1)
         ex = "happy" if tt < 2.6 else "scared"
         o += ch(x, 960 - j, s, kd, t, ex, arms=(1, 1) if tt > 2.6 else (0.3, 0.3), dance=0.8 if tt < 2.6 else 0, flip=d < 0, ph=i)
+    # المشط ينزل
+    cy = kf(tt, [(0, -900.0), (2.6, -500.0), (3.2, 40.0), (7.5, 70.0), (9.5, 380.0)], eio)
+    cx = kf(tt, [(0, 600.0), (7.5, 900.0), (10, 1200.0)], eio)
+    o += comb(cx, cy, -6 + 4 * math.sin(t * 2), 0.9)
     # الزعيم على المنصة
     o += ch(960, 680, 1.25, "leader", t, "shock" if tt < 5.4 else "shout", arms=(1, 1), squash=-0.2 * rng(tt, 5.4, 5.6) * (1 - rng(tt, 5.6, 6.0)))
-    # المشط ينزل
-    cy = kf(tt, [(0, -900.0), (2.6, -650.0), (3.2, -320.0), (7.5, -300.0), (9.5, -40.0)], eio)
-    cx = kf(tt, [(0, 600.0), (7.5, 900.0), (10, 1200.0)], eio)
-    o += comb(cx, cy, -6 + 4 * math.sin(t * 2))
     o += fg_strands(t, 100, 0.3 * rng(tt, 2.6, 3.4))
     body = cam_g(o, cam, shake=10 * rng(tt, 2.6, 3.0) * (1 - rng(tt, 3.6, 4.4)) + 6 * rng(tt, 8.5, 10), t=t)
     body += title("انتهت الوليمة… إلى الحمّام!", "The feast is over… to the bath!", 190, rng(tt, 5.6, 6.2, eout) * (1 - rng(tt, 9.4, 9.9)), 92)
