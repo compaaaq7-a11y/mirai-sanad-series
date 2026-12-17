@@ -24,18 +24,22 @@ def limb(x, y, a1, a2, l1, l2, w, col):
     kx, ky = x + l1 * math.sin(r1), y + l1 * math.cos(r1)
     r2 = math.radians(a1 + a2)
     ex, ey = kx + l2 * math.sin(r2), ky + l2 * math.cos(r2)
-    d = f'<path d="M{P(x, y)} L{P(kx, ky)} L{P(ex, ey)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    # منحنى ناعم يمرّ قرب المفصل دون زاوية ظاهرة
+    cx, cy = 2 * kx - (x + ex) / 2, 2 * ky - (y + ey) / 2
+    cx, cy = kx + (cx - kx) * 0.55, ky + (cy - ky) * 0.55
+    d = f'<path d="M{P(x, y)} Q{P(cx, cy)} {P(ex, ey)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
     return d, (ex, ey), (kx, ky)
 
 
 BASE = dict(lean=0, hl=(8, 0), hr=(-8, 0), kl=(4, 0), kr=(-4, 0), al=(14, -10), ar=(-14, 10), head=(0, 0),
-            band=0.0, sweat=0.0, rim=1.0, fist=False)
+            band=0.0, sweat=0.0, rim=0.0, fist=False)
 
 
-def figure(pose=None, t=0.0, col=TEAL, dark=TEAL_D, light=TEAL_L, band=True, belt=None, wind=0.0):
+def figure(pose=None, t=0.0, col=TEAL, dark=None, light=TEAL_L, band=True, belt=None, wind=0.0):
     """pose: lean (ميل الجذع°)، hl/hr (زاوية الفخذ، الركبة) للرجل القريبة/البعيدة، al/ar للذراعين (كتف، مرفق)،
     head (dx,dy)، sweat 0..1، rim (حافة ضوء ذهبية 0..1)."""
     p = dict(BASE); p.update(pose or {})
+    dark = dark or col          # كتلة واحدة بلون واحد كالأيقونة: لا حدود ولا مفاصل ظاهرة
     lean = math.radians(p["lean"])
     # الكتفان: فوق الوركين على امتداد الجذع المائل
     sx, sy = TORSO * math.sin(lean), -TORSO * math.cos(lean)
@@ -86,8 +90,7 @@ def figure(pose=None, t=0.0, col=TEAL, dark=TEAL_D, light=TEAL_L, band=True, bel
 
 
 def foe(pose=None, t=0.0):
-    p = dict(pose or {}); p.setdefault("rim", 0.6)
-    return figure(p, t, FOE, FOE_D, FOE, band=False, belt=FOE_BELT)
+    return figure(pose, t, FOE, None, FOE, band=False, belt=FOE_BELT)
 
 
 # وضعيات أساسية
