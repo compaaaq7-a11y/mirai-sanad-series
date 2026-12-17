@@ -73,13 +73,54 @@ def cam_g(body, cam, shake=0.0, t=0.0):
     return f'<g transform="translate({960 + sx:.1f},{540 + sy:.1f}) scale({z:.4f}) translate({-cx:.1f},{-cy:.1f})">{body}</g>'
 
 
+TQ = []
+
+
+def split2(txt, maxw, cw):
+    """يقسم السطر إلى سطرين عند أقرب فراغ من المنتصف إن كان أعرض من maxw."""
+    if len(txt) * cw <= maxw:
+        return [txt]
+    if "… " in txt:
+        a, b = txt.split("… ", 1)
+        return [a + "…", b]
+    mid = len(txt) // 2
+    sp = [i for i, c in enumerate(txt) if c == " "]
+    i = min(sp, key=lambda k: abs(k - mid))
+    return [txt[:i], txt[i + 1:]]
+
+
+def vtitles():
+    """عناوين نسخة الشورتس مرسومة في إحداثيات الكادر العمودي (عرض 1080)."""
+    o = ""
+    k = 1920 / 1080
+    for ar, en, y, u, size, col in TQ:
+        sc = 0.85 + 0.15 * back(u)
+        size = min(size, 96)
+        yy = 960 + (y - 540) * k
+        g = ""
+        ly = 0
+        for line in split2(ar, 960, size * 0.5):
+            g += (f'<text x="0" y="{ly:.0f}" font-family="DejaVu Sans" font-weight="bold" font-size="{size}" fill="{col}" stroke="#5A2340" '
+                  f'stroke-width="{size * 0.16:.0f}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" direction="rtl">{line}</text>')
+            ly += size * 1.12
+        es = size * 0.55
+        for line in split2(en, 980, es * 0.56):
+            g += (f'<text x="0" y="{ly - size * 0.15:.0f}" font-family="DejaVu Sans" font-weight="bold" font-size="{es:.0f}" fill="#FFE27A" stroke="#5A2340" '
+                  f'stroke-width="{es * 0.18:.0f}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">{line}</text>')
+            ly += es * 1.15
+        o += f'<g opacity="{clamp(u * 1.6):.2f}" transform="translate(540,{yy:.0f}) scale({sc:.3f})">{g}</g>'
+    TQ.clear()
+    return o
+
+
 def title(ar, en, y, u, size=84, col="#FFF7E6"):
     """عنوان ثنائي اللغة على شريط حلوى ناعم."""
     if u <= 0:
         return ""
     s = 0.85 + 0.15 * back(u)
     if VERT:
-        size *= 0.62
+        TQ.append((ar, en, y, u, size, col))
+        return ""
     return (f'<g opacity="{clamp(u * 1.6):.2f}" transform="translate(960,{y}) scale({s:.3f})">'
             f'<text x="0" y="0" font-family="DejaVu Sans" font-weight="bold" font-size="{size}" fill="{col}" stroke="#5A2340" '
             f'stroke-width="{size * 0.16:.0f}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" direction="rtl">{ar}</text>'
@@ -541,7 +582,8 @@ SCENES = [(0, 9, s1), (9, 15, s2), (15, 21, s3), (21, 30, s4), (30, 38, s5), (38
 CUTS = [15, 21, 30, 38, 47, 54, 62, 69, 75, 85]
 
 
-def frame(t):
+def frame(t, focus=960.0, overlay=""):
+    TQ.clear()
     for a, b, fn in SCENES:
         if a <= t < b:
             body = fn(t)
@@ -554,7 +596,7 @@ def frame(t):
     if VERT:
         # نسخة الشورتس: نفس العالم مكبّرًا ليملأ الارتفاع، مركزه وسط الكادر
         k = 1920 / 1080
-        g = f'<g transform="translate(540,960) scale({k:.4f}) translate(-960,-540)">{inner}</g>'
+        g = f'<g transform="translate(540,960) scale({k:.4f}) translate({-focus:.1f},-540)">{inner}</g>' + vtitles() + overlay
     else:
         g = inner
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{L.defs()}{g}</svg>'
