@@ -1,0 +1,4 @@
+https://github.com/alisadiq-ai/favstash-ai-video-editing-skills
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: editing

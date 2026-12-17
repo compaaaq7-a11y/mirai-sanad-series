@@ -1,0 +1,12 @@
+{
+  "name": "orencutpro",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "start": "node launch.mjs --serve",
+    "test": "node launch.mjs --check",
+    "test:e2e": "node launch.mjs --e2e"
+  },
+  "dependencies": { "openfilm": "0.5.2" }
+}

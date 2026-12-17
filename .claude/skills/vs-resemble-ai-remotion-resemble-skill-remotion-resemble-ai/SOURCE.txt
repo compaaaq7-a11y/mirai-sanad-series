@@ -1,0 +1,4 @@
+https://github.com/resemble-ai/remotion-resemble-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

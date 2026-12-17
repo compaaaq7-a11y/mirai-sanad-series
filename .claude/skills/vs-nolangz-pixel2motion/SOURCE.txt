@@ -1,0 +1,4 @@
+https://github.com/nolangz/pixel2motion
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

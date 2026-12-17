@@ -1,0 +1,180 @@
+import path from "node:path";
+import { loadSharp } from "./optional-dependencies.mjs";
+import { createTitleFontPicker, hasCjk } from "./fonts.mjs";
+import { commandError } from "./report.mjs";
+import { hexToRgb } from "./themes.mjs";
+
+const escapeMarkup = (text) => String(text).replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function writeTextLayer(sharp, rendered, { box, background, light, file, width, y, start, end }) {
+  const left = box * 2;
+  const w = rendered.info.width + left * 2;
+  const h = rendered.info.height + box * 2;
+  // Limit the radius on wrapped captions so the first and last lines keep their padding.
+  const radius = Math.min((h - 2) / 2, left * 1.25);
+  const { r, g, b, alpha } = background;
+  const plate = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+    <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${radius}"
+      fill="rgb(${r},${g},${b})" fill-opacity="${alpha}"
+      stroke="${light ? "black" : "white"}" stroke-opacity="${light ? 0.12 : 0.18}" stroke-width="1.6"/>
+  </svg>`);
+  await sharp(plate).composite([{ input: rendered.data, top: box, left }]).png().toFile(file);
+  return { file, start, end, x: Math.floor((width - w) / 2), y, height: h };
+}
+
+async function fitLabel(sharp, label, available) {
+  const { text, field, family, color, size, minSize } = label;
+  const hint = field.startsWith("vertical.titleLines")
+    ? "Shorten the title or split it across two vertical.titleLines entries."
+    : "Shorten the text in " + field + ".";
+  const tooLong = () => commandError("PORTRAIT_TEXT_TOO_LONG", field + " does not fit the portrait safe area.", { hint });
+  const minimum = Math.min(minSize, size);
+  const markup = `<span foreground="${color.replace("0x", "#")}">${escapeMarkup(text)}</span>`;
+  let current = size;
+  // Measure the same pixels we composite. Keep the user's size when it fits.
+  while (true) {
+    const image = sharp({ text: { text: markup, font: `${family} ${current}`, rgba: true, dpi: 72 } });
+    let width;
+    try {
+      ({ width } = await image.metadata());
+    } catch (error) {
+      // Pango can reject extremely wide surfaces before returning their width.
+      if (!/too big|too large/i.test(error.message)) throw error;
+      width = Infinity;
+    }
+    if (width <= available) {
+      const { data, info } = await image.png().toBuffer({ resolveWithObject: true });
+      if (info.width <= available) return { data, ...info, size: current };
+      width = info.width;
+    }
+    if (current <= minimum) throw tooLong();
+    current = Math.max(minimum, Math.min(current - 1, Math.floor(current * available / width)));
+  }
+}
+
+function fontWarning(layout, field, reason) {
+  const hint = reason === "missing-korean-font"
+    ? "Check Hangul or install Malgun Gothic, Apple SD Gothic Neo or Noto Sans CJK."
+    : reason === "missing-cjk-font" ? "Check the text or install Noto Sans CJK."
+    : "Check that both Hangul and Chinese characters are visible.";
+  return { code: "FONT_FALLBACK", layout: layout.key, field, reason, hint };
+}
+
+export async function createPortraitLayer({ labels, layout, cjkFont, theme, file, durationSec }) {
+  const sharp = await loadSharp();
+  const pick = createTitleFontPicker(cjkFont);
+  const overlays = [], warnings = [];
+  const { width, height } = layout;
+  for (const label of labels) {
+    const { field, size, box = 0, alpha = 0 } = label;
+    if (!label.text.trim()) continue;
+    const selected = pick(label.text);
+    if (selected.fallback) warnings.push(fontWarning(layout, field, selected.fallback));
+    const rendered = await fitLabel(sharp, { ...label, ...selected }, width - 2 * (40 + box));
+    if (rendered.size < size) warnings.push({
+      code: "PORTRAIT_TEXT_RESIZED", layout: layout.key, field, requestedSize: size, size: rendered.size,
+      hint: "Shorten the text if the reduced size is hard to read.",
+    });
+    const left = Math.floor((width - rendered.width) / 2);
+    const top = Math.round(label.y);
+    if (top < box || top + rendered.height + box > height) {
+      throw commandError("PORTRAIT_TEXT_OUT_OF_BOUNDS", field + " extends outside the portrait frame.", {
+        hint: "Check the vertical position, line breaks and font size.",
+      });
+    }
+    if (box) overlays.push({
+      input: { create: { width: rendered.width + 2 * box, height: rendered.height + 2 * box,
+        channels: 4, background: { ...hexToRgb(theme.accent), alpha } } },
+      left: left - box, top: top - box,
+    });
+    overlays.push({ input: rendered.data, left, top });
+  }
+  if (!overlays.length) return { layers: [], warnings };
+  await sharp({ create: { width, height, channels: 4, background: "transparent" } })
+    .composite(overlays).png().toFile(file);
+  return { layers: [{ file, start: 0, end: durationSec, x: 0, y: 0 }], warnings };
+}
+
+export async function createCaptionLayers({
+  events, durationSec, font, cjkFont, layout, assetsDir,
+  theme = { caption: { fg: "white", bg: { r: 11, g: 15, b: 25, alpha: 0.74 } } },
+}) {
+  if (!font) return [];
+  const sharp = await loadSharp();
+  const fg = theme?.caption?.fg || "white";
+  const bg = theme?.caption?.bg || { r: 11, g: 15, b: 25, alpha: 0.74 };
+  const captions = events.map((event) => ({
+    text: String(event.caption || ""), start: (event.tEnd ?? event.t) / 1000, duration: event.captionDuration ?? 2.8,
+  }))
+    .filter(({ text, start }) => text.trim() && Number.isFinite(start) && start >= 0 && start < durationSec)
+    .sort((a, b) => a.start - b.start);
+  const { y, size, box, width, height } = layout.caption;
+  const specs = [];
+  for (let i = 0; i < captions.length; i++) {
+    const { text, start, duration } = captions[i];
+    const end = Math.min(captions[i + 1]?.start ?? durationSec, start + duration, durationSec);
+    if (end <= start) continue;
+    specs.push({ index: i, text, start, end });
+  }
+  return Promise.all(specs.map(async ({ index, text, start, end }) => {
+    const options = {
+      text: `<span foreground="${fg}">${escapeMarkup(text.normalize("NFC"))}</span>`,
+      font: `sans-serif ${size}`, fontfile: hasCjk(text) ? cjkFont || font : font,
+      width: width - box * 4, align: "centre", rgba: true, wrap: "word-char",
+    };
+    let rendered = await sharp({ text: { ...options, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
+    if (rendered.info.height > height - box * 2) {
+      rendered = await sharp({ text: { ...options, height: height - box * 2 } }).png().toBuffer({ resolveWithObject: true });
+      if (rendered.info.textAutofitDpi < 48) {
+        throw new Error(`Caption at ${start.toFixed(2)}s is too long for ${layout.key}; shorten it or split it across steps`);
+      }
+    }
+    const file = path.join(assetsDir, `caption-${layout.key}-${index}.png`);
+    return writeTextLayer(sharp, rendered, { box, background: bg, light: theme.light, file, width: layout.width, y, start, end });
+  }));
+}
+
+// End card for the last seconds of a portrait video: a solid panel in the
+// brand background with up to four centred lines, the first one larger.
+export async function createOutroLayer({ outro, layout, cjkFont, theme, file, durationSec }) {
+  const lines = Array.isArray(outro?.lines) ? outro.lines.slice(0, 4).map(String) : [];
+  if (!lines.some((line) => line.trim())) return { layers: [], warnings: [] };
+  const sharp = await loadSharp();
+  const pick = createTitleFontPicker(cjkFont);
+  const warnings = [];
+  const { width, height } = layout;
+  const c = theme.chrome;
+  const rendered = [];
+  for (const [i, text] of lines.entries()) {
+    if (!text.trim()) continue;
+    const field = `vertical.outro.lines[${i}]`;
+    const selected = pick(text);
+    if (selected.fallback) warnings.push(fontWarning(layout, field, selected.fallback));
+    const size = i === 0 ? 96 : 64;
+    const color = i === 0 ? c.text : theme.light ? theme.accent : c.text;
+    const label = await fitLabel(sharp, { field, ...selected, color, size, minSize: i === 0 ? 48 : 36 }, width - 80);
+    if (label.size < size) warnings.push({
+      code: "PORTRAIT_TEXT_RESIZED", layout: layout.key, field, requestedSize: size, size: label.size,
+      hint: "Shorten the text if the reduced size is hard to read.",
+    });
+    rendered.push(label);
+  }
+  const gap = 34;
+  const total = rendered.reduce((sum, r) => sum + r.height, 0) + gap * (rendered.length - 1);
+  let top = Math.round((height - total) / 2);
+  const overlays = rendered.map((r) => {
+    const overlay = { input: r.data, left: Math.floor((width - r.width) / 2), top };
+    top += r.height + gap;
+    return overlay;
+  });
+  await sharp({ create: { width, height, channels: 4, background: { ...hexToRgb(theme.background), alpha: 1 } } })
+    .composite(overlays).png().toFile(file);
+  const requestedSeconds = outro.seconds ?? 2.5;
+  const seconds = Math.min(requestedSeconds, durationSec / 2);
+  if (seconds < requestedSeconds) warnings.push({
+    code: "OUTRO_SHORTENED", layout: layout.key, field: "vertical.outro.seconds", requestedSeconds, seconds,
+    hint: "The end card is limited to half the clip. Extend the recording for a longer card.",
+  });
+  return { layers: [{ file, start: durationSec - seconds, end: durationSec, x: 0, y: 0 }], warnings };
+}

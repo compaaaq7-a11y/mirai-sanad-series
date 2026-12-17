@@ -1,0 +1,4 @@
+https://github.com/SyedBahjat/claude-stickman-shorts
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

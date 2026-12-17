@@ -1,0 +1,4 @@
+https://github.com/kurbaitaev/ghost-editor
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

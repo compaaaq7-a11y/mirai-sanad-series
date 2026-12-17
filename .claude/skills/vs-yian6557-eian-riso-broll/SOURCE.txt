@@ -1,0 +1,4 @@
+https://github.com/YIAN6557/eian-riso-broll
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: motion

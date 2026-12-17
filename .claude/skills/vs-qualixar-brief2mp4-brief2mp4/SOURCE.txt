@@ -1,0 +1,4 @@
+https://github.com/qualixar/brief2mp4
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

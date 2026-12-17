@@ -1,0 +1,4 @@
+https://github.com/generalizingai/shadowcast
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

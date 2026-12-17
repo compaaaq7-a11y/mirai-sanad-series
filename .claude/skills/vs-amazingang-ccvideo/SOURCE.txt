@@ -1,0 +1,4 @@
+https://github.com/AmazingAng/ccvideo
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

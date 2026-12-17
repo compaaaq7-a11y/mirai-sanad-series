@@ -1,0 +1,4 @@
+https://github.com/enraidev/lyricsenrai
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

@@ -1,0 +1,4 @@
+https://github.com/beatra-ai/viral-video-remake-skill
+license: MIT-0
+security_grade (AgentSkillsHub): safe
+kind: shorts

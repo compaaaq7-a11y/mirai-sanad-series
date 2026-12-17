@@ -1,0 +1,4 @@
+https://github.com/timscheuerai/launch-video-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

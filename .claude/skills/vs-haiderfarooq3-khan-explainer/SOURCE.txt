@@ -1,0 +1,4 @@
+https://github.com/haiderfarooq3/khan-explainer
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

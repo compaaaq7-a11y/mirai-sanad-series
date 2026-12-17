@@ -1,0 +1,4 @@
+https://github.com/sudadom/arabic-motion-graphics-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

@@ -1,0 +1,4 @@
+https://github.com/erduo1998-cell/vidmuse-video-creator
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

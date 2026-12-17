@@ -1,0 +1,4 @@
+https://github.com/huynhcongdac/story-video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

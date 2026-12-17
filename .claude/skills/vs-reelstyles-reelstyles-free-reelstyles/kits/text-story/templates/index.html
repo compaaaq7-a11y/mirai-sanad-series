@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>chat text story (16:9)</title>
+  <!-- templates/index.html: 12 s chat story, 1920x1080. For vertical use templates/vertical.html (same film.js). -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0B0D18; }
+    #c { display: block; width: 1920px; height: 1080px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};</script>
+</head>
+<body>
+  <!-- data-duration must equal STORY.dur in film.js -->
+  <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+    <canvas id="c" width="1920" height="1080"></canvas>
+    <!-- sound: add an <audio> clip here, see RENDER.md -->
+  </div>
+  <script src="engine/runtime.js"></script>
+  <script src="engine/safe.js"></script>   <!-- layout guard: the phone and props whole inside the frame (tools/layout-check.mjs) -->
+  <script src="engine/look.js"></script>
+  <script src="sets/props.js"></script>
+  <script src="sets/scenes.js"></script>
+  <script src="engine/chat.js"></script>
+  <script src="film.js"></script>
+</body>
+</html>

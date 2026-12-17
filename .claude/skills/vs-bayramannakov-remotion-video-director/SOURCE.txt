@@ -1,0 +1,4 @@
+https://github.com/BayramAnnakov/remotion-video-director
+license: None
+security_grade (AgentSkillsHub): safe
+kind: promo

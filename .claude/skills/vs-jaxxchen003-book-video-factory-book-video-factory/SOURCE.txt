@@ -1,0 +1,4 @@
+https://github.com/jaxxchen003/book-video-factory
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

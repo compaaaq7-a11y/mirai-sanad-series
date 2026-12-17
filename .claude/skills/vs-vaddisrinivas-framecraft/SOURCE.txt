@@ -1,0 +1,4 @@
+https://github.com/vaddisrinivas/framecraft
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

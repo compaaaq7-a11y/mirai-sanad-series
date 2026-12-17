@@ -1,0 +1,4 @@
+https://github.com/Marwanenoudouar10/motion-explainer
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

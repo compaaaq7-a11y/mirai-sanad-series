@@ -1,0 +1,4 @@
+https://github.com/TheNoumanDev/zero-dollar-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

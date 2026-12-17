@@ -1,0 +1,755 @@
+{
+  "title": "Starter Template - 35mm Noir Halation v2 Hybrid 2D/3D Lyric Film",
+  "artist": "Your Artist Name",
+  "audio_path": "./your_song_excerpt.wav",
+  "duration_s": 24.0,
+  "width": 1440,
+  "height": 1080,
+  "fps": 60,
+  "camera_mode": "3d_onetake",
+  "hybrid_2d_on_footage": true,
+  "extrude_depth": 0.108,
+  "extrude_slices": 24,
+  "dust_count": 64,
+  "theme": {
+    "bg_hex": "#0D0E10",
+    "text_hex": "#FDFCFA",
+    "halation_hex": "#7CE6F5",
+    "halation_strength": 1.18,
+    "burn_warm_hex": "#CEB6A9",
+    "clip_tint_hex": "#566E76",
+    "eye_tint_hex": "#B2B2B8",
+    "grain_amount": 0.024
+  },
+  "segments": [
+    {
+      "id": "01_void3d_monolith_open",
+      "type": "sculpture_3d",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "z_advance": 4.2,
+      "monoliths": [
+        {
+          "text": "M",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.3,
+          "pos_offset": [
+            -1.38,
+            0.04,
+            -0.38
+          ],
+          "yaw_deg": 28.0,
+          "pitch_deg": -5.0,
+          "roll_deg": -4.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 0.0,
+          "end_s": 3.0,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.12
+        }
+      ],
+      "lines": [
+        {
+          "text": "Midnight",
+          "swash_indices": [
+            0
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.104,
+          "align": "left",
+          "x_rel": 0.31,
+          "y_rel": 0.31,
+          "z_offset": 0.18,
+          "yaw_deg": -6.0,
+          "start_s": 0.15,
+          "end_s": 3.0,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.125
+        },
+        {
+          "text": "IS NEVER",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.03,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.32,
+          "y_rel": 0.49,
+          "z_offset": -0.06,
+          "yaw_deg": -4.0,
+          "start_s": 1.05,
+          "end_s": 3.0,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.095
+        },
+        {
+          "text": "Silent",
+          "swash_indices": [
+            0
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.098,
+          "align": "left",
+          "x_rel": 0.31,
+          "y_rel": 0.67,
+          "z_offset": 0.24,
+          "yaw_deg": -8.0,
+          "start_s": 1.85,
+          "end_s": 3.0,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.08,
+          "fade_out_s": 0.08,
+          "depth": 0.125
+        }
+      ],
+      "flashes": [
+        {
+          "t": 0.15,
+          "dur_s": 0.034,
+          "strength": 0.85
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 0.0,
+          "target_offset": [
+            -0.04,
+            0.08,
+            0.0
+          ],
+          "yaw_deg": -22.0,
+          "pitch_deg": -7.0,
+          "dist": 2.98,
+          "roll_deg": -4.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 1.5,
+          "target_offset": [
+            0.02,
+            0.0,
+            0.04
+          ],
+          "yaw_deg": 4.0,
+          "pitch_deg": 2.0,
+          "dist": 2.66,
+          "roll_deg": 1.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 2.85,
+          "target_offset": [
+            0.06,
+            -0.1,
+            0.18
+          ],
+          "yaw_deg": 18.0,
+          "pitch_deg": 5.0,
+          "dist": 2.28,
+          "roll_deg": 3.5,
+          "fov": 43.0
+        }
+      ]
+    },
+    {
+      "id": "02_footage2d_negspace_couple",
+      "type": "editorial_2d_print",
+      "start_s": 3.0,
+      "end_s": 5.6,
+      "plate": "backlit_couple",
+      "iris_vignette": 0.18,
+      "gate_weave": 0.22,
+      "lines": [
+        {
+          "text": "ONLY",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.025,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.65,
+          "start_s": 3.05,
+          "end_s": 5.6,
+          "reveal_dur_s": 0.18,
+          "fade_in_s": 0.12,
+          "fade_out_s": 0.12,
+          "slide_y_px": 12.0,
+          "max_w_frac": 0.34
+        },
+        {
+          "text": "silver",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "size_rel": 0.082,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.745,
+          "start_s": 3.55,
+          "end_s": 5.6,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.12,
+          "slide_y_px": 16.0,
+          "max_w_frac": 0.4
+        },
+        {
+          "text": "in the Dark",
+          "swash_indices": [
+            7
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.058,
+          "align": "left",
+          "x_rel": 0.08,
+          "y_rel": 0.855,
+          "start_s": 4.25,
+          "end_s": 5.6,
+          "reveal_dur_s": 0.38,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.12,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.42
+        }
+      ],
+      "exit_burn": {
+        "start_s": 5.3,
+        "peak_s": 5.6,
+        "end_s": 5.88,
+        "direction": "right_to_left"
+      }
+    },
+    {
+      "id": "03_void3d_portal_O",
+      "type": "sculpture_3d",
+      "start_s": 5.6,
+      "end_s": 8.4,
+      "z_advance": 4.2,
+      "monoliths": [
+        {
+          "text": "O",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.88,
+          "pos_offset": [
+            0.0,
+            0.0,
+            1.15
+          ],
+          "yaw_deg": -3.0,
+          "pitch_deg": 2.0,
+          "roll_deg": -6.0,
+          "depth": 0.24,
+          "face_gain": 0.22,
+          "opacity": 0.88,
+          "start_s": 5.6,
+          "end_s": 8.4,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "near_fade_min": 0.05,
+          "near_fade_span": 0.15
+        }
+      ],
+      "lines": [
+        {
+          "text": "Lantern",
+          "swash_indices": [
+            0
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.086,
+          "max_w_frac": 0.38,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.46,
+          "z_offset": 0.0,
+          "yaw_deg": -5.0,
+          "start_s": 5.65,
+          "end_s": 8.35,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.14,
+          "depth": 0.115
+        },
+        {
+          "text": "gLow",
+          "swash_indices": [
+            1
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.072,
+          "max_w_frac": 0.28,
+          "align": "center",
+          "x_rel": 0.54,
+          "y_rel": 0.615,
+          "z_offset": -0.14,
+          "yaw_deg": -3.0,
+          "start_s": 6.65,
+          "end_s": 8.35,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.14,
+          "depth": 0.105
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 5.65,
+          "target_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": -4.0,
+          "pitch_deg": -2.0,
+          "dist": 3.18,
+          "roll_deg": -2.5,
+          "fov": 42.0
+        },
+        {
+          "t_s": 7.0,
+          "target_offset": [
+            0.0,
+            -0.02,
+            0.0
+          ],
+          "yaw_deg": 0.0,
+          "pitch_deg": 1.5,
+          "dist": 2.3,
+          "roll_deg": 0.4,
+          "fov": 42.5
+        },
+        {
+          "t_s": 8.28,
+          "target_offset": [
+            0.02,
+            -0.04,
+            -0.12
+          ],
+          "yaw_deg": 6.0,
+          "pitch_deg": 3.0,
+          "dist": 1.24,
+          "roll_deg": 2.5,
+          "fov": 43.5
+        }
+      ]
+    },
+    {
+      "id": "04_void3d_rose_chamber",
+      "type": "sculpture_3d",
+      "start_s": 8.4,
+      "end_s": 12.2,
+      "warmth": 0.64,
+      "z_advance": 4.4,
+      "monoliths": [
+        {
+          "text": "G",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.4,
+          "pos_offset": [
+            1.34,
+            0.02,
+            -0.36
+          ],
+          "yaw_deg": -28.0,
+          "pitch_deg": 4.0,
+          "roll_deg": 4.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 8.4,
+          "end_s": 12.15,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.12
+        }
+      ],
+      "lines": [
+        {
+          "text": "THROUGH THE",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.028,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.3,
+          "z_offset": 0.08,
+          "yaw_deg": 8.0,
+          "start_s": 8.45,
+          "end_s": 12.15,
+          "reveal_dur_s": 0.24,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.09
+        },
+        {
+          "text": "frosted window",
+          "swash_indices": [],
+          "font_style": "serif_swash",
+          "size_rel": 0.058,
+          "max_w_frac": 0.54,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.43,
+          "z_offset": -0.04,
+          "yaw_deg": 6.0,
+          "start_s": 9.0,
+          "end_s": 12.15,
+          "reveal_dur_s": 0.38,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.1
+        },
+        {
+          "text": "Glass",
+          "swash_indices": [
+            0,
+            4
+          ],
+          "font_style": "hero_sans_swash",
+          "size_rel": 0.155,
+          "max_w_frac": 0.54,
+          "align": "left",
+          "x_rel": 0.14,
+          "y_rel": 0.64,
+          "z_offset": 0.22,
+          "yaw_deg": 10.0,
+          "start_s": 9.85,
+          "end_s": 12.15,
+          "reveal_dur_s": 0.32,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.08,
+          "depth": 0.145
+        }
+      ],
+      "inversions": [
+        {
+          "start_s": 12.1,
+          "dur_s": 0.04,
+          "mode": 1
+        }
+      ],
+      "flashes": [
+        {
+          "t": 12.14,
+          "dur_s": 0.06,
+          "strength": 1.0
+        }
+      ],
+      "camera_keys": [
+        {
+          "t_s": 8.5,
+          "target_offset": [
+            -0.08,
+            0.06,
+            0.0
+          ],
+          "yaw_deg": -20.0,
+          "pitch_deg": -7.0,
+          "dist": 2.92,
+          "roll_deg": -3.8,
+          "fov": 42.0
+        },
+        {
+          "t_s": 10.3,
+          "target_offset": [
+            0.02,
+            -0.04,
+            0.06
+          ],
+          "yaw_deg": 2.0,
+          "pitch_deg": 1.0,
+          "dist": 2.6,
+          "roll_deg": 0.6,
+          "fov": 42.0
+        },
+        {
+          "t_s": 12.0,
+          "target_offset": [
+            0.1,
+            -0.08,
+            0.12
+          ],
+          "yaw_deg": 20.0,
+          "pitch_deg": 6.0,
+          "dist": 2.34,
+          "roll_deg": 3.8,
+          "fov": 43.0
+        }
+      ]
+    },
+    {
+      "id": "05_footage2d_macro_eye",
+      "type": "editorial_2d_print",
+      "start_s": 12.2,
+      "end_s": 14.5,
+      "plate": "macro_eye_winter",
+      "use_eye_tint": true,
+      "fade_in_s": 0.04,
+      "fade_out_s": 0.16,
+      "iris_vignette": 0.2,
+      "gate_weave": 0.18,
+      "lines": [
+        {
+          "text": "BEFORE",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.025,
+          "tracking_extra": 0.22,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.67,
+          "start_s": 12.25,
+          "end_s": 14.48,
+          "reveal_dur_s": 0.2,
+          "fade_in_s": 0.12,
+          "fade_out_s": 0.16,
+          "slide_y_px": 10.0,
+          "max_w_frac": 0.34
+        },
+        {
+          "text": "Morning",
+          "swash_indices": [
+            0
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.078,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.77,
+          "start_s": 12.55,
+          "end_s": 14.48,
+          "reveal_dur_s": 0.28,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "slide_y_px": 14.0,
+          "max_w_frac": 0.38
+        },
+        {
+          "text": "COMES AGAIN",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.026,
+          "tracking_extra": 0.24,
+          "align": "left",
+          "x_rel": 0.09,
+          "y_rel": 0.875,
+          "start_s": 12.95,
+          "end_s": 14.48,
+          "reveal_dur_s": 0.26,
+          "fade_in_s": 0.14,
+          "fade_out_s": 0.16,
+          "slide_y_px": 12.0,
+          "max_w_frac": 0.36
+        }
+      ]
+    },
+    {
+      "id": "06_void_dark_breath",
+      "type": "dark_breath",
+      "start_s": 14.5,
+      "end_s": 14.9
+    },
+    {
+      "id": "07_void3d_climax_cascade",
+      "type": "sculpture_3d",
+      "start_s": 14.9,
+      "end_s": 21.0,
+      "warmth": -0.26,
+      "z_advance": 4.4,
+      "monoliths": [
+        {
+          "text": "S",
+          "font_style": "monumental",
+          "size_rel": 0.44,
+          "scale": 2.34,
+          "pos_offset": [
+            -1.34,
+            -0.06,
+            -0.38
+          ],
+          "yaw_deg": 28.0,
+          "pitch_deg": -3.0,
+          "roll_deg": -6.0,
+          "depth": 0.24,
+          "face_gain": 0.16,
+          "opacity": 0.78,
+          "start_s": 14.9,
+          "end_s": 18.0,
+          "fade_in_s": 0.22,
+          "fade_out_s": 0.18
+        }
+      ],
+      "lines": [
+        {
+          "text": "KEEP THE LIGHT",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.03,
+          "tracking_extra": 0.22,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.27,
+          "z_offset": -0.24,
+          "yaw_deg": -4.0,
+          "start_s": 15.0,
+          "end_s": 21.0,
+          "reveal_dur_s": 0.3,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.095,
+          "scramble_seed": 4012
+        },
+        {
+          "text": "in the Dark",
+          "swash_indices": [
+            7
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.098,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.46,
+          "z_offset": 0.08,
+          "yaw_deg": 4.0,
+          "start_s": 16.4,
+          "end_s": 21.0,
+          "reveal_dur_s": 0.34,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.125
+        },
+        {
+          "text": "Noir Light",
+          "swash_indices": [
+            0,
+            5
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.114,
+          "max_w_frac": 0.72,
+          "align": "center",
+          "x_rel": 0.5,
+          "y_rel": 0.66,
+          "z_offset": 0.3,
+          "yaw_deg": -4.0,
+          "start_s": 18.1,
+          "end_s": 21.0,
+          "reveal_dur_s": 0.42,
+          "fade_in_s": 0.1,
+          "fade_out_s": 0.06,
+          "depth": 0.145
+        }
+      ],
+      "exit_burn": {
+        "start_s": 20.65,
+        "peak_s": 21.0,
+        "end_s": 21.32,
+        "direction": "left_to_right"
+      },
+      "camera_keys": [
+        {
+          "t_s": 15.0,
+          "target_offset": [
+            0.0,
+            0.1,
+            -0.06
+          ],
+          "yaw_deg": -22.0,
+          "pitch_deg": -8.0,
+          "dist": 3.04,
+          "roll_deg": -4.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 17.8,
+          "target_offset": [
+            0.0,
+            0.0,
+            0.06
+          ],
+          "yaw_deg": 0.0,
+          "pitch_deg": -1.0,
+          "dist": 2.72,
+          "roll_deg": 0.0,
+          "fov": 42.0
+        },
+        {
+          "t_s": 20.85,
+          "target_offset": [
+            0.0,
+            -0.1,
+            0.22
+          ],
+          "yaw_deg": 22.0,
+          "pitch_deg": 6.0,
+          "dist": 2.4,
+          "roll_deg": 4.0,
+          "fov": 43.0
+        }
+      ]
+    },
+    {
+      "id": "08_footage2d_moon_coda",
+      "type": "editorial_2d_print",
+      "start_s": 21.0,
+      "end_s": 24.0,
+      "warmth": -0.28,
+      "plate": "frozen_lake_moon",
+      "letterbox_start": 0.0,
+      "letterbox_end": 0.095,
+      "iris_vignette": 0.32,
+      "gate_weave": 0.26,
+      "tail_dim": 0.28,
+      "lines": [
+        {
+          "text": "Noir Light",
+          "swash_indices": [
+            0,
+            5
+          ],
+          "font_style": "serif_swash",
+          "size_rel": 0.098,
+          "align": "left",
+          "x_rel": 0.085,
+          "y_rel": 0.705,
+          "start_s": 21.0,
+          "end_s": 24.0,
+          "fade_in_s": 0.16,
+          "fade_out_s": 0.01,
+          "slide_y_px": 10.0,
+          "evap_start_s": 22.0,
+          "evap_dur_s": 1.8,
+          "seed": 7711,
+          "max_w_frac": 0.48
+        },
+        {
+          "text": "GAINMOTION  //  NOIR HALATION",
+          "swash_indices": [],
+          "font_style": "sans_upper",
+          "size_rel": 0.021,
+          "tracking_extra": 0.28,
+          "align": "left",
+          "x_rel": 0.088,
+          "y_rel": 0.815,
+          "start_s": 21.45,
+          "end_s": 24.0,
+          "reveal_dur_s": 0.65,
+          "fade_in_s": 0.4,
+          "fade_out_s": 0.01,
+          "opacity": 0.78,
+          "slide_y_px": 8.0,
+          "max_w_frac": 0.46
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+https://github.com/Changroro/code-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

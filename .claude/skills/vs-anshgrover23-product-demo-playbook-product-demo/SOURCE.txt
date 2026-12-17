@@ -1,0 +1,4 @@
+https://github.com/Anshgrover23/product-demo-playbook
+license: None
+security_grade (AgentSkillsHub): safe
+kind: promo

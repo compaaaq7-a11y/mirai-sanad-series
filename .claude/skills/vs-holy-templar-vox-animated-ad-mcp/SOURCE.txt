@@ -1,0 +1,4 @@
+https://github.com/holy-templar/vox-animated-ad-mcp
+license: AGPL-3.0
+security_grade (AgentSkillsHub): safe
+kind: explainer

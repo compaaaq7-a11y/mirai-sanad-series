@@ -1,0 +1,4 @@
+https://github.com/JDhruv14/line-art-animation
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

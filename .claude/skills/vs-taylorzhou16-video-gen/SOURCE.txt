@@ -1,0 +1,4 @@
+https://github.com/taylorzhou16/video-gen
+license: None
+security_grade (AgentSkillsHub): safe
+kind: story

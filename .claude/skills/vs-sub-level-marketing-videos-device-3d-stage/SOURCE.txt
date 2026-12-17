@@ -1,0 +1,4 @@
+https://github.com/sub-level/marketing-videos
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

@@ -1,0 +1,241 @@
+{
+  "id": "dark-keynote",
+  "name": "Dark Keynote",
+  "version": "1.0.0",
+  "description": "Software-launch film on a dark navy stage: hairline grid, one mint accent, UI windows that snap to a grid on the beat, a giant number from glyph noise.",
+  "family": "ui",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "lemo-opuscar/styles/dark-keynote",
+      "licence": "MIT",
+      "what": "style grammar only (stage, snap grid, light reveal, number scramble); all code and palette rewritten"
+    }
+  ],
+  "example_video": "samples/dark-keynote-example.mp4",
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1001,
+      "sha256": "da62741552613d920b2ae4262a11f3db000c910a26b059f3b1f8e06a9cae81ef"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 747,
+      "sha256": "eed4915dd7fb94046f2c7661c874d6f63e17ed402dc8c4320ca3161cbb2186bf"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 1340,
+      "sha256": "5dcf72dab9f29edfc7a7f45b9544a1c84a24d618db1db537bfd951d5e796c9ed"
+    },
+    {
+      "path": "LICENSES/Inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "LICENSES/JetBrainsMono-OFL.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "path": "LICENSES/lemo-opuscar-MIT.txt",
+      "bytes": 1064,
+      "sha256": "14c9ff6f14bfb2391e74fedb01c256891d2a3bba1c2acf5789901bdf77e54e33"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 13765,
+      "sha256": "f86ff0bd17f42d31476943a8b5995424086818a0910aa31b2f593e1e9bb985e5"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 7896,
+      "sha256": "2751e059f2f0c342a846179629f8a14b8ea0d490460dfc343cb27164c06e1e88"
+    },
+    {
+      "path": "audio/mix.wav",
+      "bytes": 6720078,
+      "sha256": "c3112393461f3ed9bc8815ef169528437b49933af18bcc1242b2d26a9c14ee14"
+    },
+    {
+      "path": "audio/words.json",
+      "bytes": 3248,
+      "sha256": "82556ff2d56fd30942a46ac69ac89e6f99a64effa3bdcf103d7c24d811cfdb76"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 11746,
+      "sha256": "f894f7e9d4da27297dcbfa022b9848e2b31d4dc6240cd532bef9829d4b7b8fb4"
+    },
+    {
+      "path": "characters/people.js",
+      "bytes": 27976,
+      "sha256": "ffa27b6ddaa730e959df2de2be8b6e03e780afebcac66635995d4e42c189a2f8"
+    },
+    {
+      "path": "engine/dk-v.css",
+      "bytes": 2834,
+      "sha256": "9ef2294aee1b933fe44a6b786d7c93743fac995889866543daa6b759fa321a9d"
+    },
+    {
+      "path": "engine/dk-v.js",
+      "bytes": 6997,
+      "sha256": "0c6b13bcf3382aefcaddb713cadc462ef3d08894e5eab240624b4711bcdf9536"
+    },
+    {
+      "path": "engine/dk.css",
+      "bytes": 5082,
+      "sha256": "0089b82993282b056ae79b6145349c6c54b827a6b25b24a68b047ca24a572000"
+    },
+    {
+      "path": "engine/dk.js",
+      "bytes": 7788,
+      "sha256": "f2927cf7c1b479fff8b7fa669bd0c2431a8a54ab20c7ce9a356501ebb4d314af"
+    },
+    {
+      "path": "engine/look.css",
+      "bytes": 3482,
+      "sha256": "681b66b0e9721c4596146cc2adb90d17bbde6db0a2aac5934293553c0fc54871"
+    },
+    {
+      "path": "engine/look.js",
+      "bytes": 7707,
+      "sha256": "7bddf3844a2394919a7bc294e5b9f9c172f1562a807ccda6fe808634755e4a7d"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 17077,
+      "sha256": "af2c0de0516c5fa30161a9c8f3257dd36f7d769bb54d4b3a202c82d16b455646"
+    },
+    {
+      "path": "film.js",
+      "bytes": 8638,
+      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
+    },
+    {
+      "path": "fonts/Inter-400.woff2",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "fonts/Inter-500.woff2",
+      "bytes": 24272,
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+    },
+    {
+      "path": "fonts/Inter-800.woff2",
+      "bytes": 24400,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    {
+      "path": "fonts/Inter-900.woff2",
+      "bytes": 23900,
+      "sha256": "d5c0ed7b8b5dde97d48b97947d740bbd8ad3ba9f2c5cc6b8280f16acba2d828e"
+    },
+    {
+      "path": "fonts/JetBrainsMono-500.woff2",
+      "bytes": 21832,
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+    },
+    {
+      "path": "fonts/fonts.css",
+      "bytes": 762,
+      "sha256": "d742afb5d1790b50a4e16febca1d7d953cb14cc4bb3040de1faced36192cc327"
+    },
+    {
+      "path": "fonts/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "fonts/jetbrains-mono-LICENSE.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2229,
+      "sha256": "e7867450725138bb33090768dbd638c824921da3fc6b28cf81560ee7f3c08291"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 30864,
+      "sha256": "b2728ddbfd76ebb20f338aba63a885d3f146d691dc0e2b043dfd60d1718d7290"
+    },
+    {
+      "path": "sets/props.js",
+      "bytes": 7619,
+      "sha256": "9592ae0cda18839d171b613856ef14d067157d4c7b068d5154b195784088f4c0"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 8137,
+      "sha256": "44d5b0356c34e336eac5cb64e2a80f5d8171e15503826e18f17b4782ca4f3bf5"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 12238,
+      "sha256": "726f7ef23c894ecaf9b73d22e42d7c10ee1049f1927a8b251aa934dcbd146f4b"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8638,
+      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2096,
+      "sha256": "9e658c1a8e64a2bb783f7f5f34361b3c4eb88ad6f75ada4fa5220b2d46334c01"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1779,
+      "sha256": "cffb1b003c97b23b20d82105b42aee261a57b1868b768a5cf4c5331df2b62470"
+    },
+    {
+      "path": "tools/holdcheck.mjs",
+      "bytes": 2081,
+      "sha256": "6f04df3287d981a36c4c90521d4f296c6fd1289b2f95e3af6f0f2e4044de54f2"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    }
+  ]
+}

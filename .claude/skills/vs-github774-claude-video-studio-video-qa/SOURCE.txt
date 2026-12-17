@@ -1,0 +1,4 @@
+https://github.com/github774/claude-video-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

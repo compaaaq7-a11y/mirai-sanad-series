@@ -1,0 +1,32 @@
+name: Bug report
+description: Something failed or came out wrong. Ask your agent to "report a cutroom bug" and paste what `cutroom report` wrote.
+labels: [bug]
+body:
+  - type: input
+    id: step
+    attributes:
+      label: Which verb failed?
+      placeholder: e.g. cutroom render, cutroom words, cutroom handback --to fcp
+    validations:
+      required: true
+  - type: dropdown
+    id: job
+    attributes:
+      label: Job
+      options: [Cut, Edit, Make, Other]
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex, Cursor, Gemini CLI, Other]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The bug report `cutroom report` wrote, or the error and what `cutroom doctor` says
+      render: text

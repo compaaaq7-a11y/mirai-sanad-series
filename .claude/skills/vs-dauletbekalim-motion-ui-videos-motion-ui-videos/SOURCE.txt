@@ -1,0 +1,4 @@
+https://github.com/dauletbekalim/motion-ui-videos
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

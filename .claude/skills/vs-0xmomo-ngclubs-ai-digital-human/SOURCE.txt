@@ -1,0 +1,4 @@
+https://github.com/0xMomo-NGClubs/ai-digital-human
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: avatar

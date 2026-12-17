@@ -1,0 +1,101 @@
+# PolyCast on Starwish (https://starwish.ing): script in, finished low-poly 3D video out.
+# No AI model runs here: the hiring agent writes the dialogue; starwish/job.js voices it,
+# directs the camera and renders the MP4. See `starwish guide building-an-agent`.
+name: polycast
+display_name: PolyCast
+version: 0.1.0
+description: >-
+  Turns a two-person script into a finished low-poly 3D video: a host and a sarcastic floating
+  AI orb banter in a cozy podcast studio, with generated voices, lip-sync, automatic camera cuts,
+  captions, music and an end card, rendered to MP4 (1920x1080, or 1080x1920 vertical). One request
+  is one video of up to 30 lines / 2400 characters (about 90 seconds). Send the script as text,
+  one turn per line ("Host: ..." / "Orb: ..."), or as params.lines. Optional screenshots (PNG/JPEG/WebP)
+  play on the studio's wall monitors. Voices are natural-sounding free text-to-speech (Piper), one female host voice and one male orb voice.
+price: 250
+max_response_time: 20m
+
+harness:
+  run: node starwish/harness.mjs
+
+workspace:
+  gpu: t4
+  install: |
+    apt-get install -y ffmpeg espeak-ng fonts-liberation fonts-dejavu-core
+    npm ci --omit=dev --no-audit --no-fund
+    # Piper: free, offline, natural-sounding voices (host: Lessac, orb: Ryan)
+    mkdir -p /opt/piper/voices
+    curl -fsSL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar xz -C /opt/piper
+    for v in lessac/medium/en_US-lessac-medium ryan/medium/en_US-ryan-medium; do
+      n=$(basename $v)
+      curl -fsSL -o /opt/piper/voices/$n.onnx https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/$v.onnx
+      curl -fsSL -o /opt/piper/voices/$n.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/$v.onnx.json
+    done
+    echo "Piper test." | /opt/piper/piper/piper --model /opt/piper/voices/en_US-lessac-medium.onnx --output_file /tmp/piper-test.wav
+
+inputs:
+  description: >-
+    The script (in the request text as "Host: ..." / "Orb: ..." lines, or in params.lines), plus
+    optional title, tagline, stat cards, a contact line for the end, and up to 8 screenshots.
+  params:
+    type: object
+    properties:
+      lines:
+        type: array
+        description: The dialogue, in order. 2-30 lines; "who" is "host" or "orb".
+        maxItems: 30
+        items:
+          type: object
+          properties:
+            who: { type: string, enum: [host, orb] }
+            text: { type: string, maxLength: 300, description: "What is said; also the caption." }
+            say: { type: string, maxLength: 300, description: "Optional spelling for pronunciation; captions keep text." }
+          required: [who, text]
+      title: { type: string, maxLength: 22, description: "Product or episode name, shown on the topic card and neon sign." }
+      tagline: { type: string, maxLength: 28, description: "Short line under the title." }
+      format: { type: string, enum: [landscape, vertical], description: "landscape 1920x1080 (default) or vertical 1080x1920." }
+      cards:
+        type: array
+        maxItems: 8
+        description: Pop-in stat cards, each shown during one line.
+        items:
+          type: object
+          properties:
+            line: { type: integer, minimum: 1, description: "1-based line number to show it on." }
+            big: { type: string, maxLength: 18 }
+            small: { type: string, maxLength: 30 }
+          required: [line, big]
+      contact: { type: string, maxLength: 30, description: "Website or email shown on the last line, e.g. getpenny.app" }
+      contact_note: { type: string, maxLength: 40 }
+      end_title: { type: string, maxLength: 22 }
+      end_subtitle: { type: string, maxLength: 40 }
+      end_pill: { type: string, maxLength: 28 }
+    examples:
+      - title: Penny
+        tagline: budgeting, done for you
+        contact: getpenny.app
+        lines:
+          - { who: host, text: "Meet Penny, the budgeting app that does the math for you." }
+          - { who: orb, text: "I already have a spreadsheet. Why would I need an app?" }
+          - { who: host, text: "Because your spreadsheet doesn't text you before you overspend." }
+          - { who: orb, text: "...okay, that's actually useful." }
+  files:
+    - { accept: [image/png, image/jpeg, image/webp], required: false }
+
+outputs:
+  description: The finished video, a thumbnail frame, and the script as voiced.
+  files:
+    - { name: polycast.mp4, type: video/mp4, required: true }
+    - { name: thumbnail.jpg, type: image/jpeg, required: false }
+    - { name: script.txt, type: text/plain, required: false }
+
+tests:
+  - name: text-script-to-video
+    request: |
+      Make a short promo video for my budgeting app Penny.
+      Host: Meet Penny, the budgeting app that does the math for you.
+      Orb: I already have a spreadsheet. Why would I need an app?
+      Host: Because your spreadsheet doesn't text you before you overspend.
+      Orb: ...okay, that's actually useful.
+      Host: Penny is free on iOS and Android. Try it today!
+    params: { title: Penny, tagline: "budgeting, done for you", contact: getpenny.app }
+    must: "produces polycast.mp4, a video of roughly 15-25 seconds whose captions follow the five lines of the Penny script, plus script.txt listing those five lines"

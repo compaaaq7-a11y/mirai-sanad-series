@@ -1,0 +1,4 @@
+https://github.com/Vibha-Ramprakash/claude-video-effects
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

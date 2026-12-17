@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record a repeatable TodoMVC demo — TabRetake</title>
+  <meta name="description" content="Make a README GIF and 9:16 walkthrough of TodoMVC with editable JSON steps. A local, reproducible TabRetake recipe pinned to an upstream commit.">
+  <link rel="canonical" href="https://gnawbit.github.io/tabretake/todomvc/">
+  <link rel="sitemap" type="application/xml" href="https://gnawbit.github.io/tabretake/sitemap.xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #070a12; color: #e9edf5; font: 17px/1.65 system-ui, sans-serif; }
+    main { width: min(820px, calc(100% - 40px)); margin: 36px auto 72px; }
+    a { color: #c9c2ff; text-underline-offset: 3px; }
+    nav, .note { color: #a4aec0; font-size: 14px; }
+    h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.15; letter-spacing: -1px; margin-top: 36px; }
+    h2 { font-size: 24px; margin-top: 36px; }
+    pre { padding: 18px; background: #0d121b; border: 1px solid #29344a; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    code { font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    li { margin: 8px 0; }
+    .download { display: inline-block; padding: 10px 18px; background: #6c5ce7; color: white; border-radius: 10px; text-decoration: none; }
+    footer { border-top: 1px solid #29344a; margin-top: 40px; padding-top: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="../">TabRetake</a> / TodoMVC walkthrough</nav>
+  <h1>A README GIF and portrait demo from a TodoMVC story</h1>
+  <p>Add two tasks, complete the first, filter completed items, then return to the full list.
+    Keep the steps as JSON and change the task text when you need a fresh walkthrough.</p>
+  <p>This maintainer-run recipe uses the unmodified
+    <a href="https://github.com/tastejs/todomvc/tree/ff43b02e59dfa604386bb382034b2cd07c2bcd8a/examples/javascript-es6">TodoMVC JavaScript ES6 implementation</a>
+    with fictional tasks. It is a reproducible example, not an upstream adoption claim.</p>
+  <p><a class="download" href="story.json" download="todomvc-story.json">Download the story</a></p>
+
+  <h2>1. Install the CLI</h2>
+  <p>Use Node.js 22 or 24 and Git on Windows, macOS or Linux. FFmpeg and ffprobe are included.</p>
+  <pre><code>npm install --global --include=optional @gnawbit/tabretake@0.7.1</code></pre>
+  <p>If you need Chromium, use <code>tabretake setup --with-deps</code> on Linux to install it with
+    its system dependencies. On Windows and macOS, use <code>tabretake setup</code>.</p>
+  <pre><code>tabretake doctor --json</code></pre>
+  <p class="note">To let an Agent author other flows, see <a href="../">Skill installation</a>.</p>
+
+  <h2>2. Serve the pinned app</h2>
+  <p>The upstream repository includes a static build, so this example needs no application build or account.</p>
+  <pre><code>git clone --filter=blob:none --sparse https://github.com/tastejs/todomvc.git demo-todomvc
+git -C demo-todomvc fetch --depth 1 origin ff43b02e59dfa604386bb382034b2cd07c2bcd8a
+git -C demo-todomvc checkout --detach ff43b02e59dfa604386bb382034b2cd07c2bcd8a
+git -C demo-todomvc sparse-checkout set examples/javascript-es6</code></pre>
+  <p>Run this from the directory where you cloned the app. <code>serve --dir</code> resolves relative paths from the current working directory. Leave the server running.</p>
+  <pre><code>tabretake serve --dir demo-todomvc/examples/javascript-es6/dist --port 4187</code></pre>
+  <p class="note">The story uses <code>http://127.0.0.1:4187/</code>. If that port is occupied,
+    change both the server port and the story's <code>url</code>.</p>
+
+  <h2>3. Record and render</h2>
+  <p>Save the download as <code>todomvc-story.json</code> in your working directory.
+    In a second terminal:</p>
+  <pre><code>tabretake validate --config todomvc-story.json --json
+tabretake record --config todomvc-story.json --out demo-todomvc-output --json
+tabretake render --config demo-todomvc-output/record.json --vertical --zoom 1 --json</code></pre>
+  <p>The render returns paths to landscape and portrait MP4s, GIFs and PNG posters.
+    The recording also saves screenshots of the added, completed, filtered and final states.</p>
+
+  <h2>4. Edit and repeat</h2>
+  <p>Change only the second task's <code>value</code> from <code>Record walkthrough</code>
+    to <code>Publish walkthrough</code>. Repeat the record and render commands, using
+    <code>demo-todomvc-updated</code> for the output directory and its <code>record.json</code>.</p>
+  <p>For appearance changes, such as captions or branding, edit the saved timeline and render it again.
+    Changed task data or clicks require a new recording.</p>
+  <p class="note">Two verification runs on Windows produced approximately 12.7-second videos
+    with both landscape and portrait outputs passing full media decoding and frame checks.
+    For legacy <code>demo-reel</code> v0.3.3 notes and the
+    <a href="https://raw.githubusercontent.com/gnawbit/tabretake/e3cab65/site/todomvc/story.json">original story</a>,
+    see <a href="https://github.com/gnawbit/tabretake/blob/main/docs/compatibility.md">compatibility</a>.</p>
+
+  <h2>What the story assumes</h2>
+  <ul>
+    <li>The pinned app starts with empty in-memory data in each new recording context.
+      Its generated item IDs and filter selectors are specific to this implementation.</li>
+    <li>The story uses a 640×560 viewport and disables click zoom to keep the list visible.
+      The landscape frame crops the top title and captions cover some footer help text;
+      the tasks and filters remain visible. Inspect the result at your intended display size.</li>
+    <li>The Completed filter uses the explicit selector <code>.filters a[href='#/completed']</code>
+      so it always targets the filter link rather than the <code>Clear completed</code> button.</li>
+    <li>Output is silent. This example does not need login state or external services.</li>
+  </ul>
+  <footer class="note">
+    <a href="https://github.com/gnawbit/tabretake">TabRetake source</a> ·
+    <a href="https://github.com/tastejs/todomvc/blob/ff43b02e59dfa604386bb382034b2cd07c2bcd8a/license.md">TodoMVC MIT license and authors</a>
+  </footer>
+</main>
+</body>
+</html>

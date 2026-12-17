@@ -1,0 +1,174 @@
+# Guide
+
+Claude runs all of this for you. This page is for rendering by hand, or for changing a scene yourself.
+[Türkçe](guide.tr.md) · [Back to the README](../README.md)
+
+- [Quick start](#quick-start)
+- [Options](#options)
+- [Render the examples](#render-the-examples)
+- [Make a video from Blender frames](#make-a-video-from-blender-frames)
+- [Use your own page](#use-your-own-page)
+- [Offline use and fonts](#offline-use-and-fonts)
+- [What is in the repository](#what-is-in-the-repository)
+- [Known limits](#known-limits)
+
+## Quick start
+
+Run these in the repository folder:
+
+```bash
+# 1. check that Node, ffmpeg and Chrome are there
+node scripts/render.mjs --doctor
+
+# 2. render 2 seconds of a test scene
+node scripts/render.mjs templates/smoke-test.html --out smoke.mp4 --duration 2 --width 640 --height 360
+
+# 3. make a folder with the starter scene and look at a few frames
+node scripts/render.mjs --init my-video
+node scripts/render.mjs my-video/index.html --stills 0,3,5.6,7.5 --out my-video/stills
+
+# 4. render the full video
+node scripts/render.mjs my-video/index.html --out my-video/video.mp4 --scale 2
+```
+
+The log says which WebGL renderer was used, so you can see whether the GPU is doing the work.
+
+## Options
+
+Add these to `node scripts/render.mjs my-video/index.html`. `--help` lists all of them.
+
+### Look before you render
+
+| Option | What it does |
+|---|---|
+| `--serve` | Live preview in a browser tab. `--port 8080` picks the port, `--port 0` a free one |
+| `--check` | Checks the scene (WebGL, page errors, failed loads, missing fonts) without rendering |
+| `--stills 0,2,4,6 --out stills` | Renders only these seconds, as PNG |
+| `--sheet` | With `--stills`: also puts them in one image |
+
+### Size and quality
+
+| Option | What it does |
+|---|---|
+| `--size vertical` | `720p`, `1080p` (default), `1440p`, `4k`, `vertical` / `reels` / `shorts` (1080x1920), `portrait` (1080x1350), `square`, or `WxH`. `--width` and `--height` override it |
+| `--scale 2` | Renders at twice the size and scales down, for smoother edges |
+| `--blur 8 --shutter 0.5` | Motion blur: 8 sub-frames per frame, shutter open for half a frame |
+
+### Sound
+
+| Option | What it does |
+|---|---|
+| `--audio track.mp3` | Adds a soundtrack. The scene can read its loudness with `audio(t)` |
+| `--audio-start 30` | Starts the track at its 30th second, for example at the chorus |
+| `--audio-fade 1.5` | Fades the music out over the last 1.5 s instead of cutting it off (`--sfx` sounds keep their level; without music they fade) |
+| `--sfx cues.json` | Adds sound effects at scene times: `[{ "file": "hit.wav", "at": 2.5 }]` |
+| `--loudnorm` | Sets the loudness to -14 LUFS, the level of most video platforms |
+
+### Output
+
+| Option | What it does |
+|---|---|
+| `--out video.mp4` | `.mp4`, `.mov` or `.webm` |
+| `--out logo.webm --alpha --query alpha` | Transparent background (WebM VP9, or `.mov` for ProRes 4444) |
+| `--out frames/frame_%05d.png` | Numbered PNG frames for After Effects, Premiere or DaVinci |
+| `--poster 4` | Also writes the frame at 4 s as `video.poster.png`, for a cover image |
+| `--gif` | Also writes `video.gif`, a small looping preview |
+
+[`references/formats.md`](../references/formats.md) has more on sound, transparency and other formats.
+
+### Automatic checks
+
+| Option | What it does |
+|---|---|
+| `--qa` | Warns about black, too dark or blown-out frames, frozen or flickering stretches, and text that is cut off, covered or hard to read. Writes `video.mp4.qa.json`. With `--sheet`, frames with a warning get a red border |
+| `--qa-strict` | Exits with code 1 when there is a warning |
+| `--qa-allow flicker@2-3` | Accepts an effect the scene means to have |
+| `--qa-loop` | Checks that a loop has no visible seam |
+
+### Speed
+
+| Option | What it does |
+|---|---|
+| `--workers 4` | Four Chrome instances render parts of the video at once. `auto` picks 1-4 for your computer |
+| `--compositing gpu` | Where Chrome puts the page together; WebGL stays on the GPU. The default, `auto`, switches to the CPU when screenshots are slow. The CPU was 8-12x faster on an AMD laptop and 1.5-2x slower on an NVIDIA one |
+| `--timeout 180` | Waits up to 180 s for a scene with large models or many textures (default 60) |
+
+## Render the examples
+
+The examples share the starter's `lib/`, so render them from the repository root with `--root .`:
+
+```bash
+node scripts/render.mjs examples/pulse/index.html --root . --out pulse.mp4 --scale 2
+node scripts/render.mjs examples/audio-reactive/index.html --root . --audio track.mp3 --out music.mp4
+node scripts/render.mjs examples/vertical-social/index.html --root . --size vertical --out social.mp4
+```
+
+| Example | What it shows |
+|---|---|
+| [`pulse`](../examples/pulse) | A launch film with five shots and cuts |
+| [`title-reveal`](../examples/title-reveal) | A logo and title reveal |
+| [`product-turntable`](../examples/product-turntable) | A product turning in studio light |
+| [`fly-through`](../examples/fly-through) | A camera flight |
+| [`kinetic-type`](../examples/kinetic-type) | Words built letter by letter |
+| [`3d-title`](../examples/3d-title) | A 3D title built from cubes, checked by `--qa` like page text |
+| [`data-bars`](../examples/data-bars) | Bars and counters that grow, with labels that follow the 3D bars |
+| [`vertical-social`](../examples/vertical-social) | A 1080x1920 product ad ending on a call-to-action card |
+| [`audio-reactive`](../examples/audio-reactive) | A stage that pulses with `--audio`, and still moves without it |
+
+To use one outside this repository, copy `templates/starter/`, replace its `index.html` with the example's, and change
+every `../../templates/starter/` in it to `./`.
+
+## Make a video from Blender frames
+
+Blender writes one PNG per frame. This turns them into a video, with sound, checks and a cover image:
+
+```bash
+node scripts/render.mjs --from-frames frames --fps 30 --out video.mp4 --audio music.mp3 --qa --poster
+```
+
+It works with numbered PNGs (`frame_0001.png`, ...) of any program. Use the `--fps` they were made for. If a frame is missing
+or damaged, it says which one. `--qa` checks the picture here, not the text.
+
+## Use your own page
+
+Any web page can be rendered if it defines `window.seek(t)` (draw the frame for second `t`, synchronously) and
+`window.__duration`, and sets `window.__ready = true`. It can use Three.js, plain WebGL, Canvas, SVG or a GSAP timeline.
+Everything that moves must depend only on `t`. See [`references/contract.md`](../references/contract.md).
+
+## Offline use and fonts
+
+Three.js r170 and two fonts, Inter and JetBrains Mono, come with the starter, so it renders without internet and its text
+looks the same on every computer. `--check` warns when a scene asks for a font the computer does not have.
+
+Anything else a scene downloads (fonts, models, addons from a CDN) is kept in `~/.cache/cinematic-3d-video` after the
+first render, so later renders work offline. `--no-cache` turns this off.
+
+## What is in the repository
+
+| Path | What it is |
+|---|---|
+| `SKILL.md` | The instructions Claude follows |
+| `references/` | Page contract, cinematography, six tested looks, formats, Blender, troubleshooting |
+| `scripts/render.mjs`, `scripts/lib/` | The renderer: Chrome and ffmpeg, no npm dependencies |
+| `scripts/selftest.mjs` | The tests, see [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| `templates/starter/` | The Three.js starter scene, with Three.js and the fonts |
+| `templates/blender/` | The Blender template (Cycles, on the GPU if there is one) |
+| `templates/smoke-test.html` | A small scene that checks your tools |
+| `examples/` | The scenes listed above |
+| `evals/` | Compares two versions of the skill on the same requests, see [evals/README.md](../evals/README.md) |
+| `.claude-plugin/` | Lets Claude Code install this repository as a plugin |
+
+## Known limits
+
+- **Look:** the starter was tuned by eye on an NVIDIA GPU (Chrome 158). Another GPU, or no GPU, can look slightly
+  different, so check a few stills first.
+- **Motion blur** multiplies the render time by the `--blur` value, so keep it for the final render. It is averaged in
+  gamma space, which is fine for typical motion.
+- **Transparent video:** `--alpha` makes the page transparent, and the scene must not draw a background either. The starter
+  handles this with `--query alpha` (or `createStage({ alpha: true })`): no background, floor, fog or bloom.
+- **Height:** at least 160 px; headless Chrome hangs below that, so the renderer refuses it.
+- **Blender:** run on Blender 4.2 LTS, 4.5 LTS and 5.3, on NVIDIA (OptiX), AMD (HIP) and the CPU (`--device cpu`, about 3x
+  slower than that AMD GPU). Try `--frames 2` first on a new computer. Settings and times are in
+  [`references/blender.md`](../references/blender.md). This is the template's unchanged output:
+
+  ![Blender template output](../templates/blender/preview.gif)

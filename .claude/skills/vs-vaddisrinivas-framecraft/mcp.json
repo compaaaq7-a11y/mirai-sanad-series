@@ -1,0 +1,31 @@
+{
+  "_comment": "MCP servers that framecraft depends on. Add these to your Claude settings.json under mcpServers.",
+  "mcpServers": {
+    "playwright": {
+      "_description": "Browser automation — renders HTML scenes to screenshots/frames",
+      "_install": "npm install -g @playwright/mcp@latest",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "ffmpeg": {
+      "_description": "Video/audio processing — compositing, trimming, format conversion",
+      "_install": "uv pip install ffmpeg-mcp-lite",
+      "_note": "Pin mcp<2 — ffmpeg-mcp-lite uses mcp.server.fastmcp which was removed in mcp 2.x",
+      "command": "uvx",
+      "args": ["--with", "mcp<2", "--from", "ffmpeg-mcp-lite", "ffmpeg-mcp-lite"]
+    },
+    "edge-tts": {
+      "_description": "Text-to-speech — Microsoft neural voices, free, no API key",
+      "_install": "pip install edge-tts-mcp",
+      "_note": "Package is edge-tts-mcp (entrypoint edge_tts_mcp). Pin mcp<2 for the same reason as ffmpeg.",
+      "command": "uvx",
+      "args": ["--with", "mcp<2", "--from", "edge-tts-mcp", "edge_tts_mcp"]
+    },
+    "framecraft": {
+      "_description": "Pipeline validator/executor — atomic render + validation fallback",
+      "_install": "cd framecraft && uv sync && uv run playwright install chromium",
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/framecraft", "python", "framecraft_mcp.py"]
+    }
+  }
+}

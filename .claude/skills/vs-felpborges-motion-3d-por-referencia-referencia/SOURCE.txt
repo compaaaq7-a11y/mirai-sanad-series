@@ -1,0 +1,4 @@
+https://github.com/Felpborges/motion-3d-por-referencia
+license: None
+security_grade (AgentSkillsHub): safe
+kind: motion

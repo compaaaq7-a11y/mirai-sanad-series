@@ -1,0 +1,4 @@
+https://github.com/artemiimillier/skill-multik
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

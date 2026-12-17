@@ -1,0 +1,4 @@
+https://github.com/Jadouminou/final-phase-lite
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

@@ -1,0 +1,7 @@
+[{"t":0.05,"s":"whoosh-fast-soft","v":0.4},{"t":2.0,"s":"whoosh-fast-soft","v":0.35},{"t":4.85,"s":"reverse-whoosh-short-soft","v":0.5},
+{"t":5.05,"s":"impact-deep-hard","v":0.8},{"t":6.6,"s":"pop-small-in","v":0.3},{"t":8.2,"s":"impact-light-firm","v":0.5},{"t":8.6,"s":"impact-light-firm","v":0.5},
+{"t":9.5,"s":"whoosh-slow-medium","v":0.35},{"t":11.6,"s":"pop-small-in","v":0.3},{"t":15.7,"s":"impact-medium-soft","v":0.4},
+{"t":17.55,"s":"whoosh-fast-hard","v":0.5},{"t":19.5,"s":"pop-medium-in","v":0.3},{"t":21.55,"s":"notification-success-soft","v":0.4},
+{"t":23.5,"s":"celebration-popper","v":0.35},{"t":25.05,"s":"whoosh-medium-soft","v":0.45},{"t":26.2,"s":"pop-small-in","v":0.25},
+{"t":28.05,"s":"whoosh-fast-hard","v":0.5},{"t":28.3,"s":"pop-medium-in","v":0.35},{"t":30.1,"s":"notification-success-chime","v":0.45},
+{"t":31.6,"s":"impact-medium-soft","v":0.4},{"t":32.5,"s":"celebration-popper","v":0.5},{"t":32.7,"s":"celebration-applause-small","v":0.35}]

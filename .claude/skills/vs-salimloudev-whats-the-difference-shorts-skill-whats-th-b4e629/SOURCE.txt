@@ -1,0 +1,4 @@
+https://github.com/SalimLouDev/whats-the-difference-shorts-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

@@ -1,0 +1,4 @@
+https://github.com/hub-ki/video-generation
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

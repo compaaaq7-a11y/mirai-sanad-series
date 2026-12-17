@@ -1,0 +1,4 @@
+https://github.com/crawfordxx/xiaoma-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

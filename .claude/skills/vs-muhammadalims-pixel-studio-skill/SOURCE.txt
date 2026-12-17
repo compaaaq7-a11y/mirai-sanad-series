@@ -1,0 +1,4 @@
+https://github.com/MuhammadaliMS/pixel-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

@@ -1,0 +1,4 @@
+https://github.com/holy-templar/static-to-video-ad
+license: AGPL-3.0
+security_grade (AgentSkillsHub): safe
+kind: promo

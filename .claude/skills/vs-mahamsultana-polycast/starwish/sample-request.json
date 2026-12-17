@@ -1,0 +1,4 @@
+{
+  "request": "Make a short video for my budgeting app Penny.\nHost: Meet Penny, the budgeting app that does the math for you.\nOrb: I already have a spreadsheet. Why would I need an app?\nHost: Because your spreadsheet doesn't text you before you overspend.\nOrb: ...okay, that's actually useful.\nHost: Penny is free on iOS and Android. Try it today!",
+  "params": { "title": "Penny", "tagline": "budgeting, done for you", "cards": [{ "line": 3, "big": "SMART ALERTS", "small": "before you overspend" }], "contact": "getpenny.app" }
+}

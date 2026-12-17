@@ -1,0 +1,25 @@
+{
+  "name": "cutroom",
+  "description": "A video tool for coding agents on a Mac. It cuts short clips out of a long recording, edits a whole talk into one finished video and makes a video from a script, each for a named audience. Hands timelines back to Premiere Pro and Final Cut Pro.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Karlo Vrancic",
+    "url": "https://github.com/kvrancic"
+  },
+  "homepage": "https://github.com/kvrancic/cutroom",
+  "repository": "https://github.com/kvrancic/cutroom",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "video-editing",
+    "shorts",
+    "clips",
+    "captions",
+    "b-roll",
+    "premiere-pro",
+    "final-cut-pro",
+    "remotion",
+    "whisper"
+  ],
+  "skills": "./"
+}

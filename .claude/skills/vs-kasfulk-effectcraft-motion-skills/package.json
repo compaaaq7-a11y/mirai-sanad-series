@@ -1,0 +1,15 @@
+{
+  "name": "effectcraft-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JSON spec to 1080x1920 motion graphics MP4 via effectcraft-cli",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:layouts": "command -v effectcraft-cli >/dev/null && node scripts/smoke-layouts.mjs reel || echo 'effectcraft-cli not on PATH — layout smoke skipped'",
+    "lint": "for f in examples/*.json; do bin/ecm check \"$f\" || exit 1; done",
+    "smoke": "bash test/smoke.sh"
+  }
+}

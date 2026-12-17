@@ -1,0 +1,4 @@
+https://github.com/xdis/opus-video-studio
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

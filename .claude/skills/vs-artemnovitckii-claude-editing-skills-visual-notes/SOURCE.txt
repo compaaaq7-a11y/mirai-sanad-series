@@ -1,0 +1,4 @@
+https://github.com/artemnovitckii/claude-editing-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

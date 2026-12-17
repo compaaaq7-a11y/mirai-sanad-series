@@ -1,0 +1,4 @@
+https://github.com/GordenSun/react-bits-video
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: general

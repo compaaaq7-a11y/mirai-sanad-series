@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>stick metaphor story film 9:16</title>
+  <!-- templates/story.html: a 9:16 STORY film (1080 x 1920, 30 fps) driven by one shot list. Copy to the kit root as index.html and
+       templates/story-v.js as film.js (STORY.md). data-duration = the sum of the shot durations (storyFilm() returns it). -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #c { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};   // HyperFrames lint wants the registry declared in the page</script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <!-- SOUND (STORY.md step 6): music pad + sound effects from tools/story-cues.mjs + ../../tools/sfx.mjs, mixed with ffmpeg -->
+    <audio id="mix" class="clip" data-start="0" data-duration="35" data-track-index="0" src="audio/mix.wav" data-volume="1"></audio>
+  </div>
+  <script src="engine/runtime.js"></script>
+  <script src="engine/look.js"></script>   <!-- grades, light, depth layers, air, grain -->
+  <script src="engine/safe.js"></script>   <!-- vertical layout guard (tools/layout-check.mjs) -->
+  <script src="characters/stick.js"></script>
+  <script src="characters/cast.js"></script>   <!-- the story cast + acting library -->
+  <script src="sets/props.js"></script>
+  <script src="sets/scenes.js"></script>
+  <script src="sets/places.js"></script>       <!-- 7 story places -->
+  <script src="engine/story.js"></script>      <!-- shot sizes, camera moves, cuts, subtitles, sound cues -->
+  <script src="film.js"></script>
+</body>
+</html>

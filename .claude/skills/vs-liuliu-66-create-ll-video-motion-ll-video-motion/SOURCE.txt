@@ -1,0 +1,4 @@
+https://github.com/liuliu-66-create/ll-video-motion
+license: None
+security_grade (AgentSkillsHub): safe
+kind: motion

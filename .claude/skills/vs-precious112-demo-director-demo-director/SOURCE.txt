@@ -1,0 +1,4 @@
+https://github.com/precious112/demo-director
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

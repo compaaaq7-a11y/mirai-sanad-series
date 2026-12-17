@@ -1,0 +1,4 @@
+https://github.com/gmpetrov/agent-screenplay
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

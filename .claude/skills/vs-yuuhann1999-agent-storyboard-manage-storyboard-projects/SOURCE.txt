@@ -1,0 +1,4 @@
+https://github.com/Yuuhann1999/agent-storyboard
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

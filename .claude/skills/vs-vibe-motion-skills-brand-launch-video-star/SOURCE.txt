@@ -1,0 +1,4 @@
+https://github.com/vibe-motion/skills
+license: None
+security_grade (AgentSkillsHub): safe
+kind: general

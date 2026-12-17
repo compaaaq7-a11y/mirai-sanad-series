@@ -1,0 +1,4 @@
+https://github.com/ouerf-man/kinetic-editorial-skill
+license: None
+security_grade (AgentSkillsHub): safe
+kind: shorts

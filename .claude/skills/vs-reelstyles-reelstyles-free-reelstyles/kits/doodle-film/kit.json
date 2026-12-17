@@ -1,0 +1,206 @@
+{
+  "id": "doodle-film",
+  "name": "Doodle film",
+  "version": "1.2.1",
+  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark. Story pack: 5 acting characters (child, woman, man, elder, cat), 7 places, camera sizes, moves and cuts from one shot list, word subtitles and a score with effects.",
+  "family": "hand-drawn",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "github.com/alexgreensh/anidoodle",
+      "licence": "Apache-2.0",
+      "what": "genre ideas only (loose marker fills, boiling hand marks, paper grain, one hand per film); engine, cast, sets and score written from scratch in canvas-2D"
+    }
+  ],
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "example_video": "samples/doodle-film-example.mp4",
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1435,
+      "sha256": "548e0ca60465940b4c47b85e7d6266416e2523a81234682b8447ec9322c69d63"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 8771,
+      "sha256": "9c03ba9e70eaf58db4e49dd83e377b5edd4c25bc50da60ff0613b70b713e8455"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 988,
+      "sha256": "a79bc4b3b434e394d1218247e21488116bd0a39e19aea7dd856b2b949cd21983"
+    },
+    {
+      "path": "LICENSES/Apache-2.0-anidoodle.txt",
+      "bytes": 11390,
+      "sha256": "aa7ba36133bb07559b8f2f96eb4d7e2e95003432238973b31b6727517bd6c0a0"
+    },
+    {
+      "path": "LICENSES/NOTICE.md",
+      "bytes": 561,
+      "sha256": "a539003a5c27c14bbd8bf18c8ea3d04db30c423b6ab80e51630f54bec25ba7ac"
+    },
+    {
+      "path": "LICENSES/OFL-Caveat.txt",
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 12093,
+      "sha256": "99f0dbdb7ae1050a294dd4b0918d8775b9aeee4b00235a83af8c37a5f5055bb3"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 7992,
+      "sha256": "0fc676932272ac0019e91289030b23b07c0c3ffd47e4dd7a774446700bccfd25"
+    },
+    {
+      "path": "audio/score.wav",
+      "bytes": 441078,
+      "sha256": "d714d28805f415a77725e6f297b3f35136ad371430382e0d1c8a06c01449f088"
+    },
+    {
+      "path": "audio/story.wav",
+      "bytes": 1543578,
+      "sha256": "a0674ff11979946a2d22256950f8d1e3fddd4e5de81438d53d16fec415dc37ee"
+    },
+    {
+      "path": "characters/actors.js",
+      "bytes": 34513,
+      "sha256": "f4ae23f9dc67bd6b1d3800cf16502187a146aada794451f43b4e4cb9cd38289e"
+    },
+    {
+      "path": "characters/pip.js",
+      "bytes": 11099,
+      "sha256": "12429d070882552999575b9e1ffdcc6d3eddba55f4c739a4597d964628cbfba6"
+    },
+    {
+      "path": "engine/doodle.js",
+      "bytes": 13395,
+      "sha256": "93a6918eece467cc51e3632734f1cf7fb09627e41b65efb5c5feda2e7fb47597"
+    },
+    {
+      "path": "engine/look.js",
+      "bytes": 9979,
+      "sha256": "cc1d1fb3f3ce3024159c869215b95a3f4fd1e5120ea4335d30e09073bc61fbb8"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 4536,
+      "sha256": "a600a5bc2be6adbac31689b168f86c06f765ea85f8b66ddae0f19fee796198da"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 18731,
+      "sha256": "4bbea1b273e5954c161ad11f331e32edf353554a354d1707260ef6b6c0ed1dc6"
+    },
+    {
+      "path": "fonts/Caveat.ttf",
+      "bytes": 403648,
+      "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 20973,
+      "sha256": "58c49a3189059f8b100db73de0eafa396938fe772eb4154782371fe2c93d92aa"
+    },
+    {
+      "path": "sets/scenes.js",
+      "bytes": 16324,
+      "sha256": "155b4418cbf46802c4101f5c18c7172f750b597b8b1ea9afa12e7f8f782fc501"
+    },
+    {
+      "path": "sets/sets.js",
+      "bytes": 7601,
+      "sha256": "533957f6b153f5380cd63c571ce8e1b09f8b0a0c6b5fd564ec7d91e80de4d2ab"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 9317,
+      "sha256": "616e2e09af87bd35395e330d068bdbcdcbeec6e4e5de85277d6a829cbd421721"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 6065,
+      "sha256": "a17782d8276c4c512bf81472fdca20224d1779f11be70097679086733656a8cb"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1346,
+      "sha256": "3fa85c1f82e1011d9cae39b595dffb7a16aab1ba12f3c1da4ddc881e85e1f049"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1510,
+      "sha256": "10d4f627f1017b667adbeb779c375773f8e26a7bee702f436cbcb8a3cab06bf0"
+    },
+    {
+      "path": "tools/deadhold.sh",
+      "bytes": 693,
+      "sha256": "7732acc5b62407f0c338d89c93d471c37b63a1b495422a9a329a806e3e1258fc"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/score.sh",
+      "bytes": 2194,
+      "sha256": "4372f40f65a6fab1dfc03c52eeeefd6bd95716f1ead14329a35392ad401121cb"
+    },
+    {
+      "path": "tools/story-score.sh",
+      "bytes": 3325,
+      "sha256": "7e05e8b4c767d902bec679ef1ed1cc6786ee8a3c148c7117a123d6423638a876"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "tools/words.mjs",
+      "bytes": 1732,
+      "sha256": "afd60aa35b4041d4988ce97aec0eac56124eda970491ff84c313dd002069975a"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8959,
+      "sha256": "cacaf83ed37c69805dac74bd2ad3c72f170db02b1940341fe84da9926521b7a3"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2105,
+      "sha256": "20cf19f42f801a9c0a991d84f67f3870a64af8acc979818e7de914aca1d8a385"
+    }
+  ]
+}

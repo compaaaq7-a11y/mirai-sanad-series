@@ -1,0 +1,4 @@
+https://github.com/i-afaqrashid/claude-animation-studio
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: story

@@ -1,0 +1,4 @@
+https://github.com/welingtondesosa/video-motion
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

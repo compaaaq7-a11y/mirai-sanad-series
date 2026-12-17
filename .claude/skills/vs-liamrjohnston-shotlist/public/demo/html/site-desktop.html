@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Original neutral demo landing page ("Acme"), desktop layout: 1440 css px wide -->
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:1900px;background:#fcfcfb;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;color:#151619}
+.page{position:relative;width:1440px;height:1900px;overflow:hidden}
+.abs{position:absolute}
+.bg{position:absolute;left:0;top:0;width:1440px;height:900px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 70%,transparent 100%);}
+.glow{position:absolute;inset:0;background:
+  radial-gradient(520px 360px at 82% 30%,rgba(255,196,170,.36),transparent 70%),
+  radial-gradient(560px 420px at 14% 60%,rgba(170,190,255,.32),transparent 70%),
+  radial-gradient(420px 320px at 60% 90%,rgba(190,170,255,.22),transparent 70%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(40,50,90,.18) 1.3px,transparent 1.9px);background-size:16px 16px}
+.nav{position:absolute;left:64px;right:64px;top:28px;height:48px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;font-size:20px}
+.links{display:flex;gap:36px;font-size:16px;color:#4b5058}
+.pill{background:#142540;color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.eyebrow{left:0;width:1440px;top:150px;text-align:center;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#686e77;font-weight:600}
+.h{left:0;width:1440px;text-align:center;font-size:104px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sub{left:420px;width:600px;top:420px;text-align:center;font-size:21px;line-height:1.4;color:#35383e}
+.field{left:500px;top:520px;width:440px;height:68px;background:#fff;border:1.4px solid #bac5d3;border-radius:999px}
+.field span{position:absolute;left:30px;top:0;height:100%;display:flex;align-items:center;color:#727b88;font-size:17px}
+.card{position:absolute;top:1000px;width:400px;height:300px;border-radius:32px;overflow:hidden;border:1px solid rgba(20,37,64,.08)}
+.card i{position:absolute;display:block;border-radius:50%}
+.card b{position:absolute;left:28px;bottom:26px;font-size:24px;letter-spacing:-.01em;color:#141820}
+.card em{position:absolute;left:28px;bottom:62px;font-style:normal;font-size:13px;letter-spacing:.14em;color:#4b5058;text-transform:uppercase}
+</style></head>
+<body>
+<div class="page">
+  <div class="bg"><div class="glow"></div><div class="dots"></div></div>
+  <div class="nav"><div class="logo">&gt; Acme Studio</div><div class="links"><span>Product</span><span>Pricing</span><span>Guides</span></div><div class="pill" style="width:150px;height:46px;font-size:16px">Get started</div></div>
+  <div class="abs eyebrow">New in Acme 2.0</div>
+  <div class="abs h" style="top:210px;color:#151619">Plan less.</div>
+  <div class="abs h" style="top:315px;color:#142540">Build more.</div>
+  <div class="abs sub">Acme turns scattered notes into one calm weekly plan. Free to start, no card needed.</div>
+  <div class="abs field"><span>Your email address</span></div>
+  <div class="abs pill" style="left:808px;top:527px;width:126px;height:54px;font-size:17px">Join free</div>
+  <div class="abs" style="left:0;width:1440px;top:620px;text-align:center;font-size:14px;color:#686e77">No spam. Unsubscribe anytime.</div>
+  <div class="card" style="left:150px;background:linear-gradient(135deg,#ffe3d1,#ffc2d6)"><i style="left:230px;top:-60px;width:260px;height:260px;background:rgba(255,255,255,.45)"></i><i style="left:290px;top:120px;width:150px;height:150px;background:rgba(255,140,120,.35)"></i><em>Capture</em><b>Notes in, tasks out</b></div>
+  <div class="card" style="left:520px;background:linear-gradient(135deg,#d9e6ff,#c9bfff)"><i style="left:-50px;top:-80px;width:260px;height:260px;background:rgba(255,255,255,.5)"></i><i style="left:250px;top:100px;width:170px;height:170px;background:rgba(90,110,255,.28)"></i><em>Plan</em><b>A calm weekly view</b></div>
+  <div class="card" style="left:890px;background:linear-gradient(135deg,#d5f5e6,#bfe4ff)"><i style="left:250px;top:-60px;width:240px;height:240px;background:rgba(255,255,255,.5)"></i><i style="left:20px;top:140px;width:160px;height:160px;background:rgba(40,190,150,.25)"></i><em>Share</em><b>Everyone on the same page</b></div>
+  <div class="abs" style="left:0;top:1800px;width:1440px;height:100px;background:#142540"></div>
+  <div class="abs" style="left:64px;top:1840px;color:#cfd8e6;font-size:15px">Acme Studio. Demo page, not a real product.</div>
+</div>
+</body></html>

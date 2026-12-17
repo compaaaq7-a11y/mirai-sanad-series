@@ -1,0 +1,255 @@
+import assert from 'node:assert/strict';
+import { cp, readFile, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const clean = ['test-card.png', 'control.png'];
+const splitClip = (c) => ({id:c.id, src:c.src, at:c.at ?? 0, time:c.time});
+
+export async function checkLightTheme(page) {
+  const light = (rgb) => /^rgb\((\d+), (\d+), (\d+)\)$/.exec(rgb)?.slice(1).every(v => Number(v) >= 235);
+  for (const selector of ['.topbar', '#cut-gallery', '.dock-card']) {
+    const element = page.locator(selector).first();
+    await element.waitFor({state:'visible'});
+    const color = await element.evaluate(el => getComputedStyle(el).backgroundColor);
+    assert.ok(light(color), `${selector} 必须是浅色表面，当前为 ${color}`);
+  }
+  const editor = page.frameLocator('#cut-frame');
+  const html = editor.locator('html');
+  assert.equal(await html.getAttribute('data-theme'), 'light', '内嵌原生剪辑器默认使用浅色主题');
+  assert.ok(light(await html.evaluate(() => {
+    const swatch = document.createElement('span');
+    swatch.style.color = 'var(--bg-panel)';
+    document.body.append(swatch);
+    try { return getComputedStyle(swatch).color; } finally { swatch.remove(); }
+  })), '原生剪辑器面板必须使用浅色');
+  assert.equal(await page.locator('#cut-loading').isVisible(), false, '工作台加载结束后不覆盖画布');
+}
+
+export async function checkBrowser({origin, app, project, api, evidence}) {
+  const core = join(app, '..', 'playwright-core', 'index.mjs');
+  const { chromium } = await import(pathToFileURL(core).href);
+  const browser = await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless:true});
+  try {
+    const context = await browser.newContext({viewport:{width:1512,height:960}, deviceScaleFactor:1, acceptDownloads:true, colorScheme:'dark'});
+    const page = await context.newPage();
+    page.setDefaultTimeout(15000);
+    const editor = page.frameLocator('#cut-frame');
+    const read = () => api(`/api/projects/${encodeURIComponent(project.id)}`);
+    const base = await read();
+    assert.equal(base.value.tracks.length, 2);
+    assert.equal(base.value.tracks[0].clips.length, 1);
+    const first = base.value.tracks[0].clips[0];
+    assert.deepEqual(splitClip(first), {id:'fixture-clip', src:'assets/test-card.png', at:0, time:[0,4]});
+    assert.equal(base.value.tracks[1].locked, true);
+    await mkdir(evidence, {recursive:true});
+    await page.goto(origin);
+    await page.locator('#cut-gallery').waitFor({state:'visible'});
+    assert.equal((await page.locator('#mode-cut').textContent()).trim(), '剪辑');
+    await editor.locator('[data-timeline-scope="main"] [data-block-title="test-card.png"]').waitFor({state:'visible'});
+    await checkLightTheme(page);
+    const sidebar = page.locator('#cut-gallery');
+    const cutFirst = sidebar.locator('[data-id="01"]');
+    const cutCardWidth = (await cutFirst.boundingBox()).width;
+    await page.locator('#mode-library').click();
+    assert.ok(await page.locator('#workbench-library #cut-gallery').isVisible(), '动效组件页须显示与剪辑页相同的大卡片侧栏');
+    assert.ok(!(await page.locator('#components').isVisible()), '不再显示紧凑缩略图列表');
+    assert.ok(Math.abs((await cutFirst.boundingBox()).width - cutCardWidth) <= 1, '两个模式使用同样宽度的海报卡片');
+    assert.equal(await sidebar.locator('.dock-heading h1').textContent(), '动效组件库');
+    assert.ok(await cutFirst.locator('.dock-duration').isVisible());
+    assert.ok(await cutFirst.getByRole('button', {name:'给 AI 用法'}).isVisible());
+    assert.ok(await sidebar.locator('#dock-list').evaluate(el => el.scrollHeight > el.clientHeight));
+    assert.ok(await page.locator('#stage').isVisible() && await page.locator('.inspector').isVisible());
+    const cards = await sidebar.locator('.dock-card').count();
+    const manifest = await (await page.request.get(`${origin}/catalog.json`)).json();
+    assert.deepEqual((await sidebar.locator('.dock-card').evaluateAll(nodes => nodes.map(n => n.dataset.id))).sort(), manifest.components.map(c => c.id).sort());
+    await cutFirst.locator('.dock-preview-toggle').click();
+    await page.waitForFunction(() => document.querySelector('.dock-card[data-id="01"] video')?.currentTime > .25);
+    assert.ok(await cutFirst.locator('video').evaluate(video => video.muted));
+    await cutFirst.getByRole('button', {name:'给 AI 用法'}).click();
+    const libraryPrompt = page.getByRole('dialog', {name:'给 AI 的用法'});
+    assert.match(await libraryPrompt.getByRole('textbox').inputValue(), /OrenCut 01 号组件/);
+    await page.keyboard.press('Escape');
+    const librarySearch = sidebar.getByRole('searchbox');
+    await librarySearch.fill('第 04 期');
+    assert.ok(await cutFirst.isVisible());
+    assert.ok(!(await sidebar.locator('[data-id="51"]').isVisible()));
+    await librarySearch.fill('找不到的组件');
+    await sidebar.getByText('没有匹配的组件。').waitFor({state:'visible'});
+    await librarySearch.clear();
+    await page.screenshot({path:join(evidence,'01-组件库.png'), animations:'disabled'});
+    await librarySearch.fill('滑动揭示');
+    await sidebar.locator('.dock-card[data-id="51"] .dock-detail').click();
+    await page.waitForFunction(() => document.querySelector('#video').readyState >= 2);
+    assert.match(await page.locator('#name').textContent(), /51 · .*滑动揭示/);
+    await page.locator('#title').fill('仅在独立测试工程使用的标题');
+    assert.ok(await page.locator('#preview').isVisible(), '组件设置仍能更新中间预览');
+    const picked = page.url();
+    await page.locator('#mode-cut').click();
+    assert.equal(await page.locator('#mode-cut').getAttribute('aria-pressed'), 'true');
+    const cutUrl = new URL(picked);
+    cutUrl.hash = 'cut';
+    assert.equal(page.url(), cutUrl.href);
+    assert.equal(context.pages().length, 1);
+    const stage = editor.locator('[data-timeline-scope="main"]');
+    const clip = stage.locator(`[data-block-title="${clean[0]}"]`);
+    const locked = stage.locator(`[data-block-title="${clean[1]}"]`);
+    await clip.waitFor({state:'visible',timeout:30000});
+    await locked.waitFor({state:'visible'});
+    await sidebar.waitFor({state:'visible'});
+    const sidebarBounds = await sidebar.boundingBox();
+    const editorBounds = await page.locator('#cut-frame').boundingBox();
+    assert.ok(sidebarBounds.x + sidebarBounds.width <= editorBounds.x + 1, '动效组件库必须在剪辑器左侧');
+    assert.ok(editorBounds.width > 1000 && editorBounds.height > 700, '原生时间线仍须有可用空间');
+    const galleryCards = sidebar.locator('.dock-card');
+    await galleryCards.nth(cards-1).waitFor({state:'attached'});
+    assert.equal(await galleryCards.count(), cards, '默认显示全量原始画廊卡片');
+    assert.deepEqual((await galleryCards.evaluateAll(nodes => nodes.slice(0,6).map(n => n.dataset.id))), ['01','02','03','04','23','05']);
+    const one = galleryCards.nth(0);
+    const two = galleryCards.nth(1);
+    const firstCard = await one.boundingBox();
+    const secondCard = await two.boundingBox();
+    assert.equal(firstCard.x, secondCard.x);
+    assert.ok(firstCard.y + firstCard.height < secondCard.y, '画廊须为单列大海报卡片');
+    assert.ok(await sidebar.locator('#dock-list').evaluate(el => el.scrollHeight > el.clientHeight));
+    await one.locator('img').waitFor({state:'visible'});
+    await page.waitForFunction(() => document.querySelector('.dock-card[data-id="01"] img')?.naturalWidth > 100);
+    assert.ok(await one.locator('.dock-play').isVisible());
+    assert.match(await one.locator('.dock-duration').textContent(), /6\.2 秒/);
+    assert.match(await one.locator('.dock-meta').textContent(), /第 04 期/);
+    await one.locator('.dock-preview-toggle').click();
+    const preview = one.locator('video');
+    await preview.waitFor({state:'visible'});
+    await page.waitForFunction(() => document.querySelector('.dock-card[data-id="01"] video')?.currentTime > 0.25);
+    assert.equal(await preview.evaluate(video => video.muted), true);
+    assert.match(await preview.evaluate(video => video.currentSrc), /\/previews\/01\.mp4$/);
+    assert.ok(await two.locator('img').isVisible(), '相邻卡片须保留自己的海报');
+    assert.ok(await clip.isVisible(), '预览时 Cut 时间线仍在可见区');
+    await page.screenshot({path:join(evidence,'03-左列卡片内播放.png'), animations:'disabled'});
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], {origin});
+    const help = one.getByRole('button', {name:'给 AI 用法'});
+    await help.waitFor({state:'visible', timeout:4500});
+    const helpBounds = await help.boundingBox();
+    const cardBounds = await one.boundingBox();
+    assert.ok(helpBounds.x+helpBounds.width > cardBounds.x+cardBounds.width-20 && helpBounds.y+helpBounds.height > cardBounds.y+cardBounds.height-18, '用法按钮必须在卡片右下角');
+    await help.click();
+    const instructions = page.getByRole('dialog', {name:'给 AI 的用法'});
+    await instructions.waitFor({state:'visible'});
+    const suggested = instructions.getByRole('textbox', {name:'给 AI 的提示词'});
+    assert.match(await suggested.inputValue(), /OrenCut 01 号组件/);
+    assert.match(await suggested.inputValue(), /斜向缩略图墙/);
+    assert.match(await suggested.inputValue(), /我希望的效果/);
+    assert.match(await suggested.inputValue(), /单组件 ZIP：https:\/\/github\.com\/OrenFang\/orencut\/releases\/download\/studio-v0\.2\.0\/orencut-01\.zip/);
+    const editedPrompt = (await suggested.inputValue()).replace(/我希望的效果：[^\n]*/, '我希望的效果：标题逐字落下，然后向左挪半个画幅。');
+    await suggested.fill(editedPrompt);
+    await instructions.getByRole('button', {name:'复制'}).click();
+    await instructions.getByRole('status').getByText('已复制').waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), editedPrompt);
+    await page.screenshot({path:join(evidence,'04-复制给AI.png'), animations:'disabled'});
+    await page.keyboard.press('Escape');
+    await instructions.waitFor({state:'hidden'});
+    assert.equal(await preview.evaluate(video => video.paused), false, '用法按钮不能切换卡片播放状态');
+    assert.deepEqual((await read()).value.tracks, base.value.tracks, '复制提示词不能修改时间线');
+    const searchForCopy = sidebar.getByRole('searchbox');
+    await searchForCopy.fill('玻璃胶囊听写');
+    await sidebar.locator('.dock-card[data-id="45"]').getByRole('button', {name:'给 AI 用法'}).click();
+    const groupZip = (await suggested.inputValue()).match(/单组件 ZIP：(.*)/);
+    if (groupZip?.[1].endsWith('/downloads/orencut-45.zip')) {
+      assert.equal((await page.request.head(groupZip[1])).status(), 200);
+    } else {
+      assert.match(groupZip?.[1] || '', /^https:\/\/github\.com\/OrenFang\/orencut\/releases\/download\/[\w.-]+\/orencut-45\.zip$/);
+    }
+    await page.keyboard.press('Escape');
+    await searchForCopy.clear();
+    await one.locator('.dock-preview-toggle').click();
+    await preview.waitFor({state:'visible'});
+    await one.locator('.dock-preview-toggle').click();
+    assert.ok(await preview.evaluate(video => video.paused));
+    const playhead = stage.getByRole('slider',{name:'Drag the playhead'});
+    await playhead.waitFor({state:'visible'});
+    await playhead.focus();
+    await playhead.press('Home');
+    await playhead.press('Shift+ArrowRight');
+    await playhead.press('Shift+ArrowRight');
+    assert.equal(await playhead.getAttribute('aria-valuenow'), '2000');
+    await clip.click({button:'right'});
+    await editor.locator('#ctxmenu-split').click();
+    await clip.nth(1).waitFor({state:'visible'});
+    let updated;
+    for (let i=0; i<40; i++) {
+      updated = await read();
+      if (updated.value.tracks[0].clips.length === 2 && updated.rev !== base.rev) break;
+      await new Promise(r => setTimeout(r,150));
+    }
+    assert.notEqual(updated.rev, base.rev, 'Cut 必须产生原生文档的新修订');
+    const clips = updated.value.tracks[0].clips.map(splitClip);
+    assert.deepEqual(clips, [
+      {id:'fixture-clip', src:first.src, at:0, time:[0,2]},
+      {id:'fixture-clip-b', src:first.src, at:2, time:[2,4]},
+    ]);
+    assert.deepEqual(updated.value.tracks[1], base.value.tracks[1], '锁定轨不得改变');
+    const saved = await readFile(join(project.path,'film.html'),'utf8');
+    assert.match(saved, /fixture-clip-b/);
+    await page.locator('#mode-library').click();
+    assert.equal(await librarySearch.inputValue(), '滑动揭示');
+    assert.equal(await sidebar.locator('.dock-card[data-id="51"] .dock-detail').getAttribute('aria-current'), 'true');
+    assert.equal(await page.locator('#title').inputValue(), '仅在独立测试工程使用的标题');
+    await page.locator('#mode-cut').click();
+    await clip.nth(1).waitFor({state:'visible'});
+    const beforeBrand = await page.evaluate(() => ({href:location.href, timeOrigin:performance.timeOrigin}));
+    const nativeFrame = page.frames().find(f => new URL(f.url()).pathname === `/projects/${project.id}`);
+    assert.ok(nativeFrame, '应找到正在使用的原生剪辑器');
+    const nativeBeforeBrand = await nativeFrame.evaluate(() => ({timeOrigin:performance.timeOrigin}));
+    const playheadBeforeBrand = await playhead.getAttribute('aria-valuenow');
+    await page.locator('.topbar .brand').click();
+    assert.equal(page.url(), beforeBrand.href, '点击左上角 OrenCut 不应离开当前页面或丢掉组件选择');
+    assert.equal(await page.evaluate(() => performance.timeOrigin), beforeBrand.timeOrigin, '点击品牌不应刷新外层页面');
+    assert.equal(await nativeFrame.evaluate(() => performance.timeOrigin), nativeBeforeBrand.timeOrigin, '点击品牌不应重载剪辑器');
+    assert.equal(await playhead.getAttribute('aria-valuenow'), playheadBeforeBrand, '点击品牌不应重置播放头');
+    await page.reload();
+    await clip.nth(1).waitFor({state:'visible'});
+    await checkLightTheme(page);
+    assert.equal(await clip.count(), 2);
+    assert.equal(await locked.count(), 1);
+    assert.equal(context.pages().length, 1);
+    assert.equal(await page.locator('#cut-frame').getAttribute('src'), `/_workbench/open?project=${project.id}`);
+    assert.ok(!page.url().includes('key='));
+    assert.deepEqual((await read()).value, updated.value);
+    await page.screenshot({path:join(evidence,'02-同页剪辑.png'), animations:'disabled'});
+    const secondPath = join(project.path, '..', '我的剪辑');
+    await mkdir(secondPath, {recursive:true});
+    await writeFile(join(secondPath, 'film.html'), saved);
+    await cp(join(project.path, 'assets'), join(secondPath, 'assets'), {recursive:true});
+    const {project:second} = await api('/api/projects', 'POST', {path:secondPath});
+    const projectRoute = `/projects/${second.id}`;
+    await editor.locator('[data-project-title-name]').click();
+    await editor.getByRole('button',{name:'All projects…'}).click();
+    await editor.getByText(second.name, {exact:true}).dblclick();
+    await page.waitForFunction(id => sessionStorage.getItem('orencut.cut.project') === id, second.id);
+    assert.equal(page.frames().some(f => new URL(f.url()).pathname === projectRoute), true, '通过原生项目切换进入另一个工程');
+    await clip.nth(1).waitFor({state:'visible'});
+    await page.locator('#mode-library').click();
+    await page.locator('.topbar .brand').click();
+    assert.equal(page.frames().some(f => new URL(f.url()).pathname === projectRoute), true, '品牌按钮返回当前剪辑，而不是试剪工程');
+    // If another tab opens the demo, the currently editing tab should still restore its own project.
+    await api(`/api/projects/${project.id}/opened`, 'POST', {});
+    const secondSaved = await api(`/api/projects/${second.id}`);
+    await page.reload();
+    assert.equal(await page.locator('#cut-frame').getAttribute('src'), `/_workbench/open?project=${second.id}`);
+    await clip.nth(1).waitFor({state:'visible'});
+    assert.equal(page.frames().some(f => new URL(f.url()).pathname === projectRoute), true, '刷新应回到该标签页的原项目，而不是最近在别处打开的试剪工程');
+    assert.deepEqual((await api(`/api/projects/${second.id}`)).value, secondSaved.value);
+    assert.equal(await readFile(join(secondPath, 'film.html'), 'utf8'), saved);
+    await api(`/api/projects/${project.id}/opened`, 'POST', {});
+    const anotherTab = await context.newPage();
+    await anotherTab.goto(origin);
+    await anotherTab.frameLocator('#cut-frame').locator('[data-block-title="test-card.png"]').nth(1).waitFor({state:'visible'});
+    assert.equal(anotherTab.frames().some(f => new URL(f.url()).pathname === projectRoute), true, '新标签在有真实工程时应优先继续，而非打开试剪示例');
+    await anotherTab.close();
+    const result = {browser:browser.version(), cards, topLevelTabs:context.pages().length, editor:'OpenFilm 0.5.2', initialView:'sidebar+Cut', oneColumnScroll:true,
+      inCardMutePreview:'previews/01.mp4', playheadMs:2000, brandPreservesEditor:true, projectRestoredAfterReload:true, newTabResumesRecentProject:true,
+      splitSourceRanges:clips.map(c => c.time), untouchedLockedTrack:true, savedAfterReload:true, librarySelectionRetained:true, sharedGalleryInBothModes:true};
+    await writeFile(join(evidence, 'e2e.json'), JSON.stringify(result,null,2)+'\n');
+    return result;
+  } finally { await browser.close(); }
+}

@@ -1,0 +1,4 @@
+https://github.com/Kimeur/motion-launch-videos
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

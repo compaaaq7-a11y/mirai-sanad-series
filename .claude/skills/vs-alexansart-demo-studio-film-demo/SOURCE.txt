@@ -1,0 +1,4 @@
+https://github.com/AlexAnsart/demo-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

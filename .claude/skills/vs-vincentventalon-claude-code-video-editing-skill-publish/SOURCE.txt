@@ -1,0 +1,4 @@
+https://github.com/vincentventalon/claude-code-video-editing-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

@@ -1,0 +1,4 @@
+https://github.com/suntay44/motionable
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

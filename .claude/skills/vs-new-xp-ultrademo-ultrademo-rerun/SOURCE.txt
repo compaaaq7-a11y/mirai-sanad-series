@@ -1,0 +1,4 @@
+https://github.com/new-xp/ultrademo
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: promo

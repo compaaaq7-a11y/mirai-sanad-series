@@ -1,0 +1,4 @@
+https://github.com/naive-kun/naive-video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

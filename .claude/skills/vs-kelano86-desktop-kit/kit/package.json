@@ -1,0 +1,26 @@
+{
+  "name": "desktop-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Mac desktop rebuilt in Remotion: show apps being used in a video without a screen recording.",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/desktop/entry.tsx",
+    "typecheck": "tsc --noEmit",
+    "demo": "remotion render src/desktop/entry.tsx DesktopDemo-16x9 out/desktop-demo-16x9-4k.mp4 --scale=2 --crf=16",
+    "demo:9x16": "remotion render src/desktop/entry.tsx DesktopDemo-9x16 out/desktop-demo-9x16.mp4",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.530",
+    "@remotion/fonts": "4.0.530",
+    "@remotion/studio": "4.0.530",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.530"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.2"
+  }
+}

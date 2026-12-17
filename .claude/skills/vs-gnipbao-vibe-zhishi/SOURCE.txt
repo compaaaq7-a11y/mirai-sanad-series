@@ -1,0 +1,4 @@
+https://github.com/gnipbao/vibe-zhishi
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

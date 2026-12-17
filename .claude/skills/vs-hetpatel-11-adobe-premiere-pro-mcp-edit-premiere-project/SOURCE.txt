@@ -1,0 +1,4 @@
+https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

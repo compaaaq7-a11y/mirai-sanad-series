@@ -1,0 +1,4 @@
+https://github.com/SerenaMugua/news-documentary-video-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: general

@@ -1,0 +1,4 @@
+https://github.com/kodlaciz/yumurta-stili
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

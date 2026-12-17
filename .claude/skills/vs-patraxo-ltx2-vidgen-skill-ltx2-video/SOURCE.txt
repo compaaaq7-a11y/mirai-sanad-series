@@ -1,0 +1,4 @@
+https://github.com/patraxo/ltx2-vidgen-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: general

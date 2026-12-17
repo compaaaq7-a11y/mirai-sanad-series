@@ -1,0 +1,4 @@
+https://github.com/erickirmer17-lgtm/motion-director
+license: None
+security_grade (AgentSkillsHub): safe
+kind: promo

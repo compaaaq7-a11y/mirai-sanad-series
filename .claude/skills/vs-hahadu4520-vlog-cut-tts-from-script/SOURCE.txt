@@ -1,0 +1,4 @@
+https://github.com/hahadu4520/vlog-cut
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

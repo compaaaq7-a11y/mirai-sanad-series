@@ -1,0 +1,4 @@
+https://github.com/ryanmhildan/cartoon-3d-shorts
+license: None
+security_grade (AgentSkillsHub): safe
+kind: explainer

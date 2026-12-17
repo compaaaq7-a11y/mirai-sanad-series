@@ -1,0 +1,4 @@
+https://github.com/cumalibilgic/cinematic-3d-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

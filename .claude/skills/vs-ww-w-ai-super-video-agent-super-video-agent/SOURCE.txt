@@ -1,0 +1,4 @@
+https://github.com/ww-w-ai/super-video-agent
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

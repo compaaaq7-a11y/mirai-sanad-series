@@ -1,0 +1,4 @@
+https://github.com/rocketmandrey/stickman-director
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

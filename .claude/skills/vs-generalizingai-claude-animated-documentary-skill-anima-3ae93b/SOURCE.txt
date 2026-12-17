@@ -1,0 +1,4 @@
+https://github.com/generalizingai/claude-animated-documentary-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

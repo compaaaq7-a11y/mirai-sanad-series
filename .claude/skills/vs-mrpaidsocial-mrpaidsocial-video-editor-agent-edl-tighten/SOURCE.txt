@@ -1,0 +1,4 @@
+https://github.com/mrpaidsocial/mrpaidsocial-video-editor-agent
+license: None
+security_grade (AgentSkillsHub): safe
+kind: editing

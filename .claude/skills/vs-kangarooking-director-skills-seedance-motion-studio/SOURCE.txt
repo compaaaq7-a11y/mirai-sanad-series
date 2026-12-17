@@ -1,0 +1,4 @@
+https://github.com/kangarooking/director-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

@@ -1,0 +1,4 @@
+https://github.com/qingyunAGI/qingyun-cine-skill
+license: None
+security_grade (AgentSkillsHub): safe
+kind: editing

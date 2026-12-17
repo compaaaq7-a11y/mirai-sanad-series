@@ -1,0 +1,4 @@
+https://github.com/tugrawork-creator/saas-motion-kit
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

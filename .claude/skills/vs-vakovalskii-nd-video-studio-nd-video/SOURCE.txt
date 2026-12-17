@@ -1,0 +1,4 @@
+https://github.com/vakovalskii/nd-video-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

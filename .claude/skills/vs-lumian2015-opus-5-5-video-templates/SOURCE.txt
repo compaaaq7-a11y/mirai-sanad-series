@@ -1,0 +1,4 @@
+https://github.com/lumian2015/opus-5-5-video-templates
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

@@ -1,0 +1,4 @@
+https://github.com/Nealsun1993/talk-workbench
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

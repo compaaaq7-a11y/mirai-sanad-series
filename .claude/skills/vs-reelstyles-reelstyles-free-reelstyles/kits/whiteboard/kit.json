@@ -1,0 +1,170 @@
+{
+  "id": "whiteboard",
+  "name": "Whiteboard explainer",
+  "version": "1.1.0",
+  "description": "An explainer drawn live on one glossy dry-erase board: handwriting written stroke by stroke, floating markers, a magnet coin, a felt eraser and a camera that travels across the board. Ships a foley generator for the marker sounds.",
+  "family": "explainer",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "github.com/lemomo-ai/lemo-opuscar (styles/whiteboard)",
+      "licence": "MIT",
+      "what": "stroke-by-stroke single-line lettering, floating pens, magnets, eraser and travelling camera concepts; engine rewritten as classic script"
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1768,
+      "sha256": "2cc0885b94084a16b24278a38ab34b60a2779bee48102d62308fd1f8ca7d6647"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 2029,
+      "sha256": "39ec98f8cdd85605bcc78050a283daa473f5862e5e0e1fbbb8bcdcaa92a6919c"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 1671,
+      "sha256": "d6f7bd80cdcd5bba3564a70a5473ca6762b36aeb77548fac941c092d2e8b95b8"
+    },
+    {
+      "path": "LICENSES/MIT-lemo-opuscar.txt",
+      "bytes": 1064,
+      "sha256": "14c9ff6f14bfb2391e74fedb01c256891d2a3bba1c2acf5789901bdf77e54e33"
+    },
+    {
+      "path": "LICENSES/OFL-ArchitectsDaughter.txt",
+      "bytes": 4362,
+      "sha256": "0e441ae9f18ad0c294cc5b6ae3974c2db1614cab220598578b1b58c4cc334485"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 6639,
+      "sha256": "c5e38490f3290ca5f98b92816cb5c24b072a6710194c86b3478ac1e9aaa99da5"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 13923,
+      "sha256": "58b73c7aebff0000acbffea32664f02bd80b1010819c210820f0f562c5500819"
+    },
+    {
+      "path": "engine/look.js",
+      "bytes": 11404,
+      "sha256": "a57bd9fbbecf39500c2b45b6873eb75513b03490e04d5e6e24e0c06676aac2c5"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/wb.js",
+      "bytes": 38787,
+      "sha256": "892c6314efb23f72a0cc021b9e021857fe213d75fa18a13680856e368f1e8695"
+    },
+    {
+      "path": "film.js",
+      "bytes": 13997,
+      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
+    },
+    {
+      "path": "fonts/ArchitectsDaughter-Regular.ttf",
+      "bytes": 43352,
+      "sha256": "6159718a08898e34bc1cb7354086141a5f9a70b73e54dbec27ead0d59a697359"
+    },
+    {
+      "path": "fonts/ems-tech.js",
+      "bytes": 25287,
+      "sha256": "2c94ca83d3053bf24fa3122d135dc5c0fc9115832cb5d868be8b9c2a557ce3e3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2108,
+      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
+    },
+    {
+      "path": "samples/whiteboard-example.mp4",
+      "bytes": 12148959,
+      "sha256": "3c8b09e77d8565bcf8ca339c9160332a04fb942de897f0ec8f0e880aaac9a255"
+    },
+    {
+      "path": "sets/sets.js",
+      "bytes": 14217,
+      "sha256": "f33a528fc4e28c519e081f87df08e316d273a929c8a9a8e17adb3b4afd1d2dd5"
+    },
+    {
+      "path": "templates/film-look.js",
+      "bytes": 5678,
+      "sha256": "d6a823822322029c3340162dd53131712638b2f98b9271e479cb6580148e7ddb"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 14298,
+      "sha256": "fdff38121bf38498cc9100180d860351fe8aca216834dab6b93c0897b568575f"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 3290,
+      "sha256": "f3a7f227fbe600795b91637fe324d0b2ad3fed482d516978b5abbbc3834701aa"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1258,
+      "sha256": "d09042400c4937ae8229d13ac4904ed213cf7c9cd6b1a23c24e423dc638bbcb7"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1460,
+      "sha256": "f57aaf13d54c1906bad86fd16152d44cd460bf8482b4f365854b13bf26914c03"
+    },
+    {
+      "path": "tools/foley.mjs",
+      "bytes": 5058,
+      "sha256": "b15ccb0b5dab15a34556b08260766fa1d5117f29ab12777080e28a9f47400415"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 13997,
+      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2108,
+      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
+    }
+  ],
+  "example_video": "samples/whiteboard-example.mp4"
+}

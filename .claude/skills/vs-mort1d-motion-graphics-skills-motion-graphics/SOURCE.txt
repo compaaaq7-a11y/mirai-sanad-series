@@ -1,0 +1,4 @@
+https://github.com/Mort1d/motion-graphics-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

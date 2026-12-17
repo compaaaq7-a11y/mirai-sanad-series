@@ -1,0 +1,4 @@
+https://github.com/renthelautomations/app-launch-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

@@ -1,0 +1,4 @@
+https://github.com/reedodev/explainer-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

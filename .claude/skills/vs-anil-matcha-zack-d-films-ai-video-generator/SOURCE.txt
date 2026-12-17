@@ -1,0 +1,4 @@
+https://github.com/Anil-matcha/zack-d-films-ai-video-generator
+license: None
+security_grade (AgentSkillsHub): safe
+kind: explainer

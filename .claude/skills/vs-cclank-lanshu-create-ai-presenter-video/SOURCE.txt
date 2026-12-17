@@ -1,0 +1,4 @@
+https://github.com/cclank/lanshu-create-ai-presenter-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: avatar

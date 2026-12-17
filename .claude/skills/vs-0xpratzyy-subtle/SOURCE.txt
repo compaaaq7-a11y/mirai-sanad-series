@@ -1,0 +1,4 @@
+https://github.com/0xpratzyy/subtle
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

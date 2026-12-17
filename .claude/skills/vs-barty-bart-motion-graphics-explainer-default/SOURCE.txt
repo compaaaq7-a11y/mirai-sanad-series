@@ -1,0 +1,4 @@
+https://github.com/Barty-Bart/motion-graphics
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

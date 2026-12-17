@@ -1,0 +1,4 @@
+https://github.com/aisnote/kairoframe
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: general

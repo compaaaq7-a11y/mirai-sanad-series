@@ -1,0 +1,4 @@
+https://github.com/lintsinghua/paint-mv-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: music

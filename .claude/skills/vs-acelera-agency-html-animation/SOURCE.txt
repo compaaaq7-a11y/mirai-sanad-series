@@ -1,0 +1,4 @@
+https://github.com/acelera-agency/html-animation
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

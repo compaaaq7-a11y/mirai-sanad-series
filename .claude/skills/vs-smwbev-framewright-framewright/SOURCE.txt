@@ -1,0 +1,4 @@
+https://github.com/smwbev/framewright
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

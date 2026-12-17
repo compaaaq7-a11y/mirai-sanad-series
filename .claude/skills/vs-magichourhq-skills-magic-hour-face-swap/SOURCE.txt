@@ -1,0 +1,4 @@
+https://github.com/magichourhq/skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

@@ -1,0 +1,4 @@
+https://github.com/abdullohazis/inimotion-lyrics
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: music

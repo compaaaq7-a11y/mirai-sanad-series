@@ -1,0 +1,170 @@
+{
+  "id": "stick-metaphor",
+  "name": "Stick-figure metaphor Short",
+  "version": "1.0.0",
+  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question.",
+  "family": "stick",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "genre: stick-figure metaphor Shorts (no channel assets)",
+      "licence": "ideas only",
+      "what": "motion grammar and beat structure of the genre; all characters, palette, type and code are original"
+    }
+  ],
+  "example_video": "samples/stick-metaphor-example.mp4",
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1179,
+      "sha256": "50f8d03170e0d4f74a4a3c65ef06ffb370ffe3f73827b696cc43962fad394f5e"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 1092,
+      "sha256": "2154b1518de79894e5b332115f9a614a46c2bd3113c2ebe1240bc1838505651c"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 425,
+      "sha256": "14194a1cb9cda5dc37c10f6f3f578a5483e967e888283c13852762dcacbd25b8"
+    },
+    {
+      "path": "LICENSES/Inter-OFL-1.1.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 708,
+      "sha256": "f81431826bb4afed84752d3bad4a8e1afe1f2d19ba5eb8897d60e1f1647c2d9b"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 7162,
+      "sha256": "0ae9345564847685ec4db992b8f687ceee4cfc47087f397e8e1cc66166ce6eb6"
+    },
+    {
+      "path": "characters/stick.js",
+      "bytes": 16823,
+      "sha256": "fe16d703e9f3fbded54a58858ec229db0ed0ef936cbdf517d7e84073725f4c7f"
+    },
+    {
+      "path": "engine/look.js",
+      "bytes": 17940,
+      "sha256": "2e237b95ea451d29db21b249f23808336e88ca2b616727261067f2d8d1d25d05"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 10589,
+      "sha256": "8768ab39476a2711940fd6bed3e1cdfa8b1ae553aed8e8a7854776273b7f9377"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "fonts/Inter-500.woff2",
+      "bytes": 24272,
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+    },
+    {
+      "path": "fonts/Inter-800.woff2",
+      "bytes": 24400,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    {
+      "path": "fonts/fonts.css",
+      "bytes": 357,
+      "sha256": "5f954a1b3141b8f0b0e8d96e93aa69a90157c530408f88c321a255ab7481c106"
+    },
+    {
+      "path": "fonts/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "sets/metaphors-v.js",
+      "bytes": 6637,
+      "sha256": "cef3bdda15f3234ef88dbdfbacbc4e0070e4730a735ab074ca41a0b45ac296c7"
+    },
+    {
+      "path": "sets/metaphors.js",
+      "bytes": 13857,
+      "sha256": "0c0029c22e2161a21acc3fcad1de6631245dbf762c941f85aa04bb64145552e3"
+    },
+    {
+      "path": "sets/props.js",
+      "bytes": 6109,
+      "sha256": "0ab6ac10cf744739136ba44d2ebf0458500dcc852e8e50dc92f56243266d194e"
+    },
+    {
+      "path": "sets/scenes.js",
+      "bytes": 18527,
+      "sha256": "244530ea1f60b6f519214c500ab74093f87c2a6657bb25b4446a210fc6f57619"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 4201,
+      "sha256": "f97643c9654bf3f83e3fd25f5d01033679e75d6c112577e465557a04b96a9707"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 1772,
+      "sha256": "851cd569644f3ed7ae9b2ef34459b310ff8f48d9fb44cca38d9f0657f446b253"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1481,
+      "sha256": "55eaf6e68123562946c5763b53e4014f566292ee311d2412dea1119b3ffca453"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1608,
+      "sha256": "7f0d5b25f565edf0c775dbdd6e14d8104dd7d163ac7d778adc5e95380a10e35e"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8698,
+      "sha256": "6544eeae5b6901c465aa36abd37f60efd931b5a3438dfe64efef6b4dd598cdff"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 1961,
+      "sha256": "194cec502ea75cd9cfe0f35897e0d8692ee36717afac75fd0d5f9f258e4ed869"
+    }
+  ]
+}

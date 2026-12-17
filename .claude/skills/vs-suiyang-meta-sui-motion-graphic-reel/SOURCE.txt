@@ -1,0 +1,4 @@
+https://github.com/suiyang-meta/sui-motion-graphic-reel
+license: CC-BY-4.0
+security_grade (AgentSkillsHub): safe
+kind: shorts

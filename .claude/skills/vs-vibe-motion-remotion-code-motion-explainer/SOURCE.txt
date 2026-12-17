@@ -1,0 +1,4 @@
+https://github.com/vibe-motion/remotion-code-motion-explainer
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

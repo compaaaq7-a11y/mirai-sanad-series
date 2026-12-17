@@ -1,0 +1,4 @@
+https://github.com/mromidev/claude-blender-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

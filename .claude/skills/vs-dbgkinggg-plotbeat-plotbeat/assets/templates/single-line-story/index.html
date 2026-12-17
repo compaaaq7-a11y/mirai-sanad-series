@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>Plotbeat — Single-line Story</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./generated/data.js"></script>
+    <script src="./runtime/plotbeat-styles.js"></script>
+    <script src="./runtime/plotbeat-data.js"></script>
+    <style>
+      :root {
+        --bg: #070c0f;
+        --fg: #f1f4f3;
+        --muted: #8b9299;
+        --grid: #1b2528;
+        --accent: #74d000;
+        --accent-soft: #8be21a;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Inter, sans-serif;
+      }
+
+      #root, .clip, .scene-fill, #live-frame {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .scene-fill { background: var(--bg); }
+
+      #live-frame, #finale-lockup { transform-origin: 50% 50%; }
+
+      #transition-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .transition-panel {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        height: 542px;
+      }
+
+      #transition-top {
+        top: 0;
+        background: linear-gradient(180deg, #0a1114 0%, #070c0f 100%);
+      }
+      #transition-bottom {
+        bottom: 0;
+        background: linear-gradient(0deg, #0a1114 0%, #070c0f 100%);
+        transform: translateY(0);
+      }
+      #transition-seam {
+        position: absolute;
+        left: 340px;
+        top: 539px;
+        width: 1240px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(116, 208, 0, 0), #74d000 18%, #b2ff4d 50%, #74d000 82%, rgba(116, 208, 0, 0));
+        box-shadow: 0 0 22px rgba(116, 208, 0, 0.54);
+        opacity: 0;
+        transform: scaleX(0.34);
+      }
+
+      #ambient-glow {
+        position: absolute;
+        left: 470px;
+        top: 125px;
+        width: 930px;
+        height: 870px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(116, 208, 0, 0.22) 0%, rgba(64, 119, 0, 0.1) 38%, rgba(7, 12, 15, 0) 72%);
+        opacity: 0.18;
+      }
+
+      #chart-title {
+        position: absolute;
+        top: 48px;
+        left: 210px;
+        width: 1500px;
+        text-align: center;
+        font-size: 58px;
+        font-weight: 800;
+        font-style: italic;
+        line-height: 1.08;
+        letter-spacing: 0.015em;
+        white-space: nowrap;
+      }
+
+      #chart-title-accent { color: var(--accent); }
+
+      #live-readout {
+        position: absolute;
+        z-index: 4;
+        top: 142px;
+        right: 78px;
+        width: 430px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #live-baseline {
+        display: block;
+        color: var(--muted);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .live-value-row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 12px;
+        margin-top: 8px;
+        color: var(--accent);
+        filter: drop-shadow(0 0 14px rgba(116, 208, 0, 0.34));
+      }
+
+      #live-value {
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+      }
+
+      #live-unit { font-size: 34px; font-weight: 800; }
+      #live-change { display: block; margin-top: 12px; color: var(--accent); font-size: 29px; font-weight: 800; }
+      #live-date { display: block; margin-top: 12px; color: var(--muted); font-size: 26px; font-weight: 600; letter-spacing: 0.12em; }
+
+      #chart-layer {
+        position: absolute;
+        left: 42px;
+        top: 302px;
+        width: 1810px;
+        height: 690px;
+      }
+
+      #chart-svg { display: block; width: 1810px; height: 690px; overflow: visible; }
+      .grid-row line { stroke: var(--grid); stroke-width: 2; }
+      .grid-row text, .x-label {
+        fill: var(--muted);
+        font-size: 22px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #series-area { fill: url(#area-gradient); }
+      #series-glow {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 18;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.18;
+        filter: blur(5px);
+      }
+
+      #series-line {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #series-endpoint-halo { fill: var(--accent); opacity: 0.28; filter: blur(4px); }
+      #series-endpoint { fill: var(--accent); stroke: var(--accent-soft); stroke-width: 4; }
+      #series-endpoint-label {
+        fill: var(--fg);
+        font-size: 34px;
+        font-weight: 900;
+        paint-order: stroke;
+        stroke: var(--bg);
+        stroke-width: 8px;
+        stroke-linejoin: round;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .date-chip { fill: var(--accent); }
+      #x-date-end { fill: #071006; font-size: 23px; font-weight: 900; }
+
+      #chart-source {
+        position: absolute;
+        left: 270px;
+        bottom: 24px;
+        width: 1180px;
+        color: #747c82;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.025em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .footer-mark {
+        position: absolute;
+        right: 76px;
+        bottom: 22px;
+        color: var(--muted);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      #finale-lockup {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 42px;
+        background: rgba(7, 12, 15, 0.7);
+        text-align: center;
+        opacity: 0;
+        transform: translateY(36px);
+        font-variant-numeric: tabular-nums;
+      }
+
+      #finale-lead {
+        color: var(--muted);
+        font-size: 35px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      #finale-value {
+        margin-top: 46px;
+        color: var(--accent);
+        font-size: 132px;
+        font-weight: 900;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        filter: drop-shadow(0 0 22px rgba(116, 208, 0, 0.34));
+      }
+
+      .finale-change-row {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        margin-top: 48px;
+        font-size: 35px;
+        font-weight: 800;
+      }
+
+      #finale-change { font-size: 42px; }
+      #finale-date, #finale-peak { margin-top: 24px; color: var(--muted); font-size: 26px; font-weight: 600; letter-spacing: 0.06em; }
+      #finale-peak { margin-top: 14px; }
+
+      #finale-sweep {
+        position: absolute;
+        left: 470px;
+        top: 536px;
+        width: 980px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(116, 208, 0, 0), rgba(116, 208, 0, 0.9) 50%, rgba(116, 208, 0, 0));
+        box-shadow: 0 0 22px rgba(116, 208, 0, 0.38);
+        opacity: 0;
+        transform: scaleX(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-qbnw" id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-10lv" id="data-story" class="clip" data-start="0" data-duration="18" data-track-index="1">
+        <div data-hf-id="hf-apxe" class="scene-fill"></div>
+        <div data-hf-id="hf-mbtz" id="live-frame" data-layout-allow-overflow="">
+          <div data-hf-id="hf-7ipi" id="ambient-glow" data-layout-ignore=""></div>
+
+          <h1 data-hf-id="hf-x7g8" id="chart-title">
+            <span data-hf-id="hf-dsxx" id="chart-title-prefix" data-layout-allow-occlusion="">What if this signal kept compounding?</span><span data-hf-id="hf-n1oi" id="chart-title-accent" data-layout-allow-occlusion=""></span><span data-hf-id="hf-f0vf" id="chart-title-suffix" data-layout-allow-occlusion=""></span>
+          </h1>
+
+          <aside data-hf-id="hf-ls4l" id="live-readout">
+            <span data-hf-id="hf-jrn6" id="live-baseline" data-layout-allow-occlusion="">Current observed value</span>
+            <div data-hf-id="hf-wzoh" class="live-value-row">
+              <strong data-hf-id="hf-uybu" id="live-value">18.4</strong>
+              <span data-hf-id="hf-fryt" id="live-unit">index</span>
+            </div>
+            <strong data-hf-id="hf-8d6u" id="live-change">+0.0%</strong>
+            <time data-hf-id="hf-5iko" id="live-date">Jan 2021</time>
+          </aside>
+
+          <main data-hf-id="hf-3wnv" id="chart-layer">
+            <svg data-hf-id="hf-byql" id="chart-svg" viewBox="0 0 1810 690" width="1810" height="690" aria-label="Animated single-series line chart">
+              <defs data-hf-id="hf-mh0t">
+                <lineargradient data-hf-id="hf-ar8w" id="area-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop data-hf-id="hf-4o4h" offset="0%" stop-color="#74d000" stop-opacity="0.24" />
+                  <stop data-hf-id="hf-u308" offset="65%" stop-color="#74d000" stop-opacity="0.08" />
+                  <stop data-hf-id="hf-i8go" offset="100%" stop-color="#74d000" stop-opacity="0" />
+                </lineargradient>
+              </defs>
+              <g data-hf-id="hf-nppp" class="grid-row"><line data-hf-id="hf-dj11" x1="110" x2="1590" y1="70" y2="70" /><text data-hf-id="hf-h2cn" x="88" y="77" text-anchor="end">0.0</text></g>
+              <g data-hf-id="hf-elk1" class="grid-row"><line data-hf-id="hf-jzrh" x1="110" x2="1590" y1="207.5" y2="207.5" /><text data-hf-id="hf-bli1" x="88" y="214.5" text-anchor="end">0.0</text></g>
+              <g data-hf-id="hf-fsh4" class="grid-row"><line data-hf-id="hf-rx6t" x1="110" x2="1590" y1="345" y2="345" /><text data-hf-id="hf-0mbd" x="88" y="352" text-anchor="end">0.0</text></g>
+              <g data-hf-id="hf-fe63" class="grid-row"><line data-hf-id="hf-1z03" x1="110" x2="1590" y1="482.5" y2="482.5" /><text data-hf-id="hf-f7l9" x="88" y="489.5" text-anchor="end">0.0</text></g>
+              <g data-hf-id="hf-demy" class="grid-row"><line data-hf-id="hf-qfd5" x1="110" x2="1590" y1="620" y2="620" /><text data-hf-id="hf-3dum" x="88" y="627" text-anchor="end">0.0</text></g>
+              <path data-hf-id="hf-z4mi" id="series-area" d="M 110 620 L 110 620 Z" />
+              <path data-hf-id="hf-dhis" id="series-glow" d="M 110 345" />
+              <path data-hf-id="hf-cxbh" id="series-line" d="M 110 345" />
+              <circle data-hf-id="hf-xn6z" id="series-endpoint-halo" cx="110" cy="345" r="18" />
+              <circle data-hf-id="hf-xnb6" id="series-endpoint" cx="110" cy="345" r="9" />
+              <text data-hf-id="hf-treq" id="series-endpoint-label" x="138" y="357">18.4 index</text>
+              <text data-hf-id="hf-shcl" id="x-date-start" class="x-label" x="110" y="670" text-anchor="start">Jan 2021</text>
+              <text data-hf-id="hf-5jwi" id="x-date-mid" class="x-label" x="850" y="670" text-anchor="middle">Jan 2022</text>
+              <g data-hf-id="hf-ffsd" id="x-date-chip">
+                <rect data-hf-id="hf-pga3" class="date-chip" x="1450" y="638" width="140" height="42" rx="8" />
+                <text data-hf-id="hf-o54k" id="x-date-end" x="1520" y="667" text-anchor="middle">Dec 2023</text>
+              </g>
+            </svg>
+          </main>
+
+          <p data-hf-id="hf-1vf8" id="chart-source">Data: User-supplied dataset</p>
+          <span data-hf-id="hf-bsfv" class="footer-mark">Plotbeat · For HyperFrames</span>
+        </div>
+
+        <div data-hf-id="hf-k2dm" id="finale-lockup" data-layout-allow-occlusion="" data-layout-allow-overflow="">
+          <div data-hf-id="hf-07fq" id="finale-sweep" data-layout-ignore=""></div>
+          <p data-hf-id="hf-c4ey" id="finale-lead">The first observation became</p>
+          <strong data-hf-id="hf-orrs" id="finale-value">101.8 index</strong>
+          <div data-hf-id="hf-y1qp" class="finale-change-row"><span data-hf-id="hf-4xa9">Change</span><strong data-hf-id="hf-dev2" id="finale-change">+453.3%</strong></div>
+          <p data-hf-id="hf-cpk9" id="finale-date">Dec 2023 · 3 years</p>
+          <p data-hf-id="hf-nbsa" id="finale-peak">Peak Dec 2023 · 101.8 index</p>
+        </div>
+
+        <div data-hf-id="hf-xcvl" id="transition-overlay" data-layout-ignore="" aria-hidden="true">
+          <div data-hf-id="hf-3y19" id="transition-top" class="transition-panel"></div>
+          <div data-hf-id="hf-gf8l" id="transition-bottom" class="transition-panel"></div>
+          <div data-hf-id="hf-d78r" id="transition-seam"></div>
+        </div>
+      </section>
+      <audio data-hf-id="hf-bgm1" id="background-music" src="./assets/audio/upbeat-data-loop.mp3" preload="auto" data-start="0" data-duration="18" data-track-index="2" data-volume="0.56" aria-label="Upbeat electronic background music"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.PlotbeatStyles.apply(window.HF_VIDEO_SPEC.style);
+      const compositionRoot = document.getElementById("root");
+      const duration = Number(compositionRoot.dataset.duration);
+      const controller = window.HFDataViz.createSingleLineController({
+        root: document,
+        data: window.HF_DATA,
+        spec: window.HF_VIDEO_SPEC,
+        geometry: { plotLeft: 110, plotRight: 1590, plotTop: 70, plotBottom: 620, gridRows: 5 },
+      });
+      const driver = { progress: 0 };
+      const backgroundMusic = document.getElementById("background-music");
+      const tl = gsap.timeline({ paused: true });
+      tl.to(driver, {
+        progress: 1,
+        duration,
+        ease: "none",
+        onUpdate: () => controller.renderAt(driver.progress),
+      }, 0);
+      tl.fromTo(backgroundMusic, { volume: 0 }, {
+        volume: 0.56,
+        duration: 0.65,
+        ease: "power2.out",
+      }, 0);
+      tl.to(backgroundMusic, {
+        volume: 0,
+        duration: 1.1,
+        ease: "power2.in",
+      }, duration - 1.1);
+      controller.renderAt(0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

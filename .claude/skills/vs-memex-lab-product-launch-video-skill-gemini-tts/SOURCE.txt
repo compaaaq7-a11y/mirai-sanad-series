@@ -1,0 +1,4 @@
+https://github.com/memex-lab/product-launch-video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

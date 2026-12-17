@@ -1,0 +1,4 @@
+https://github.com/aiwalakapil/awk-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

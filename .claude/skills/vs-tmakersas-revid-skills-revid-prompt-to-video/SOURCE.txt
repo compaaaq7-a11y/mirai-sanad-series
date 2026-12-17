@@ -1,0 +1,4 @@
+https://github.com/tmakersas/revid-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

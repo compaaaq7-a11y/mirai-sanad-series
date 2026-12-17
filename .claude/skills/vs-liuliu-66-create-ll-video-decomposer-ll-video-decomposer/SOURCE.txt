@@ -1,0 +1,4 @@
+https://github.com/liuliu-66-create/ll-video-decomposer
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: craft

@@ -1,0 +1,4 @@
+https://github.com/feitangyuan/onetake
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

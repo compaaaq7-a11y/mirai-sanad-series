@@ -1,0 +1,4 @@
+https://github.com/puntorigen/avatar-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: avatar

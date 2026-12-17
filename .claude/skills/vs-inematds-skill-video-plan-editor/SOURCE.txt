@@ -1,0 +1,4 @@
+https://github.com/inematds/skill-video-plan-editor
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

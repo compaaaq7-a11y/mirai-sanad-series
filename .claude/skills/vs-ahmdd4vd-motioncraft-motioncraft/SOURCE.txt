@@ -1,0 +1,4 @@
+https://github.com/ahmdd4vd/MotionCraft
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

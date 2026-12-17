@@ -1,0 +1,4 @@
+https://github.com/munvard/video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

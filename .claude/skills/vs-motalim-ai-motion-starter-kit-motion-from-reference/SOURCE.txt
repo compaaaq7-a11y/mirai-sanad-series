@@ -1,0 +1,4 @@
+https://github.com/motalim-ai/motion-starter-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

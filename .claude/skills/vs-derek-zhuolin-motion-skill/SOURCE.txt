@@ -1,0 +1,4 @@
+https://github.com/derek-zhuolin/motion-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: explainer

@@ -1,0 +1,34 @@
+{
+  "name": "clayducation",
+  "version": "0.5.3",
+  "description": "Set up Clayducation, an AI video engine built on Claude Code that makes narrated teaching videos.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "clayducation": "bin/clayducation.mjs"
+  },
+  "files": [
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjietay/clayducation.git"
+  },
+  "homepage": "https://jjietay.github.io/clayducation/",
+  "keywords": [
+    "claude-code",
+    "claude-code-skill",
+    "video-engine",
+    "explainer-video",
+    "animation",
+    "manim",
+    "text-to-speech",
+    "education"
+  ],
+  "bugs": {
+    "url": "https://github.com/jjietay/clayducation/issues"
+  }
+}

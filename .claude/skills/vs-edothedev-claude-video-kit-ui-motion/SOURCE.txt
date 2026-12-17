@@ -1,0 +1,4 @@
+https://github.com/edotheDev/claude-video-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

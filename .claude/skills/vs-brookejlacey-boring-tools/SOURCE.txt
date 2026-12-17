@@ -1,0 +1,4 @@
+https://github.com/brookejlacey/boring-tools
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

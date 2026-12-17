@@ -1,0 +1,4 @@
+https://github.com/chenyuxiaojin/cyxj-remotion-starter
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

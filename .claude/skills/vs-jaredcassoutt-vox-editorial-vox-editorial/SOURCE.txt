@@ -1,0 +1,4 @@
+https://github.com/jaredcassoutt/vox-editorial
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: explainer

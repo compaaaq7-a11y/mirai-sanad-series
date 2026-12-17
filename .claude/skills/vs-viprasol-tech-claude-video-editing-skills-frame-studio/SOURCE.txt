@@ -1,0 +1,4 @@
+https://github.com/Viprasol-Tech/claude-video-editing-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

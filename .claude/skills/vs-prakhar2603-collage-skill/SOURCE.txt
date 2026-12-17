@@ -1,0 +1,4 @@
+https://github.com/prakhar2603/collage-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

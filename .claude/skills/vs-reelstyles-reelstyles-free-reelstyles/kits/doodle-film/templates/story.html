@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>doodle film STORY (vertical 9:16)</title>
+  <style>
+    @font-face { font-family: "Caveat"; font-weight: 400 700; font-display: block; src: url("fonts/Caveat.ttf") format("truetype"); }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4EEDF; }
+    #c { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};   // HyperFrames lint wants the registry declared in the page</script>
+</head>
+<body>
+  <!-- data-duration must equal DUR in film.js (templates/story-v.js) -->
+  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <!-- SOUND: audio/story.wav = tools/story-score.sh (music + effects). Your own voice / music / effects tracks: STORY.md "Sound" has the three audio lines to paste here. -->
+    <audio id="score" class="clip" data-start="0" data-duration="35" data-track-index="1" src="audio/story.wav" data-volume="1"></audio>
+  </div>
+  <script src="engine/runtime.js"></script>
+  <script src="engine/safe.js"></script>   <!-- vertical layout guard: label checks, framing QA (tools/layout-check.mjs) -->
+  <script src="engine/doodle.js"></script>
+  <script src="engine/look.js"></script>
+  <script src="characters/pip.js"></script>
+  <script src="characters/actors.js"></script>   <!-- the story cast: pip, june, otto, nana, dot (acting + faces) -->
+  <script src="sets/sets.js"></script>
+  <script src="sets/scenes.js"></script>
+  <script src="sets/places.js"></script>   <!-- the story places: home street park school night shop bus -->
+  <!-- <script src="words.js"></script>   word timings from tools/words.mjs: const WORDS = [{word, start, end}, ...] -->
+  <script src="engine/story.js"></script>   <!-- shot list → places, cast, camera, cuts, subtitles -->
+  <script src="film.js"></script>
+</body>
+</html>

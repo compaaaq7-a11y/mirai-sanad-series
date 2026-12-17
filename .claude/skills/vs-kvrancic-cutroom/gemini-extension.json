@@ -1,0 +1,5 @@
+{
+  "name": "cutroom",
+  "version": "2.0.0",
+  "description": "A video tool for coding agents on a Mac. It cuts short clips out of a long recording, edits a whole talk into one finished video and makes a video from a script, each for a named audience. Hands timelines back to Premiere Pro and Final Cut Pro."
+}

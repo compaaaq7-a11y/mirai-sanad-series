@@ -1,0 +1,240 @@
+{
+  "id": "kinetic-type",
+  "name": "Kinetic type",
+  "version": "1.2.0",
+  "description": "Words as the actors: giant letters slam, stack, flash and swap over a drifting colour stage, with slanted wipes and a bracketed logo reveal.",
+  "family": "typography",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "iart-ai/motion-skills",
+      "licence": "MIT",
+      "what": "kinetic typography look: dark blob stage, giant stacked type, slanted wipes, bracketed logo reveal (ideas only, code written from scratch)"
+    }
+  ],
+  "example_video": "samples/kinetic-type-example.mp4",
+  "read_first": [
+    "STYLE.md"
+  ],
+  "files": [
+    {
+      "path": "audio/cues.json",
+      "bytes": 973,
+      "sha256": "d932c6ceeca9a26251d5af119b9f3c1f54dba0dd8627a19ff653d6b4e5af6508"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 5730,
+      "sha256": "7147bb41dd387b7d7ac9b4c470bb91c32b2c13e036ba449e2424148f88e89088"
+    },
+    {
+      "path": "characters/people.js",
+      "bytes": 35337,
+      "sha256": "51a4841b973da2e9e522568ac55e98a3e1fb86bca36fa5a7f738411ac5ee7566"
+    },
+    {
+      "path": "engine/kinetic.js",
+      "bytes": 14925,
+      "sha256": "2fda3664746b51a33a4a42f1732403320677222b7d1fedc2e953a955c8aa338b"
+    },
+    {
+      "path": "engine/look.js",
+      "bytes": 14671,
+      "sha256": "49f0d93baeb3c013474b925f62ed7d9f6e5d00d0a93295d4186db993cce05a5c"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 3821,
+      "sha256": "36610e692739928e3321e0cf7c53590c95e4f4e7a0f4a7018d6255d7627100a5"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 15459,
+      "sha256": "1e6a24d7b606bc6c90cfc5ab8b426984016a82a88fd97e8ff5858c373b03e36b"
+    },
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1070,
+      "sha256": "63d0237959e0d060f75b7ce23d3457e3fe1e3849c710e0ecaef49a065f50f174"
+    },
+    {
+      "path": "film.js",
+      "bytes": 8511,
+      "sha256": "cf0a9c6ed3527370fee08e42b7c9bec406d0a4869c9a783f5d91cb4e3df89a95"
+    },
+    {
+      "path": "fonts/ArchivoBlack-Regular.ttf",
+      "bytes": 90988,
+      "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180"
+    },
+    {
+      "path": "fonts/Inter-500.woff2",
+      "bytes": 24272,
+      "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+    },
+    {
+      "path": "fonts/Inter-800.woff2",
+      "bytes": 24400,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    {
+      "path": "fonts/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2463,
+      "sha256": "f136839268f84a79077fa9adf809eb438e82eb6a3d6af95375ea82dbcb873111"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 1777,
+      "sha256": "787ef98d79d320b0a314632293c8f7b719ac0a52f259ea2907cf33f44be23c1d"
+    },
+    {
+      "path": "LICENSES/ArchivoBlack-OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 1090,
+      "sha256": "c3b912682dbdef178f2afab273981e484da7807df77f188588bc49900aa550cc"
+    },
+    {
+      "path": "LICENSES/Inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "LICENSES/motion-skills-MIT.txt",
+      "bytes": 1064,
+      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668"
+    },
+    {
+      "path": "LICENSES/NOTICE.txt",
+      "bytes": 151,
+      "sha256": "0511ec7b352c92c970ce6b5689d3ac4f355512c70b7abaf566f18d3164d3b6fd"
+    },
+    {
+      "path": "samples/kinetic-type-example.mp4",
+      "bytes": 6967969,
+      "sha256": "763e1828d9fbbcd64e8748e71a008fe26b5ce8b1c1a6f60992fb21d8e5dbb5ff"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 26320,
+      "sha256": "a1d33ebc471c3081476b0815449b31b4bc81c2ff32e4cd59178a808f00d46128"
+    },
+    {
+      "path": "sets/recipes.js",
+      "bytes": 17819,
+      "sha256": "58887e0d2f042b0d453f37ab37b80c1ff5587520ffe30e90ef5020c97c104ad3"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 10024,
+      "sha256": "d32eacad88a38aea2418f0d5c3884df7c900ccd92a60792c36711d70fc78dbc1"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 6155,
+      "sha256": "a651dbb0301281e4aa7525547a7aeffbebb4e70404242113718d4acb04f0862b"
+    },
+    {
+      "path": "templates/film-look.js",
+      "bytes": 1676,
+      "sha256": "ab3de56d61bffb6262d94c0ff4c820e22a3da414ff846a0a97290df731ade2e5"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 7040,
+      "sha256": "0536ddedbfa7b6f2aa8b3f144eafd3342b762463dc7bdfed7530c7d137d26583"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 4879,
+      "sha256": "fb58255fae65159fddb15e0c5b5e46abd747724ab41280c7ed3328a47cd10ddf"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1420,
+      "sha256": "a5103e63f03c009f84de3df8ea9a7c42d1a6a00a8db3a4571a0359559f4b8cf5"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8511,
+      "sha256": "cf0a9c6ed3527370fee08e42b7c9bec406d0a4869c9a783f5d91cb4e3df89a95"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2463,
+      "sha256": "f136839268f84a79077fa9adf809eb438e82eb6a3d6af95375ea82dbcb873111"
+    },
+    {
+      "path": "templates/timings.js",
+      "bytes": 364,
+      "sha256": "5eeaaf0ed8e45f9a6f511e0120cabac0e1a3369f3a01ac3cd417a9b63eae697c"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1656,
+      "sha256": "3d3b6ffa3f2aa5b8e5a3451dde73c88bbae7e1e48bb5b9af1c87426d909c52f7"
+    },
+    {
+      "path": "timings.js",
+      "bytes": 364,
+      "sha256": "5eeaaf0ed8e45f9a6f511e0120cabac0e1a3369f3a01ac3cd417a9b63eae697c"
+    },
+    {
+      "path": "tools/dead-holds.mjs",
+      "bytes": 2530,
+      "sha256": "9ea6456eceb1d34c78b052de1993e410880beb48fa480e1a9ab3abbc91f6d2ce"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/timings.mjs",
+      "bytes": 1327,
+      "sha256": "8901fc72d8713fab2fee666f5e9f80b6e2003f5bbf89f32e46af7b0472497d21"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    }
+  ]
+}

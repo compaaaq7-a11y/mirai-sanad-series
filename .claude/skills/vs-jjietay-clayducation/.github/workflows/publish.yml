@@ -1,0 +1,64 @@
+# On each release tag: makes the GitHub release page from that version's section of RELEASES.md, and
+# publishes the setup package (npx clayducation) to npm.
+# npm trusts this workflow through GitHub's OIDC login (trusted publishing), so no npm token is stored.
+# One-time setup on npmjs.com: the clayducation package's settings, "Trusted publisher": GitHub Actions,
+# repository jjietay/clayducation, workflow publish.yml.
+# It can also be started by hand (Actions tab, or: gh workflow run publish.yml) to publish the version
+# in package.json on main; with -f tag=v0.5.1 it also makes that tag's release page, if it is missing.
+name: Publish a release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Make the release page of this tag too (for example v0.5.1)'
+        required: false
+# Runs started close together wait for each other: two runs published one version at the same time, and
+# the second failed with "409 Conflict" (2026-11-10).
+concurrency:
+  group: publish
+  cancel-in-progress: false
+permissions:
+  contents: write   # the release page
+  id-token: write   # trusted publishing: npm checks GitHub's OIDC token
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5 or newer; Node 22 comes with npm 10.
+      - run: npm install -g npm@latest
+      # A tag must match package.json, so a forgotten version bump cannot publish the wrong version.
+      - name: The tag and package.json agree
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      # The release page has the same words as the update notice: the "## vX.Y.Z" section of RELEASES.md.
+      - name: Release page from RELEASES.md
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "The release page of $TAG is there already"; exit 0; fi
+          awk -v h="## $TAG" '$0 == h { f = 1; next } /^## v/ { if (f) exit } f' RELEASES.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then echo "RELEASES.md has no \"## $TAG\" section"; exit 1; fi
+          # Only the version in package.json on main is "Latest": a filled-in older page took the label (v0.5.1).
+          latest=false; [ "$TAG" = "v$(node -p "require('./package.json').version")" ] && latest=true
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md --latest=$latest
+      # npm refuses a version that is already published; then there is nothing to do. npm lists a new version
+      # only some minutes after it takes it, so its "409 ... previously staged / published" counts as done too.
+      - name: Publish, unless this version is on npm already
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "clayducation@$v" version >/dev/null 2>&1; then echo "clayducation@$v is on npm already"; exit 0; fi
+          set +e
+          npm publish --provenance --access public 2>&1 | tee publish.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ] && grep -qE 'E409|previously (staged|published)' publish.log; then echo "clayducation@$v is on npm already"; exit 0; fi
+          exit "$status"

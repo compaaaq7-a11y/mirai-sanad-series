@@ -1,0 +1,4 @@
+https://github.com/liaojianquan9-source/ljq-broll-video-generator
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

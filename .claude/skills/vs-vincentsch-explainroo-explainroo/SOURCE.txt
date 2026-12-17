@@ -1,0 +1,4 @@
+https://github.com/vincentsch/explainroo
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

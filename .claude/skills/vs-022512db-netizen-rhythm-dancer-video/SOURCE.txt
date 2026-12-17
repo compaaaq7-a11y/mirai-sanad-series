@@ -1,0 +1,4 @@
+https://github.com/022512db-netizen/rhythm-dancer-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: music

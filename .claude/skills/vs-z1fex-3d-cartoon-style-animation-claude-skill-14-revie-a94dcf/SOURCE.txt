@@ -1,0 +1,4 @@
+https://github.com/z1fex/3D-Cartoon-Style-Animation-Claude-Skill
+license: None
+security_grade (AgentSkillsHub): safe
+kind: explainer

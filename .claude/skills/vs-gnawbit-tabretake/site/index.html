@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TabRetake by gnawbit — repeatable web demos and README GIFs</title>
+    <meta
+      name="description"
+      content="Create repeatable web app demos from editable JSON steps or existing screen recordings with timestamp marks. Local CLI and Agent Skill for README GIFs and 9:16 launch videos."
+    />
+    <link rel="canonical" href="https://gnawbit.github.io/tabretake/" />
+    <link rel="sitemap" type="application/xml" href="https://gnawbit.github.io/tabretake/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gnawbit.github.io/tabretake/" />
+    <meta property="og:title" content="TabRetake — repeatable web app demos and README GIFs" />
+    <meta property="og:description" content="Record JSON steps or render an existing screen recording with timestamp marks. Export local MP4, GIF and posters in 16:9 and 9:16." />
+    <meta property="og:image" content="https://gnawbit.github.io/tabretake/orbit.png" />
+    <meta property="og:image:alt" content="Orbit, a Rybbit globe walkthrough rendered with TabRetake" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TabRetake — repeatable web app demos and README GIFs" />
+    <meta name="twitter:description" content="Record JSON steps or render an existing screen recording with timestamp marks. Export local MP4, GIF and posters in 16:9 and 9:16." />
+    <meta name="twitter:image" content="https://gnawbit.github.io/tabretake/orbit.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TabRetake",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://gnawbit.github.io/tabretake/",
+        "codeRepository": "https://github.com/gnawbit/tabretake",
+        "softwareVersion": "0.7.1",
+        "description": "Local CLI and Agent Skill that turns editable JSON steps or existing screen recordings into repeatable 16:9 README GIFs, 1080p MP4s, and 9:16 portrait launch videos with click zooms, captions and optional end cards."
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #070a12;
+        --panel: #0d121b;
+        --line: #1d2534;
+        --text: #e9edf5;
+        --muted: #abb4c7;
+        --accent: #6c5ce7;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background:
+          radial-gradient(900px 500px at 50% -10%, rgba(108, 92, 231, 0.25), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+      header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 28px 0;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+      .mark {
+        width: 32px; height: 32px; border-radius: 9px; display: grid;
+        place-items: center; background: linear-gradient(135deg, #6c5ce7, #a78bfa);
+        font-size: 14px;
+      }
+      nav { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+      nav a { text-decoration: none; }
+      nav a:hover { color: var(--text); }
+      .hero { padding: 26px 0 24px; text-align: center; }
+      .links { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 15px; }
+      .primary { padding: 10px 16px; border-radius: 9px; background: var(--accent); text-decoration: none; color: white; font-weight: 600; }
+      .example { display: grid; grid-template-columns: 2fr 3fr; gap: 5%; align-items: center; }
+      .example, #install { border-top: 1px solid var(--line); padding: 48px 0; margin-top: 24px; }
+      .example img, .example video { display: block; width: 100%; height: auto; border-radius: 14px; }
+      .example h2, #install > h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -1px; }
+      .example p { color: var(--muted); }
+      .example a, .links a + a { color: #c9c2ff; }
+      .portrait { grid-template-columns: 1fr 1fr; }
+      .portrait video { width: min(230px, 100%); justify-self: center; }
+      #install { text-align: center; padding-bottom: 0; }
+      h1 {
+        margin: 0; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05;
+        letter-spacing: -2px; text-wrap: balance;
+      }
+      h1 span {
+        background: linear-gradient(90deg, #a78bfa, #6c5ce7);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .sub {
+        max-width: 620px; margin: 20px auto 0; color: var(--muted);
+        font-size: 16px;
+      }
+      .install {
+        display: flex; align-items: flex-start; gap: 12px;
+        width: min(760px, 100%); margin-left: auto; margin-right: auto;
+        max-width: 100%; box-sizing: border-box;
+        margin-top: 26px; padding: 12px 18px; border-radius: 12px;
+        background: #0d121b; border: 1px solid var(--line);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 13.5px;
+      }
+      .install code { color: #c9c2ff; overflow-wrap: anywhere; white-space: pre-wrap; min-width: 0; flex: 1; text-align: left; }
+      .install button {
+        border: 0; background: rgba(255,255,255,.06); color: var(--muted);
+        border-radius: 7px; padding: 5px 9px; cursor: pointer; font: inherit; flex-shrink: 0;
+      }
+      .install button:hover { color: var(--text); }
+      .note { max-width: 760px; margin: 12px auto 0; color: var(--muted); font-size: 13px; }
+      .skill-install { margin-top: 24px; }
+      .skill-install h2 { font-size: 16px; margin: 0; }
+      .skill-install .install { margin-top: 10px; }
+      .workflows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+      .workflows h2 { font-size: 18px; margin: 0 0 10px; }
+      .workflows p + p { margin-top: 12px; }
+      .workflows code { overflow-wrap: anywhere; }
+      .shot {
+        max-width: 860px;
+        margin: 28px auto 0; border-radius: 20px; overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 40px 100px rgba(0,0,0,.5);
+        background: #0b0f17;
+      }
+      .shot img { display: block; width: 100%; height: auto; }
+      .features {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+        margin: 56px 0 80px;
+      }
+      .card {
+        padding: 20px; border-radius: 16px; border: 1px solid var(--line);
+        background: linear-gradient(160deg, rgba(21,28,42,.9), rgba(11,15,24,.95));
+      }
+      .card b { display: block; margin-bottom: 6px; font-size: 14px; }
+      .card p { margin: 0; color: var(--muted); font-size: 13px; }
+      footer {
+        border-top: 1px solid var(--line); padding: 24px 0 40px;
+        color: var(--muted); font-size: 12.5px;
+        display: flex; justify-content: space-between; gap: 20px;
+      }
+      @media (max-width: 760px) {
+        .features, .workflows { grid-template-columns: 1fr; }
+        nav { gap: 12px; }
+        .example { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
+        .links { flex-wrap: wrap; gap: 12px; }
+        header { flex-wrap: wrap; gap: 12px; padding: 20px 0; }
+        footer { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand"><div class="mark">T</div> TabRetake</div>
+        <nav>
+          <a href="https://github.com/gnawbit/tabretake">GitHub</a>
+          <a href="#install">Install</a>
+          <a href="retake-readme-gif/">Tutorial</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <h1>Record a demo. <span>Replay after edits.</span></h1>
+        <p class="sub">Turn a web walkthrough into a README GIF and a 9:16 video. Save the steps as JSON and run them again when your UI changes.</p>
+        <p class="links"><a class="primary" href="#install">Install TabRetake</a> <a href="retake-readme-gif/">Try the tutorial →</a></p>
+        <div class="shot">
+          <img src="https://raw.githubusercontent.com/gnawbit/tabretake/main/docs/examples/orbit/orbit.gif"
+            width="860" height="484" fetchpriority="high"
+            alt="Orbit in Rybbit. Drag the globe, switch to 30 minutes and play the visitor timeline." />
+        </div>
+        <p class="note">Orbit · Rybbit analytics &nbsp; <a href="https://github.com/gnawbit/tabretake/tree/main/docs/examples/orbit">Stories and MP4s</a></p>
+      </section>
+
+      <section class="example">
+        <div>
+          <h2>The button moved. The story still works.</h2>
+          <p>2048 moved New Game to the right. The same story finds the button in both layouts and checks for two tiles and a score of zero.</p>
+          <a href="retake-readme-gif/">Regenerate a README GIF after a UI change →</a>
+        </div>
+        <a href="retake-readme-gif/"><img loading="lazy" width="1004" height="548"
+          src="https://raw.githubusercontent.com/gnawbit/tabretake/main/docs/examples/2048/comparison.gif"
+          alt="Side-by-side recordings of the old and new 2048 layouts resetting the board" /></a>
+      </section>
+
+      <section class="example portrait">
+        <div>
+          <h2>Make a vertical launch video</h2>
+          <p>Daybreak turns a 360 × 640 walkthrough of Ray.so Icon Maker into a 1080 × 1920 video with captions. See how the story sets the viewport and positions the text.</p>
+          <a href="daybreak/">Get the Daybreak story →</a>
+        </div>
+        <video controls playsinline preload="none" poster="daybreak/poster.webp" width="1080" height="1920" aria-label="Daybreak in Ray.so Icon Maker" src="daybreak/daybreak.mp4"></video>
+      </section>
+
+      <section id="install">
+        <h2>Install TabRetake and run a local demo</h2>
+        <p class="note">Use Node.js 22 or 24. On Linux without a working browser,
+          run <code>tabretake setup --with-deps</code> after installing the CLI and before the demo.</p>
+        <div class="install">
+          <code id="cli-commands">npm install --global --include=optional @gnawbit/tabretake@0.7.1
+tabretake demo --preset daylight</code>
+          <button type="button" data-copy="cli-commands" aria-label="Copy CLI commands">Copy</button>
+        </div>
+        <p class="note">TabRetake can use local Chrome or Edge. On Windows and macOS,
+          <code>tabretake setup</code> installs pinned Chromium.
+          npm installs FFmpeg and ffprobe on supported architectures. Output videos have no audio.
+          <a href="https://github.com/gnawbit/tabretake/blob/main/docs/guide.md#install">Installation details</a>.
+        </p>
+        <div class="skill-install">
+          <h2>Add the Agent Skill for Claude Code, Codex or Cursor</h2>
+          <div class="install">
+            <code id="skill-command">npx skills@1.9.0 add "https://github.com/gnawbit/tabretake.git#v0.7.1" --skill tabretake</code>
+            <button type="button" data-copy="skill-command" aria-label="Copy Skill command">Copy</button>
+          </div>
+          <p class="note">Run in your target project after installing the CLI. Use Node 22.20 or later in the 22 series, or Node 24.
+            <a href="https://github.com/gnawbit/tabretake/blob/main/docs/guide.md#agent-setup">Client selection and Claude Code plugin</a> ·
+            <a href="llms.txt">llms.txt</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="workflows" aria-label="Choose your input">
+        <div class="card">
+          <h2>Web app URL + JSON steps</h2>
+          <p>Use <code>capture</code> to record clicks interactively, or start with
+            <code>init --auto</code> and <code>plan</code>.</p>
+          <p>Use <code>tabretake run --config demo.json</code> to record and export.
+            When the UI changes, update the story as needed and run it again.
+            <a href="https://github.com/gnawbit/tabretake#quickstart">Record a web flow</a>.</p>
+          <p>Tried it on your app? <a href="https://github.com/gnawbit/tabretake/issues/new?template=first-demo.yml">Share what worked or where you got stuck</a>.</p>
+        </div>
+        <div class="card">
+          <h2>Existing recording + timestamp marks</h2>
+          <p>Supply a local video and click directly on zoom targets using
+            <code>tabretake mark --video recording.mp4</code>, or author a JSON <code>marks</code>
+            file. Use <code>tabretake render</code> to export from the existing video or a saved timeline.</p>
+          <p>Rendering uses no Chromium. If the browser is the only failed
+            <code>doctor</code> check, you can continue; fix other required errors first.
+            <a href="https://github.com/gnawbit/tabretake/blob/main/docs/guide.md#use-an-existing-screen-recording">Render an existing recording</a>.</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 28px">
+        <h2>Try a reproducible TodoMVC walkthrough</h2>
+        <p>Add tasks, complete one and filter the list, then change the story and record again.
+          <a href="todomvc/">Follow the tested recipe and download its JSON story</a>.
+          This uses a pinned upstream app with fictional data.</p>
+      </section>
+
+      <section class="features">
+        <div class="card">
+          <h2>Vikunja Kanban</h2>
+          <p>Create a task, drag it into Doing and focus on the result.
+            <a href="vikunja/">Run the authenticated Kanban recipe</a>.</p>
+        </div>
+        <div class="card">
+          <h2>Memos notes and search</h2>
+          <p>Write in a rich-text editor, save a private memo and find it again.
+            <a href="memos/">Run the notes and search recipe</a>.</p>
+        </div>
+        <div class="card">
+          <b>Automatic zoom</b>
+          <p>Use <code>--readme</code> to steady nearby actions and review key frames. Add <code>--max-size 2MB</code> to limit the landscape GIF.</p>
+        </div>
+        <div class="card">
+          <b>Repeatable</b>
+          <p>Save the steps as JSON. Update changed controls and rerun the story locally. Switch among five themes with <code>--preset</code>.</p>
+        </div>
+        <div class="card">
+          <b>Local rendering</b>
+          <p>The CLI renders on your machine and collects no usage telemetry.
+            An <code>upload</code> step gives the target page access to a file you approve with <code>--allow-upload</code>, even in preview.</p>
+        </div>
+        <div class="card">
+          <b>Fullscreen portrait video</b>
+          <p>Record a 360 × 640 viewport at <code>--scale 3</code> for 1080 × 1920 video.
+            <a href="daybreak/">Watch Daybreak in Ray.so Icon Maker</a>.
+            <a href="https://github.com/gnawbit/tabretake/blob/main/docs/guide.md#fullscreen-portrait-video">Set up fullscreen captions and an end card</a>.</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>MIT · built by gnawbit</span>
+        <span><a href="https://github.com/gnawbit/tabretake">Star TabRetake on GitHub</a></span>
+      </footer>
+    </div>
+    <script>
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+            button.textContent = 'Copied';
+          } catch {
+            button.textContent = 'Copy manually';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

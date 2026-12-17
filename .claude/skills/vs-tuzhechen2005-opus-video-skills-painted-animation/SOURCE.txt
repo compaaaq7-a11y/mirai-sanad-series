@@ -1,0 +1,4 @@
+https://github.com/tuzhechen2005/opus-video-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: story

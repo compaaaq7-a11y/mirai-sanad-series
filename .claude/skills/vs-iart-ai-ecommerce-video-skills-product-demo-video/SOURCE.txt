@@ -1,0 +1,4 @@
+https://github.com/iart-ai/ecommerce-video-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

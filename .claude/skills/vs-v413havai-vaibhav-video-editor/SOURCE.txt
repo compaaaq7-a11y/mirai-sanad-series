@@ -1,0 +1,4 @@
+https://github.com/V413havai/vaibhav-video-editor
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

@@ -1,0 +1,4 @@
+https://github.com/YagYk/gemini-animation-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

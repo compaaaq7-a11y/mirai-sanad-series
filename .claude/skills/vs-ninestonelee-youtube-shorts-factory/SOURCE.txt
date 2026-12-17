@@ -1,0 +1,4 @@
+https://github.com/ninestonelee/youtube-shorts-factory
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

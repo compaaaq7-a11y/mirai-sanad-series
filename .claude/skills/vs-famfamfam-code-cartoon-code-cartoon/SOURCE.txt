@@ -1,0 +1,4 @@
+https://github.com/famfamfam/code-cartoon
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: music

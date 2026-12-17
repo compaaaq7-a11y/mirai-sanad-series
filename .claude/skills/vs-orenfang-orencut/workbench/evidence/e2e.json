@@ -1,0 +1,27 @@
+{
+  "browser": "158.0.8127.89",
+  "cards": 51,
+  "topLevelTabs": 1,
+  "editor": "OpenFilm 0.5.2",
+  "initialView": "sidebar+Cut",
+  "oneColumnScroll": true,
+  "inCardMutePreview": "previews/01.mp4",
+  "playheadMs": 2000,
+  "brandPreservesEditor": true,
+  "projectRestoredAfterReload": true,
+  "newTabResumesRecentProject": true,
+  "splitSourceRanges": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      4
+    ]
+  ],
+  "untouchedLockedTrack": true,
+  "savedAfterReload": true,
+  "librarySelectionRetained": true,
+  "sharedGalleryInBothModes": true
+}

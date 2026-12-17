@@ -1,0 +1,4 @@
+https://github.com/Fangx-AI/fangxin-cut-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

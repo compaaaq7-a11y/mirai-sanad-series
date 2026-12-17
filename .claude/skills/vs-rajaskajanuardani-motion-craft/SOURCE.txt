@@ -1,0 +1,4 @@
+https://github.com/RajaskaJanuardani/motion-craft
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

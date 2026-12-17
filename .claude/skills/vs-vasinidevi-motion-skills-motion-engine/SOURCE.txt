@@ -1,0 +1,4 @@
+https://github.com/VasiniDevi/motion-skills
+license: None
+security_grade (AgentSkillsHub): safe
+kind: general

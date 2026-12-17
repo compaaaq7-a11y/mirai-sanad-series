@@ -1,0 +1,4 @@
+https://github.com/SpaceZephyr/map-motion
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

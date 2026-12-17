@@ -1,0 +1,4 @@
+https://github.com/isaaclins/demo-video-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

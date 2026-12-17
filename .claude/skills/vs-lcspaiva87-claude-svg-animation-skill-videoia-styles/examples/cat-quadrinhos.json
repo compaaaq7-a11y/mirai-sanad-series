@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "duration": 4,
+  "background": "#2a6fdb",
+  "svg": "<defs><pattern id='halftone' width='10' height='10' patternUnits='userSpaceOnUse'><circle cx='5' cy='5' r='3.5' fill='#111111'/></pattern><pattern id='fine_halftone' width='14' height='14' patternUnits='userSpaceOnUse'><circle cx='7' cy='7' r='2.5' fill='#111111'/></pattern><linearGradient id='fade_down' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='#000000'/></linearGradient><mask id='sky_mask'><rect width='1080' height='1000' fill='url(#fade_down)'/></mask><mask id='crescent'><circle cx='560' cy='560' r='170' fill='#ffffff'/><circle cx='625' cy='525' r='170' fill='#000000'/></mask><clipPath id='cat_shadow'><ellipse cx='0' cy='-85' rx='100' ry='48'/></clipPath><clipPath id='roof_shadow_a'><path d='M-40 1100 L400 1100 L480 1260 L-40 1260 Z'/></clipPath><clipPath id='roof_shadow_b'><path d='M680 1060 L1120 1060 L1120 1220 L610 1220 Z'/></clipPath></defs><rect width='1080' height='1000' fill='url(#fine_halftone)' mask='url(#sky_mask)' opacity='0.55'/><polygon points='120,162 125,175 138,180 125,185 120,198 115,185 102,180 115,175' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='300,92 305,105 318,110 305,115 300,128 295,115 282,110 295,105' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='880,142 885,155 898,160 885,165 880,178 875,165 862,160 875,155' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='980,402 985,415 998,420 985,425 980,438 975,425 962,420 975,415' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='820,682 825,695 838,700 825,705 820,718 815,705 802,700 815,695' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='160,882 165,895 178,900 165,905 160,918 155,905 142,900 155,895' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='960,862 965,875 978,880 965,885 960,898 955,885 942,880 955,875' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><polygon points='420,242 425,255 438,260 425,265 420,278 415,265 402,260 415,255' fill='#ffffff' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><circle cx='560' cy='560' r='170' fill='#ffd23f' stroke='#111111' stroke-width='8'/><rect x='380' y='380' width='360' height='360' fill='url(#halftone)' mask='url(#crescent)' opacity='0.6'/><circle cx='500' cy='500' r='28' fill='none' stroke='#111111' stroke-width='5'/><circle cx='620' cy='640' r='20' fill='none' stroke='#111111' stroke-width='5'/><circle cx='640' cy='470' r='12' fill='none' stroke='#111111' stroke-width='4'/><rect x='40' y='980' width='80' height='140' fill='#e63946' stroke='#111111' stroke-width='7'/><rect x='30' y='960' width='100' height='28' fill='#e63946' stroke='#111111' stroke-width='7'/><rect x='-40' y='1260' width='520' height='700' fill='#4cc9f0' stroke='#111111' stroke-width='8'/><rect x='-40' y='1260' width='520' height='700' fill='url(#halftone)' opacity='0.35'/><rect x='80' y='1320' width='90' height='120' fill='#ffd23f' stroke='#111111' stroke-width='7'/><path d='M125 1320 L125 1440 M80 1380 L170 1380' stroke='#111111' stroke-width='5'/><rect x='300' y='1320' width='90' height='120' fill='#ffd23f' stroke='#111111' stroke-width='7'/><path d='M345 1320 L345 1440 M300 1380 L390 1380' stroke='#111111' stroke-width='5'/><path d='M-40 1100 L400 1100 L480 1260 L-40 1260 Z' fill='#e63946' stroke='#111111' stroke-width='8' stroke-linejoin='round'/><rect x='-40' y='1190' width='540' height='80' fill='url(#halftone)' clip-path='url(#roof_shadow_a)' opacity='0.5'/><path d='M-40 1150 L425 1150 M-40 1205 L452 1205 M60 1100 L50 1150 M180 1100 L175 1150 M300 1100 L298 1150 M120 1150 L110 1205 M250 1150 L245 1205 M380 1150 L385 1205' stroke='#111111' stroke-width='5' fill='none'/><rect x='610' y='1220' width='520' height='740' fill='#4cc9f0' stroke='#111111' stroke-width='8'/><rect x='610' y='1220' width='520' height='740' fill='url(#halftone)' opacity='0.35'/><rect x='680' y='1290' width='90' height='120' fill='#ffd23f' stroke='#111111' stroke-width='7'/><path d='M725 1290 L725 1410 M680 1350 L770 1350' stroke='#111111' stroke-width='5'/><rect x='900' y='1290' width='90' height='120' fill='#ffd23f' stroke='#111111' stroke-width='7'/><path d='M945 1290 L945 1410 M900 1350 L990 1350' stroke='#111111' stroke-width='5'/><path d='M680 1060 L1120 1060 L1120 1220 L610 1220 Z' fill='#e63946' stroke='#111111' stroke-width='8' stroke-linejoin='round'/><rect x='600' y='1150' width='540' height='80' fill='url(#halftone)' clip-path='url(#roof_shadow_b)' opacity='0.5'/><path d='M657 1110 L1120 1110 M633 1165 L1120 1165 M780 1060 L776 1110 M900 1060 L898 1110 M1020 1060 L1020 1110 M720 1110 L712 1165 M840 1110 L836 1165 M960 1110 L958 1165' stroke='#111111' stroke-width='5' fill='none'/><g id='zoom'><g transform='translate(0 -240)'><polygon points='200,420 228,488 290,446 282,520 360,520 300,566 352,626 276,618 270,700 222,640 168,700 160,622 82,636 126,572 60,530 140,516 112,446 178,486' fill='#e63946' stroke='#111111' stroke-width='8' stroke-linejoin='round'/><text x='206' y='596' font-family='Impact, Arial Black, sans-serif' font-size='74' font-weight='900' fill='#ffffff' stroke='#111111' stroke-width='4' text-anchor='middle' transform='rotate(-10 206 570)'>ZOOM!</text></g></g><g transform='translate(250 1100)'><g id='cat_jump'><g id='speed_lines'><path d='M-140 -60 L-420 -60 M-150 -105 L-460 -105 M-140 -150 L-400 -150 M-110 -190 L-330 -190' stroke='#111111' stroke-width='7' stroke-linecap='round'/></g><g id='cat_body'><g id='tail'><path d='M-90 -95 Q-150 -105 -160 -165 Q-168 -215 -128 -232' fill='none' stroke='#111111' stroke-width='32' stroke-linecap='round'/><path d='M-90 -95 Q-150 -105 -160 -165 Q-168 -215 -128 -232' fill='none' stroke='#ffffff' stroke-width='19' stroke-linecap='round'/></g><g id='back_paw'><path d='M-78 -75 L-78 -12 Q-78 0 -66 0 L-56 0 Q-50 0 -50 -8 L-52 -75 Z' fill='#ffffff' stroke='#111111' stroke-width='6' stroke-linejoin='round'/><path d='M-42 -75 L-42 -12 Q-42 0 -30 0 L-20 0 Q-14 0 -14 -8 L-16 -75 Z' fill='#ffffff' stroke='#111111' stroke-width='6' stroke-linejoin='round'/></g><g id='front_paw'><path d='M38 -75 L38 -12 Q38 0 50 0 L60 0 Q66 0 66 -8 L64 -75 Z' fill='#ffffff' stroke='#111111' stroke-width='6' stroke-linejoin='round'/><path d='M72 -75 L72 -12 Q72 0 84 0 L94 0 Q100 0 100 -8 L98 -75 Z' fill='#ffffff' stroke='#111111' stroke-width='6' stroke-linejoin='round'/></g><ellipse cx='0' cy='-85' rx='105' ry='52' fill='#ffffff' stroke='#111111' stroke-width='8'/><rect x='-110' y='-78' width='220' height='50' fill='url(#halftone)' clip-path='url(#cat_shadow)' opacity='0.5'/><path d='M-40 -128 Q-30 -110 -42 -95 M-5 -134 Q5 -114 -6 -98' fill='none' stroke='#111111' stroke-width='5' stroke-linecap='round'/><g id='head'><polygon points='72,-168 78,-222 108,-184' fill='#ffffff' stroke='#111111' stroke-width='7' stroke-linejoin='round'/><polygon points='82,-178 84,-205 98,-186' fill='#f4c095'/><polygon points='118,-184 146,-214 150,-162' fill='#ffffff' stroke='#111111' stroke-width='7' stroke-linejoin='round'/><polygon points='126,-184 142,-202 143,-176' fill='#f4c095'/><circle cx='108' cy='-140' r='48' fill='#ffffff' stroke='#111111' stroke-width='8'/><ellipse cx='130' cy='-150' rx='11' ry='14' fill='#ffd23f' stroke='#111111' stroke-width='4'/><ellipse cx='133' cy='-150' rx='3' ry='10' fill='#111111'/><polygon points='150,-130 160,-130 154,-122' fill='#e63946' stroke='#111111' stroke-width='3' stroke-linejoin='round'/><path d='M154 -122 Q150 -112 140 -114 M150 -126 L198 -136 M150 -122 L200 -118 M150 -118 L194 -102' fill='none' stroke='#111111' stroke-width='3' stroke-linecap='round'/></g></g></g></g><rect x='20' y='20' width='1040' height='1880' fill='none' stroke='#111111' stroke-width='16'/>",
+  "tracks": [
+    {
+      "target": "cat_jump",
+      "origin": [
+        0,
+        -90
+      ],
+      "easing": "linear",
+      "keyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "y": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.7,
+          "rotate": 0
+        },
+        {
+          "t": 0.85,
+          "x": 0,
+          "y": 0,
+          "rotate": -18
+        },
+        {
+          "t": 0.94,
+          "x": 73.75,
+          "y": -153.75
+        },
+        {
+          "t": 1.02,
+          "x": 147.5,
+          "y": -265
+        },
+        {
+          "t": 1.11,
+          "x": 221.25,
+          "y": -333.75
+        },
+        {
+          "t": 1.2,
+          "x": 295,
+          "y": -360,
+          "rotate": 0
+        },
+        {
+          "t": 1.29,
+          "x": 368.75,
+          "y": -343.75
+        },
+        {
+          "t": 1.38,
+          "x": 442.5,
+          "y": -285
+        },
+        {
+          "t": 1.46,
+          "x": 516.25,
+          "y": -183.75
+        },
+        {
+          "t": 1.55,
+          "x": 590,
+          "y": -40,
+          "rotate": 12
+        },
+        {
+          "t": 1.75,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "target": "cat_body",
+      "origin": [
+        0,
+        0
+      ],
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0.45,
+          "scaleY": 1,
+          "scaleX": 1
+        },
+        {
+          "t": 0.6,
+          "scaleY": 0.78,
+          "scaleX": 1.08
+        },
+        {
+          "t": 0.82,
+          "scaleY": 0.78,
+          "scaleX": 1.08
+        },
+        {
+          "t": 0.92,
+          "scaleY": 1.12,
+          "scaleX": 0.95
+        },
+        {
+          "t": 1.1,
+          "scaleY": 1,
+          "scaleX": 1
+        },
+        {
+          "t": 1.55,
+          "scaleY": 1
+        },
+        {
+          "t": 1.62,
+          "scaleY": 0.82,
+          "scaleX": 1.08
+        },
+        {
+          "t": 1.8,
+          "scaleY": 1,
+          "scaleX": 1
+        }
+      ]
+    },
+    {
+      "target": "front_paw",
+      "origin": [
+        55,
+        -70
+      ],
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0.85,
+          "rotate": 0
+        },
+        {
+          "t": 0.98,
+          "rotate": -55
+        },
+        {
+          "t": 1.35,
+          "rotate": -55
+        },
+        {
+          "t": 1.55,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "target": "back_paw",
+      "origin": [
+        -50,
+        -70
+      ],
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0.85,
+          "rotate": 0
+        },
+        {
+          "t": 0.98,
+          "rotate": 50
+        },
+        {
+          "t": 1.35,
+          "rotate": 20
+        },
+        {
+          "t": 1.55,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "target": "head",
+      "origin": [
+        85,
+        -110
+      ],
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0,
+          "rotate": -16
+        },
+        {
+          "t": 0.4,
+          "rotate": -16
+        },
+        {
+          "t": 0.55,
+          "rotate": 4
+        },
+        {
+          "t": 1.6,
+          "rotate": 4
+        },
+        {
+          "t": 1.8,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "target": "tail",
+      "origin": [
+        -90,
+        -95
+      ],
+      "easing": "ease-in-out",
+      "repeatUntil": 4,
+      "keyframes": [
+        {
+          "t": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.6,
+          "rotate": 14
+        },
+        {
+          "t": 1.2,
+          "rotate": -8
+        },
+        {
+          "t": 1.6,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "target": "speed_lines",
+      "easing": "linear",
+      "keyframes": [
+        {
+          "t": 0.86,
+          "opacity": 0
+        },
+        {
+          "t": 0.9,
+          "opacity": 1
+        },
+        {
+          "t": 1.45,
+          "opacity": 1
+        },
+        {
+          "t": 1.55,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "target": "zoom",
+      "origin": [
+        206,
+        330
+      ],
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0.85,
+          "scale": 0
+        },
+        {
+          "t": 0.97,
+          "scale": 1.2
+        },
+        {
+          "t": 1.07,
+          "scale": 1
+        }
+      ]
+    }
+  ],
+  "sons": [
+    {
+      "t": 0.88,
+      "som": "whoosh"
+    },
+    {
+      "t": 1.55,
+      "som": "tique"
+    }
+  ],
+  "grain": false,
+  "vignette": false
+}

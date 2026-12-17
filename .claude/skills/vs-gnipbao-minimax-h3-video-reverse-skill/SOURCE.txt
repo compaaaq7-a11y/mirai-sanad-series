@@ -1,0 +1,4 @@
+https://github.com/gnipbao/minimax-h3-video-reverse-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: craft

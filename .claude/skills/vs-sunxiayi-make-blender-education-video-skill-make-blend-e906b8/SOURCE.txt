@@ -1,0 +1,4 @@
+https://github.com/sunxiayi/make-blender-education-video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

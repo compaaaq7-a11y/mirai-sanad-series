@@ -1,0 +1,4 @@
+https://github.com/iamajmeena/pro-motion-editor-skill
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

@@ -1,0 +1,4 @@
+https://github.com/thedes13/pixel-brand-video
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

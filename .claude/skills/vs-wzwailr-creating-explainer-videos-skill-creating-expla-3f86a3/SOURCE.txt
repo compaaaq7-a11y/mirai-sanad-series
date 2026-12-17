@@ -1,0 +1,4 @@
+https://github.com/wzwailr/creating-explainer-videos-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

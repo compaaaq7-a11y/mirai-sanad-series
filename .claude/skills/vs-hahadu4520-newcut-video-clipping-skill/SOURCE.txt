@@ -1,0 +1,4 @@
+https://github.com/hahadu4520/newcut-video-clipping-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

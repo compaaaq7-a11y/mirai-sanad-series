@@ -1,0 +1,4 @@
+https://github.com/Upload-Post/avatar-mix
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: avatar

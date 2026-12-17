@@ -1,0 +1,4 @@
+https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

@@ -1,0 +1,4 @@
+https://github.com/soyenriquerocha/editor-pro-max
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

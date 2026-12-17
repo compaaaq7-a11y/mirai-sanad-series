@@ -1,0 +1,4 @@
+https://github.com/enraidev/antigravity-animation-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts

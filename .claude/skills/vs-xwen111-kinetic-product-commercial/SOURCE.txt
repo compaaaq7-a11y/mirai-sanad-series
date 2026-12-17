@@ -1,0 +1,4 @@
+https://github.com/xwen111/kinetic-product-commercial
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

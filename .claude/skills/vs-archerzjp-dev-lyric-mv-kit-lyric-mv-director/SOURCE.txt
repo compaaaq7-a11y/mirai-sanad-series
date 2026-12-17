@@ -1,0 +1,4 @@
+https://github.com/archerzjp-dev/lyric-mv-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: music

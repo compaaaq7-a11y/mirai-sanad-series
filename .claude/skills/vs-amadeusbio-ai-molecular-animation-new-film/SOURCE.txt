@@ -1,0 +1,4 @@
+https://github.com/AmadeusBio-ai/Molecular_Animation
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: explainer

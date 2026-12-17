@@ -1,0 +1,4 @@
+https://github.com/echris6/motion-video-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

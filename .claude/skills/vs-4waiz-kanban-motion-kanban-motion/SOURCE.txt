@@ -1,0 +1,4 @@
+https://github.com/4waiz/kanban-motion
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

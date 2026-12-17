@@ -1,0 +1,4 @@
+https://github.com/YanKaFei/ascii-h3-director
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

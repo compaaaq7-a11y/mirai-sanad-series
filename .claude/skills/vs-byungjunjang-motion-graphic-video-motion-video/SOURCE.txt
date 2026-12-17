@@ -1,0 +1,4 @@
+https://github.com/byungjunjang/motion-graphic-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

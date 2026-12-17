@@ -1,0 +1,4 @@
+https://github.com/david-d2c2/motion-promo-reels
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

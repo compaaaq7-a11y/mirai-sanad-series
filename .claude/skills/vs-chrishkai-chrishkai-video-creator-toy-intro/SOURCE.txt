@@ -1,0 +1,4 @@
+https://github.com/ChrisHKAI/ChrisHKAI-Video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

@@ -1,0 +1,726 @@
+[
+  {
+    "id": "versus-race",
+    "name": "A vs B vs C: 365 days",
+    "kind": "short",
+    "length": "25-50 s, 9:16",
+    "beats": [
+      "Two or three labelled types stand side by side, all facing the same task",
+      "DAY 1: each one starts the task, a live score over every head",
+      "The day counter jumps to 30, then 100",
+      "One type quits and fades out",
+      "DAY 365: the winner is still going, in the accent colour",
+      "One line of 4-6 words on screen at the end"
+    ],
+    "hook": "Every type is on screen in the first second, already doing the task.",
+    "title_pattern": "[A] vs [B] vs [C]: Who's Still [Doing It] After 365 Days?",
+    "thumbnail_pattern": "Cover frame: the types side by side with their labels and the DAY counter visible.",
+    "evidence": "@mindframeanim's 'Motivation vs Discipline vs Obsession' had 32.9M views on 2026-12-11. The channel started on 2026-11-08 and the video went up two days later. @STICKTOIT-q4d's 'Overthinker vs Doer: Same Stone' had 13.9M.",
+    "example_channels": [
+      "@mindframeanim",
+      "@STICKTOIT-q4d"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Talent vs Practice vs Luck: Who Still Plays Piano After 365 Days?",
+      "DAY 1: three figures sit at three pianos. Scores: 9, 2, 5.",
+      "DAY 30: Talent plays twice a week. Practice plays every day. Score 7, 6, 5.",
+      "DAY 100: Luck closes the lid and fades out.",
+      "DAY 365: Practice plays a full song. Talent's bench is empty.",
+      "End line: Showing up beats starting well."
+    ],
+    "mistakes": [
+      "A voice explaining the race. These work with music only.",
+      "Types that look the same. Each one needs its own label and colour.",
+      "A counter that moves too slowly. Each jump lands within 3-5 s."
+    ],
+    "styles": [
+      "stick-metaphor",
+      "ranking-race",
+      "blocky-avatar",
+      "window-types",
+      "doodle-film",
+      "kawaii-pastel",
+      "primal-toon"
+    ]
+  },
+  {
+    "id": "build-chain",
+    "name": "How did ancient people build it",
+    "kind": "short",
+    "length": "60-140 s, 9:16",
+    "beats": [
+      "The question, with the finished thing shown for one second",
+      "\"If you need X, you do A.\" The first part appears on one object in one place",
+      "\"But [problem].\" Show the problem happen",
+      "\"So you [fix].\" A new part is added",
+      "Repeat problem and fix 4-6 times, one part per line",
+      "\"This is called [name].\" The finished object, the camera pulls back"
+    ],
+    "hook": "Open on the question and the empty site, in second person: \"If you need to keep enemies out...\"",
+    "title_pattern": "How Did Ancient People [Do a Modern Thing]?",
+    "thumbnail_pattern": "Cover frame: the finished object, whole, in its place.",
+    "evidence": "@Youbuildit-j8e's 'How Ancient People Built Castles That Enemies Couldn't Break' had 1.5M views on 2026-12-11; the channel had about 2,400 subscribers when it went viral. @zerocode.explainsyt had 5.6M on a fish tank build and 4.5M on hard pillows.",
+    "example_channels": [
+      "@Youbuildit-j8e",
+      "@zerocode.explainsyt"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: How Did Ancient People Keep Food Cold?",
+      "If you need to keep meat for a week, you dig a pit in the shade.",
+      "But the summer heat still gets in. So you line the pit with straw.",
+      "But the straw rots. So you pack ice from the winter lake between two walls of stone.",
+      "But the ice melts by June. So you build a dome over it and leave one small hole at the top.",
+      "This is called a yakhchal. Some of them still stand in Iran today."
+    ],
+    "mistakes": [
+      "Switching places or objects. Everything happens to one object in one spot.",
+      "A part that the line does not name. Every line adds exactly the part it says.",
+      "Ending on a fact list. End on the finished object and its name."
+    ],
+    "styles": [
+      "three-procedural",
+      "lowpoly-island",
+      "papercraft-mat",
+      "iso-infographic",
+      "whiteboard",
+      "sketch-to-color",
+      "paper-popup",
+      "primal-paper"
+    ]
+  },
+  {
+    "id": "what-if-counter",
+    "name": "What if one rule changed",
+    "kind": "short",
+    "length": "45-120 s, 9:16",
+    "beats": [
+      "Line 1 is the dark twist: what it does to everyone, before any explanation",
+      "A big number appears at the top and starts to climb",
+      "The first effect, at home",
+      "The effect spreads to the street, then the city",
+      "Then the planet",
+      "The last and biggest effect, with the counter at its top"
+    ],
+    "hook": "Say the worst outcome first: \"If time stopped for 5 seconds, billions would die and nobody would notice.\"",
+    "title_pattern": "What If [One Rule of Nature Changed] for [Amount]?",
+    "thumbnail_pattern": "Cover frame: one person in the scene with the big number at the top.",
+    "evidence": "@MolliKroni3D's 'What If Time Stopped For 5 Seconds' had 16.3M views on 2026-12-11 (46 s); the channel started in October 2026. @Retroyap had 14.3M with 'What If Humans Invented Teleportation Tomorrow?'.",
+    "example_channels": [
+      "@MolliKroni3D",
+      "@Retroyap"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: What If Earth Spun Twice as Fast?",
+      "If Earth spun twice as fast, you would weigh less, and the oceans would leave the poles.",
+      "Counter: 24 h → 12 h. Your kitchen clock runs twice a day.",
+      "Hours later, the wind outside is twice as strong.",
+      "Weeks later, water piles up at the equator and coastal cities sink.",
+      "The poles turn into dry mountains. The day is now 12 hours long."
+    ],
+    "mistakes": [
+      "Changing two rules at once. One variable, always on screen.",
+      "Effects that stay the same size. Each beat goes bigger than the one before.",
+      "A slow first line. The worst outcome comes first."
+    ],
+    "styles": [
+      "three-procedural",
+      "lowpoly-island",
+      "flat-cosmic",
+      "size-scale",
+      "iso-pixel-city",
+      "globe-arcs",
+      "thermal-xray",
+      "ps2-lowpoly"
+    ]
+  },
+  {
+    "id": "strange-old-fact",
+    "name": "Strange old fact with a twist",
+    "kind": "short",
+    "length": "55-65 s, 9:16",
+    "beats": [
+      "Show the strange old object or custom, and ask what it was for",
+      "Tell the short story of one person who used it",
+      "The stakes: what went wrong without it",
+      "The twist: the real reason, often grim or clever",
+      "One line on the science or history behind it",
+      "End on the object again, now that the viewer knows"
+    ],
+    "hook": "One odd object on screen and a question about it in the first 2 s.",
+    "title_pattern": "What the [Old Object] Really Meant / Why [People] Carried [Object]",
+    "thumbnail_pattern": "Cover frame: the object alone, lit, with a small figure next to it for scale.",
+    "evidence": "On 2026-12-11 @RicksClips3000 had 238k subscribers and a median of 7.8M views on its last 20 Shorts. 'Why Sailors Carried Storm Oil' had 17.8M (65 s) and 'What the Grave Bell Really Meant' 14.3M (60 s).",
+    "example_channels": [
+      "@RicksClips3000"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Why Old Ships Carried a Cat",
+      "Why did sailors take a cat on a ship full of food?",
+      "A young sailor named Tom finds the bread sacks chewed open on day 9.",
+      "Rats eat the food and spoil the water barrels. A long voyage can starve.",
+      "That was the twist: the cat was crew. It earned its place by hunting.",
+      "Back to the cat on the deck, asleep on a sack, the only full one left."
+    ],
+    "mistakes": [
+      "Facts with no person in them. One person carries the story.",
+      "A twist that comes too early. Hold it to the last 20 s.",
+      "A history lesson ending. End on the object."
+    ],
+    "styles": [
+      "primal-paper",
+      "ukiyoe",
+      "woodcut",
+      "silent-film",
+      "ink-wash",
+      "halftone-dossier",
+      "charcoal-sketch",
+      "shadow-puppet",
+      "chalkboard"
+    ]
+  },
+  {
+    "id": "why-fact",
+    "name": "Why is it like that",
+    "kind": "short",
+    "length": "25-75 s, 9:16",
+    "beats": [
+      "The odd fact as a question: \"Why do cows...?\"",
+      "Show the normal picture people expect",
+      "Show what actually happens, step by step",
+      "The reason, shown, not only said",
+      "A last surprise or a funny consequence"
+    ],
+    "hook": "The question with the odd thing on screen in under 1 s.",
+    "title_pattern": "Why [Thing] [Does Something Odd]",
+    "thumbnail_pattern": "Cover frame: the odd thing at the moment it looks most strange.",
+    "evidence": "On 2026-12-11 @ZackDFilms' 'Why Dobermans Have Cropped Ears' had 55.5M views (32 s); the channel's last 20 Shorts had a median of 2.9M. @LowPolyShorts had 5.3M on 'Why Cows Are Small' (75 s).",
+    "example_channels": [
+      "@ZackDFilms",
+      "@LowPolyShorts"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Why Flamingos Stand on One Leg",
+      "Why does a flamingo stand on one leg for hours?",
+      "You'd think it is hard work, like you trying it.",
+      "But its knee locks in place when it lifts the other leg, so it hangs on the bone without effort.",
+      "And the lifted leg stays warm under its feathers, so it loses less heat in the cold water.",
+      "Put a sleeping flamingo on two legs and it wobbles more."
+    ],
+    "mistakes": [
+      "A narrator with no matching picture. Each line shows what it says.",
+      "Answering in line 1. Ask first, show the wrong guess, then the answer.",
+      "Explaining twice. One clear reason is enough."
+    ],
+    "styles": [
+      "three-procedural",
+      "thermal-xray",
+      "flat-cosmic",
+      "whiteboard",
+      "iso-infographic",
+      "lowpoly-island",
+      "hologram-hud",
+      "ballpoint-notebook"
+    ]
+  },
+  {
+    "id": "satisfying-build",
+    "name": "Satisfying making process",
+    "kind": "short",
+    "length": "25 s-2.5 min, 9:16",
+    "beats": [
+      "The empty start: a seed, a bare plot, an empty plate",
+      "One step per shot, each one clearly changing the thing",
+      "A small problem or surprise in the middle (rain, a crack)",
+      "The finish, slowly revealed",
+      "Hold on the finished thing for 2-3 s, so it loops"
+    ],
+    "hook": "The first step already moving in frame 1. No title card.",
+    "title_pattern": "[Thing] From [Start] to [Finish] / The Little [Thing] That [Outcome]",
+    "thumbnail_pattern": "Cover frame: the finished thing in warm light.",
+    "evidence": "On 2026-12-11 @CozyVillageTales90's 'The Little Tree Hut That Saved Their Farm' had 191.7M views (2.5 min). @SupisCozyWorld had 50.3M with a seed-to-orchard build and @absolute.cookedd 22.2M with a 25 s food animation.",
+    "example_channels": [
+      "@CozyVillageTales90",
+      "@SupisCozyWorld",
+      "@absolute.cookedd"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: A Tiny Tea House From One Stone",
+      "A single flat stone sits in a clearing.",
+      "Shot by shot, the walls rise, the roof folds over, a lantern lights.",
+      "Rain starts. A gutter appears and catches the water.",
+      "The door opens. Steam rises from one cup inside.",
+      "Hold on the lit tea house. The rain fades to the first shot's quiet."
+    ],
+    "mistakes": [
+      "Talking over it. Soft music and small sounds work better than a voice.",
+      "Steps that skip. Every shot shows one change you can see.",
+      "Cutting away from the finish. Let it sit."
+    ],
+    "styles": [
+      "papercraft-mat",
+      "origami",
+      "felt-craft",
+      "cross-stitch",
+      "sand-art",
+      "domino-run",
+      "paper-marbling",
+      "line-art-village",
+      "cozy-room",
+      "asmr-cartoon",
+      "sketch-to-color",
+      "iso-pixel-city",
+      "pen-plotter"
+    ]
+  },
+  {
+    "id": "pick-a-ball",
+    "name": "Pick one: physics race",
+    "kind": "short",
+    "length": "13-60 s, 9:16",
+    "beats": [
+      "The question on screen: \"Pick a colour. No switching.\"",
+      "The balls or marbles start at the same time",
+      "A twist in the track: an elimination, a crusher, a split",
+      "The lead changes at least once",
+      "The winner crosses, one second of celebration, then loop"
+    ],
+    "hook": "The question and the coloured balls in frame 1, already moving.",
+    "title_pattern": "What Happens at 100% [Property]? / Pick One, No Switching / [Colour] vs [Colour]",
+    "thumbnail_pattern": "Cover frame: all colours bunched at the start line.",
+    "evidence": "On 2026-12-11 @darya8124's 13 s 'What happens at 100% softness?' had 34.1M views on a channel with about 12k subscribers. @MarbleGoRound, a marble race channel, had a median of 10.6k on its last 20 Shorts, so most marble races stay small; the hits are short with one clear question.",
+    "example_channels": [
+      "@darya8124",
+      "@MarbleGoRound"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Pick One. Only One Survives the Ring.",
+      "Six coloured balls bounce inside one white ring.",
+      "A gap opens. Blue escapes, then falls back in.",
+      "A crusher turns red into eight small red balls. The count on screen jumps.",
+      "Green slips through the gap at 0:28.",
+      "Green wins. The ring resets for the loop."
+    ],
+    "mistakes": [
+      "A race with no lead change. Viewers stay to see if their pick comes back.",
+      "Too many colours to follow. Four to eight is the range.",
+      "A winner decided by script. Let the physics run and keep the take that ends close."
+    ],
+    "styles": [
+      "marble-race",
+      "ball-ring",
+      "domino-run",
+      "physics-type"
+    ]
+  },
+  {
+    "id": "inside-body",
+    "name": "What happens inside your body",
+    "kind": "short",
+    "length": "40-55 s, 9:16",
+    "beats": [
+      "A habit everyone has, shown in one line (biting nails, skipping water)",
+      "Zoom inside: the organ or cell as a character",
+      "What it does in reaction, acted out",
+      "The surprising consequence",
+      "What to do instead, in one line"
+    ],
+    "hook": "A common habit and a gross or surprising result, in line 1.",
+    "title_pattern": "What Happens to Your [Organ] When You [Habit]",
+    "thumbnail_pattern": "Cover frame: the organ character's face at its most surprised.",
+    "evidence": "On 2026-12-11 @Dr_Healthcare1's 'Why You Shouldn't Remove a Starter Earring Too Early' had 3.4M views (53 s), but the channel's last 20 Shorts had a median of only 104k, so hits are uneven. Keep to well-known facts and give no medical advice.",
+    "example_channels": [
+      "@Dr_Healthcare1"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: What Happens to Your Eyes When You Stare at a Screen",
+      "You stare at your phone for an hour and forget to blink.",
+      "Inside your eye, the tear layer starts to dry like a puddle in the sun.",
+      "Your eye muscle holds one position, so it gets tired and tight.",
+      "That is why your eyes burn at night.",
+      "Every 20 minutes, look at something far away for 20 seconds."
+    ],
+    "mistakes": [
+      "Medical claims you can't source. Stick to textbook facts.",
+      "Organs without faces. The organ acting it out is the format.",
+      "Ending on fear. End on the simple fix."
+    ],
+    "styles": [
+      "thermal-xray",
+      "flat-cosmic",
+      "kawaii-pastel",
+      "doodle-film",
+      "whiteboard",
+      "midcentury-toon"
+    ]
+  },
+  {
+    "id": "animal-fact",
+    "name": "Animal fact with the animal as the star",
+    "kind": "short",
+    "length": "20-35 s, 9:16",
+    "beats": [
+      "The animal doing the strange thing, in frame 1",
+      "Name the animal and the behaviour in one line",
+      "Why it does it, acted out by the animal",
+      "A second, odder detail",
+      "End on the animal doing it again"
+    ],
+    "hook": "The strange behaviour already happening as the Short starts.",
+    "title_pattern": "[Animal] [Does Strange Thing] to [Reason]",
+    "thumbnail_pattern": "Cover frame: the animal mid-action, close.",
+    "evidence": "On 2026-12-11 @NaturalHabitatShorts had 6.3M subscribers and a median of 4.1M views on its last 20 Shorts. A 29 s marmot Short had 19.7M.",
+    "example_channels": [
+      "@NaturalHabitatShorts"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Sea Otters Hold Hands So They Don't Drift Apart",
+      "Two sea otters float on their backs, paws linked.",
+      "Sea otters sleep on the water, and the current can pull them apart overnight.",
+      "So they hold paws, or wrap themselves in seaweed like a blanket.",
+      "A mother keeps her pup on her belly the whole night.",
+      "One otter lets go. The other one grabs its paw again."
+    ],
+    "mistakes": [
+      "A narrator talking about animals in general. One animal, one behaviour.",
+      "Too long. These work at 20-35 s.",
+      "A cute animal with a wrong fact. Check the fact."
+    ],
+    "styles": [
+      "kawaii-pastel",
+      "felt-craft",
+      "painted-animation",
+      "watercolor",
+      "doodle-film",
+      "origami",
+      "primal-toon"
+    ]
+  },
+  {
+    "id": "relatable-skit",
+    "name": "Relatable moment skit",
+    "kind": "short",
+    "length": "8-40 s, 9:16",
+    "beats": [
+      "The setup everyone knows (\"When your game item despawns...\")",
+      "The character reacts, bigger each time",
+      "The punchline in the last 2-3 s",
+      "Cut straight back to the start for the loop"
+    ],
+    "hook": "The \"When you...\" line on screen and the situation already happening.",
+    "title_pattern": "When Your [Everyday Thing] [Goes Wrong]!",
+    "thumbnail_pattern": "Cover frame: the character's face at the worst moment.",
+    "evidence": "On 2026-12-11 @BlobbyClips' 'When Your Items Despawn!' had 33.4M views (26 s), and its last 20 Shorts had a median of 9.0M. @StreenMann's school skits had a median of 3.1M.",
+    "example_channels": [
+      "@BlobbyClips",
+      "@StreenMann"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: When the Wi-Fi Drops Right Before You Win",
+      "A kid is one move from winning a game.",
+      "The Wi-Fi icon starts to blink.",
+      "He holds the router over his head and runs to the window.",
+      "Reconnected. The screen says DEFEAT.",
+      "Cut back to the first shot."
+    ],
+    "mistakes": [
+      "Explaining the joke. No narrator.",
+      "A setup only some people know. Pick moments almost everyone has had.",
+      "Over 30 s. Short and loopable."
+    ],
+    "styles": [
+      "blocky-avatar",
+      "primal-toon",
+      "scifi-toon",
+      "moneyfools",
+      "kawaii-pastel",
+      "doodle-film",
+      "handheld-pixel",
+      "retro-desktop"
+    ]
+  },
+  {
+    "id": "feat-news",
+    "name": "Someone just did the impossible",
+    "kind": "short",
+    "length": "40-120 s, 9:16",
+    "beats": [
+      "\"Someone just ran [big thing] on [small machine].\"",
+      "Who did it, with the real page or repo on screen",
+      "How it works, in one picture",
+      "The number that matters, zoomed and highlighted",
+      "How you can try it yourself"
+    ],
+    "hook": "The feat and its number in the first line.",
+    "title_pattern": "[Feat] on a [Cheap Machine]",
+    "thumbnail_pattern": "Cover frame: the small machine and the big number next to it.",
+    "evidence": "On 2026-12-11 @ai_vanta_ai's 'Calibri runs 744B parameter AI on laptop without a GPU' had 2.9M views on a channel with about 16k subscribers. @betterstack had 1.6M with 'Hackers Turned an 8GB NVIDIA GPU Into an 80GB Monster'.",
+    "example_channels": [
+      "@ai_vanta_ai",
+      "@betterstack"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: A Web Server on a $4 Chip",
+      "Someone just ran a whole website on a chip that costs four dollars.",
+      "Here is the project page, with the board on a desk next to a coin.",
+      "The chip has about half a megabyte of memory, and the site fits inside it.",
+      "It answers visitors over Wi-Fi with no computer attached.",
+      "The code is open, so you can flash your own tonight."
+    ],
+    "mistakes": [
+      "Abstract boxes instead of proof. Show the real page, repo or chart you are talking about.",
+      "Hype without the number. Say and show the one number that makes it a feat.",
+      "Facts you can't check. Link the source in the description."
+    ],
+    "styles": [
+      "nyndra",
+      "vector-explainer",
+      "device-demo",
+      "dark-keynote",
+      "arch-diagram",
+      "ascii-crt",
+      "app-screencast",
+      "hologram-hud"
+    ]
+  },
+  {
+    "id": "mistakes-avoid",
+    "name": "Mistakes to avoid",
+    "kind": "short",
+    "length": "15-25 s (or 80-90 s), 9:16",
+    "beats": [
+      "The setting everyone knows (a playground, a kitchen, a road)",
+      "Mistake 1, shown, with a red X",
+      "Mistake 2 and 3, faster",
+      "The right way, with a green tick",
+      "End on the safe version of the first shot"
+    ],
+    "hook": "The first mistake already happening in frame 1.",
+    "title_pattern": "[Setting] Mistakes [People] Must Avoid / Dangerous [Thing] (3D)",
+    "thumbnail_pattern": "Cover frame: the mistake one second before it goes wrong.",
+    "evidence": "On 2026-12-11 @ZeckFelms' 'Playground Mistakes Parents Must Avoid' had 7.0M views (22 s), and @ProfessorOfHow's 'Dangerous Blind Spot (3D)' had 16.5M (82 s).",
+    "example_channels": [
+      "@ZeckFelms",
+      "@ProfessorOfHow"
+    ],
+    "checked": "2026-12-11",
+    "example": [
+      "Title: Kitchen Mistakes That Start Fires",
+      "A pan of oil smokes on the stove. Red X: never leave it.",
+      "Water thrown on the burning pan. Red X, the flame jumps.",
+      "A towel hangs over the hot hob. Red X.",
+      "Green tick: slide a lid over the pan and turn off the heat.",
+      "The kitchen again, calm, the lid on the pan."
+    ],
+    "mistakes": [
+      "Telling instead of showing. Each mistake is acted out.",
+      "Safety advice you can't back up. Use official guidance.",
+      "Too many mistakes. Three is enough for a 20 s Short."
+    ],
+    "styles": [
+      "three-procedural",
+      "kawaii-pastel",
+      "iso-infographic",
+      "whiteboard",
+      "blocky-avatar",
+      "flat-cosmic"
+    ]
+  },
+  {
+    "id": "life-as-explainer",
+    "name": "Life-as explainer",
+    "length": "8-11 min (15-25 min deep dives)",
+    "beats": [
+      "Hook: the surprising answer in the first 20 s",
+      "A normal day, hour by hour",
+      "The hard parts (work, food, danger)",
+      "What surprised the researchers",
+      "What modern viewers can take from it",
+      "Question for the comments"
+    ],
+    "hook": "Open on the answer that breaks the viewer's picture of the past.",
+    "title_pattern": "What Did [People] Actually Do [All Day / situation]?",
+    "thumbnail_pattern": "A daylight scene with 1-3 words of the answer in yellow capitals. Don't repeat the title.",
+    "evidence": "History videos of 15-30 min had a median of 246k views, and 65% of those channels passed 100k. 'What Did Cavemen Actually Do All Day?' got 1.5M, 429 times the channel's usual.",
+    "example_channels": [
+      "@BeforeFireVideos",
+      "@thebasedplato",
+      "@OddCompass",
+      "@barelyevolved"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "pain-word-silent",
+    "name": "Pain-word silent film",
+    "length": "3-6 min",
+    "beats": [
+      "Cold open on the pain (no words)",
+      "The habit loop, shown",
+      "The turn: someone from another time does it differently",
+      "The change, shown",
+      "Quiet ending that loops back"
+    ],
+    "hook": "One searched pain word on screen, the character living it.",
+    "title_pattern": "[PAIN WORD] | An Animated Short Film",
+    "thumbnail_pattern": "Dark face close-up + the character's own line in 1-3 words",
+    "evidence": "Not tested in the scan, since no silent story channel was in it. Pick a pain people already search for (discipline, dopamine, lazy, phone). Mood words flop.",
+    "example_channels": [],
+    "kind": "long"
+  },
+  {
+    "id": "then-vs-now-short",
+    "name": "Then vs Now split Short",
+    "length": "32-36 s, 9:16",
+    "beats": [
+      "6 split-screen comparisons, ~4 s each",
+      "Small labels, music and sound effects, no voice",
+      "Reversal question at the end",
+      "Last frame matches the first (loop)"
+    ],
+    "hook": "First split lands in under 1 s.",
+    "title_pattern": "[Thing] then vs now",
+    "thumbnail_pattern": "None, it's a Short",
+    "evidence": "Animated split montages of 31-38 s did well. The ones of 10-22 s flopped.",
+    "example_channels": [],
+    "kind": "long"
+  },
+  {
+    "id": "money-disaster",
+    "name": "Money-disaster story",
+    "length": "10-12 min (test 18-22 min)",
+    "beats": [
+      "The outcome or twist in the first 20 s",
+      "Who they were before",
+      "The trick, explained simply",
+      "The people who warned",
+      "The collapse",
+      "What it cost real people"
+    ],
+    "hook": "Lead with the dollar amount when the number is the shock.",
+    "title_pattern": "The [Scam] That Broke [Institution] / How [Group] Lost $[Huge] on [Thing]",
+    "thumbnail_pattern": "Character face + $ number, 1-3 words",
+    "evidence": "Drawn money-story channels had medians of 1.85M (24 min films), 942k (21 min) and 653k (10 min). Generic finance channels got 20k.",
+    "example_channels": [
+      "@CasualScholar",
+      "@h0ser",
+      "@Primateeconomics",
+      "@TILT223"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "every-x-explained",
+    "name": "Every [X] Explained ladder",
+    "length": "8-26 min",
+    "beats": [
+      "Promise the full set and the time",
+      "Level 1 (the easy one)",
+      "Each level a bit stranger",
+      "The last level is the payoff",
+      "Recap ladder on screen"
+    ],
+    "hook": "The time in the title does the work.",
+    "title_pattern": "Every [X] Explained in [N] Minutes / Every Level of [X]",
+    "thumbnail_pattern": "Ladder or grid of the set, 1-3 words",
+    "evidence": "1.8 times more common among breakout videos than among all the videos scanned. 'Every Level of Wealth in 13 Minutes' got 4.8M views and 'EVERY Crusader Military Order Explained' 1.8M.",
+    "example_channels": [
+      "@memeabledata",
+      "@thebasedplato",
+      "@GrowthSummary1"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "easy-actually",
+    "name": "[Hard thing] Is Easy, Actually",
+    "length": "4-10 min",
+    "beats": [
+      "Why it feels hard",
+      "The one idea that makes it easy",
+      "Show it working in 3 small steps",
+      "The common mistake",
+      "Try-this-today ending"
+    ],
+    "hook": "Name the hard thing and promise it flips.",
+    "title_pattern": "[Hard Thing] Is Easy, Actually",
+    "thumbnail_pattern": "Character relaxed next to the 'hard' thing, 1-2 words",
+    "evidence": "2.76 times more common among breakout videos than among all the videos scanned. 'Being Confident Is Easy, Actually' got 647k views, 199 times the channel's usual.",
+    "example_channels": [
+      "@easyactually",
+      "@Drewyrt"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "animated-movie",
+    "name": "Story of [X] | Animated Movie",
+    "length": "15-50 min",
+    "beats": [
+      "Known story, told start to end",
+      "Clear hero, clear threat",
+      "Three acts with a midpoint turn",
+      "Big set-piece climax",
+      "Short epilogue"
+    ],
+    "hook": "A famous story people already search for.",
+    "title_pattern": "Story of [Name] | Full Animated Movie",
+    "thumbnail_pattern": "Hero vs threat, movie-poster framing",
+    "evidence": "2.37 times more common among breakout videos than among all the videos scanned. 'David and Goliath | Animated Bible Movie' got 8.2M views and 'Story of Daniel | Full Animated Bible Movie' 634k.",
+    "example_channels": [
+      "@BibleNutshells",
+      "@judahsketchanimation"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "start-to-finish",
+    "name": "Start-to-Finish build",
+    "length": "5-15 min, works wordless",
+    "beats": [
+      "The empty site",
+      "Gathering materials",
+      "Build stages with time jumps",
+      "One setback",
+      "Finished thing in use"
+    ],
+    "hook": "Show the finished result for 2 s, then cut to the empty start.",
+    "title_pattern": "[Person] Builds [Thing], Start to Finish",
+    "thumbnail_pattern": "Finished build, warm light, no text or 1 word",
+    "evidence": "'Man Builds Amazing Wooden Mansion... Start to Finish' got 1.4M views, 74 times the channel's usual. Build videos get millions of views without any words.",
+    "example_channels": [
+      "@22techzoom"
+    ],
+    "kind": "long"
+  },
+  {
+    "id": "you-wouldnt-survive",
+    "name": "You Wouldn't Survive [time] in [era]",
+    "length": "10-17 min",
+    "beats": [
+      "Drop the viewer in, second person",
+      "Hour-by-hour dangers",
+      "The thing that kills modern people first",
+      "How locals coped",
+      "Final verdict: hours survived"
+    ],
+    "hook": "'You wake up in...' within 5 s.",
+    "title_pattern": "Why You Wouldn't Survive [Time] in [Era]",
+    "thumbnail_pattern": "Viewer-stand-in in danger, 1-3 words",
+    "evidence": "1.74 times more common among breakout videos than among all the videos scanned. 'Why You Wouldn't Survive 24 Hours in Stone Age' got 357k views, 102 times the channel's usual.",
+    "example_channels": [
+      "@BeforeFireVideos"
+    ],
+    "kind": "long"
+  }
+]

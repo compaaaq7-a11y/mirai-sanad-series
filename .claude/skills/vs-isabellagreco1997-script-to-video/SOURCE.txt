@@ -1,0 +1,4 @@
+https://github.com/isabellagreco1997/script-to-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

@@ -1,0 +1,4 @@
+https://github.com/pedroxcardoso/maquina-cortes-gta
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

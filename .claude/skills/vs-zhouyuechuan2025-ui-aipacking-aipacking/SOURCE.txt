@@ -1,0 +1,4 @@
+https://github.com/zhouyuechuan2025-ui/aipacking
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

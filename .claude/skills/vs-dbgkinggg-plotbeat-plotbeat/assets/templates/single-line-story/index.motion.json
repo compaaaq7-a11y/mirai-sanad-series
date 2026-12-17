@@ -1,0 +1,18 @@
+{
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#series-endpoint",
+      "bySec": 1.6
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#series-endpoint"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#live-frame",
+      "maxStaticSec": 4
+    }
+  ]
+}

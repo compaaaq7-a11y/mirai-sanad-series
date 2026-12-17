@@ -1,0 +1,4 @@
+https://github.com/WinkLore/cartoon-shorts-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

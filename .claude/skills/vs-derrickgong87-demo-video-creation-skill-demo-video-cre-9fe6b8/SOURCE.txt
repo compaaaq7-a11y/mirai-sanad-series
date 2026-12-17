@@ -1,0 +1,4 @@
+https://github.com/derrickgong87/demo-video-creation-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

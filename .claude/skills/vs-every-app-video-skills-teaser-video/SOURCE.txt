@@ -1,0 +1,4 @@
+https://github.com/every-app/video-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

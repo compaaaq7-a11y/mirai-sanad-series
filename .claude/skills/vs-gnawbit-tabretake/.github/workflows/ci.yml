@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Manual runs let a branch run the full matrix before it is merged.
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "20.10.0"
+          - os: windows-latest
+            node: "22"
+          - os: macos-latest
+            node: "24"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Syntax check
+        shell: bash
+        run: |
+          set -e
+          for f in bin/*.mjs scripts/*.mjs scripts/lib/*.mjs tools/*.mjs tests/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: CLI help
+        run: node bin/tabretake.mjs help
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser and rendering regression tests
+        run: npm test

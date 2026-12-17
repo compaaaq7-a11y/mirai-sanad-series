@@ -1,0 +1,4 @@
+https://github.com/op7418/guizang-product-video-skill
+license: AGPL-3.0
+security_grade (AgentSkillsHub): safe
+kind: promo

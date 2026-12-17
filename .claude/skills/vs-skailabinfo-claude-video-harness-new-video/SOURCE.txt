@@ -1,0 +1,4 @@
+https://github.com/skailabinfo/claude-video-harness
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

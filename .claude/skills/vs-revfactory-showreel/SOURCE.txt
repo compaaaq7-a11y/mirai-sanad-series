@@ -1,0 +1,4 @@
+https://github.com/revfactory/showreel
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

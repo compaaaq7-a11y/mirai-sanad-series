@@ -1,0 +1,4 @@
+https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

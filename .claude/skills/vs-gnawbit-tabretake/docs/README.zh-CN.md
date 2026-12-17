@@ -1,0 +1,92 @@
+# TabRetake
+
+**在浏览器里操作一遍，生成 README 动图和 9:16 竖屏视频。** 界面改版后，重放步骤就能更新成片。
+
+[English](../README.md) · [快速开始](#快速开始) · [Agent Skill](#agent-skill) · [使用指南](guide.zh-CN.md)
+
+<img src="examples/orbit/orbit.gif" alt="在 Rybbit 中将地球从非洲转向美洲，把统计间隔从一小时切换到 30 分钟。播放时间轴时，访客位置和会话数随之更新。" width="100%">
+
+**Orbit** · [Rybbit](https://demo.rybbit.com/81/globe) · [横屏 MP4](examples/orbit/orbit-16x9.mp4) · [竖屏 MP4](examples/orbit/orbit-9x16.mp4) · [故事文件](guide.zh-CN.md#orbit)
+
+## 快速开始
+
+<a name="安装"></a>
+
+推荐使用 Node.js 22 或 24，搭配 Chrome 或 Edge。在空目录里试录内置应用。[安装选项](guide.zh-CN.md#安装)
+
+```bash
+npm install --global --include=optional @gnawbit/tabretake@0.7.1
+tabretake demo --preset daylight
+```
+
+打开 `demo/demo.gif` 和 `demo/demo-9x16.mp4` 查看成片。录自己的应用时，可以交给编程助手，也可以自己操作浏览器。
+
+### Agent Skill
+
+> 用 TabRetake 演示在 `http://localhost:3000` 创建任务并拖到 Doing 列的过程。导出 README 动图和竖屏视频，保存操作步骤，方便下次改版后重拍。
+
+装好 CLI 后，在项目目录为 **Claude Code、Codex 或 Cursor** 安装 Skill。使用 Node.js 22.x 时需要 22.20 或更高版本，也可以直接用 Node.js 24。
+
+```bash
+npx skills@1.9.0 add "https://github.com/gnawbit/tabretake.git#v0.7.1" --skill tabretake
+```
+
+[Claude Code 插件与客户端选择](guide.zh-CN.md#配置编程助手) · [SKILL.md](../SKILL.md)
+
+### 录自己的网页
+
+启动应用，把下面的网址换成你的应用地址，在新的空目录中运行命令。请使用可重复操作的演示数据，`--run` 会在保存后立即再执行一遍操作。
+
+```bash
+tabretake capture --url http://localhost:3000 --out demo.json --run --readme --vertical
+```
+
+在浏览器里完成操作，点击 **Save & Finish**。TabRetake 会把步骤保存到 `demo.json`，把成片写入 `demo/`。确认动图中没有隐私信息后，按 README 所在目录[调整嵌入代码中的路径](guide.zh-CN.md#发布-readme-动图)。
+
+在自己的项目上试过了？[告诉我们效果如何，或在哪一步遇到了困难](https://github.com/gnawbit/tabretake/issues/new?template=first-demo.yml)。
+
+## 界面改版后重拍
+
+2048 的 **New Game** 按钮从说明下方移到了右侧。[同一份故事](examples/2048/story.json)在两个版本中都找到了按钮，点击后还检查了棋盘是否只剩两块数字砖、分数是否归零。
+
+<img src="examples/2048/comparison.gif" alt="两个版本的 2048 并排播放。同一组步骤在不同位置点击 New Game，确认两边都成功重置。" width="100%">
+
+[改版前](examples/2048/before.mp4) · [改版后](examples/2048/after.mp4) · [在线教程](https://gnawbit.github.io/tabretake/retake-readme-gif/) · [复现两次录制](examples/2048/README.md)
+
+重拍自己的应用时，在原地址启动新版本，重置演示数据。如果控件改了名，先更新引用它的步骤。用新目录保存成片，即可保留上一版。
+
+```bash
+tabretake run --config demo.json --readme --vertical --out take-2
+```
+
+只想换主题或调整缩放？直接[用已有录像重新渲染](guide.zh-CN.md#改动后要重跑哪一步)，无需再启动应用。
+
+## 实际项目案例
+
+以下演示由维护者录制。每个开源应用都附有故事文件和搭建步骤。
+
+| [Vikunja](https://gnawbit.github.io/tabretake/vikunja/) | [Memos](https://gnawbit.github.io/tabretake/memos/) | [Daybreak](https://gnawbit.github.io/tabretake/daybreak/) |
+|:---:|:---:|:---:|
+| <a href="https://gnawbit.github.io/tabretake/vikunja/"><img src="poster.png" alt="Vikunja 看板拖拽" width="100%"></a> | <a href="https://gnawbit.github.io/tabretake/memos/"><img src="examples/memos.png" alt="Memos 富文本与搜索" width="100%"></a> | <a href="https://gnawbit.github.io/tabretake/daybreak/"><img src="examples/daybreak.png" alt="Daybreak 竖屏演示，橙色渐变日出图标" width="100%"></a> |
+| 把任务拖入 Doing 列 | 写一条笔记，保存后搜索 | 用 Ray.so 制作日出图标 |
+| [故事](../site/vikunja/story.json) · [复现](https://gnawbit.github.io/tabretake/vikunja/) | [故事](../site/memos/story.json) · [复现](https://gnawbit.github.io/tabretake/memos/) | [9:16 MP4](https://gnawbit.github.io/tabretake/daybreak/daybreak.mp4) · [故事](../site/daybreak/story.json) · [复现](https://gnawbit.github.io/tabretake/daybreak/) |
+
+更多案例 · TodoMVC（[故事](../site/todomvc/story.json) · [复现](https://gnawbit.github.io/tabretake/todomvc/)）
+
+## 功能与指南
+
+TabRetake 在 Windows、macOS 和 Linux 上本地录制与渲染，可导出 16:9 横屏和 9:16 竖屏的静音 MP4、GIF 和 PNG 封面。
+
+| 想做什么 | 查看指南 |
+|---|---|
+| 把动图放进 README | [限制文件大小、检查关键帧、复制嵌入代码](guide.zh-CN.md#发布-readme-动图) |
+| 演示手机端流程 | <a name="全屏竖屏视频"></a>[全屏竖屏、字幕与片尾卡](guide.zh-CN.md#全屏竖屏视频) |
+| 突出操作结果 | [聚焦、缩放与字幕时长 `captionDuration`](guide.zh-CN.md#预览与聚焦) · [主题与边框](guide.zh-CN.md#主题预设与竖屏品牌配置) |
+| 复用操作流程 | [变量](guide.zh-CN.md#用新数据重拍同一个故事) · [登录](guide.zh-CN.md#登录和受保护页面) · [上传文件](guide.zh-CN.md#上传文件) |
+| 剪辑已有 MP4 或 WebM | <a name="用已有录屏"></a>[在录屏上标出放大位置和字幕](guide.zh-CN.md#用已有录屏) |
+
+[命令速查](guide.zh-CN.md#命令) · [常见问题](guide.zh-CN.md#常见问题) · [参与贡献](../CONTRIBUTING.md) · [npm](https://www.npmjs.com/package/@gnawbit/tabretake) · [CI](https://github.com/gnawbit/tabretake/actions/workflows/ci.yml) · [项目页](https://gnawbit.github.io/tabretake/) · [MIT](../LICENSE)
+
+收录于[阮一峰《科技爱好者周刊》第 421 期](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html)。
+
+[Awesome Agent Skills](https://github.com/Sagargupta16/awesome-skills) · [Claude Code Marketplace](https://www.claudemarketplace.net/skills/tabretake)

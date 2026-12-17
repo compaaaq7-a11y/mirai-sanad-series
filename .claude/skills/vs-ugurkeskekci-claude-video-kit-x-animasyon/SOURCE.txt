@@ -1,0 +1,4 @@
+https://github.com/UgurKeskekci/claude-video-kit
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

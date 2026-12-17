@@ -1,0 +1,4 @@
+https://github.com/hi-nikola/hand-drawn-explainer-video-nikola
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: explainer

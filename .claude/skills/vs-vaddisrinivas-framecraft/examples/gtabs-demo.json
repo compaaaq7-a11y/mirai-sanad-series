@@ -1,0 +1,58 @@
+{
+  "_reference_output": "https://github.com/vaddisrinivas/gtabs/blob/main/store-assets/demo-v04.gif",
+  "scenes": [
+    {
+      "custom_html": "./templates/title-card.html",
+      "narration": "Meet gTabs. The AI tab organizer for Chrome.",
+      "duration": 0
+    },
+    {
+      "custom_html": "./templates/browser-mockup.html",
+      "narration": "You have twenty four tabs open. You can't find anything. Sound familiar?",
+      "duration": 0
+    },
+    {
+      "custom_html": "./templates/browser-groups.html",
+      "narration": "One click on gTabs, and your tabs organize themselves into color coded groups. Dev, Media, Comms. Instantly.",
+      "duration": 0
+    },
+    {
+      "title": "It learns from you",
+      "screenshot": "./path/to/screenshot-smart-learning.png",
+      "narration": "Every correction you make counts triple. Every rejected group is remembered for thirty days. gTabs gets smarter the more you use it.",
+      "bullets": ["Corrections 3x", "Rejections 30d", "14-day decay"],
+      "duration": 0,
+      "animation": "slide-up",
+      "screenshot_animation": "scale"
+    },
+    {
+      "title": "8 providers. 3 completely free.",
+      "screenshot": "./path/to/screenshot-settings.png",
+      "narration": "Works with Groq, OpenRouter, and Ollama for free. Or bring your own key for Claude, GPT, and more.",
+      "duration": 0,
+      "animation": "fade",
+      "screenshot_animation": "scale"
+    },
+    {
+      "title": "Schedule it. Pin it. Forget it.",
+      "screenshot": "./path/to/screenshot-pinned-groups.png",
+      "narration": "Set daily re-organization. Pin your important groups. They survive every re-org automatically.",
+      "bullets": ["Daily schedule", "Pinned groups", "Drift detection"],
+      "duration": 0,
+      "animation": "slide-up",
+      "screenshot_animation": "fade"
+    },
+    {
+      "custom_html": "./templates/end-card.html",
+      "narration": "gTabs. Open source, free, and ready to try. Star it on GitHub.",
+      "duration": 0
+    }
+  ],
+  "output": "./output/demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "voice": "andrew",
+  "transition": "crossfade",
+  "transition_duration": 0.4
+}

@@ -1,0 +1,4 @@
+https://github.com/zakariaf/cinecode
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

@@ -1,0 +1,4 @@
+https://github.com/hughminhphan/motion-kit
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

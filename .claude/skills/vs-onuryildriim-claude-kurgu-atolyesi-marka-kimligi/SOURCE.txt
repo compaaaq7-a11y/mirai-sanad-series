@@ -1,0 +1,4 @@
+https://github.com/onuryildriim/claude-kurgu-atolyesi
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

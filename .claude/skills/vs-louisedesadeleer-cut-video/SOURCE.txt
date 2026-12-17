@@ -1,0 +1,4 @@
+https://github.com/louisedesadeleer/cut-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

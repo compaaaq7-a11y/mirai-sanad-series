@@ -1,0 +1,4 @@
+https://github.com/rocksstarcode/hyperframes-video-polish
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

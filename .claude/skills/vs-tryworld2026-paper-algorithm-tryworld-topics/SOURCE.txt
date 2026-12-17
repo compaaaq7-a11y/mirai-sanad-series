@@ -1,0 +1,4 @@
+https://github.com/TryWorld2026/paper-algorithm
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

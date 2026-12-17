@@ -1,0 +1,4 @@
+https://github.com/mrieck/demoday-claude-plugin
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

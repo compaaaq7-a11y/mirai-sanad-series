@@ -1,0 +1,4 @@
+https://github.com/miguelcotrinaia/claude-skills-shorts-animados
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

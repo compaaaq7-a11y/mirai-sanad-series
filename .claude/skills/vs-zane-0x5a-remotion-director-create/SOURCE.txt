@@ -1,0 +1,4 @@
+https://github.com/Zane-0x5a/remotion-director
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

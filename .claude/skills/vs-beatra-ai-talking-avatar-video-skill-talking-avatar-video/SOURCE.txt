@@ -1,0 +1,4 @@
+https://github.com/beatra-ai/talking-avatar-video-skill
+license: MIT-0
+security_grade (AgentSkillsHub): safe
+kind: avatar

@@ -1,0 +1,4 @@
+https://github.com/killkli/minimax-h3-colab-skill
+license: None
+security_grade (AgentSkillsHub): safe
+kind: general

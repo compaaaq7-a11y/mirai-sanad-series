@@ -1,0 +1,4 @@
+https://github.com/kjagsadvisors/keeran.ai
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

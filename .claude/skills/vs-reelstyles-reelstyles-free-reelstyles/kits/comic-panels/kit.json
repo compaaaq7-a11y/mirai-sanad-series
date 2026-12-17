@@ -1,0 +1,191 @@
+{
+  "id": "comic-panels",
+  "name": "Pop comic panels",
+  "version": "1.0.0",
+  "description": "A printed comic page come alive: four-ink flat colour with Ben-Day dots and misregistration, thick outlines, balloons that pop, star-burst sound words, camera pushing panel to panel. Story pack: 4 posable characters with acting and faces, 6 parallax places with time-of-day light, shot sizes, camera moves and cuts in the engine, a 9:16 story template driven by one shot list with word-level subtitles (STORY.md).",
+  "family": "comic",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "genre: pop comic-book panels (no source repo)",
+      "licence": "n/a",
+      "what": "Genre conventions only: halftone dots, speech balloons, caption boxes, panel-to-panel pacing. All code, characters, palette and lettering are our own; font Bangers is SIL OFL."
+    }
+  ],
+  "example_video": "samples/comic-panels-example.mp4",
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1178,
+      "sha256": "890d2d755e6b034228bdf5f1be787828c8fec8705b3ac2cbe4efa172ad57e02b"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 325,
+      "sha256": "10e7ba95f192bdbf6a964919831c1ca577d2a25b965016084050f0e85811f6a4"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 797,
+      "sha256": "4858a2059e550de15b9e4acc66bc12cc30e7a02c268df914790c290084668e2f"
+    },
+    {
+      "path": "LICENSES/Bangers-OFL.txt",
+      "bytes": 4388,
+      "sha256": "c36ad22ae5daf9bb19fa6decb3d9ec51cb9dc5b89c04c630aebe34ef26fb962e"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 11747,
+      "sha256": "20ce7804c8b5d16f2629b82dc8d0f12a76635db17533deacbf4347ed7a32a403"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 6652,
+      "sha256": "83a2e56e4670ada534a84076a011920c45ab0e40d946f6b95251f3901c1bf508"
+    },
+    {
+      "path": "audio/cues.json",
+      "bytes": 780,
+      "sha256": "4cb8654b9f182577a00474de5c12bf3d4604e710f273d2f4b04f0327d5ee650e"
+    },
+    {
+      "path": "audio/timings.js",
+      "bytes": 141,
+      "sha256": "14d023778ef1c85661050cf5407b68a5bbeef924fe452a19e6d5aae4665bb77f"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 24863,
+      "sha256": "aee20e7fd784886771a974e61be8242004c91ac6ff7a0020d8a14372618e996c"
+    },
+    {
+      "path": "characters/hero.js",
+      "bytes": 7318,
+      "sha256": "b2010804db4d9d58fe182b9dd27e62dba998e5f1804c26b347abc2e45bc3dbd9"
+    },
+    {
+      "path": "characters/robot.js",
+      "bytes": 5409,
+      "sha256": "d9253b62571b5eee14004a6ec3d559377bf5f5129712faf7a10f01878ef16937"
+    },
+    {
+      "path": "engine/comic.js",
+      "bytes": 17023,
+      "sha256": "e5de98e937b990549bcf6a521c596d7be7d320f593fff96513ce9e1eddb7e75e"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 2818,
+      "sha256": "035b334e9810f5e3fba513fc9bc354279e19a808f009b43dd44c921e8fcb5be9"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 18493,
+      "sha256": "1962d86f6628b0cd472572f7b539471f48f79b8c630854069504a0f08d91bd29"
+    },
+    {
+      "path": "film.js",
+      "bytes": 11633,
+      "sha256": "be3252a53161356b0a64f8d2363bde46f14a188012c8431e31081c9c38074480"
+    },
+    {
+      "path": "fonts/Bangers-Regular.ttf",
+      "bytes": 93148,
+      "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 4388,
+      "sha256": "c36ad22ae5daf9bb19fa6decb3d9ec51cb9dc5b89c04c630aebe34ef26fb962e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1610,
+      "sha256": "5efe8b4f1a322bb97e1035126fe9403ad99053c0b7403e44fdbe10800f7a13b9"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 17240,
+      "sha256": "bea13d13eb3754f1bc8d2c71f87fa55e62b9d35d781455757e3d00ece80b3961"
+    },
+    {
+      "path": "sets/sets.js",
+      "bytes": 8533,
+      "sha256": "c3dbe4a7c40f9fd3f353a9065c57d11bc24277ca62af15e9bb746ea7c15edccd"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 10623,
+      "sha256": "dd695ebdf130971bc20e1b9ef98cda751612b0e8a09807e7cbbc1b6d5f1605a9"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 12038,
+      "sha256": "c5d1969497541b03689d1ba68fffe6d7ca6cc2b5a44b0d2f7a8ae27c07da9d86"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1210,
+      "sha256": "8277338c5722e18e3a679dc05a95f4de128456e9cb5ca94a3b0ca342d9c756a4"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 11633,
+      "sha256": "be3252a53161356b0a64f8d2363bde46f14a188012c8431e31081c9c38074480"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 1616,
+      "sha256": "b73e1ed2d09172c98fe029a34e81d36a78e38b7cc647bed8d2031a675914ccbc"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1366,
+      "sha256": "f874d16d9e92fff3c9af15fba058924d77c5db4bddd28fc6b87edc7131b4284c"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/timings.mjs",
+      "bytes": 1695,
+      "sha256": "5044335622fa909279f984442ca596650cca0e058455bb3765ba60541295f1f1"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    }
+  ]
+}

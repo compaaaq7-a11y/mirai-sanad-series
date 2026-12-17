@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "kind": "film",
+  "name": "ocs-film",
+  "duration": 14.4,
+  "fps": 60,
+  "bpm": 100,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "formats": [
+    "landscape",
+    "vertical"
+  ],
+  "composition": "composition/draw.js",
+  "music": "builtin",
+  "motionBlur": {
+    "samples": 4,
+    "shutter": 0.6
+  },
+  "copy": {
+    "zh": {
+      "open": "各自忙。",
+      "gap": "互相看不见。",
+      "message": "帮我看下这个 diff",
+      "command": "ocs dm reviewer",
+      "wake": "醒了。",
+      "wakeNote": "把消息送到目标 agent。",
+      "together": "开始协作。",
+      "brand": "ocs",
+      "promise": "让 AI 彼此发消息、唤醒。",
+      "cta": "GitHub / open-cross-session",
+      "a": "Claude Code",
+      "b": "Codex",
+      "c": "Pi",
+      "d": "Terminal",
+      "note": "协作示意 · 本地及已配对的局域网"
+    },
+    "en": {
+      "open": "Working apart.",
+      "gap": "Out of reach.",
+      "message": "Review this diff",
+      "command": "ocs dm reviewer",
+      "wake": "Awake.",
+      "wakeNote": "A message reaches its agent.",
+      "together": "Working together.",
+      "brand": "ocs",
+      "promise": "Message agents. Wake them up.",
+      "cta": "GitHub / open-cross-session",
+      "a": "Claude Code",
+      "b": "Codex",
+      "c": "Pi",
+      "d": "Terminal",
+      "note": "Illustrated workflow · local and paired LAN sessions"
+    }
+  },
+  "shots": [
+    {
+      "id": "apart",
+      "start": 0.0,
+      "end": 2.16,
+      "purpose": "Show agents working in isolation",
+      "action": "Two large names enter on opposing paths; a message cannot cross the gap",
+      "narration": {
+        "zh": "AI 各自忙。",
+        "en": "Agents work alone."
+      }
+    },
+    {
+      "id": "write",
+      "start": 2.16,
+      "end": 4.32,
+      "purpose": "Show the direct message",
+      "action": "The camera pushes into a dot as it opens into a message capsule; the command is written underneath",
+      "hold": 0.9,
+      "holdReason": "Read the message and the direct-message command before the packet leaves.",
+      "narration": {
+        "zh": "发一条消息。",
+        "en": "Send a message."
+      }
+    },
+    {
+      "id": "deliver",
+      "start": 4.32,
+      "end": 6.48,
+      "purpose": "Make delivery visible",
+      "action": "The same capsule accelerates along the connector and contracts into the receiving agent",
+      "narration": {
+        "zh": "唤醒对方。",
+        "en": "Wake the other agent."
+      }
+    },
+    {
+      "id": "wake",
+      "start": 6.48,
+      "end": 8.64,
+      "purpose": "Show what makes OCS useful",
+      "action": "A wake pulse expands to fill the frame; the recipient responds along the return path",
+      "hold": 1.1,
+      "holdReason": "Let the wake result register after the frame-filling arrival.",
+      "narration": {
+        "zh": "一起开始协作。",
+        "en": "Start working together."
+      }
+    },
+    {
+      "id": "connect",
+      "start": 8.64,
+      "end": 11.52,
+      "purpose": "Show the supported agent ecosystem",
+      "action": "The camera pulls out of the recipient into a four-agent routing system; packets follow its paths",
+      "narration": {
+        "zh": "Claude、Codex 和 Pi。",
+        "en": "Claude, Codex and Pi."
+      }
+    },
+    {
+      "id": "resolve",
+      "start": 11.52,
+      "end": 14.4,
+      "purpose": "Resolve the journey into the product identity",
+      "action": "The connected system contracts into a mark which becomes the ocs wordmark; the destination appears",
+      "narration": {
+        "zh": "让 AI 彼此连接。",
+        "en": "Open Cross-session."
+      }
+    }
+  ],
+  "audio": [
+    {
+      "effect": "click",
+      "role": "sfx",
+      "start": 4.10312,
+      "volume": 0.55
+    },
+    {
+      "effect": "whoosh",
+      "role": "sfx",
+      "start": 6.40243,
+      "volume": 0.45
+    },
+    {
+      "effect": "switch",
+      "role": "sfx",
+      "start": 8.51858,
+      "volume": 0.65
+    },
+    {
+      "effect": "ding",
+      "role": "sfx",
+      "start": 11.75306,
+      "volume": 0.4
+    }
+  ],
+  "voiceover": {
+    "dir": "voiceover",
+    "rate": {
+      "zh": "+15%",
+      "en": "+10%"
+    }
+  }
+}

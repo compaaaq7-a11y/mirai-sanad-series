@@ -1,0 +1,4 @@
+https://github.com/doublesq97-ui/su-card-to-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

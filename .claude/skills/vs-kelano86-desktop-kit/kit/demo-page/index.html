@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  The demo website the kit's Chrome window shows: a made-up product, so the demo ships no one's real site.
+  Captured into public/desktop/pages/demo.jpg with:
+    node scripts/capture.mjs "file:///<path to>/kit/demo-page/index.html" public/desktop/pages/demo.jpg --scale=4 --tiles --settle=1500 --max=3000
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Halden: plan your week on one calm page</title>
+<style>
+  @font-face { font-family: 'Inter'; src: url('../public/desktop/fonts/Inter-400.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Inter'; src: url('../public/desktop/fonts/Inter-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Inter'; src: url('../public/desktop/fonts/Inter-600.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Inter'; src: url('../public/desktop/fonts/Inter-700.woff2') format('woff2'); font-weight: 700; }
+  :root {
+    --bg: #0B0C10; --panel: #13151B; --panel2: #191C24; --line: rgba(255,255,255,0.08);
+    --text: #F2F1EC; --dim: #A3A6AF; --faint: #6B6F7A; --accent: #F2B33D; --teal: #4FC1B0; --rose: #E9707A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { width: 1200px; margin: 0 auto; }
+  nav { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .dot { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #E0742F); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+  .links { display: flex; gap: 34px; font-size: 15px; color: var(--dim); }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #1A1406; }
+  .btn.ghost { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); color: var(--text); }
+  .hero { padding: 120px 0 0; text-align: center; position: relative; }
+  .glow { position: absolute; left: 50%; top: 40px; width: 900px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(242,179,61,0.16), rgba(242,179,61,0)); pointer-events: none; }
+  .pill { display: inline-flex; gap: 10px; align-items: center; padding: 7px 14px 7px 8px; border-radius: 99px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; color: var(--dim); }
+  .pill b { background: rgba(79,193,176,0.16); color: var(--teal); padding: 3px 9px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+  h1 { margin: 30px auto 0; width: 900px; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { margin: 28px auto 0; width: 640px; font-size: 20px; line-height: 1.55; color: var(--dim); }
+  .ctas { margin-top: 40px; display: flex; gap: 14px; justify-content: center; }
+  .shot { margin: 84px auto 0; width: 1120px; height: 600px; border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 40px 120px rgba(0,0,0,0.6); overflow: hidden; display: grid; grid-template-columns: 230px 1fr; text-align: left; }
+  .side { border-right: 1px solid var(--line); padding: 22px 18px; font-size: 14px; color: var(--dim); }
+  .side .row { padding: 9px 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; }
+  .side .row.on { background: rgba(255,255,255,0.06); color: var(--text); }
+  .sq { width: 12px; height: 12px; border-radius: 4px; }
+  .week { padding: 26px 30px; }
+  .week h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .week .meta { margin-top: 6px; font-size: 14px; color: var(--faint); }
+  .days { margin-top: 22px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .day { background: var(--panel2); border-radius: 12px; padding: 14px; min-height: 420px; box-shadow: inset 0 0 0 1px var(--line); }
+  .day h4 { font-size: 13px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .card { margin-top: 12px; border-radius: 10px; padding: 11px 12px; font-size: 14px; line-height: 1.35; background: #20242E; box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+  .card span { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); }
+  .logos { padding: 110px 0 0; text-align: center; color: var(--faint); font-size: 14px; }
+  .logos .row { margin-top: 30px; display: flex; justify-content: space-between; padding: 0 60px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #5E626C; }
+  .section { padding: 140px 0 0; }
+  .kicker { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  h2 { margin-top: 16px; font-size: 52px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; width: 760px; }
+  .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feat { background: var(--panel); border-radius: 18px; padding: 30px; box-shadow: inset 0 0 0 1px var(--line); min-height: 300px; }
+  .ico { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .feat h3 { margin-top: 26px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .feat p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--dim); }
+  .quote { margin-top: 140px; background: linear-gradient(180deg, var(--panel), #101218); border-radius: 24px; padding: 70px 90px; box-shadow: inset 0 0 0 1px var(--line); }
+  .quote p { font-size: 34px; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; }
+  .who { margin-top: 30px; display: flex; gap: 14px; align-items: center; color: var(--dim); font-size: 16px; }
+  .av { width: 44px; height: 44px; border-radius: 22px; background: linear-gradient(135deg, var(--teal), #2C6E8C); }
+  .end { padding: 140px 0 120px; text-align: center; }
+  .end h2 { margin: 0 auto; width: 720px; }
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; display: flex; justify-content: space-between; color: var(--faint); font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><div class="dot"></div>Halden</div>
+      <div class="links"><span>Product</span><span>Templates</span><span>Changelog</span><span>Blog</span></div>
+      <div style="display:flex;gap:12px"><span class="btn ghost">Sign in</span><span class="btn primary">Start free</span></div>
+    </nav>
+
+    <section class="hero">
+      <div class="glow"></div>
+      <span class="pill"><b>New</b>Weekly reviews that write themselves</span>
+      <h1>Plan your week on <em>one calm page</em></h1>
+      <p class="sub">Halden pulls your tasks, meetings and notes into a single week view, so Monday starts with a plan instead of a pile.</p>
+      <div class="ctas"><span class="btn primary">Start free</span><span class="btn ghost">Watch the 2-minute tour</span></div>
+
+      <div class="shot">
+        <div class="side">
+          <div class="row on"><div class="sq" style="background:var(--accent)"></div>This week</div>
+          <div class="row"><div class="sq" style="background:var(--teal)"></div>Projects</div>
+          <div class="row"><div class="sq" style="background:var(--rose)"></div>Meetings</div>
+          <div class="row"><div class="sq" style="background:#7D8BF2"></div>Notes</div>
+          <div class="row"><div class="sq" style="background:#5E626C"></div>Archive</div>
+        </div>
+        <div class="week">
+          <h3>Week 50</h3>
+          <div class="meta">8 to 12 December · 14 tasks · 6 meetings</div>
+          <div class="days">
+            <div class="day"><h4>Mon</h4>
+              <div class="card">Draft the launch script<span>Video · 45 min</span></div>
+              <div class="card" style="--c:var(--teal)">Team stand-up<span>10:00</span></div>
+              <div class="card" style="--c:var(--rose)">Reply to Jordan<span>Inbox</span></div>
+            </div>
+            <div class="day"><h4>Tue</h4>
+              <div class="card" style="--c:#7D8BF2">Shoot day<span>Studio · all day</span></div>
+            </div>
+            <div class="day"><h4>Wed</h4>
+              <div class="card">First cut<span>Edit · 2 h</span></div>
+              <div class="card" style="--c:var(--teal)">Design review<span>14:30</span></div>
+            </div>
+            <div class="day"><h4>Thu</h4>
+              <div class="card" style="--c:var(--rose)">Thumbnail options<span>Design · 1 h</span></div>
+              <div class="card">Captions and sound<span>Edit · 90 min</span></div>
+            </div>
+            <div class="day"><h4>Fri</h4>
+              <div class="card" style="--c:var(--teal)">Publish<span>12:00</span></div>
+              <div class="card" style="--c:#7D8BF2">Weekly review<span>Auto-drafted</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos">
+      Teams that plan on Halden
+      <div class="row"><span>Northfield</span><span>Coastline</span><span>Arbor &amp; Co</span><span>Lumen Labs</span><span>Kettle</span></div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">How it works</div>
+      <h2>Everything for the week, nothing you didn't ask for</h2>
+      <div class="grid">
+        <div class="feat">
+          <div class="ico" style="background:rgba(242,179,61,0.14)"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="3"/><path d="M3 9 H19 M8 2 V6 M14 2 V6"/></svg></div>
+          <h3>One week, one page</h3>
+          <p>Tasks, meetings and notes land on the day they belong to. Drag a card and the plan rearranges round it.</p>
+        </div>
+        <div class="feat">
+          <div class="ico" style="background:rgba(79,193,176,0.14)"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#4FC1B0" stroke-width="2" stroke-linecap="round"><path d="M4 11 L9 16 L18 6"/></svg></div>
+          <h3>A plan that keeps up</h3>
+          <p>Miss something on Tuesday and Halden finds it a new slot before you notice, without moving what's fixed.</p>
+        </div>
+        <div class="feat">
+          <div class="ico" style="background:rgba(233,112,122,0.14)"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#E9707A" stroke-width="2" stroke-linecap="round"><path d="M5 4 H17 V18 H5 Z M8 8 H14 M8 12 H14 M8 15 H11"/></svg></div>
+          <h3>Reviews that write themselves</h3>
+          <p>On Friday you get a short note of what shipped, what slipped and what's next, ready to share.</p>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p>"We used to spend Monday morning arguing about the week. Now we open Halden, look at one page, and get on with it."</p>
+        <div class="who"><div class="av"></div>Sam Rivera, producer at Coastline</div>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>Start next week with a plan</h2>
+      <p class="sub">Free for one person. Bring your team when you're ready.</p>
+      <div class="ctas"><span class="btn primary">Start free</span></div>
+    </section>
+
+    <footer><span>© 2026 Halden</span><span>Privacy · Terms · Status</span></footer>
+  </div>
+</body>
+</html>

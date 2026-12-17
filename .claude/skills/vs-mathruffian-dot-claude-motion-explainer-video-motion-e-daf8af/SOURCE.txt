@@ -1,0 +1,4 @@
+https://github.com/mathruffian-dot/claude-motion-explainer-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

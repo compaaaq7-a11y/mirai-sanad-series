@@ -1,0 +1,4 @@
+https://github.com/brewed-ops/KapeCut
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: promo

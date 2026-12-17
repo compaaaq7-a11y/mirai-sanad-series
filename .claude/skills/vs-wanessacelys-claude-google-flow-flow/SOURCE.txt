@@ -1,0 +1,4 @@
+https://github.com/WanessaCelys/claude-google-flow
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

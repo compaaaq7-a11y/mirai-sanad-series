@@ -1,0 +1,4 @@
+https://github.com/cclank/lanshu-html2video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

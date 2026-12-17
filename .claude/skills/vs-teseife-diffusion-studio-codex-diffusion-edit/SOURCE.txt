@@ -1,0 +1,4 @@
+https://github.com/Teseife/diffusion-studio-codex
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

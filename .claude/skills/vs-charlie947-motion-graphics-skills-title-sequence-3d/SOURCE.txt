@@ -1,0 +1,4 @@
+https://github.com/charlie947/motion-graphics-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

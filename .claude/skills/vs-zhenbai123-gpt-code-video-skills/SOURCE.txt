@@ -1,0 +1,4 @@
+https://github.com/zhenbai123/GPT-code-video-skills
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

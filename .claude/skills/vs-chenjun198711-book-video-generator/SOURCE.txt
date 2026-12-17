@@ -1,0 +1,4 @@
+https://github.com/chenjun198711/book-video-generator
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

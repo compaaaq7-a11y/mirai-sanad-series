@@ -1,0 +1,4 @@
+https://github.com/HeyChengC/vibe-knowledge-film
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: explainer

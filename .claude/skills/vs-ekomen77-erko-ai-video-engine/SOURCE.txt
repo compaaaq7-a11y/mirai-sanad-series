@@ -1,0 +1,4 @@
+https://github.com/ekomen77/erko-ai-video-engine
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

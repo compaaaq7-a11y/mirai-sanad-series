@@ -1,0 +1,4 @@
+interface:
+  display_name: "TabRetake"
+  short_description: "Create repeatable web app demos and README GIFs"
+  default_prompt: "Use $tabretake to turn my web app's main flow into a short demo video and README GIF."

@@ -1,0 +1,60 @@
+{
+  "title": "口述簡報範例",
+  "cut": "narrated-slides",
+  "aspect": "16:9",
+  "badge": "AI 旁白",
+  "scenes": [
+    {
+      "shot": "slide-title",
+      "kicker": "產品組週報",
+      "heading": "第 48 週進度",
+      "narration": "大家好，這是產品組第 48 週的進度報告。",
+      "sub": "完成・成效・下週"
+    },
+    {
+      "shot": "slide-points",
+      "kicker": "01 — 本週完成",
+      "heading": "本週完成三件事",
+      "items": [
+        "首頁改版上線",
+        "付款流程修正",
+        "iOS 版的推播通知"
+      ],
+      "narration": "本週完成三件事：首頁改版上線、付款流程修正，還有 iOS 版的推播通知。"
+    },
+    {
+      "shot": "slide-number",
+      "kicker": "02 — 成效",
+      "heading": "Dashboard 載入時間",
+      "before": "4 秒",
+      "value": "1.2 秒",
+      "narration": "小美和 David 一起把 Dashboard 的載入時間，從 4 秒降到 1.2 秒。"
+    },
+    {
+      "shot": "slide-quote",
+      "kicker": "03 — 回饋",
+      "heading": "現在打開報表，不用再等了",
+      "by": "業務組 Amy",
+      "narration": "業務組的 Amy 說：現在打開報表，不用再等了。"
+    },
+    {
+      "shot": "slide-progress",
+      "kicker": "04 — 季目標",
+      "heading": "本季目標進度",
+      "value": "8／10",
+      "sub": "剩下兩項下個月完成",
+      "narration": "本季的十項目標，已經完成 8 項，剩下兩項下個月完成。"
+    },
+    {
+      "shot": "slide-timeline",
+      "kicker": "05 — 下週",
+      "heading": "下週計畫",
+      "items": [
+        "週一：串接 Stripe 和 LINE Pay",
+        "週三：內部測試",
+        "週五：交付測試版"
+      ],
+      "narration": "下週一開始串接 Stripe 和 LINE Pay，週三內部測試，週五交付測試版。以上，謝謝大家。"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+https://github.com/aituberapp/ai-video-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

@@ -1,0 +1,4 @@
+https://github.com/maxeffortyt/style-from-one-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

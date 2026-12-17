@@ -1,0 +1,17 @@
+{
+  "name": "tabretake",
+  "description": "Create repeatable product demo videos and README GIFs with TabRetake by gnawbit.",
+  "owner": {
+    "name": "gnawbit",
+    "url": "https://github.com/gnawbit"
+  },
+  "plugins": [
+    {
+      "name": "tabretake",
+      "source": "./",
+      "description": "Create repeatable web app demos from JSON steps or existing screen recordings with timestamp marks. Export local MP4, GIF and posters in landscape or portrait.",
+      "category": "developer-tools",
+      "tags": ["demo", "product-demo", "readme-gif", "screen-recording", "walkthrough", "9-16", "video", "gif", "playwright", "launch"]
+    }
+  ]
+}

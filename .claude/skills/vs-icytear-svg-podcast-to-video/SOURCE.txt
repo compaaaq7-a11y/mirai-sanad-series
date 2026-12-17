@@ -1,0 +1,4 @@
+https://github.com/icytear-svg/podcast-to-video
+license: None
+security_grade (AgentSkillsHub): safe
+kind: shorts

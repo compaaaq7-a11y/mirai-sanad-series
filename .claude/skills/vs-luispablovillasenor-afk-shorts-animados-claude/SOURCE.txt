@@ -1,0 +1,4 @@
+https://github.com/luispablovillasenor-afk/shorts-animados-claude
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

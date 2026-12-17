@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>stick metaphor Short 16:9</title>
+  <!-- templates/index.html: 16:9 (1920 x 1080, 30 fps). Copy to the kit root, then edit film.js. -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    #c { display: block; width: 1920px; height: 1080px; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>window.__timelines = window.__timelines || {};   // HyperFrames lint wants the registry declared in the page</script>
+</head>
+<body>
+  <!-- data-duration must equal the sum of the beats in film.js -->
+  <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1920" data-height="1080">
+    <canvas id="c" width="1920" height="1080"></canvas>
+    <!-- sound: add an <audio> clip here, see RENDER.md -->
+  </div>
+  <script src="engine/runtime.js"></script>
+  <script src="engine/look.js"></script>   <!-- the cinematic layer: grades, light, depth, air, grain, captions, camera moves -->
+  <script src="engine/safe.js"></script>   <!-- layout QA (tools/layout-check.mjs runs it before every render) -->
+  <script src="characters/stick.js"></script>
+  <script src="sets/props.js"></script>
+  <script src="sets/scenes.js"></script>
+  <script src="sets/metaphors.js"></script>
+  <script src="film.js"></script>
+</body>
+</html>

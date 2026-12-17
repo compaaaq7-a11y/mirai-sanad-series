@@ -1,0 +1,4 @@
+https://github.com/EVEDensity/Density-video
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: promo

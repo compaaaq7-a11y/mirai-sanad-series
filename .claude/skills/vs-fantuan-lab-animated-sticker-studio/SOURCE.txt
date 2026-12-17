@@ -1,0 +1,4 @@
+https://github.com/fantuan-lab/animated-sticker-studio
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

@@ -1,0 +1,4 @@
+https://github.com/STARDUSTLC666/dsh-remotion
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: general

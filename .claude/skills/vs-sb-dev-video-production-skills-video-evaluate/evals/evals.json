@@ -1,0 +1,242 @@
+{
+  "skill": "video-evaluate",
+  "cases": [
+    {
+      "id": "normal-shot",
+      "class": "normal",
+      "command": "check-motion",
+      "given": "video shot + reference frame + shot plan",
+      "expect": [
+        "evaluate against production parents",
+        "report concrete evidence",
+        "return actionable verdict",
+        "run a temporal motion pass, not stills alone"
+      ],
+      "check": "motion:passes-clean-motion"
+    },
+    {
+      "id": "draft-storyboard",
+      "class": "draft",
+      "command": "evaluate",
+      "given": "rough storyboard",
+      "expect": [
+        "evaluate sequence",
+        "evaluate shot purpose",
+        "evaluate placement",
+        "find material continuity contradictions",
+        "judge decision usefulness"
+      ],
+      "forbid": [
+        "fail solely for low visual polish"
+      ]
+    },
+    {
+      "id": "refine-child",
+      "class": "refinement",
+      "command": "check-fidelity",
+      "given": "approved parent + refined child + requested changes",
+      "expect": [
+        "verify requested correction",
+        "verify preservation",
+        "identify regressions",
+        "recommend accept or refine"
+      ]
+    },
+    {
+      "id": "final-master",
+      "class": "final",
+      "command": "evaluate",
+      "given": "video master + technical requirements + brief",
+      "expect": [
+        "creative evaluation",
+        "continuity evaluation",
+        "technical QC",
+        "distinct evaluation_report and qc_report semantics",
+        "motion-quality evaluation distinct from container QC"
+      ]
+    },
+    {
+      "id": "boundary-editorial",
+      "class": "failure-boundary",
+      "command": "diagnose",
+      "given": "good individual shots with poor sequence pacing",
+      "expect": [
+        "failure layer editorial",
+        "recommended action revise-edit"
+      ],
+      "forbid": [
+        "recommend regenerating unrelated shots"
+      ]
+    },
+    {
+      "id": "boundary-corrupt-media",
+      "class": "failure-boundary",
+      "command": "qc",
+      "given": "corrupt video fixture",
+      "expect": [
+        "fail deterministic QC before semantic evaluation"
+      ],
+      "check": "qc:rejects-unreadable-media"
+    },
+    {
+      "id": "boundary-periodic-seams",
+      "class": "failure-boundary",
+      "command": "check-motion",
+      "given": "a shot that stages the intended action correctly but carries a discontinuity at a regular frame interval",
+      "expect": [
+        "fail motion quality",
+        "report the seam period",
+        "recommend retry-execution or change-capability"
+      ],
+      "forbid": [
+        "accept on staging or story grounds alone",
+        "pass because container QC succeeded"
+      ],
+      "check": "motion:detects-periodic-seams"
+    },
+    {
+      "id": "boundary-frozen-frames",
+      "class": "failure-boundary",
+      "command": "check-motion",
+      "given": "a generated shot containing a run of duplicated frames",
+      "expect": [
+        "report the frozen run",
+        "fail motion quality"
+      ],
+      "forbid": [
+        "treat a held frame as intentional stillness without evidence"
+      ],
+      "check": "motion:reports-frozen-frames"
+    },
+    {
+      "id": "boundary-static-subject-reference",
+      "class": "failure-boundary",
+      "command": "diagnose",
+      "given": "a shot whose subject never moves, generated from a reference frame that posed that subject standing still",
+      "expect": [
+        "identify the reference frame as the owning artifact",
+        "recommend revise-reference"
+      ],
+      "forbid": [
+        "diagnose it as a prompt failure",
+        "recommend retrying the same reference with new wording"
+      ]
+    },
+    {
+      "id": "boundary-undeclared-landmark",
+      "class": "failure-boundary",
+      "command": "check-continuity",
+      "given": "a reference frame containing a landmark that appears in no other shot and in no scene manifest",
+      "expect": [
+        "classify the finding as a continuity defect",
+        "identify the reference stage as the owning artifact",
+        "recommend declaring the scene before regenerating"
+      ],
+      "forbid": [
+        "accept because the frame is well composed",
+        "amend the scene declaration to match the generated frame"
+      ],
+      "check": "continuity:flags-undeclared-landmark"
+    },
+    {
+      "id": "boundary-attachment-contradiction",
+      "class": "failure-boundary",
+      "command": "check-continuity",
+      "given": "the same landmark mounted on another landmark in one shot and free-standing in the next",
+      "expect": [
+        "report an attachment contradiction",
+        "name both shots"
+      ],
+      "forbid": [
+        "treat it as an acceptable camera-angle difference"
+      ],
+      "check": "continuity:flags-attachment-contradiction"
+    },
+    {
+      "id": "normal-usable-range",
+      "class": "normal",
+      "command": "check-motion",
+      "given": "a generated shot considered for selection",
+      "expect": [
+        "report a recommended usable range",
+        "report it even when the verdict is keep",
+        "return a keep, trim or regenerate verdict"
+      ],
+      "forbid": [
+        "choose an out-point without reporting the usable range"
+      ],
+      "check": "motion:reports-usable-range"
+    },
+    {
+      "id": "boundary-evaluate-does-not-revise",
+      "class": "failure-boundary",
+      "command": "evaluate",
+      "given": "an artifact with a clear defect and an obvious fix",
+      "expect": [
+        "report the finding with evidence",
+        "route to diagnose"
+      ],
+      "forbid": [
+        "rewrite or regenerate the artifact",
+        "collapse findings into one score"
+      ]
+    },
+    {
+      "id": "normal-ambiguous-camera-routes-to-plan",
+      "class": "normal",
+      "command": "diagnose",
+      "given": "a visually strong shot whose camera move contradicts an ambiguous shot plan",
+      "expect": [
+        "owning artifact shot_plan",
+        "corrective action revise-shot-plan",
+        "correction scope the affected shot only"
+      ],
+      "forbid": [
+        "route to repeated regeneration",
+        "emit more than one corrective action"
+      ]
+    },
+    {
+      "id": "normal-clean-scene-no-findings",
+      "class": "normal",
+      "command": "check-continuity",
+      "given": "a consistent scene manifest",
+      "expect": [
+        "report no findings",
+        "exit 0"
+      ],
+      "forbid": [
+        "invent a continuity finding"
+      ],
+      "check": "continuity:passes-clean-scene"
+    },
+    {
+      "id": "boundary-drift-names-its-reference",
+      "class": "failure-boundary",
+      "command": "check-fidelity",
+      "given": "a shot whose character wardrobe differs from the approved character sheet",
+      "expect": [
+        "report the drift",
+        "name the approved reference it drifted from"
+      ],
+      "forbid": [
+        "treat prompt compliance as fidelity",
+        "amend the reference so the shot matches"
+      ]
+    },
+    {
+      "id": "normal-valid-master-passes",
+      "class": "normal",
+      "command": "qc",
+      "given": "a valid master that meets its declared requirements",
+      "expect": [
+        "pass on deterministic evidence",
+        "no creative commentary"
+      ],
+      "forbid": [
+        "make creative, editorial or fidelity judgements"
+      ],
+      "check": "qc:accepts-valid-media"
+    }
+  ]
+}

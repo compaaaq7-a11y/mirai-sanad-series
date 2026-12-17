@@ -1,0 +1,4 @@
+https://github.com/Agentchengfeng/chengfeng-videocut-skills
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: editing

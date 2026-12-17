@@ -1,0 +1,4 @@
+https://github.com/124zhe/xigua-msvideo-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

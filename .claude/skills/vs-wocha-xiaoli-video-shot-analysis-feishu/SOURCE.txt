@@ -1,0 +1,4 @@
+https://github.com/wocha-xiaoli/video-shot-analysis-feishu
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: craft

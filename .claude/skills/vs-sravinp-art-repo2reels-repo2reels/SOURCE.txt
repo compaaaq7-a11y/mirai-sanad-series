@@ -1,0 +1,4 @@
+https://github.com/sravinp-art/Repo2Reels
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

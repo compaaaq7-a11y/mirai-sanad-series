@@ -1,0 +1,4 @@
+https://github.com/buildwithhanif/claude-animation-skill
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: story

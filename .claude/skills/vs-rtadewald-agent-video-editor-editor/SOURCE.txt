@@ -1,0 +1,4 @@
+https://github.com/rtadewald/agent-video-editor
+license: None
+security_grade (AgentSkillsHub): safe
+kind: editing

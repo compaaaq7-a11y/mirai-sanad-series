@@ -1,0 +1,260 @@
+{
+  "id": "cel-anime-80s",
+  "name": "Cel anime 80s",
+  "version": "1.3.0",
+  "description": "Late-80s hand-painted cel animation replayed from videotape: flat two-tone cels over airbrushed backgrounds, backlit neon, rain, bloom, CRT chroma bleed and tape subtitles. A courier on a neon bike, an eyes close-up and a chrome title, plus a story pack: four posable characters with acting and faces, six parallax places in four times of day, camera moves, cuts, word subtitles and a sound track.",
+  "family": "anime",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "github.com/lemomo-ai/lemo-opuscar (styles/cel-anime-80s)",
+      "licence": "MIT",
+      "what": "art-direction grammar: cel layering, painted-plate/emissive contrast, tape pass, light-band sweeps; code written from scratch"
+    }
+  ],
+  "example_video": "samples/cel-anime-80s-example.mp4",
+  "read_first": [
+    "STYLE.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 958,
+      "sha256": "3d2472e2191d14d93d44fe753593e5c4d36e3c76a8a072365e5e7991e53db786"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 1821,
+      "sha256": "31cb097360305b86fce6fa6ec1cc4dd9948d6e383d500e5e51735bb212d6584a"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 908,
+      "sha256": "2174287eed67f43d485d49aa0f1054c902b28ee9ad36b5b05712222a9855efce"
+    },
+    {
+      "path": "LICENSES/ArchivoBlack-OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
+      "path": "LICENSES/lemo-opuscar-MIT.txt",
+      "bytes": 1064,
+      "sha256": "14c9ff6f14bfb2391e74fedb01c256891d2a3bba1c2acf5789901bdf77e54e33"
+    },
+    {
+      "path": "RENDER.md",
+      "bytes": 5299,
+      "sha256": "22819380b8b0bb12c78fc3fd1b2b6c2e9b2d6dec1154ba220a218012f698ae31"
+    },
+    {
+      "path": "RUBRIC.md",
+      "bytes": 2454,
+      "sha256": "32e849b3dfe646859c8314ff50ac65e4f584ebf66053288a6d6f8411c2622a01"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 10699,
+      "sha256": "66cbc247c5436790a7e2650ac124a4cf19a9283c1100c9ecbf84d6f07981d23d"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 13219,
+      "sha256": "e0670eba4bfd533ce45cd587ce900d88687a21b2419a8aba88d5e6ee535b178c"
+    },
+    {
+      "path": "audio/mix.wav",
+      "bytes": 6174078,
+      "sha256": "0e154266953ba0d4ea438ee90ef2158167b495d0afc90a7f594b90df752b49e9"
+    },
+    {
+      "path": "audio/music.wav",
+      "bytes": 6234406,
+      "sha256": "af04a24df694a21d4136bffc65255e8d9dd4019b17d98d2cbd94339843228245"
+    },
+    {
+      "path": "audio/rain.wav",
+      "bytes": 6720078,
+      "sha256": "095c5107583d94d338b460b0593459b6a9c925d3a3d89cfa8193b9881b5e532d"
+    },
+    {
+      "path": "audio/sfx/chime.wav",
+      "bytes": 388158,
+      "sha256": "2b74438e39fc4d53a460bda4819fa2a58ac90d55751627455ede014831bda932"
+    },
+    {
+      "path": "audio/sfx/impact.wav",
+      "bytes": 158838,
+      "sha256": "10c0f6732139d00ac53d623fab05ab55a06ac70d263133b7a5d6c9adb2fa0225"
+    },
+    {
+      "path": "audio/sfx/shimmer.wav",
+      "bytes": 211758,
+      "sha256": "2768d72d769e0c081d681de3ee56bed26fc2f225cd21b104b14a45ee6974bee2"
+    },
+    {
+      "path": "audio/sfx/steps.wav",
+      "bytes": 158838,
+      "sha256": "db079c8b18cf2436ded3dbe09e657166db2a6ed11bca063d6def8675e0b88eea"
+    },
+    {
+      "path": "audio/sfx/sting.wav",
+      "bytes": 105918,
+      "sha256": "2433fcf29a6ed417743caa635d26d5447425172537851570f8775a58cbe92cf9"
+    },
+    {
+      "path": "audio/sfx/swish.wav",
+      "bytes": 52998,
+      "sha256": "22f443719a41956e039cf0d129ec97d8b8328a57571025e97fa0a7c3868b4e08"
+    },
+    {
+      "path": "audio/sfx/tape.wav",
+      "bytes": 38886,
+      "sha256": "541fb6af2d6029618f1b1b82a5023ee893d74c0f738773c31102d2fb6d378624"
+    },
+    {
+      "path": "audio/sfx/thud.wav",
+      "bytes": 70638,
+      "sha256": "6f8036e5b21d93406dd1882c3732517fa7990f4d12e6426511ac7b4fd3fd994e"
+    },
+    {
+      "path": "audio/sfx/whoosh.wav",
+      "bytes": 79458,
+      "sha256": "39a809cf6403c004ae206c2c9735071a357e95014d82fe93ea83ed7a7e9bfd31"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 44166,
+      "sha256": "d7891c5f9a8cb63a8d6812f405df154f5d736ba48903e922798947b236d5b9f6"
+    },
+    {
+      "path": "characters/courier.js",
+      "bytes": 14460,
+      "sha256": "ce23d446e96c3e4cac0ce9115c745ba3916c868172caa2bf77284fc043683c9d"
+    },
+    {
+      "path": "engine/cel.js",
+      "bytes": 5716,
+      "sha256": "9078d7424df231dce5311e16bfda857a9887cc214ddaf50996e38f99b820e729"
+    },
+    {
+      "path": "engine/post.js",
+      "bytes": 7679,
+      "sha256": "8ef55313008a9b221cef263b44332326bba083246bd1aaf0bbe210b7af914079"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 4496,
+      "sha256": "714d150da10b85a323ee0b4f58a4157e11aee10740cea1743d5e13e38eb914fa"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 17684,
+      "sha256": "a35dd2d2d824a565012d9dbe7ec3a0588cfe00b37c408fcfabdd21251307a244"
+    },
+    {
+      "path": "film.js",
+      "bytes": 6444,
+      "sha256": "14ba72eaba71125bc38101ef126e2013d2fd3b4ab7edb23ec716506bbf054009"
+    },
+    {
+      "path": "fonts/ArchivoBlack-Regular.ttf",
+      "bytes": 90988,
+      "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2002,
+      "sha256": "7b4ebc14feb76e024ddd28ea35c266dc078847f3b2dad61f2c9ae954b25ba369"
+    },
+    {
+      "path": "samples/cel-anime-80s-example.mp4",
+      "bytes": 9021747,
+      "sha256": "045fd232bbf98ed6b50813d3af39e6b45cd530a2b9a886b8a07c6b778787834d"
+    },
+    {
+      "path": "sets/city.js",
+      "bytes": 9955,
+      "sha256": "d37a69cd292a076934003b3b6f73c5de5cc34ea0037c12dac37f623eeffe69c0"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 33661,
+      "sha256": "b64ce9f269f64d01a316497ae96c027c8c0ce1e2af66dec59d62a4d5a68dde15"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 19853,
+      "sha256": "db4e9d4d8e748f0bd4ed61bd14b2bbb6ca879350662537b7b955763524fac088"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 3732,
+      "sha256": "b6e5998ef087f3b5af844d45130b9ea68b4188dabe67c90e983123f153391191"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1146,
+      "sha256": "009b30f460460d3ba23a5079a6572aba1b2be4d6d6a71d7e5cfda5a3ef68e362"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 6444,
+      "sha256": "14ba72eaba71125bc38101ef126e2013d2fd3b4ab7edb23ec716506bbf054009"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 1971,
+      "sha256": "aaebaff8fed4a0ac396ffa7946b976d3df6ba6cae6d88c01c952d50397282a1a"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1348,
+      "sha256": "ee5c15568a34a75d138b477b002e803ff51a21b7744d795e148bfdf51d3ea5a7"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/story-audio.mjs",
+      "bytes": 6052,
+      "sha256": "4532ce40c16cfe2588fde72f81334c6de167a00a02cd823f71444264cc7cd853"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    }
+  ]
+}

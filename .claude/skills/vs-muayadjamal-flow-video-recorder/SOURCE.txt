@@ -1,0 +1,4 @@
+https://github.com/muayadjamal/flow-video-recorder
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: promo

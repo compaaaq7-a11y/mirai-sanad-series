@@ -1,0 +1,4 @@
+https://github.com/HibaBenzahra/HibAi-Editing-Studio
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

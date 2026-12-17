@@ -1,0 +1,4 @@
+https://github.com/klsoen/opus-js-animations
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: shorts

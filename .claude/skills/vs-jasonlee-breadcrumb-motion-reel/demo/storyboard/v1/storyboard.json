@@ -1,0 +1,145 @@
+{
+ "version": "v1",
+ "dur": 19.8,
+ "mix": {
+  "split": 65,
+  "graphics": 16,
+  "broll": 0,
+  "face": 19
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 2.4,
+   "kind": "face",
+   "desc": "Stat chip counts up to 10 minutes over the speaker",
+   "words": "I plan my whole week in ten minutes.",
+   "times": [
+    0.6,
+    1.4333333333333333,
+    2.2666666666666666
+   ],
+   "imgs": [
+    "storyboard/v1/s00_a.jpeg",
+    "storyboard/v1/s00_b.jpeg",
+    "storyboard/v1/s00_c.jpeg"
+   ],
+   "img": "storyboard/v1/s00_b.jpeg"
+  },
+  {
+   "id": "dump",
+   "t0": 2.4,
+   "t1": 5.7,
+   "kind": "split",
+   "desc": "Phone note fills with tasks, one line at a time",
+   "words": "Every Sunday I open one note and dump everything into it.",
+   "times": [
+    3.2333333333333334,
+    4.366666666666666,
+    5.5
+   ],
+   "imgs": [
+    "storyboard/v1/s01_a.jpeg",
+    "storyboard/v1/s01_b.jpeg",
+    "storyboard/v1/s01_c.jpeg"
+   ],
+   "img": "storyboard/v1/s01_b.jpeg"
+  },
+  {
+   "id": "three",
+   "t0": 5.7,
+   "t1": 8.8,
+   "kind": "graphics",
+   "desc": "Three cards pop in, each title lands in blue then settles",
+   "words": "Then I pick the three things that actually matter.",
+   "times": [
+    6.466666666666667,
+    7.566666666666666,
+    8.6
+   ],
+   "imgs": [
+    "storyboard/v1/s02_a.jpeg",
+    "storyboard/v1/s02_b.jpeg",
+    "storyboard/v1/s02_c.jpeg"
+   ],
+   "img": "storyboard/v1/s02_b.jpeg"
+  },
+  {
+   "id": "calendar",
+   "t0": 8.8,
+   "t1": 12,
+   "kind": "split",
+   "desc": "Week calendar: three time blocks drop onto the days",
+   "words": "Each one gets its own time block on my calendar.",
+   "times": [
+    9.6,
+    10.733333333333333,
+    11.8
+   ],
+   "imgs": [
+    "storyboard/v1/s03_a.jpeg",
+    "storyboard/v1/s03_b.jpeg",
+    "storyboard/v1/s03_c.jpeg"
+   ],
+   "img": "storyboard/v1/s03_b.jpeg"
+  },
+  {
+   "id": "ai",
+   "t0": 12,
+   "t1": 15.2,
+   "kind": "split",
+   "desc": "Composer types the request, send presses, plan card arrives",
+   "words": "And I ask AI to plan the rest of the week around them.",
+   "times": [
+    12.8,
+    13.933333333333334,
+    15
+   ],
+   "imgs": [
+    "storyboard/v1/s04_a.jpeg",
+    "storyboard/v1/s04_b.jpeg",
+    "storyboard/v1/s04_c.jpeg"
+   ],
+   "img": "storyboard/v1/s04_b.jpeg"
+  },
+  {
+   "id": "system",
+   "t0": 15.2,
+   "t1": 16.6,
+   "kind": "face",
+   "desc": "Speaker full screen, no graphics",
+   "words": "That's the whole system.",
+   "times": [
+    15.566666666666666,
+    16.033333333333335,
+    16.5
+   ],
+   "imgs": [
+    "storyboard/v1/s05_a.jpeg",
+    "storyboard/v1/s05_b.jpeg",
+    "storyboard/v1/s05_c.jpeg"
+   ],
+   "img": "storyboard/v1/s05_b.jpeg"
+  },
+  {
+   "id": "cta",
+   "t0": 16.6,
+   "t1": 19.8,
+   "kind": "split",
+   "desc": "Comment bar types PLAN, send lights up, a DM arrives",
+   "words": "Comment PLAN and I'll send you my template.",
+   "times": [
+    17.4,
+    18.533333333333335,
+    19.6
+   ],
+   "imgs": [
+    "storyboard/v1/s06_a.jpeg",
+    "storyboard/v1/s06_b.jpeg",
+    "storyboard/v1/s06_c.jpeg"
+   ],
+   "img": "storyboard/v1/s06_b.jpeg"
+  }
+ ]
+}

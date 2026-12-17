@@ -1,0 +1,4 @@
+https://github.com/superyhee/hypr-video-skills
+license: None
+security_grade (AgentSkillsHub): safe
+kind: general

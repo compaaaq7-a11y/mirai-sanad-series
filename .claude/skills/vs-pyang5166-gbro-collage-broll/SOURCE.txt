@@ -1,0 +1,4 @@
+https://github.com/pyang5166/gbro-collage-broll
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

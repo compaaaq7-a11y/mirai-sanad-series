@@ -1,0 +1,4 @@
+https://github.com/shasshhaank/ClipIt
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

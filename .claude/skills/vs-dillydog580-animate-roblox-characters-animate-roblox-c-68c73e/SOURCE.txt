@@ -1,0 +1,4 @@
+https://github.com/dillydog580/animate-roblox-characters
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: motion

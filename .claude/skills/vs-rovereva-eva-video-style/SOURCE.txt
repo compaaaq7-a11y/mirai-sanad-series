@@ -1,0 +1,4 @@
+https://github.com/RoverEva/eva-video-style
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: editing

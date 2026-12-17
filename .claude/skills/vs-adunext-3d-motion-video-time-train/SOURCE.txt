@@ -1,0 +1,4 @@
+https://github.com/adunext/3d-motion-video
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: shorts

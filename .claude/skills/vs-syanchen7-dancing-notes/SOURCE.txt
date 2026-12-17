@@ -1,0 +1,4 @@
+https://github.com/SyanChen7/dancing-notes
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: music

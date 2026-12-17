@@ -1,0 +1,4 @@
+https://github.com/JJenglert1/remotion-claude-video
+license: None
+security_grade (AgentSkillsHub): safe
+kind: general

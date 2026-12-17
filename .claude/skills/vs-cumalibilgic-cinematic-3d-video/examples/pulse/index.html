@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example: PULSE, a launch film with cuts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #03050a; overflow: hidden; }
+  canvas { display: block; }
+  .t { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; white-space: nowrap; opacity: 0;
+    font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #f2fbff; }
+  #kicker { top: 7vh; font: 600 2.1vh/1 "JetBrains Mono", Consolas, "Cascadia Mono", monospace; letter-spacing: .32em; text-indent: .32em; color: #8fefff; }
+  #logo { top: 24vh; display: flex; justify-content: center; gap: 2.4vh; font-size: 19vh; font-weight: 800; line-height: 1; opacity: 1; }
+  #logo span { opacity: 0; color: #eafcff; text-shadow: 0 0 1.2vh rgba(120,235,255,.7), 0 0 4.5vh rgba(45,226,255,.45); }
+  #slogan { top: 65vh; font-size: 5.4vh; font-weight: 600; line-height: 1.1; }
+  #slogan em { font-style: normal; color: #6ff0ff; }
+  #sub { top: 75vh; font: 500 2vh/1 "JetBrains Mono", Consolas, "Cascadia Mono", monospace; letter-spacing: .3em; text-indent: .3em; color: #a9c4d6; }
+</style>
+<link rel="stylesheet" href="../../templates/starter/fonts/fonts.css">
+<script type="importmap">
+{ "imports": {
+    "three": "../../templates/starter/vendor/three/build/three.module.min.js",
+    "three/addons/": "../../templates/starter/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="kicker" class="t">LIVE · 2.4M REQ/MIN · 38 ENDPOINTS</div>
+<div id="logo" class="t"><span>P</span><span>U</span><span>L</span><span>S</span><span>E</span></div>
+<div id="slogan" class="t">Feel the <em>pulse</em> of your APIs.</div>
+<div id="sub" class="t">REAL-TIME API MONITORING FOR DEVELOPERS</div>
+<script type="module">
+// A 12 s launch film for PULSE, a made-up API monitoring tool, in five shots (16:9):
+//   beat     a heartbeat line draws itself
+//   latency  match cut: the same line, at the same place on screen, is the chart of the p95 latency panel
+//   wall     the whole product: live panels around a map of the services; the payments service fails
+//   alert    cut on the failure to the status panel: 503, then back to 200 OK
+//   logo     the heartbeat runs across the frame and lights the letters as it passes under them
+// Rendered from the repository root so it can share the starter's lib/ (see the command below). To use it elsewhere,
+// copy templates/starter/, replace its index.html with this file and change every ../../templates/starter/ to ./
+//   node scripts/render.mjs examples/pulse/index.html --root . --out pulse.mp4 --scale 2
+import { THREE, createStage, installTimeline, ease, seg, shotAt, shake, stagger, trackText, rng, clamp01, lerp, noise } from '../../templates/starter/lib/stage.js';
+
+const SHOTS = [['beat', 2], ['latency', 2], ['wall', 2.5], ['alert', 2], ['logo', 3.5]];
+const DURATION = SHOTS.reduce((sum, [, s]) => sum + s, 0);
+const CAMERA = { // from, to, look at (from, to), field of view
+  beat:    { from: [-0.6, 0.1, 4.2],   to: [-1.65, 1.02, 8],    look: [[-0.6, 0.35, 0], [-1.65, 1.02, 0]],           fov: 30 },
+  latency: { from: [-2.75, 1.45, 1.9], to: [-2.1, 1.5, 2.3],   look: [[-2.75, 1.45, -1.4], [-2.65, 1.5, -1.4]],     fov: 30 },
+  wall:    { from: [-1.1, 0.9, 8.2],   to: [0.5, 0.6, 6.7],    look: [[0, 0.35, -1.5], [0, 0.35, -1.5]],           fov: 36 },
+  alert:   { from: [0.5, 0.9, 1.9],    to: [0.9, 1.1, 1.4],    look: [[2.65, 1.5, -1.4], [2.65, 1.5, -1.4]],       fov: 30 },
+  logo:    { from: [0, 0.35, 10.6],    to: [0, 0.35, 9.8],     look: [[0, 0.35, 0], [0, 0.35, 0]],                 fov: 36 },
+};
+const FAIL = 5.9, FIXED = 7.6; // the payments service is down between these two times
+
+const BG = 0x03050a, CYAN = 0x2de2ff, VIOLET = 0x8f7bff, GREEN = 0x3dffa8, RED = 0xff4d6d;
+const glow = (hex, k) => new THREE.Color(hex).multiplyScalar(k);
+const css = (hex) => `#${hex.toString(16).padStart(6, '0')}`;
+
+const stage = createStage({ background: BG, envIntensity: 0.35, bloom: { strength: 0.5, radius: 0.5, threshold: 1.0 } });
+const { scene, camera } = stage;
+const rand = rng(17);
+
+// ---- set: glossy floor with a faint grid, dust (left out with --alpha --query alpha) --------------------------
+const world = new THREE.Group();
+if (!stage.alpha) {
+  scene.fog = new THREE.FogExp2(BG, 0.035);
+  scene.add(world);
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x05070d, metalness: 0.6, roughness: 0.42 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2.4;
+const grid = new THREE.GridHelper(120, 120);
+grid.material = new THREE.LineBasicMaterial({ color: glow(0x1a6a90, 0.55), transparent: true, opacity: 0.55, depthWrite: false });
+grid.position.y = -2.39;
+const dot = document.createElement('canvas');
+dot.width = dot.height = 64;
+{
+  const g = dot.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.3, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+}
+const dotTex = new THREE.CanvasTexture(dot);
+const DUST = Array.from({ length: 700 }, () => [(rand() - 0.5) * 30, rand() * 10, 4 - rand() * 22, 0.1 + rand() * 0.3]);
+const points = (n, size, extra) => {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ size, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, ...extra }));
+  p.frustumCulled = false; // its points move every frame
+  return p;
+};
+const dust = points(DUST.length, 0.04, { color: 0x9fdcff, opacity: 0.6 });
+world.add(floor, grid, dust);
+
+const key = new THREE.DirectionalLight(0xbfdfff, 1.2);
+key.position.set(3, 8, 6);
+const rimC = new THREE.PointLight(CYAN, 40), rimV = new THREE.PointLight(VIOLET, 50);
+rimC.position.set(-5, 2, 2); rimV.position.set(5, 3, -4);
+scene.add(key, rimC, rimV);
+
+// ---- the heartbeat: one beat every 4 units, drawn at 4 units per second, so one beat per second -------------------
+const SPEED = 4, FIRST = 0.75; // the first peak is drawn at 0.75 s
+const beatWave = (x) => {
+  const p = (((x / SPEED - FIRST + 0.5) % 1) + 1) % 1 * 4 - 2; // -2..2, 0 at the peak
+  const bump = (c, w, h) => h * Math.exp(-((p - c) ** 2) / (2 * w * w));
+  return bump(-0.75, 0.12, 0.18) + bump(-0.15, 0.035, -0.25) + bump(0, 0.045, 1.35) + bump(0.15, 0.04, -0.45) + bump(0.85, 0.18, 0.3);
+};
+const X0 = -16, X1 = 64, SEGMENTS = 10000;
+class Heartbeat extends THREE.Curve { // u runs evenly over x, so a position on the line maps straight to a draw range
+  getPointAt(u, target = new THREE.Vector3()) { const x = lerp(X0, X1, u); return target.set(x, beatWave(x), 0); }
+  getTangentAt(u, target = new THREE.Vector3()) { const x = lerp(X0, X1, u); return target.set(0.002, beatWave(x + 0.001) - beatWave(x - 0.001), 0).normalize(); }
+}
+const RADIAL = 8;
+const lineGeo = new THREE.TubeGeometry(new Heartbeat(), SEGMENTS, 0.02, RADIAL, false);
+const line = new THREE.Mesh(lineGeo, new THREE.MeshBasicMaterial());
+line.frustumCulled = false;
+line.name = 'heartbeat';
+const spark = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshBasicMaterial({ color: glow(0xdffbff, 3) }));
+const heart = new THREE.Group();
+heart.add(line, spark);
+scene.add(heart);
+/** Draws the line up to x = head and puts that point at `at` in the scene. */
+function drawHeart(head, at, scaleX = 1, scaleY = 1) {
+  lineGeo.setDrawRange(0, Math.floor(clamp01((head - X0) / (X1 - X0)) * SEGMENTS) * RADIAL * 6);
+  heart.scale.set(scaleX, scaleY, 1);
+  heart.position.set(at[0] - head * scaleX, at[1], at[2]);
+  spark.position.set(head, beatWave(head), 0);
+  spark.scale.set(1 / scaleX, 1 / scaleY, 1);
+}
+
+// ---- panels: an opaque glass slab with a canvas on it, so nothing behind a panel shows through its text -----------
+const W = 640, H = 360, MONO = '"JetBrains Mono", Consolas, "Cascadia Mono", monospace', SANS = 'Inter, "Segoe UI", Arial, sans-serif';
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const write = (g, text, x, y, size, color, font = MONO, weight = 500) => { g.font = `${weight} ${size}px ${font}`; g.fillStyle = color; g.fillText(text, x, y); };
+const SOFT = 'rgba(200,225,240,0.85)';
+
+// draw(g, t, down): t is the time in the film, down is true while the payments service fails.
+const PANELS = {
+  latency: { title: 'p95 latency', accent: CYAN, pos: [-2.75, 1.5, -1.4], rot: [0, 0.22, 0], w: 2.3,
+    draw(g, t) {
+      const v = String(118 + Math.round(noise(t * 3, 4) * 9));
+      write(g, v, 34, 146, 78, '#fff', SANS, 700);
+      write(g, 'ms', 46 + g.measureText(v).width, 146, 30, '#7fe8ff');
+      g.strokeStyle = 'rgba(120,200,255,0.14)'; g.lineWidth = 1;
+      for (let y = 190; y <= 330; y += 28) { g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke(); }
+      // The heartbeat itself, with its newest point at the right: what the match cut from the first shot lands on.
+      const HEAD = W - 110, UNIT = 118, y = (x) => 306 - beatWave(t * SPEED + (x - HEAD) / UNIT) * 84;
+      g.beginPath(); g.moveTo(30, y(30));
+      for (let x = 31; x <= HEAD; x++) g.lineTo(x, y(x));
+      g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#2de2ff'; g.shadowColor = '#2de2ff'; g.shadowBlur = 40; g.stroke();
+      g.beginPath(); g.arc(HEAD, y(HEAD), 8, 0, Math.PI * 2); g.fillStyle = '#eafcff'; g.fill(); g.shadowBlur = 0;
+    } },
+  regions: { title: 'regions', accent: GREEN, pos: [-3.35, 0.2, -2.6], rot: [0, 0.3, 0], w: 1.9,
+    draw(g, t) {
+      [['eu-west', 42], ['us-east', 61], ['ap-south', 97], ['sa-east', 134]].forEach(([name, ms], i) => {
+        const y = 122 + i * 58, v = ms + Math.round(noise(t * 2 + i, 20 + i) * 6);
+        write(g, name, 36, y, 28, SOFT);
+        g.fillStyle = 'rgba(120,200,255,0.15)'; rr(g, 200, y - 19, 300, 18, 9); g.fill();
+        g.fillStyle = i === 3 ? '#ffc857' : css(GREEN); rr(g, 200, y - 19, 300 * v / 160, 18, 9); g.fill();
+        write(g, `${v}ms`, 520, y, 28, SOFT);
+      });
+    } },
+  requests: { title: 'live requests', accent: VIOLET, pos: [-2.6, -1.15, -0.7], rot: [0, 0.24, 0], w: 2.2,
+    draw(g, t, down) {
+      const paths = ['/v2/orders', '/auth/token', '/users/42', '/cart/items', '/v2/search', '/sessions', '/webhooks', '/payments'];
+      const methods = ['GET', 'POST', 'GET', 'PUT', 'GET', 'DELETE', 'POST', 'POST'];
+      const row = Math.floor(t * 3.2), off = (t * 3.2 - row) * 40;
+      g.save(); g.beginPath(); g.rect(20, 78, W - 40, H - 100); g.clip();
+      for (let k = 0; k < 8; k++) {
+        const id = row + k, i = (id * 5) % 8, y = 112 + k * 40 - off, bad = down && i === 7;
+        write(g, methods[i], 36, y, 26, { GET: '#2de2ff', POST: '#b3a5ff', PUT: '#ffc857', DELETE: '#ff7d95' }[methods[i]], MONO, 600);
+        write(g, paths[i], 160, y, 26, SOFT);
+        write(g, bad ? '503' : '200', W - 190, y, 26, bad ? css(RED) : css(GREEN));
+        write(g, `${20 + ((id * 37) % 170)}ms`, W - 116, y, 26, SOFT);
+      }
+      g.restore();
+    } },
+  status: { title: 'status', accent: GREEN, pos: [2.75, 1.5, -1.4], rot: [0, -0.22, 0], w: 2.3,
+    draw(g, t, down) {
+      write(g, down ? '503' : '200 OK', 34, 152, 78, css(down ? RED : GREEN), SANS, 700);
+      write(g, down ? 'payments · alert sent' : 'all systems operational', 36, 200, 27, SOFT);
+      for (let i = 0; i < 30; i++) {
+        g.fillStyle = i === 9 ? '#ffbe50' : i === 29 && t >= FAIL ? css(RED) : css(GREEN);
+        rr(g, 36 + i * 19, 232, 14, 48, 3); g.fill();
+      }
+      write(g, 'uptime 30d  99.98%', 36, 322, 25, SOFT);
+    } },
+  errors: { title: 'error rate', accent: VIOLET, pos: [3.35, 0.2, -2.6], rot: [0, -0.3, 0], w: 1.9,
+    draw(g, t, down) {
+      const rate = (s) => 1.4 * seg(s, FAIL, 0.35) * (1 - seg(s, FIXED, 0.35));
+      write(g, `${(0.02 + rate(t)).toFixed(2)}%`, 34, 150, 76, down ? css(RED) : '#fff', SANS, 700);
+      g.beginPath();
+      for (let x = 30; x <= W - 30; x += 3) g.lineTo(x, 308 - rate(t - (W - 30 - x) / 290) * 80 - noise(x / 40 + t * 8, 5) * 4);
+      g.lineWidth = 5; g.lineJoin = 'round'; g.strokeStyle = css(down ? RED : VIOLET); g.stroke();
+    } },
+  throughput: { title: 'throughput', accent: CYAN, pos: [2.6, -1.15, -0.7], rot: [0, -0.24, 0], w: 2.2,
+    draw(g, t) {
+      const v = `${(2.38 + noise(t * 2, 3) * 0.03).toFixed(2)}M`;
+      write(g, v, 34, 146, 76, '#fff', SANS, 700);
+      write(g, 'req / min', 52 + g.measureText(v).width, 146, 28, '#7fe8ff');
+      for (let i = 0; i < 16; i++) {
+        const h = 50 + (noise(i * 0.7 + t * 1.6, 11) * 0.5 + 0.5) * 100, c = g.createLinearGradient(0, 330 - h, 0, 330);
+        c.addColorStop(0, '#8f7bff'); c.addColorStop(1, '#1c86a8');
+        g.fillStyle = c; rr(g, 36 + i * 35.5, 330 - h, 29, h, 4); g.fill();
+      }
+    } },
+};
+
+/** A glass slab w x h with a canvas of cw x ch units on its front, drawn at `res` pixels per unit. */
+function slab(w, h, cw, ch, res, radius) {
+  const cv = document.createElement('canvas');
+  cv.width = cw * res; cv.height = ch * res;
+  const g = cv.getContext('2d');
+  g.scale(res, res);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const s = new THREE.Shape(), x = w / 2, y = h / 2, r = radius;
+  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
+  s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+  const group = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 }),
+    new THREE.MeshStandardMaterial({ color: 0x0a1426, metalness: 0.2, roughness: 0.5 }));
+  body.position.z = -0.08;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  face.position.z = 0.004;
+  const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(s.getPoints(16)), new THREE.LineBasicMaterial());
+  edge.position.z = 0.008;
+  group.add(body, face, edge);
+  scene.add(group);
+  return { g, tex, group, body, face, edge };
+}
+const panels = Object.entries(PANELS).map(([name, p], i) => {
+  const s = slab(p.w, p.w * H / W, W, H, name === 'latency' || name === 'status' ? 4 : 2, 0.1); // sharp in their close-ups
+  s.group.rotation.set(...p.rot);
+  return { ...p, ...s, name, i };
+});
+function drawPanel({ g, tex, title, accent, draw }, t, down) {
+  g.clearRect(0, 0, W, H);
+  rr(g, 0, 0, W, H, 28);
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0e1a30'); bg.addColorStop(1, '#060a16');
+  g.fillStyle = bg; g.fill();
+  g.beginPath(); g.arc(42, 46, 7, 0, Math.PI * 2); g.fillStyle = css(accent); g.fill();
+  write(g, title, 62, 55, 27, 'rgba(225,242,255,0.95)', SANS, 600);
+  draw(g, t, down);
+  tex.needsUpdate = true;
+}
+
+// ---- the service map: the gateway and the services behind it, with the requests running between them --------------
+const SERVICES = [['auth', -0.95, 1.5, -2.3], ['orders', 0.95, 1.5, -2.7], ['search', -1.15, 0.0, -2.0], ['payments', 1.15, 0.0, -2.0], ['users', 0, -0.75, -2.6]];
+const tile = (label, x, y, z, w, big) => {
+  const s = slab(w, w * 0.36, 300, 108, 2, 0.07);
+  s.group.position.set(x, y, z);
+  return { ...s, label, big, base: new THREE.Vector3(x, y, z) };
+};
+const gateway = tile('api gateway', 0, 0.72, -1.7, 1.3, true);
+const services = SERVICES.map(([label, x, y, z]) => tile(label, x, y, z, 0.92));
+function drawTile({ g, tex, label, big, edge }, color) {
+  g.clearRect(0, 0, 300, 108);
+  rr(g, 0, 0, 300, 108, 22); g.fillStyle = big ? '#10284a' : '#0b1528'; g.fill();
+  g.beginPath(); g.arc(34, 54, 9, 0, Math.PI * 2); g.fillStyle = css(color); g.fill();
+  write(g, label, 58, 66, 36, '#eafaff', SANS, 600);
+  edge.material.color.copy(glow(color, 1.6));
+  tex.needsUpdate = true;
+}
+// --qa warns when something (the heartbeat) passes in front of a panel or a service.
+for (const s of [...panels, gateway, ...services]) trackText(s.face, s.title || s.label, camera, { panel: true });
+
+const PER = 14;
+const links = services.map((s) => {
+  const a = gateway.base.clone().setZ(gateway.base.z - 0.15), b = s.base.clone().setZ(s.base.z - 0.15);
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ transparent: true, opacity: 0.6 }));
+  const packets = points(PER, 0.1, {});
+  scene.add(l, packets);
+  return { a, b, l, packets, seeds: Array.from({ length: PER }, () => [rand(), 0.5 + rand() * 0.4]) };
+});
+
+// ---- timeline -----------------------------------------------------------------------------------------------------
+const el = (id) => document.getElementById(id);
+const kicker = el('kicker'), slogan = el('slogan'), sub = el('sub'), letters = [...el('logo').children];
+const P = new THREE.Vector3();
+
+function update(t) {
+  const shot = shotAt(SHOTS, t), is = (name) => shot.name === name, cam = CAMERA[shot.name];
+  const down = t >= FAIL && t < FIXED;
+  const sinceBeat = (((t - FIRST) % 1) + 1) % 1, pulse = Math.exp(-sinceBeat * 7);
+
+  // Camera: linear, so every shot is already moving at the cut; only the last one eases to rest.
+  const p = is('logo') ? seg(shot.p, 0, 1, ease.outCubic) : shot.p;
+  const [sx, sy] = shake(t, { amount: is('alert') ? 0.025 : 0.012 });
+  camera.position.set(...cam.from.map((a, i) => lerp(a, cam.to[i], p)));
+  camera.position.x += sx; camera.position.y += sy;
+  camera.fov = cam.fov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(...cam.look[0].map((a, i) => lerp(a, cam.look[1][i], p)));
+  camera.updateMatrixWorld();
+
+  // The heartbeat: alone in the first shot, far behind the panels in the middle, under the name at the end.
+  // It turns red with the failure.
+  line.material.color.copy(glow(down ? RED : CYAN, 2.2 + pulse * 2));
+  const sweep = lerp(-5, 6.8, seg(shot.t, 0, 1.1, ease.linear)); // the logo shot: across the frame in 1.1 s
+  if (is('beat')) drawHeart(t * SPEED, [0, 0, 0], 1, 0.75);
+  else if (is('logo')) drawHeart(SPEED * (FIRST + 2) + sweep, [sweep, -0.15, 0], 1, 0.42);
+  else drawHeart(t * SPEED + 16, [16, is('alert') ? 1.6 : -0.9, -6]);
+  heart.visible = !is('latency'); // there it is the chart
+
+  // Panels: small drift, dimmed and further apart behind the name.
+  for (const s of panels) {
+    const [x, y, z] = s.pos, far = is('logo');
+    // A close-up shows one panel; the name leaves the row the heartbeat runs through free.
+    s.group.visible = is('wall') || is('logo') && y !== 0.2 || shot.name === { latency: 'latency', status: 'alert' }[s.name];
+    s.group.position.set(x * (far ? 1.75 : 1), y * (far && y < 0 ? 1.35 : 1) + noise(t * 0.5, 30 + s.i) * 0.04, z - (far ? 2.5 : 0));
+    const dim = far ? 0.16 : 1, alarm = down && (s.name === 'status' || s.name === 'errors');
+    s.face.material.color.setScalar(dim);
+    s.body.material.color.copy(glow(0x0a1426, dim));
+    s.edge.material.color.copy(glow(alarm ? RED : s.accent, far ? 0.2 : 1.3));
+    if (s.group.visible) drawPanel({ ...s, accent: alarm ? RED : s.accent }, t, down);
+  }
+
+  // The service map: only in the wide shot.
+  const map = is('wall');
+  for (const s of [gateway, ...services]) {
+    s.group.visible = map;
+    if (map) drawTile(s, down && s.label === 'payments' ? RED : s.big ? CYAN : GREEN);
+  }
+  links.forEach(({ a, b, l, packets, seeds }, i) => {
+    const color = down && SERVICES[i][0] === 'payments' ? RED : i % 2 ? VIOLET : CYAN;
+    l.visible = packets.visible = map;
+    l.material.color.copy(glow(color, 0.9));
+    packets.material.color.copy(glow(color, 3));
+    const pos = packets.geometry.attributes.position;
+    seeds.forEach(([o, v], k) => { P.lerpVectors(a, b, (o + t * v) % 1); pos.setXYZ(k, P.x, P.y, P.z); });
+    pos.needsUpdate = true;
+  });
+
+  const d = dust.geometry.attributes.position;
+  DUST.forEach(([x, y, z, v], i) => d.setXYZ(i, x + noise(t * 0.2 + i, 3) * 0.3, -2.4 + (y + t * v) % 10, z));
+  d.needsUpdate = true;
+  rimC.intensity = 40 + pulse * 30;
+
+  // Text
+  kicker.style.opacity = is('wall') ? seg(shot.t, 0.15, 0.4) : 0;
+  const x = P.copy(spark.position).applyMatrix4(heart.matrix.compose(heart.position, heart.quaternion, heart.scale)).project(camera).x;
+  const sparkX = ((x + 1) / 2) * innerWidth;
+  letters.forEach((s) => { // each letter lights up as the spark passes under it
+    const on = is('logo') ? clamp01((sparkX - (s.offsetLeft + s.offsetParent.offsetLeft)) / (0.12 * innerWidth)) : 0;
+    s.style.opacity = on;
+  });
+  [slogan, sub].forEach((s, i) => {
+    const k = is('logo') ? stagger(shot.t, i, 0.95, 0.3, 0.5) : 0;
+    s.style.opacity = k;
+    s.style.transform = `translateY(${(1 - k) * 1.5}vh)`;
+  });
+  stage.renderer.toneMappingExposure = lerp(0.45, 1, seg(t, 0, 0.4, ease.outCubic));
+}
+
+installTimeline({ duration: DURATION, update, render: stage.render });
+</script>
+</body>
+</html>

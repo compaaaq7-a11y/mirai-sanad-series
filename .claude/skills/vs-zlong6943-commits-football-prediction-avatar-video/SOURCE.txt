@@ -1,0 +1,4 @@
+https://github.com/zlong6943-commits/football-prediction-avatar-video
+license: None
+security_grade (AgentSkillsHub): safe
+kind: avatar

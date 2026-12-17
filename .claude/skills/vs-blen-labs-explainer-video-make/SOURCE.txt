@@ -1,0 +1,4 @@
+https://github.com/blen-labs/explainer-video
+license: MIT
+security_grade (AgentSkillsHub): safe
+kind: explainer

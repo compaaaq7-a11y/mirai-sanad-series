@@ -1,0 +1,4 @@
+https://github.com/thuann-vn/claude-3d-animated-shorts
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: story

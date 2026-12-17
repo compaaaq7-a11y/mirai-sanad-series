@@ -1,0 +1,4 @@
+https://github.com/staryone/motlab
+license: Apache-2.0
+security_grade (AgentSkillsHub): safe
+kind: general

@@ -1,0 +1,4 @@
+https://github.com/griffinwooldridge/talking-head-editor
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: editing

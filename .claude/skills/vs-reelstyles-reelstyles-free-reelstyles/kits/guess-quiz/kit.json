@@ -1,0 +1,211 @@
+{
+  "id": "guess-quiz",
+  "name": "Countdown guessing quiz",
+  "version": "1.0.0",
+  "description": "Bright game-show quiz film: a drawn item per round on a gradient stage, a 3-second ring timer, a colour-fill reveal with a spring name pop and a ticking score bar, four difficulty bands with full-screen title cards.",
+  "family": "quiz",
+  "dim": "2d",
+  "tier": "pro",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "entry": "templates/index.html",
+  "licence": "LICENSES/",
+  "inspired_by": [
+    {
+      "repo": "genre: countdown guessing quiz (no channel assets)",
+      "licence": "ideas only",
+      "what": "round structure and pacing of the genre; all drawings, palette, type and code are original"
+    }
+  ],
+  "example_video": "samples/guess-quiz-example.mp4",
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 687,
+      "sha256": "478ad583c0717bb5eea95e8ccbba6a4cb97c5671e242bec4a472f030bad45bcb"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 1442,
+      "sha256": "3dd0c10f95ad57baa8900debd0aa06ca71eaff4946e7d5e37a39e2a47641ebfb"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 425,
+      "sha256": "8ec8103bfc40b49c98dc31b973e2146f6b9d584203e2061409fc9851fa81581d"
+    },
+    {
+      "path": "LICENSES/Inter-OFL-1.1.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 13804,
+      "sha256": "1f8eb7a61d7137e1d7397f1d9a79e2e817727a8cbd05cbcb4e199c3d54e1ed27"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 7749,
+      "sha256": "cd53497999fcbfe125f02aca5a45b503eca9a8109e335eee0688f23f3c343f8e"
+    },
+    {
+      "path": "characters/README.md",
+      "bytes": 190,
+      "sha256": "d971a2facc44ca8ea523a480e0ed9e27c3dd77c86cf8ad8e94c5f2d75f7879df"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 5570,
+      "sha256": "e0766fc5ac5387c83c7d6ccb33ab50e38a50fe49bc41d378cc5947691125c128"
+    },
+    {
+      "path": "characters/people.js",
+      "bytes": 26165,
+      "sha256": "4839091eb3f7386f165a77c52a8808b47fe64fefb68fb4a4914976cca9980f3d"
+    },
+    {
+      "path": "engine/runtime.js",
+      "bytes": 6833,
+      "sha256": "98d073cb83d7916aa652b27b4fb18f06094b8ed8580afc098fdc80b5cde56241"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 24271,
+      "sha256": "7f482b0169c689c82f969875539986e4cbc2d9ddea0e3942ecce849b893fea44"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 16312,
+      "sha256": "fcd45db66ea2e55b0cc402e53e7cc5437a75bde5c22b35d502ee52b3214e3eb5"
+    },
+    {
+      "path": "film.js",
+      "bytes": 7772,
+      "sha256": "494828a90e9de62ddc9bf3f121ee89d0136c389aa61ee10e42475d4485f3ff95"
+    },
+    {
+      "path": "fonts/Inter-800.woff2",
+      "bytes": 24400,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    {
+      "path": "fonts/Inter-900.woff2",
+      "bytes": 23900,
+      "sha256": "d5c0ed7b8b5dde97d48b97947d740bbd8ad3ba9f2c5cc6b8280f16acba2d828e"
+    },
+    {
+      "path": "fonts/fonts.css",
+      "bytes": 357,
+      "sha256": "6d76ab923d540f67d4ed0681bff3b8df56898d9760149072969e34d9acd8f52c"
+    },
+    {
+      "path": "fonts/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2032,
+      "sha256": "249e157097fdf58bea6135b75e059dd7e4193ba7d65b4d58e2b02eebe9b9af91"
+    },
+    {
+      "path": "sets/items.js",
+      "bytes": 7615,
+      "sha256": "a4c66e1ea1cb4f7b3ffa59ef33a596af3322d25bd63cdd1cf0d89e66c029d49c"
+    },
+    {
+      "path": "sets/look.js",
+      "bytes": 8393,
+      "sha256": "e26f6d72fafe7a9d47ca93d2d83a85d5244d3cfcaac03101bc0d11a6922945cc"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 29671,
+      "sha256": "8b04120af6c0acfb86fa67bc291ec0fa446587fec226c003cc67ee0630054f5d"
+    },
+    {
+      "path": "sets/scenes.js",
+      "bytes": 14122,
+      "sha256": "119c706bb42b5da7d4aef58d4a79741db6837ce8247aa935110d21192dc1d801"
+    },
+    {
+      "path": "sets/stage.js",
+      "bytes": 25011,
+      "sha256": "e35d2cf930bebac2ad7cbed386ae01d353741d02601ef7c6e8a8756b49c2f720"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 1909,
+      "sha256": "09a20345b23b7bf9f4f5cfc63e77ab3fdf886d0866d9d22a7d5c3defbb67be59"
+    },
+    {
+      "path": "templates/film.js",
+      "bytes": 738,
+      "sha256": "53d489cfc0623e4d4341df786ca94ba8d81a35157b99b27a696a0b6e24f6256e"
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 1266,
+      "sha256": "096aa87af96d2200db82c7cb4bec7e05124157482e8e54fc5b6fd936eb2881cb"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 7772,
+      "sha256": "494828a90e9de62ddc9bf3f121ee89d0136c389aa61ee10e42475d4485f3ff95"
+    },
+    {
+      "path": "templates/story-words.js",
+      "bytes": 3251,
+      "sha256": "8ada0a4859ff9695674d2f343fb4dc3b8262ddcdc41333e6e77a599aecaeb50e"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2032,
+      "sha256": "249e157097fdf58bea6135b75e059dd7e4193ba7d65b4d58e2b02eebe9b9af91"
+    },
+    {
+      "path": "templates/vertical.html",
+      "bytes": 1381,
+      "sha256": "07ea6d7dcc03a86cc155ce4c1f10804816273497651a60bab5878f5d429fabcb"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9762,
+      "sha256": "5bfbdf4fdde6f9f40c357af520a7018cb5f3e90df08ed5df760616318602e7d7"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "tools/words.mjs",
+      "bytes": 1896,
+      "sha256": "d4905514066e92a6699cd79fdccdf21ccff76f9efb2a78625fa3b48360d846ad"
+    },
+    {
+      "path": "words.js",
+      "bytes": 3251,
+      "sha256": "8ada0a4859ff9695674d2f343fb4dc3b8262ddcdc41333e6e77a599aecaeb50e"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+https://github.com/Samin12/samin-reel-engine-plugin
+license: NOASSERTION
+security_grade (AgentSkillsHub): safe
+kind: shorts
