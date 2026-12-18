@@ -9,10 +9,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 export const W = 1080, H = 1920;
 
 const Grade = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uWarm: { value: 0.5 }, uVig: { value: 0.55 }, uGrain: { value: 0.045 }, uFade: { value: 0 }, uFlash: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uWarm: { value: 0.5 }, uVig: { value: 0.55 }, uGrain: { value: 0.045 }, uFade: { value: 0 }, uFlash: { value: 0 }, uSat: { value: 1.06 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uTime, uWarm, uVig, uGrain, uFade, uFlash; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float uTime, uWarm, uVig, uGrain, uFade, uFlash, uSat; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*61.7)*43758.5453); }
     void main(){
       vec3 c = texture2D(tDiffuse, vUv).rgb;
@@ -20,7 +20,7 @@ const Grade = {
       vec3 sh = vec3(0.05,0.32,0.36), hi = vec3(1.0,0.72,0.38);
       c = mix(c, c + (sh-0.2)*0.12, (1.0-l)*(1.0-uWarm*0.6));
       c = mix(c, c * (0.85 + hi*0.25), l*(0.35+0.4*uWarm));
-      c = mix(vec3(l), c, 1.06);
+      c = mix(vec3(l), c, uSat);
       vec2 d = vUv-0.5; d.x *= 0.5625;
       c *= 1.0 - uVig*smoothstep(0.18, 0.62, length(d));
       c += (hash(vUv*vec2(1080.0,1920.0)) - 0.5) * uGrain;
