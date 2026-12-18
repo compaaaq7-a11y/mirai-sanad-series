@@ -215,10 +215,10 @@ export function tree(parent, x, z, s = 1, seed = 0) {
   for (let k = 0; k < 6; k++) mesh(g, SPH(0.06), mat('#FF6B4A'), [(r() - 0.5) * 0.9, 1.4 + r() * 0.8, 0.45]);
   return g;
 }
-export function clouds(parent, n = 6, zBase = -40) {
+export function clouds(parent, n = 6, zBase = -40, y0 = 7) {
   const r = rnd(99); const m = new THREE.MeshBasicMaterial({ color: '#FFFFFF', fog: false });
   for (let i = 0; i < n; i++) {
-    const g = grp(parent, (r() - 0.5) * 16, 7 + r() * 5, zBase - r() * 8);
+    const g = grp(parent, (r() - 0.5) * 16, y0 + r() * 5, zBase - r() * (y0 < 7 ? 1.5 : 8));
     for (let k = 0; k < 5; k++) { const b = mesh(g, SPH(0.6 + r() * 0.5), m, [k * 0.7 - 1.4, Math.sin(k) * 0.3, 0]); b.scale.y = 0.7; b.castShadow = false; }
   }
 }
@@ -243,4 +243,20 @@ export function toys(parent) {
   mesh(parent, new THREE.TorusGeometry(0.14, 0.012, 6, 40), mat('#FFFFFF'), [-0.9, 0.14, -0.6], [0, 0.6, 0]);
   const blocks = ['#3FA9F5', '#FFD23F', '#7BD389', '#FF8C42'];
   blocks.forEach((c, i) => mesh(parent, new THREE.BoxGeometry(0.16, 0.16, 0.16), mat(c, { roughness: 0.6 }), [1.0 + (i % 2) * 0.17, 0.08 + (i > 1 ? 0.16 : 0), -0.4], [0, i * 0.3, 0]));
+}
+
+// ───────────── مسرح الحكايات (عالم الخيال المشرق) ─────────────
+export function taleStage(scene, o = {}) {
+  const root = grp(scene, 0, 0, 0);
+  scene.background = new THREE.Color(o.bg || '#9ED8FF'); scene.fog = null;
+  const cyc = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 14, 64, 1, true), new THREE.MeshBasicMaterial({ map: gradTex(o.sky || [[0, '#5BB8F5'], [0.6, '#A8E0FF'], [1, '#FFF1C9']]), side: THREE.BackSide, fog: false }));
+  cyc.position.y = 6; root.add(cyc);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(9, 64), mat(o.floor || '#9BDB7A', { roughness: 0.95 }));
+  fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; root.add(fl);
+  const r = rnd(o.seed || 3);
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + i * 0.09) + Math.PI; mesh(root, SPH(1.6 + r() * 1.2), mat(['#7CCB5E', '#5FBA4E', '#8ED66C'][i % 3], { roughness: 0.95 }), [Math.cos(a) * 7.2, -0.6, Math.sin(a) * 7.2], [0, 0, 0], [1.4, 0.8, 1]); }
+  for (let i = 0; i < 4; i++) tree(root, -4 + i * 2.7 + r(), -5.2 - r(), 0.9 + r() * 0.3, i + 3);
+  for (let i = 0; i < 18; i++) { const x = (r() - 0.5) * 8, z = -1 - r() * 4; mesh(root, SPH(0.05), mat(['#FF5A8A', '#FFD23F', '#FFFFFF', '#B86BFF'][i % 4]), [x, 0.05, z]); }
+  clouds(root, 6, -6.5, 3.2);
+  return root;
 }
