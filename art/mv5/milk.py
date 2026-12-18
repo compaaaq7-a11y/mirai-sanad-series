@@ -346,8 +346,10 @@ def s_everyday(t, u):
     for i, (cfg, x) in enumerate(((FR_G, 420), (MAIN, 680), (FR_B, 920))):
         r = kid("front", cfg)
         K.stand(r, t)
-        jk = (t - 35.3 - i * 0.12) / 0.7
-        jy = -260 * 4 * jk * (1 - jk) if 0 < jk < 1 else 0
+        # «ونقوم»: جلوس القرفصاء ثم وقوف بقوة، والقدمان على الأرض دائماً
+        sq = smooth((t - 34.6 - i * 0.1) / 0.4) * (1 - smooth((t - 35.6 - i * 0.1) / 0.35))
+        K.plant(r, 70 * sq)
+        jy = 0
         if up > 0:
             pose(r, uarmL=lerp(10, 100, up), farmL=lerp(10, -110, up), uarmR=lerp(-10, -100, up), farmR=lerp(-10, 110, up))
         o += shadow(x, 1640, 100)
@@ -459,17 +461,10 @@ def s_chorus2(t, u):
 def s_race(t, u):
     off = (t - 63.5) * 500
     o = park(t, off)
-    hx_ = 1500 - ((t - 63.5) * 500) % 1400
-    o += hurdle(hx_, 1680)
     for i, (cfg, x, ph) in enumerate(((FR_B, 330, 60), (MAIN, 640, 0))):
         r = kid("side", cfg)
         K.run(r, (t - 63.5) * 600 + ph)
-        dx = hx_ - x
         jy = 0
-        if -120 < dx < 200:
-            k = (200 - dx) / 320
-            jy = -300 * 4 * k * (1 - k)
-            pose(r, thighL=-70, shinL=80, thighR=40, shinR=20, uarmL=-140, uarmR=-140)
         o += shadow(x, 1680, 110 * (1 + jy / 800))
         o += draw(r, x, 1680 + jy, 1.2, 1, "happy", (1, 0), 0, voice(t) * 0.5)
     up = ease((t - 69.1) / 0.5)
