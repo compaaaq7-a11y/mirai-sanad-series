@@ -48,6 +48,32 @@ function ground(c) {
   if (isFinite(low)) c.root.position.y += -low + (c.air || 0);
 }
 
+// الإمساك بالكوب من مقبضه: الكوب خارج اليد، قائم دائماً، ويميل نحو الفم عند الشرب
+const POST = [];
+const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function holdCup(cup, hand, side, drink = 0, who = null) {
+  hand.updateWorldMatrix(true, false);
+  const palm = hand.localToWorld(new THREE.Vector3(0, -0.025, 0));
+  const d = new THREE.Vector3().setFromMatrixColumn(hand.matrixWorld, 0).multiplyScalar(side); d.y = 0;
+  if (d.lengthSq() < 1e-4) d.set(side, 0, 0); d.normalize();
+  const k = cup.scale.x;
+  const pos = palm.clone().addScaledVector(d, 0.125 * k / 1.7); pos.y -= 0.055 * k;
+  const yaw = Math.atan2(d.z, -d.x);
+  const wq = new THREE.Quaternion().setFromAxisAngle(UP, yaw);
+  if (drink > 0 && who) {
+    const R0 = who.R; const mouth = who.head.localToWorld(new THREE.Vector3(0, R0 * -0.38, R0 * 1.0));
+    const fwd = new THREE.Vector3(0, 0, 1).transformDirection(who.head.matrixWorld); fwd.y = 0; fwd.normalize();
+    const axis = new THREE.Vector3().crossVectors(UP, fwd.clone().negate()).normalize();
+    const tilt = new THREE.Quaternion().setFromAxisAngle(axis, 0.85 * drink);
+    wq.premultiply(tilt);
+    const up = UP.clone().applyQuaternion(tilt);
+    const rimAtMouth = mouth.clone().addScaledVector(fwd, 0.045).addScaledVector(up, -0.11 * k); rimAtMouth.y -= 0.01;
+    pos.lerp(rimAtMouth, drink);
+  }
+  cup.position.copy(hand.worldToLocal(pos.clone()));
+  hand.getWorldQuaternion(_q); cup.quaternion.copy(_q.invert().multiply(wq));
+}
+
 // ── بناء المشاهد ──
 function buildHome() {
   const sc = new THREE.Scene(); const h = Wd.home(sc, BRIGHT_HOME); day(sc, 2.6, [0.6, 3.2, -6], [0, 0.6, 0], 5);
@@ -66,8 +92,8 @@ function buildMilk() {
   const boy = R.makeChild({ shirt: '#FFD23F' }); const mom = R.makeMother({ dress: '#FF8FA3' });
   const f1 = R.makeChild({ shirt: '#7BD389' }), f2 = R.makeChild({ girl: true, shirt: '#FF8C42' });
   sc.add(boy.root, mom.root, f1.root, f2.root);
-  const c1 = P.cup(mom.arms[0].hand); c1.position.set(0, -0.07, 0.03); c1.scale.setScalar(1.7);
-  const c2 = P.cup(boy.arms[0].hand); c2.position.set(0, -0.06, 0.03); c2.scale.setScalar(1.7);
+  const c1 = P.cup(mom.arms[0].hand); c1.scale.setScalar(1.5);
+  const c2 = P.cup(boy.arms[0].hand); c2.scale.setScalar(1.3);
   const spark = grp(sc, 0, 0, 0); const r = Wd.rnd(12);
   for (let i = 0; i < 40; i++) mesh(spark, new THREE.OctahedronGeometry(0.03), new THREE.MeshBasicMaterial({ color: ['#FFFFFF', '#FFE45C', '#9FE3FF'][i % 3] }), [(r() - 0.5) * 1.2, r() * 1.4, (r() - 0.5) * 0.8]);
   E.milk = { sc, boy, mom, f1, f2, c1, c2, spark };
@@ -137,7 +163,7 @@ function H_run(lt, u, t) {
 function H_clock(lt, u, t) {
   const { h, kid } = E.home; kid.root.position.set(0, -5, 0);
   h.userData.clockM.rotation.z = -t * 2.5; h.userData.clockH.rotation.z = -t * 0.2;
-  cam(50, mix3([1.3, 2.5, -0.6], [1.55, 2.58, -1.05], ease(u)), [1.6, 2.6, -1.9]); look();
+  cam(50, mix3([1.75, 2.4, -0.4], [2.05, 2.5, -0.95], ease(u)), [2.15, 2.55, -1.88]); look();
 }
 // الشارع
 function S_front(lt, u, t) {
@@ -189,7 +215,7 @@ function M_legs(lt, u, t) {
   const e = ease(u); cam(35, mix3([0.1, 0.3, 1.1], [0.15, 0.85, 1.7], e), mix3([0, 0.22, 0], [0, 0.78, 0], e)); look();
 }
 function M_offer(lt, u, t) {
-  const M = milkSetup(); const b = M.boy, m = M.mom; setThin(b, 0.5); M.c1.visible = true;
+  const M = milkSetup(); const b = M.boy, m = M.mom; setThin(b, 0.5); M.c1.visible = true; POST.push(() => holdCup(M.c1, m.arms[0].hand, 1));
   b.root.position.set(0.35, 0, 0.2); b.root.rotation.y = -0.7;
   const shake = u > 0.35 ? Math.sin((lt) * 7) * 0.45 * (1 - seg(u, 0.85, 1)) : 0;
   b.head.rotation.y = 0.5 + shake; for (const [i, A] of b.arms.entries()) { A.a.rotation.x = -0.3; A.a.rotation.z = (i ? -1 : 1) * 0.5; A.b.rotation.x = -1.9; }
@@ -223,7 +249,7 @@ function M_drink(lt, u, t) {
   b.root.position.set(0, 0, 0); b.root.rotation.y = 0.15;
   const lift = ease(seg(u, 0, 0.2)) * (1 - ease(seg(u, 0.45, 0.6)));
   const A = b.arms[0]; A.a.rotation.x = -1.3 * lift; A.a.rotation.z = 0.55 * lift; A.b.rotation.x = -1.6 * lift - 0.2;
-  b.head.rotation.x = -0.3 * lift; M.c2.userData.milk.position.y = 0.1 - 0.085 * seg(u, 0.15, 0.45);
+  b.head.rotation.x = -0.3 * lift; POST.push(() => holdCup(M.c2, b.arms[0].hand, 1, ease(seg(u, 0.08, 0.2)) * (1 - ease(seg(u, 0.42, 0.55))), b)); M.c2.userData.milk.position.y = 0.1 - 0.085 * seg(u, 0.15, 0.45);
   if (grow > 0.02) { // استعراض القوّة
     const B = b.arms[1]; B.a.rotation.z = -1.4 * grow; B.b.rotation.x = -1.8 * grow; R.expr(b, 'open', 1);
     M.spark.visible = true; M.spark.rotation.y = t * 1.5; M.spark.scale.setScalar(0.6 + grow);
@@ -432,8 +458,10 @@ export async function renderAt(arg) {
   if (t < 1.0) G.uFade.value = 1 - eOut(t / 1.0);
   const chars = Object.values(E[s.sc]).filter((v) => v && v.legs && v.root);
   for (const c of chars) { c.skip = 0; c.air = 0; }
+  POST.length = 0;
   s.fn(lt, u, t, s.o || {});
   for (const c of chars) if (c.root.position.y > -5 && !c.skip) ground(c);
+  for (const f of POST) f();
   S.composer.passes[0].scene = E[s.sc].sc;
   G.uTime.value = t;
   S.composer.render();

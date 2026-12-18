@@ -168,12 +168,14 @@ export function home(scene, o = {}) {
   mesh(stool, new THREE.CylinderGeometry(0.24, 0.24, 0.05, 24), woodMat(), [0, 0.5, 0]);
   for (let k = 0; k < 4; k++) mesh(stool, new THREE.CylinderGeometry(0.02, 0.025, 0.5, 8), mat('#5A3B26'), [Math.cos(k * 1.57 + 0.78) * 0.16, 0.25, Math.sin(k * 1.57 + 0.78) * 0.16]);
   // ساعة الحائط
-  const clock = grp(root, 1.6, 2.6, wz + 0.12);
+  const clock = grp(root, 2.15, 2.55, wz + 0.12);
   mesh(clock, new THREE.CylinderGeometry(0.22, 0.22, 0.05, 32), mat('#F2E6D0'), [0, 0, 0], [Math.PI / 2, 0, 0]);
   mesh(clock, new THREE.TorusGeometry(0.22, 0.025, 8, 32), mat(o.clockRim || '#6B4423'));
   if (o.toys) toys(root);
   if (o.plant) pot(root, 1.5, 0, -1.6);
-  const hh = grp(clock, 0, 0, 0.04), mm = grp(clock, 0, 0, 0.045);
+  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; mesh(clock, new THREE.BoxGeometry(k % 3 ? 0.012 : 0.02, k % 3 ? 0.03 : 0.045, 0.01), mat('#2A1C18'), [Math.sin(a) * 0.18, Math.cos(a) * 0.18, 0.03], [0, 0, -a]); }
+  mesh(clock, new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), mat('#FF5E7E'), [0, 0, 0.06], [Math.PI / 2, 0, 0]);
+  const hh = grp(clock, 0, 0, 0.035), mm = grp(clock, 0, 0, 0.045);
   mesh(hh, new THREE.BoxGeometry(0.018, 0.12, 0.01), mat('#2A1C18'), [0, 0.05, 0]);
   mesh(mm, new THREE.BoxGeometry(0.012, 0.17, 0.01), mat('#2A1C18'), [0, 0.075, 0]);
   root.userData = { clockH: hh, clockM: mm, stool, lampLight: pl };
