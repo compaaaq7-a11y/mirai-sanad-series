@@ -474,20 +474,27 @@ def sc_market(t, u):
 
 
 def book_open(t, u):
-    """كتاب القصص يُفتح على الطاولة (بداية المقطع الثاني من الأغنية)."""
+    """كتاب القصص يُفتح على الطاولة: الغلاف يدور من اليمين إلى اليسار فتظهر صفحة مرسومة."""
     o = f'<rect x="-500" y="-500" width="2080" height="2920" fill="{lg("tbl", [(0, "#F6C28B"), (1, "#E09A5A")])}"/>'
     for k in range(-3, 10):
         o += f'<path d="M-200,{k * 220} L1300,{k * 220 + 60}" stroke="#D88E4E" stroke-width="5" opacity="0.5"/>'
     op = ease(u / 0.5)
-    o += '<g transform="translate(540,980)">'
-    o += '<rect x="-470" y="-620" width="940" height="1240" rx="24" fill="#B5525C"/>'
-    o += '<rect x="-450" y="-600" width="440" height="1200" rx="12" fill="#FFF8EC"/>'
-    o += f'<g transform="scale({1 - 2 * op:.3f},1)"><rect x="10" y="-600" width="440" height="1200" rx="12" fill="{"#FFF8EC" if op > 0.5 else "#E06A78"}"/>'
+    o += '<g transform="translate(300,980)">'
+    o += '<rect x="-10" y="-620" width="490" height="1240" rx="24" fill="#B5525C"/>'
+    # الصفحة اليمنى المرسومة (تحت الغلاف)
+    o += '<clipPath id="pgR"><rect x="10" y="-600" width="440" height="1200" rx="12"/></clipPath><g clip-path="url(#pgR)">'
+    o += '<rect x="10" y="-600" width="440" height="1200" fill="#DFF4FF"/><circle cx="360" cy="-470" r="60" fill="#FFE066"/>' + cloud(150, -420, 0.6)
+    o += '<path d="M10,260 Q230,140 450,260 L450,600 L10,600 Z" fill="#B9FBC0"/>'
+    o += '<g transform="translate(230,300) scale(2)">' + K.cup(1) + '</g>' + sparkle(350, 60, 0.8) + sparkle(110, 120, 0.6, "#FF8FA3") + '</g>'
+    # الغلاف الدوّار (محوره عند ظهر الكتاب x=0)
+    o += f'<g transform="scale({1 - 2 * op:.3f},1)">'
     if op < 0.5:
-        o += '<g transform="translate(230,-140)">' + "".join(sparkle(math.cos(k * 1.26) * 90, math.sin(k * 1.26) * 60, 0.5, "#FFE066") for k in range(5)) + '</g>'
-        o += '<g transform="translate(230,140)">' + K.cup(1) + '</g>'
-    o += '</g>'
-    o += '<rect x="-10" y="-600" width="20" height="1200" fill="#E9DCC6"/></g>'
+        o += '<rect x="0" y="-620" width="480" height="1240" rx="24" fill="#E06A78"/><rect x="30" y="-590" width="420" height="1180" rx="16" fill="none" stroke="#FFE066" stroke-width="8"/>'
+        o += '<g transform="translate(240,140) scale(2.2)">' + K.cup(1) + '</g>'
+        o += "".join(sparkle(240 + math.cos(k * 1.26) * 140, -220 + math.sin(k * 1.26) * 90, 0.6) for k in range(5))
+    else:
+        o += '<rect x="0" y="-620" width="480" height="1240" rx="24" fill="#B5525C"/><rect x="10" y="-600" width="450" height="1200" rx="12" fill="#FFF8EC"/>'
+    o += '</g><rect x="-8" y="-620" width="16" height="1240" fill="#8E3A44"/></g>'
     return o
 
 
