@@ -315,7 +315,7 @@ def dance_trio(t, outdoors=False, heart_t=None):
         r = kid("front", cfg)
         K.stand(r, t)
         b = bounce(t + i * 0.15)
-        r["hip"].y -= 30 * b
+        K.plant(r, 26 * b)
         side = 1 if math.sin(t * math.pi / 0.92 + i) > 0 else -1
         r["spine"].a = 6 * side
         r["neck"].a = 10 * side
@@ -401,7 +401,7 @@ def s_drinkstrong(t, u):
             o += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{14 * sc:.1f}" fill="{SKIN}"/>'
         else:
             pose(r, uarmL=lerp(10, 100, flex), farmL=lerp(10, -110, flex), uarmR=lerp(-10, -100, flex), farmR=lerp(-10, 110, flex))
-            r["hip"].y -= 20 * beat(t)
+            K.plant(r, 18 * beat(t))
             o += draw(r, x, 1640, sc, 1, "happy", (0, 0), 0, voice(t))
             for s in ("L", "R"):
                 ex, ey = r.world("farm" + s)
@@ -442,7 +442,7 @@ def s_smiles(t, u):
         r = kid("front", cfg)
         K.stand(r, t)
         pose(r, uarmL=150 - 10 * bounce(t + i), farmL=0, uarmR=-150 + 10 * bounce(t + i), farmR=0)
-        r["hip"].y -= 14 * bounce(t + i * 0.3)
+        K.plant(r, 14 * bounce(t + i * 0.3))
         o += shadow(x, 1640, 110)
         o += draw(r, x, 1640, 1.15 if i != 1 else 1.3, 1, "happy", (0, 0), 0, voice(t))
     for i in range(7):
@@ -518,8 +518,11 @@ def s_healthy(t, u):
     o += draw(r, 620, 1640, 1.45, 1, "happy", (0, -0.3), blink_at(t, 7), voice(t))
     m = K.mother("front")
     K.stand(m, t)
-    clap = math.sin(t * 12) * 0.5 + 0.5
-    pose(m, uarmL=-20 - 15 * clap, farmL=-60, uarmR=20 + 15 * clap, farmR=60)
+    clap = abs(math.sin(t * math.pi / 0.46))
+    # تصفيق: الكوعان إلى الجانبين والساعدان نحو الأمام (تقصير منظوري للساعد) واليدان تلتقيان أمام الصدر
+    op_ = 22 * clap
+    pose(m, uarmL=5, farmL=-125 + op_, uarmR=-5, farmR=125 - op_)
+    m["farmL"].sy = m["farmR"].sy = 0.55
     o += draw(m, 240, 1640, 0.95, 1, "happy", (0.6, 0), blink_at(t, 8), 0)
     o += sparkles(t, 620, 1100, 300, 10, 37, amp=st)
     return cam(o, 1.0, 520, 1100)

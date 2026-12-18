@@ -247,6 +247,15 @@ def arm_ik(r, nm, wx, wy, bend=-1):
     r["uarm" + nm].a, r["farm" + nm].a = a1, a2
 
 
+def plant(r, squat=0.0):
+    """يعيد القدمين إلى الأرض بعد أي تحريك للورك؛ squat يخفض الورك بثني الركبتين (لا يرفع القدمين أبداً)."""
+    r["hip"].y += squat
+    for nm, s in (("L", -1), ("R", 1)):
+        fx = (r["thigh" + nm].x * (1 if r.view == "front" else 0)) + (s * 4 if r.view == "front" else s * 10)
+        set_leg_ik(r, nm, fx, 0, bend=(s if r.view == "front" else 1))
+        r["foot" + nm].a = -(r["thigh" + nm].a + r["shin" + nm].a)
+
+
 def stand(r, t=0.0, breathe=1.0):
     r["hip"].y += math.sin(t * 1.7) * 1.5 * breathe
     for nm, s in (("L", -1), ("R", 1)):
