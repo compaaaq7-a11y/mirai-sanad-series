@@ -7,7 +7,7 @@ import * as P from './lib/props.js';
 import { makeStage, lens, keyLight } from './lib/stage.js';
 import { mat, mesh, grp } from './lib/rig.js';
 
-const DUR = 244.72;
+const DUR = 80.6;   // النسخة القصيرة: تنتهي بعد «ماما زمانها جاية» الثانية
 const WAKS = [18.86, 19.42, 19.9, 95.12, 95.72, 96.12, 175.94, 176.48, 177.0];
 let S;
 const E = {};   // المشاهد
@@ -39,6 +39,14 @@ function setThin(c, k) {
 function sit(c, y = 0.55) { c.hips.position.y = y; for (const L of c.legs) { L.a.rotation.x = -1.45; L.b.rotation.x = 1.35; } }
 function life(c, t, seed = 0) { R.blink(c, t, seed); R.breathe(c, t + seed); }
 const walkPh = (lt, hz = 0.9) => lt * 2 * Math.PI * hz;
+
+// تثبيت القدمين على الأرض: تُنزَل الشخصية حتى يلمس أخفض حذاء الأرض (ثم يُضاف القفز إن وُجد)
+const _bx = new THREE.Box3();
+function ground(c) {
+  c.root.updateMatrixWorld(true); let low = Infinity;
+  for (const L of c.legs) { _bx.setFromObject(L.foot); low = Math.min(low, _bx.min.y); }
+  if (isFinite(low)) c.root.position.y += -low + (c.air || 0);
+}
 
 // ── بناء المشاهد ──
 function buildHome() {
@@ -105,7 +113,7 @@ function buildDoor() {
 // ── اللقطات ──
 // البيت
 function H_window(lt, u, t, o = {}) {
-  const { kid, h } = E.home; R.rest(kid); kid.root.position.set(0.15, 0.08, -1.45); kid.root.rotation.y = Math.PI; sit(kid);
+  const { kid, h } = E.home; kid.skip = 1; R.rest(kid); kid.root.position.set(0.15, 0.08, -1.45); kid.root.rotation.y = Math.PI; sit(kid);
   for (const A of kid.arms) { A.a.rotation.x = -1.2; A.b.rotation.x = -1.3; }
   kid.spine.rotation.x = 0.25; kid.head.rotation.y = 0.35 * Math.sin(lt * 0.6) ; R.expr(kid, 'smile'); life(kid, t);
   if (o.bounce) { const b = Math.abs(Math.sin(t * Math.PI / 0.448)); kid.hips.position.y += b * 0.04; for (const A of kid.arms) A.a.rotation.z += 0; kid.head.rotation.x = -0.15 * b; R.expr(kid, 'open', 0.7); }
@@ -114,7 +122,7 @@ function H_window(lt, u, t, o = {}) {
   cam(35, mix3([-1.35, 1.3, 1.7], [-0.85, 1.12, 0.85], e), [0.05, 1.05, -1.6]); look();
 }
 function H_face(lt, u, t) {   // من خارج النافذة: وجه الطفل
-  const { kid } = E.home; R.rest(kid); kid.root.position.set(0.15, 0.08, -1.45); kid.root.rotation.y = Math.PI; sit(kid);
+  const { kid } = E.home; kid.skip = 1; R.rest(kid); kid.root.position.set(0.15, 0.08, -1.45); kid.root.rotation.y = Math.PI; sit(kid);
   for (const A of kid.arms) { A.a.rotation.x = -1.2; A.b.rotation.x = -1.3; }
   kid.spine.rotation.x = 0.25; kid.head.rotation.y = -0.2 + 0.25 * ease(u); kid.head.rotation.x = -0.1;
   R.expr(kid, u > 0.45 ? 'happy' : 'smile'); R.look(kid, 0.3 * Math.sin(lt), 0.2); life(kid, t, 2);
@@ -203,7 +211,7 @@ function M_friends(lt, u, t) {
   b.root.position.set(0, 0, -0.3); b.root.rotation.y = 0; b.spine.rotation.x = 0.15; b.head.rotation.x = 0.25; R.expr(b, 'sad'); life(b, t);
   for (const [k, f] of [M.f1, M.f2].entries()) {
     const s = k ? 1 : -1; f.root.position.set(s * 0.7, 0, 0.25); f.root.rotation.y = -s * 0.7;
-    const bo = Math.abs(Math.sin(t * 7 + k)); f.hips.position.y += bo * 0.03; f.spine.rotation.x = -0.15 + 0.1 * bo;
+    const bo = Math.abs(Math.sin(t * 7 + k)); f.air = bo * 0.03; f.spine.rotation.x = -0.15 + 0.1 * bo;
     for (const [i, A] of f.arms.entries()) { A.a.rotation.x = -0.5; A.a.rotation.z = (i ? -1 : 1) * 0.3; A.b.rotation.x = -1.4; }
     f.head.rotation.x = -0.25 * bo; R.expr(f, 'open', 0.6 + 0.4 * bo); life(f, t, k + 5);
   }
@@ -215,8 +223,7 @@ function M_drink(lt, u, t) {
   b.root.position.set(0, 0, 0); b.root.rotation.y = 0.15;
   const lift = ease(seg(u, 0, 0.2)) * (1 - ease(seg(u, 0.45, 0.6)));
   const A = b.arms[0]; A.a.rotation.x = -1.3 * lift; A.a.rotation.z = 0.55 * lift; A.b.rotation.x = -1.6 * lift - 0.2;
-  b.head.rotation.x = -0.3 * lift; M.c2.userData.milk.scale.y = 1 - 0.85 * seg(u, 0.15, 0.45);
-  M.c2.userData.milk.position.y = 0.052 - 0.04 * seg(u, 0.15, 0.45);
+  b.head.rotation.x = -0.3 * lift; M.c2.userData.milk.position.y = 0.1 - 0.085 * seg(u, 0.15, 0.45);
   if (grow > 0.02) { // استعراض القوّة
     const B = b.arms[1]; B.a.rotation.z = -1.4 * grow; B.b.rotation.x = -1.8 * grow; R.expr(b, 'open', 1);
     M.spark.visible = true; M.spark.rotation.y = t * 1.5; M.spark.scale.setScalar(0.6 + grow);
@@ -227,7 +234,7 @@ function M_drink(lt, u, t) {
 }
 function M_run(lt, u, t) {
   const M = milkSetup(); const b = M.boy; setThin(b, 1);
-  const x = mix(-1.5, 1.5, u); b.root.position.set(x, Math.abs(Math.sin(walkPh(lt, 1.6))) * 0.08, 0); b.root.rotation.y = Math.PI / 2;
+  const x = mix(-1.5, 1.5, u); b.root.position.set(x, 0, 0); b.air = Math.abs(Math.sin(walkPh(lt, 1.6))) * 0.04; b.root.rotation.y = Math.PI / 2;
   R.walk(b, walkPh(lt, 1.6), 1.2, 1); R.expr(b, 'open', 1); life(b, t);
   cam(28, [x - 0.3, 0.45, 1.9], [x, 0.75, 0]); look(1.3);
 }
@@ -327,7 +334,7 @@ function Q_rank20(lt, u, t) {
   const e = ease(u); cam(40, mix3([1.6, 1.4, 1.2], [0.2, 0.95, 2.2], e), mix3([1.0, 1.15, -0.9], [0.1, 0.8, 0.2], e)); look(1.15);
 }
 function Q_study(lt, u, t) {
-  const Q = suadSetup(); const s = Q.suad;
+  const Q = suadSetup(); const s = Q.suad; s.skip = 1;
   s.root.position.set(0, 0, -0.05); sit(s, 0.53); s.spine.rotation.x = 0.3; s.head.rotation.x = 0.35 + 0.06 * Math.sin(t * 2.2);
   for (const [i, A] of s.arms.entries()) { A.a.rotation.x = -1.0; A.a.rotation.z = (i ? 1 : -1) * 0.2; A.b.rotation.x = -0.9; }
   s.arms[1].b.rotation.y = 0.2 * Math.sin(t * 6);
@@ -337,7 +344,7 @@ function Q_study(lt, u, t) {
 }
 function Q_medal(lt, u, t) {
   const Q = suadSetup(); const s = Q.suad, te = Q.teacher; Q.dk.visible = Q.stool.visible = false; Q.b1.visible = true; Q.md.visible = true; Q.conf.visible = true;
-  const jp = Math.abs(Math.sin(lt * 4.2)); s.root.position.set(0, 0.16 * jp, 0.2);
+  const jp = Math.abs(Math.sin(lt * 4.2)); s.root.position.set(0, 0, 0.2); s.air = 0.16 * jp;
   for (const [i, A] of s.arms.entries()) { A.a.rotation.z = (i ? 1 : -1) * (2.3 + 0.3 * jp); A.b.rotation.z = (i ? 1 : -1) * 0.2; }
   for (const [i, L] of s.legs.entries()) { L.a.rotation.x = (i ? -0.3 : 0.2) * jp; L.b.rotation.x = 0.7 * jp; }
   s.head.rotation.x = -0.15; R.expr(s, 'open', 1); life(s, t);
@@ -359,15 +366,15 @@ function D_wait(lt, u, t) {
 }
 function D_open(lt, u, t) {
   const D = doorSetup(); const k = D.kid, m = D.mom;
-  const op = ease(seg(lt, 0, 0.7)); D.d.userData.hinge.rotation.y = -1.7 * op; D.sun.intensity = 28 * op;
-  S.grade.uniforms.uFlash.value = Math.max(0, 0.8 * (1 - seg(lt, 0.0, 0.9)));
-  const inM = ease(seg(lt, 0.3, 1.6)); m.root.position.set(0, 0, mix(-0.1, 0.55, inM));
-  const kn = ease(seg(lt, 1.4, 2.4)); m.hips.position.y = mix(m.legY, 0.55, kn);
+  const op = ease(seg(u, 0, 0.3)); D.d.userData.hinge.rotation.y = -1.7 * op; D.sun.intensity = 28 * op;
+  S.grade.uniforms.uFlash.value = Math.max(0, 0.8 * (1 - seg(u, 0.0, 0.4)));
+  const inM = ease(seg(u, 0.1, 0.55)); m.root.position.set(0, 0, mix(-0.1, 0.55, inM));
+  const kn = ease(seg(u, 0.5, 0.85)); if (kn > 0) m.skip = 1; m.hips.position.y = mix(m.legY, 0.55, kn);
   for (const L of m.legs) { L.a.rotation.x = -1.2 * kn; L.b.rotation.x = 1.6 * kn; } m.legs[1].a.rotation.x = -0.2 * kn; m.legs[1].b.rotation.x = 1.9 * kn;
   if (inM < 1) R.walk(m, walkPh(lt), 1 - kn);
   for (const [i, A] of m.arms.entries()) { A.a.rotation.x = -1.1 * kn; A.a.rotation.z = (i ? 1 : -1) * 0.7 * kn; A.b.rotation.x = -0.3 * kn; }
   R.expr(m, 'happy'); life(m, t, 3);
-  const run = ease(seg(lt, 1.0, 3.8)); k.root.position.set(0.05, 0, mix(1.7, 1.12, run)); k.root.rotation.y = Math.PI;
+  const run = ease(seg(u, 0.25, 1.0)); k.root.position.set(0.05, 0, mix(1.7, 1.12, run)); k.root.rotation.y = Math.PI;
   if (run > 0 && run < 1) R.walk(k, walkPh(lt, 1.7), 1.1, 1);
   k.arms.forEach((A, i) => { A.a.rotation.x = -0.6 * run; A.a.rotation.z += (i ? -1 : 1) * 0.0; });
   R.expr(k, 'open', 1); life(k, t);
@@ -384,7 +391,8 @@ function hugPose(D, t) {
   R.expr(m, 'happy'); R.expr(k, 'happy'); life(m, t, 3); life(k, t);
 }
 function D_hug(lt, u, t) {
-  const D = doorSetup(); hugPose(D, t);
+  const D = doorSetup(); hugPose(D, t); D.mom.skip = 1;
+  S.grade.uniforms.uFade.value = ease(seg(t, DUR - 0.9, DUR));
   const a = mix(0.45, -0.35, ease(u)); cam(40, [Math.sin(a) * 2.4, 1.0, 0.75 + Math.cos(a) * 2.4], [0, 0.95, 0.75]); look(1.22, 0.65);
 }
 function D_end(lt, u, t) {
@@ -402,24 +410,10 @@ add(0.0, 5.5, 'home', H_window); add(5.5, 10.0, 'street', S_front); add(10.0, 14
 add(14.5, 18.5, 'street', S_side); add(18.5, 20.6, 'street', S_basket); add(20.6, 25.2, 'street', S_crane);
 // المقطع الأول: ولد اللبن
 add(25.2, 34.5, 'milk', M_legs); add(34.5, 42.8, 'milk', M_offer); add(42.8, 48.3, 'milk', M_sad);
-add(48.3, 52.0, 'home', H_clock); add(52.0, 62.5, 'milk', M_friends); add(62.5, 66.4, 'street', S_feet);
-add(66.4, 72.7, 'milk', M_drink); add(72.7, 77.0, 'milk', M_run);
-// اللازمة الثانية (قطع على الإيقاع)
-add(77.0, 80.6, 'street', S_front); add(80.6, 84.2, 'home', H_window, { bounce: 1 }); add(84.2, 87.8, 'street', S_orbit);
-add(87.8, 91.4, 'home', H_face); add(91.4, 94.6, 'street', S_low); add(94.6, 96.7, 'street', S_basket);
-add(96.7, 103.3, 'home', H_run);
-// المقطع الثاني: أحمد والكبريت
-add(103.3, 112.0, 'match', A_walk); add(112.0, 121.0, 'match', A_light); add(121.0, 129.0, 'match', A_sister);
-add(129.0, 136.0, 'match', A_sting); add(136.0, 141.0, 'home', H_window); add(141.0, 146.4, 'street', S_side);
-add(146.4, 155.5, 'match', A_give); add(155.5, 157.7, 'street', S_crane);
-// اللازمة الثالثة
-add(157.7, 161.3, 'street', S_front); add(161.3, 164.9, 'home', H_window, { bounce: 1 }); add(164.9, 168.5, 'street', S_orbit);
-add(168.5, 172.1, 'home', H_run); add(172.1, 175.4, 'street', S_feet); add(175.4, 178.2, 'street', S_basket);
-// المقطع الثالث: سعاد
-add(178.2, 191.7, 'suad', Q_teacher); add(191.7, 201.5, 'suad', Q_books); add(201.5, 211.5, 'suad', Q_rank20);
-add(211.5, 220.4, 'suad', Q_study); add(220.4, 223.2, 'home', H_face); add(223.2, 230.5, 'suad', Q_medal);
-// اللقاء
-add(230.5, 234.5, 'door', D_wait); add(234.5, 238.5, 'door', D_open); add(238.5, 242.0, 'door', D_hug); add(242.0, DUR + 0.5, 'door', D_end);
+add(48.3, 52.0, 'home', H_clock); add(52.0, 62.5, 'milk', M_friends); add(62.5, 66.4, 'street', S_low);
+add(66.4, 72.7, 'milk', M_drink);
+// «ماما زمانها» الثانية: الباب ينفتح على الكلمة واللقاء، ثم النهاية
+add(72.7, 77.0, 'door', D_wait); add(77.0, 78.8, 'door', D_open); add(78.8, DUR + 0.5, 'door', D_hug);
 
 const TALES = new Set(['milk', 'match', 'suad']);
 export async function init(canvas) {
@@ -436,7 +430,10 @@ export async function renderAt(arg) {
   else if (prev && prev.sc === s.sc && s.sc === 'milk') G.uFlash.value = 0;
   else if (prev) G.uFlash.value = 0.18 * Math.exp(-lt * 14);
   if (t < 1.0) G.uFade.value = 1 - eOut(t / 1.0);
+  const chars = Object.values(E[s.sc]).filter((v) => v && v.legs && v.root);
+  for (const c of chars) { c.skip = 0; c.air = 0; }
   s.fn(lt, u, t, s.o || {});
+  for (const c of chars) if (c.root.position.y > -5 && !c.skip) ground(c);
   S.composer.passes[0].scene = E[s.sc].sc;
   G.uTime.value = t;
   S.composer.render();

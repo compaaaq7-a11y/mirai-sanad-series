@@ -125,6 +125,7 @@ export function makeMother(o = {}) {
   const legs = [];
   for (const s of [-1, 1]) {
     const L = limb(hips, s * 0.08, 0, 0, 0.07, 0.36, 0.055, 0.38, mat('#5A3A30'), mat('#5A3A30'));
+    for (const g of [L.a, L.b]) for (const m of g.children) if (m.isMesh) m.visible = false;
     const foot = grp(L.end, 0, 0, 0);
     mesh(foot, SPH(0.06), mat('#3B2620', { roughness: 0.35 }), [0, -0.03, 0.045], [0, 0, 0], [0.8, 0.5, 1.6]);
     L.foot = foot; legs.push(L);

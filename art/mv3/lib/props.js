@@ -3,9 +3,14 @@ import * as THREE from 'three';
 import { mat, mesh, grp, SPH } from './rig.js';
 
 export function cup(parent) {
+  // كوب لبن واضح: كوب أزرق بمقبض، واللبن الأبيض ظاهر من فوهته
   const g = grp(parent, 0, 0, 0);
-  mesh(g, new THREE.CylinderGeometry(0.045, 0.038, 0.12, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: '#FFFFFF', roughness: 0.1, transparent: true, opacity: 0.45, side: THREE.DoubleSide }), [0, 0.06, 0]);
-  const milk = mesh(g, new THREE.CylinderGeometry(0.041, 0.036, 0.1, 24), mat('#FFFDF5', { roughness: 0.3 }), [0, 0.052, 0]);
+  mesh(g, new THREE.CylinderGeometry(0.045, 0.04, 0.11, 28, 1, true), mat('#3FA9F5', { roughness: 0.4, side: THREE.DoubleSide }), [0, 0.055, 0]);
+  mesh(g, new THREE.CylinderGeometry(0.04, 0.04, 0.008, 28), mat('#3FA9F5'), [0, 0.004, 0]);
+  mesh(g, new THREE.TorusGeometry(0.045, 0.004, 8, 28), mat('#FFFFFF'), [0, 0.11, 0], [Math.PI / 2, 0, 0]);
+  mesh(g, new THREE.TorusGeometry(0.028, 0.008, 10, 20, Math.PI), mat('#3FA9F5', { roughness: 0.4 }), [0.045, 0.055, 0], [0, 0, -Math.PI / 2]);
+  mesh(g, new THREE.SphereGeometry(0.012, 12, 8), mat('#FFFFFF'), [0, 0.06, 0.044], [0, 0, 0], [1, 1, 0.3]);
+  const milk = mesh(g, new THREE.CylinderGeometry(0.043, 0.043, 0.004, 28), mat('#FFFDF5', { roughness: 0.25 }), [0, 0.1, 0]);
   g.userData.milk = milk;
   return g;
 }
