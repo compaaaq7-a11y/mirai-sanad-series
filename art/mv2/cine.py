@@ -87,7 +87,7 @@ def mother(t, walk=0.0, wind=1.0, col=INK, rim=0.0, rimcol=TEAL, shawl=SHAWL, ar
     return _rim(o, col, rim, rimcol, (shawl,))
 
 
-def child(t, pose="stand", walk=0.0, col=INK, rim=0.0, rimcol=TEAL, arms=0.0, look_up=0.0):
+def child(t, pose="stand", walk=0.0, col=INK, rim=0.0, rimcol=TEAL, arms=0.0, look_up=0.0, legw=1.0, girl=False, arm_l=None):
     """الطفل (~380). pose: stand / sit (على حافة النافذة) / run. arms 1 = مرفوعتان للعناق."""
     ph = t * 2 * math.pi * 1.5 * walk
     bob = abs(math.sin(ph)) * 10 * walk
@@ -105,18 +105,21 @@ def child(t, pose="stand", walk=0.0, col=INK, rim=0.0, rimcol=TEAL, arms=0.0, lo
             kx, ky = s * 16 + math.sin(th) * 72, hip + math.cos(th) * 72
             bend = math.radians(max(0.0, -q) * 65 * walk + 3)
             fx, fy = kx + math.sin(th - bend) * 72, min(0, ky + math.cos(th - bend) * 72)
-            o += f'<path d="{_limb(s * 16, hip, kx, ky, fx, fy, 18, 14, 11)}" fill="{col}"/>'
+            o += f'<path d="{_limb(s * 16, hip, kx, ky, fx, fy, 18 * legw, 14 * legw, 11 * legw)}" fill="{col}"/>'
             o += f'<ellipse cx="{fx + 10:.0f}" cy="{fy - 8:.0f}" rx="22" ry="11" fill="{col}"/>'
     sh = hip - 150
     o += f'<path d="M-44,{sh + 20} Q-52,{sh + 100} -46,{hip + 20} L46,{hip + 20} Q52,{sh + 100} 44,{sh + 20} Q0,{sh - 4} -44,{sh + 20} Z" fill="{col}"/>'
     for s in (-1, 1):
         sw = -math.sin(ph + (0 if s > 0 else math.pi)) * 32 * walk
-        a1 = math.radians(s * (10 + 150 * arms) + sw)
+        a1 = math.radians(s * (10 + 150 * (arm_l if (arm_l is not None and s < 0) else arms)) + sw)
         ex, ey = s * 42 + math.sin(a1) * 60, sh + 28 + math.cos(a1) * 60
         a2 = a1 + math.radians(s * 14)
         hx, hy = ex + math.sin(a2) * 56, ey + math.cos(a2) * 56
         o += f'<path d="{_limb(s * 42, sh + 28, ex, ey, hx, hy, 14, 12, 10)}" fill="{col}"/><circle cx="{hx:.0f}" cy="{hy:.0f}" r="12" fill="{col}"/>'
     cy = sh - 70 - 6 * look_up
+    if girl:
+        o += f'<path d="M-46,{sh + 70} L46,{sh + 70} L70,{hip + 50} L-70,{hip + 50} Z" fill="{col}"/>'
+        o += f'<path d="M-50,{cy - 30} Q-120,{cy - 10} -100,{cy + 70} Q-84,{cy + 20} -54,{cy + 10} Z" fill="{col}"/>'
     o += f'<rect x="-12" y="{cy + 56}" width="24" height="30" fill="{col}"/>'
     o += f'<ellipse cx="0" cy="{cy}" rx="64" ry="64" fill="{col}" transform="rotate({-8 * look_up:.1f} 0 {cy})"/>'
     o += f'<path d="M-4,{cy - 72} q12,-26 30,-10" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round"/>'
