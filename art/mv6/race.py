@@ -457,7 +457,7 @@ def s_win(t, u):
         clap = 0.5 + 0.5 * math.sin(t * 14 + i)
         o += shadow(x0, GY + 6, 60 * KINDS[k]["size"] * arr)
         o += bird(k, t, x0 + (1 - arr) * (-300 if x0 < 540 else 300), GY, 0.85, 1 if x0 < 540 else -1,
-                  flap=-30 - 50 * clap, expr="happy", beak_open=.5 * clap, blink=0)
+                  flap=-30 - 50 * clap, expr="happy", beak_open=.5 * clap, blink=0, legs="run" if arr < 0.97 else "stand", phase=i)
     if u > 0.55:
         for j in range(5):
             o += heart(300 + j * 130 + 20 * math.sin(t * 3 + j), 960 - 80 * ((t * .8 + j * .3) % 1), 0.8, "#FF6B8A")
