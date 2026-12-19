@@ -9,7 +9,7 @@ from film import cam, sky, cloud, trees, sparkle, sparkles, heart, pop, win, ler
 from look import defs, DEFS, lg, rg, W, H
 from rig2d import ease, smooth
 
-DUR = 15.0
+DUR = 20.0
 GY = 1560          # مستوى الأرض
 INK = "#3B2A3F"
 
@@ -172,11 +172,13 @@ def bird(kind, t, x, y, sc=1.0, facing=1, flap=0.0, legs="stand", expr="smile", 
     return o + "</g>"
 
 
-def turtle(t, x, y, sc=1.0, flag=0.0, wave=0.0):
-    """السلحفاة الحَكَم، تقف على الأرض. flag: ارتفاع الراية 0→1."""
+def turtle(t, x, y, sc=1.0, flag=0.0, wave=0.0, medal=0.0, walk=0.0):
+    """السلحفاة الحَكَم، تقف على الأرض. flag: ارتفاع الراية 0→1. medal: الوسام معلّق على رأس العصا بدل الراية. walk: مشي."""
+    bob = 5 * abs(math.sin(t * 10)) * walk
     o = f'<g transform="translate({x:.0f},{y:.0f}) scale({sc:.3f})">'
-    for dx in (-60, 50):
-        o += f'<ellipse cx="{dx}" cy="-12" rx="28" ry="16" fill="#7BC67E"/>'
+    for k, dx in enumerate((-60, 50)):
+        o += f'<ellipse cx="{dx + 12 * math.sin(t * 10 + k * math.pi) * walk:.0f}" cy="-12" rx="28" ry="16" fill="#7BC67E"/>'
+    o += f'<g transform="translate(0,{-bob:.1f})">'
     o += '<path d="M-110,-40 Q0,-210 110,-40 Z" fill="#4C9A52"/><path d="M-110,-40 L110,-40 L100,-22 L-100,-22 Z" fill="#E9D8A6"/>'
     for (cx, cy) in ((-50, -70), (10, -100), (55, -60), (-5, -55)):
         o += f'<path d="M{cx},{cy - 24} l24,12 v24 l-24,12 l-24,-12 v-24 Z" fill="#6DB66F" opacity="0.8"/>'
@@ -187,8 +189,14 @@ def turtle(t, x, y, sc=1.0, flag=0.0, wave=0.0):
     o += f'<g transform="translate(90,-70) rotate({a:.1f})"><path d="M0,0 L60,0" stroke="#7BC67E" stroke-width="22" stroke-linecap="round"/>'
     o += '<path d="M60,0 L60,-170" stroke="#8A5A34" stroke-width="8" stroke-linecap="round"/>'
     wv = 10 * math.sin(t * 9) * (0.4 + wave)
-    o += f'<path d="M62,-168 Q100,{-176 + wv:.0f} 140,-160 L140,-110 Q100,{-120 - wv:.0f} 62,-112 Z" fill="#43AA8B"/></g>'
-    return o + "</g>"
+    if medal > 0:
+        sw = 8 * math.sin(t * 5)
+        o += (f'<g transform="translate(60,-170) rotate({-a + sw:.1f})" opacity="{medal:.2f}"><path d="M0,0 L0,40" stroke="#E63946" stroke-width="6"/>'
+              '<g transform="translate(0,74)"><path d="M0,-34 C30,-20 30,20 0,36 C-30,20 -30,-20 0,-34 Z" fill="#FFC300"/>'
+              '<path d="M0,-28 L0,30 M0,-4 L14,-14 M0,10 L-14,0" stroke="#E09B00" stroke-width="4" stroke-linecap="round"/></g></g></g>')
+    else:
+        o += f'<path d="M62,-168 Q100,{-176 + wv:.0f} 140,-160 L140,-110 Q100,{-120 - wv:.0f} 62,-112 Z" fill="#43AA8B"/></g>'
+    return o + "</g></g>"
 
 
 # ───────────────────────── العالم ─────────────────────────
@@ -466,6 +474,144 @@ def s_win(t, u):
     return cam(o, lerp(1.22, 1.3, eio(u)), 590, 1330)
 
 
+def confetti(t, t0, cx, cy, n=40, seed=21, spread=520, rain=False):
+    """قصاصات ملوّنة: انفجار من نقطة عند t0، أو مطر من أعلى (rain)."""
+    if t < t0:
+        return ""
+    rnd = random.Random(seed)
+    o = ""
+    d = t - t0
+    for i in range(n):
+        col = rnd.choice(["#FF6B6B", "#FFD166", "#06D6A0", "#4D96FF", "#FF8FAB", "#CDB4DB"])
+        if rain:
+            x = rnd.uniform(-60, 1140) + 30 * math.sin(d * 2 + i)
+            y = (rnd.uniform(-1900, 0) + d * rnd.uniform(260, 420)) % 2100 - 100
+            op = 1.0
+        else:
+            a = rnd.uniform(-math.pi * .95, -math.pi * .05)
+            v = rnd.uniform(.5, 1.0) * spread
+            x = cx + math.cos(a) * v * (1 - math.exp(-d * 4)) + 20 * math.sin(d * 5 + i)
+            y = cy + math.sin(a) * v * (1 - math.exp(-d * 4)) + 260 * d * d * 0.5
+            op = max(0.0, 1 - d / 3.2)
+        r = d * rnd.uniform(300, 700) + i * 30
+        w, h = rnd.uniform(14, 22), rnd.uniform(8, 12)
+        o += f'<rect x="{-w / 2:.0f}" y="{-h / 2:.0f}" width="{w:.0f}" height="{h * abs(math.cos(math.radians(r * .7))) + 2:.0f}" fill="{col}" opacity="{op:.2f}" transform="translate({x:.0f},{y:.0f}) rotate({r:.0f})"/>'
+    return o
+
+
+def podium(x, y, h=(170, 260, 120), shine=0.0):
+    """منصّة الفوز (فضّي، ذهبي، برونزي) بلا أرقام: نجمة كبيرة على الذهبي."""
+    o = ""
+    cols = (("#C9D6DF", "#AFC0CC"), ("#FFC94A", "#F2B21C"), ("#E6A56E", "#C98850"))
+    for k, (hh, (c1, c2)) in enumerate(zip(h, cols)):
+        x0 = x - 330 + k * 220
+        o += f'<rect x="{x0}" y="{y - hh}" width="220" height="{hh}" fill="{c1}"/><rect x="{x0}" y="{y - hh}" width="220" height="18" fill="{c2}"/>'
+        stars = (2, 1, 3)[k] if False else 0
+    o += f'<path transform="translate({x},{y - 140}) scale({1 + .08 * math.sin(shine * 8):.3f})" d="M0,-60 L17,-20 L60,-18 L27,10 L38,52 L0,28 L-38,52 L-27,10 L-60,-18 L-17,-20 Z" fill="#FFFFFF" opacity="0.9"/>'
+    return o
+
+
+def s_burst(t, u):
+    """العصفور يقطع الشريط فتنفجر القصاصات، ويهبط واقفاً على قدميه."""
+    o = meadow(t, gy=GY)
+    burst = cl((u - 0.25) / 0.2)
+    o += finish_arch(620, GY, 0.85, burst)
+    land = eio(u / 0.55)
+    x, y = lerp(160, 620, land), lerp(1000, GY, land)
+    stand = land > 0.97
+    o += shadow(x, GY + 6, 50 * land)
+    o += turtle(t, 250, GY + 10, 0.8, flag=1.0, wave=1.0)
+    o += bird("sparrow", t, x, y, 1.45, 1, flap=-20 if stand else flap_of(t, 16), legs="stand" if stand else "tuck",
+              expr="determined" if not stand else "smile", look=(1, 0), tilt=0 if stand else -10)
+    o += confetti(t, 12.0 + 1.3 * 0.3, 620, GY - 420, n=60, seed=3)
+    o += sparkles(t, 620, GY - 380, 260, n=10, seed=5, amp=burst * (1 - burst * .3))
+    return cam(o, lerp(1.22, 1.3, eio(u)), 590, 1330)
+
+
+def s_joy(t, u):
+    """لقطة قريبة: العصفور يدرك أنه فاز، فيقفز فرحاً مرّتين وجناحاه إلى أعلى، والقصاصات تمطر."""
+    o = meadow(t, gy=GY)
+    o += finish_arch(620, GY, 0.85, 1.0)
+    # إدراك: عينان تتلفّتان ثم فرح
+    realize = u < 0.22
+    hop = 0.0
+    for c in (0.28, 0.62):           # قفزتان، كل واحدة 0.3 من المشهد
+        v = (u - c) / 0.3
+        if 0 <= v <= 1:
+            hop = math.sin(v * math.pi)
+    air = hop > 0.08
+    y = GY - 170 * hop
+    look = (math.sin(t * 9), 0) if realize else (1, -0.3)
+    o += shadow(620, GY + 6, 60 * (1 - .5 * hop))
+    o += bird("sparrow", t, 620, y, 1.45, 1, flap=-95 if air else -70 + 20 * math.sin(t * 12) if not realize else -10,
+              legs="tuck" if air else "stand", expr="smile" if realize else "laugh", beak_open=0 if realize else .7,
+              look=look, puff=0 if realize else .35, tilt=-6 * hop)
+    if realize:
+        o += f'<g opacity="{eio(u / .1):.2f}">' + sparkle(700, GY - 420, 0.8, "#FFFFFF", t * 90) + '</g>'
+    o += confetti(t, 13.0, 0, 0, n=70, seed=9, rain=True)
+    for j in range(4):
+        o += heart(470 + j * 100 + 18 * math.sin(t * 3 + j), GY - 380 - 220 * ((t * .7 + j * .27) % 1), 0.7, "#FF6B8A")
+    return cam(o, 1.75, 620, 1390)
+
+
+def s_medal(t, u):
+    """السلحفاة تمشي إلى العصفور وترفع الوسام على عصاها، فينحني العصفور ليلبسه ويلمع على صدره."""
+    o = meadow(t, gy=GY)
+    o += finish_arch(620, GY, 0.85, 1.0)
+    walk_u = eio(u / 0.35)
+    tx = lerp(250, 400, walk_u)
+    give = cl((u - 0.38) / 0.22)          # رفع العصا نحو العصفور
+    on = u > 0.6                           # لحظة انتقال الوسام
+    bow = math.sin(cl((u - 0.42) / 0.3) * math.pi)
+    o += turtle(t, tx, GY + 10, 0.8, flag=1.0 - 0.55 * eio(give) if not on else lerp(.45, 1, eio((u - .6) / .2)),
+                medal=0.0 if on else 1.0, walk=1.0 if walk_u < 0.98 else 0.0)
+    shine = eio((u - 0.6) / 0.15)
+    o += shadow(620, GY + 6, 60)
+    o += bird("sparrow", t, 620, GY, 1.45, 1, flap=-20, legs="stand", expr="happy", head_dip=0.8 * bow,
+              medal=1.0 if on else 0.0, puff=.45 * shine, glow=.5 * shine * (1 - .4 * math.sin(t * 6)))
+    if on:
+        o += sparkles(t, 600, GY - 230, 170, n=12, seed=11, amp=0.6 + 0.6 * shine)
+    o += confetti(t, 13.0, 0, 0, n=40, seed=19, rain=True)
+    return cam(o, 1.6, 560, 1380)
+
+
+def s_podium(t, u):
+    """منصّة الفوز: العصفور يقفز إلى القمّة الذهبية، الحمامة والسنونو يصفّقان على الدرجتين، والكبير ينحني مهنّئاً."""
+    o = meadow(t, gy=GY)
+    px = 560
+    o += podium(px, GY, shine=t)
+    top = GY - 260
+    # العصفور يقفز من الأرض إلى القمّة
+    v = eio(cl(u / 0.22))
+    x = lerp(860, px, v)
+    y = lerp(GY, top, v) - 220 * math.sin(v * math.pi)
+    air = 0.02 < v < 0.98
+    o += bird("sparrow", t, x, y, 1.3, -1 if v < 0.5 else 1, flap=-90 if air else -60 - 30 * abs(math.sin(t * 7)),
+              legs="tuck" if air else "stand", expr="laugh" if not air else "happy", beak_open=.5 if not air else 0,
+              medal=1.0, puff=.4, glow=0.55 + .25 * math.sin(t * 4))
+    # الحمامة على الفضّي، والسنونو على البرونزي، يصفّقان
+    arr = eio(cl((u - 0.1) / 0.25))
+    for i, (k, xx, hh, f) in enumerate((("pigeon", px - 220, 170, 1), ("swallow", px + 220, 120, -1))):
+        clap = 0.5 + 0.5 * math.sin(t * 14 + i)
+        sx = xx + (1 - arr) * 500 * (-1 if f > 0 else 1)
+        yy = GY - hh if arr > 0.97 else GY
+        o += bird(k, t, sx, yy, 0.72, f, flap=-40 - 50 * clap, expr="happy", beak_open=.5 * clap,
+                  legs="run" if arr < 0.97 else "stand", phase=i)
+    # الطائر الكبير يقف على الأرض وينحني مهنّئاً
+    bw = eio(cl((u - 0.3) / 0.25))
+    o += shadow(200, GY + 6, 80)
+    o += bird("proud", t, lerp(-200, 200, bw), GY, 0.8, 1, flap=-10, expr="happy", head_dip=0.9 * math.sin(cl((u - .45) / .3) * math.pi),
+              legs="run" if bw < 0.97 else "stand", puff=0)
+    o += sparkles(t, px, top - 170, 230, n=12, seed=13, amp=1.0)
+    for j in range(6):
+        o += heart(260 + j * 110 + 20 * math.sin(t * 3 + j), top - 330 - 200 * ((t * .6 + j * .23) % 1), 0.8, "#FF6B8A")
+    o += confetti(t, 13.0, 0, 0, n=60, seed=27, rain=True)
+    g = eio((u - 0.72) / 0.28)
+    o += f'<rect width="{W}" height="{H}" fill="{rg("endglow", "#FFE680", 1)}" opacity="{0.5 * g:.2f}"/>'
+    z = lerp(1.15, 1.55, eio((u - 0.55) / 0.45))
+    return cam(o, z, px, lerp(1400, top - 20, eio((u - 0.55) / 0.45)))
+
+
 TIMELINE = [
     (0.0, 2.2, s_lineup, "خط البداية"),
     (2.2, 4.4, s_mock, "الأقوياء يضحكون من العصفور"),
@@ -473,7 +619,10 @@ TIMELINE = [
     (5.6, 7.4, s_ahead, "الأقوياء في المقدّمة"),
     (7.4, 9.4, s_distract, "كلٌّ ينشغل بشيء"),
     (9.4, 12.0, s_pass, "العصفور يتجاوزهم"),
-    (12.0, 15.0, s_win, "الفوز والوسام"),
+    (12.0, 13.3, s_burst, "قطع الشريط والقصاصات"),
+    (13.3, 15.1, s_joy, "يدرك أنه فاز ويقفز فرحاً"),
+    (15.1, 16.9, s_medal, "السلحفاة تقلّده الوسام"),
+    (16.9, 20.0, s_podium, "منصّة الفوز والتهنئة"),
 ]
 
 
