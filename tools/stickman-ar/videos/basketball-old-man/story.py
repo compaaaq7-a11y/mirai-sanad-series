@@ -6,6 +6,10 @@ def hoop(pen, t, ground):
     pen.rect(715, 430, 795, 500, "#FF8A1F", 6)
     pen.line([(755, 520), (755, ground)], 16, "#5B6B7A")
     pen.ellipse(755, 560, 60, 14, "#FF5A2A")
+    # الشبكة: خيوط من الحلقة إلى أسفل
+    for x in (705, 725, 745, 765, 785, 805):
+        pen.line([(x, 560), (755 + (x - 755) * 0.45, 650)], 3, "#FFFFFF")
+    pen.line([(705, 560), (805, 560)], 3, "#FFFFFF")
 
 STORY = {
     "size": (1080, 1920),
@@ -37,17 +41,18 @@ STORY = {
             "dur": 14.0, "bg": "sky",
             "actors": {
                 "amu":  {"x": 360, "actions": [(0, "idle"), (2, "point")], "faces": [(0, "happy")]},
-                "ali":  {"x": 620, "facing": -1, "actions": [(0, "idle"), (4, "reach")], "faces": [(0, "happy")]},
-                "sara": {"x": 800, "facing": -1, "actions": [(0, "idle"), (6, "reach")], "faces": [(0, "happy")]},
+                "ali":  {"x": 600, "facing": -1, "actions": [(0, "idle"), (4, "reach")], "faces": [(0, "happy")]},
+                "sara": {"x": 930, "facing": -1, "actions": [(0, "idle"), (6, "reach")], "faces": [(0, "happy")]},
             },
+            "props": [{"draw": hoop}],
             "captions": [(0.5, 5.0, "الأطفال يتعلمون منه، ويتعلم منهم")],
         },
         {   # 5: الكرة تدخل السلة والجميع يهتف
             "dur": 12.0, "bg": "sunset",
             "actors": {
                 "amu":  {"x": 360, "actions": [(0, "reach"), (2, "cheer")], "faces": [(2, "laugh")]},
-                "ali":  {"x": 620, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "surprised")]},
-                "sara": {"x": 800, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "laugh")]},
+                "ali":  {"x": 600, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "surprised")]},
+                "sara": {"x": 930, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "laugh")]},
             },
             "props": [{"draw": hoop}, {"kind": "ball", "x": [(0, 440), (1.2, 755)], "y": [(0, 1000), (1.0, 520), (1.6, 600)], "layer": "front"}],
             "captions": [(0.5, 4.0, "الكرة تدخل السلة!")],
@@ -56,9 +61,10 @@ STORY = {
             "dur": 12.0, "bg": "sky",
             "actors": {
                 "amu":  {"x": 360, "actions": [(0, "idle"), (2, "wave")], "faces": [(0, "happy")]},
-                "ali":  {"x": 620, "facing": -1, "actions": [(0, "wave")], "faces": [(0, "happy")]},
-                "sara": {"x": 800, "facing": -1, "actions": [(0, "wave")], "faces": [(0, "happy")]},
+                "ali":  {"x": 600, "facing": -1, "actions": [(0, "wave")], "faces": [(0, "happy")]},
+                "sara": {"x": 930, "facing": -1, "actions": [(0, "wave")], "faces": [(0, "happy")]},
             },
+            "props": [{"draw": hoop}],
             "captions": [(0.5, 5.0, "لا يتأخر أحد عن أن يبدأ")],
         },
     ],
