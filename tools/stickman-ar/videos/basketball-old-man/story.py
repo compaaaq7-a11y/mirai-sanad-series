@@ -22,19 +22,19 @@ STORY = {
         {   # 1: العم يقف وحده ويحمل الكرة وينظر إلى السلة
             "dur": 8.0, "bg": "sky",
             "actors": {"amu": {"x": 360, "actions": [(0, "idle"), (3, "think")], "faces": [(0, "curious")]}},
-            "props": [{"kind": "ball", "x": 440, "y": 1000, "layer": "front"}, {"draw": hoop}],
+            "props": [{"kind": "ball", "x": 430, "y": 1110, "layer": "front"}, {"draw": hoop}],
             "captions": [(0.5, 4.0, "عمّي يحب كرة السلة، لكنه لم يلعبها في حياته")],
         },
         {   # 2: المحاولة الأولى تخطئ السلة
             "dur": 10.0, "bg": "sky",
             "actors": {"amu": {"x": 360, "actions": [(0, "reach"), (1.5, "idle"), (4, "facepalm")], "faces": [(4, "sad")]}},
-            "props": [{"draw": hoop}, {"kind": "ball", "x": [(0, 440), (1.4, 760), (2.0, 840)], "y": [(0, 1000), (1.0, 520), (2.0, 1200)], "layer": "front"}],
+            "props": [{"draw": hoop}, {"kind": "ball", "x": [(0, 430), (1.4, 760), (2.0, 840)], "y": [(0, 1110), (1.0, 520), (2.0, 1200)], "layer": "front"}],
             "captions": [(0.5, 3.5, "المحاولة الأولى... الكرة تسقط قبل السلة")],
         },
         {   # 3: التدريب اليومي
             "dur": 14.0, "bg": "sunset",
             "actors": {"amu": {"x": 360, "actions": [(0, "reach"), (3, "idle"), (6, "reach"), (9, "idle"), (12, "cheer")], "faces": [(0, "neutral"), (12, "happy")]}},
-            "props": [{"draw": hoop}, {"kind": "ball", "x": 440, "y": 1000, "layer": "front"}],
+            "props": [{"draw": hoop}, {"kind": "ball", "x": 430, "y": 1110, "layer": "front"}],
             "captions": [(0.5, 5.0, "كل يوم في المساء يعود إلى الساحة ويكرر الرمي")],
         },
         {   # 4: الأطفال ينضمون إليه
