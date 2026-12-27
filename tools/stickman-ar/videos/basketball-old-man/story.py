@@ -1,4 +1,12 @@
 # مسودة قصة حقيقية: رجل شبه مسن يتعلم رمي كرة السلة ويصبح ماهراً (بلا رندر قبل الموافقة)
+
+def hoop(pen, t, ground):
+    # لوح خلفي + حلقة + عمود (يُرسم دائماً في نفس المكان)
+    pen.rect(680, 380, 830, 520, "#FFFFFF", 14)
+    pen.rect(715, 430, 795, 500, "#FF8A1F", 6)
+    pen.line([(755, 520), (755, ground)], 16, "#5B6B7A")
+    pen.ellipse(755, 560, 60, 14, "#FF5A2A")
+
 STORY = {
     "size": (1080, 1920),
     "characters": {
@@ -10,19 +18,19 @@ STORY = {
         {   # 1: العم يقف وحده ويحمل الكرة وينظر إلى السلة
             "dur": 8.0, "bg": "sky",
             "actors": {"amu": {"x": 360, "actions": [(0, "idle"), (3, "think")], "faces": [(0, "curious")]}},
-            "props": [{"kind": "ball", "x": 440, "y": 1000, "layer": "front"}, {"kind": "sign", "x": 700, "y": 520, "text": "السلة"}],
+            "props": [{"kind": "ball", "x": 440, "y": 1000, "layer": "front"}, {"draw": hoop}],
             "captions": [(0.5, 4.0, "عمّي يحب كرة السلة، لكنه لم يلعبها في حياته")],
         },
         {   # 2: المحاولة الأولى تخطئ السلة
             "dur": 10.0, "bg": "sky",
             "actors": {"amu": {"x": 360, "actions": [(0, "reach"), (1.5, "idle"), (4, "facepalm")], "faces": [(4, "sad")]}},
-            "props": [{"kind": "ball", "x": 440, "y": 1000, "layer": "front"}],
+            "props": [{"draw": hoop}, {"kind": "ball", "x": [(0, 440), (1.4, 760), (2.0, 840)], "y": [(0, 1000), (1.0, 520), (2.0, 1200)], "layer": "front"}],
             "captions": [(0.5, 3.5, "المحاولة الأولى... الكرة تسقط قبل السلة")],
         },
         {   # 3: التدريب اليومي
             "dur": 14.0, "bg": "sunset",
             "actors": {"amu": {"x": 360, "actions": [(0, "reach"), (3, "idle"), (6, "reach"), (9, "idle"), (12, "cheer")], "faces": [(0, "neutral"), (12, "happy")]}},
-            "props": [{"kind": "ball", "x": 440, "y": 1000, "layer": "front"}],
+            "props": [{"draw": hoop}, {"kind": "ball", "x": 440, "y": 1000, "layer": "front"}],
             "captions": [(0.5, 5.0, "كل يوم في المساء يعود إلى الساحة ويكرر الرمي")],
         },
         {   # 4: الأطفال ينضمون إليه
@@ -41,6 +49,7 @@ STORY = {
                 "ali":  {"x": 620, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "surprised")]},
                 "sara": {"x": 800, "facing": -1, "actions": [(0, "cheer")], "faces": [(0, "laugh")]},
             },
+            "props": [{"draw": hoop}, {"kind": "ball", "x": [(0, 440), (1.2, 755)], "y": [(0, 1000), (1.0, 520), (1.6, 600)], "layer": "front"}],
             "captions": [(0.5, 4.0, "الكرة تدخل السلة!")],
         },
         {   # 6: النهاية
