@@ -97,8 +97,8 @@ function setT(t) {
   // 2) العروض 10–25: كل صديق يؤدي 3.75 ث، وتظهر بطاقته
   const performers = [
     { name: 'ali', x: 350, what: 'ball', a: 10, b: 13.75, P: t => ({ props: { R: 'ball' }, arms: { R: [140, 30] }, bob: 10 * Math.sin(t * 9), head: { smile: 1 } }) },
-    { name: 'omar', x: 500, what: 'mic', a: 13.75, b: 17.5, P: t => ({ props: { R: 'magnifier' }, arms: { R: [60, 40] }, bob: 6 * Math.sin(t * 6), head: { smile: 1 } }) },
-    { name: 'maryam', x: 650, what: 'plane', a: 17.5, b: 21.25, P: t => ({ props: { R: 'plane' }, arms: { R: [120, 10], L: [120, 10] }, bob: 8 * Math.sin(t * 10), head: { smile: 1 } }) },
+    { name: 'omar', x: 500, what: 'mic', a: 13.75, b: 17.5, P: t => ({ props: { R: 'magnifier' }, arms: { R: [35, 30] }, bob: 6 * Math.sin(t * 6), head: { smile: 1 } }) },
+    { name: 'maryam', x: 650, what: 'plane', a: 17.5, b: 21.25, P: t => ({ props: { R: 'plane' }, arms: { R: [95, 20], L: [95, 20] }, bob: 8 * Math.sin(t * 10), head: { smile: 1 } }) },
     { name: 'noor', x: 800, what: 'can', a: 21.25, b: 25, P: t => ({ props: { R: 'can' }, arms: { R: [90, 30] }, bob: 4 * Math.sin(t * 5), head: { smile: 1 } }) },
   ];
   let stageKids = '', spot = '', cards = '';
@@ -157,7 +157,7 @@ function setT(t) {
   }
 
   // الخشبة الكاملة في 50+ تتقدم الشخصيات لتظهر كلها
-  const allKids = performers.map((p, i) => ({ name: p.name, x: p.x, P: (t >= 50) ? { arms: { L: [130 + 15 * Math.sin(t * 8 + i), 30], R: [130 - 15 * Math.sin(t * 8 + i), 30] }, bob: 10 * Math.abs(Math.sin(t * 6 + i)) } : (t >= 25 && t < 38 ? { head: { tilt: 4 }, bob: 2 * Math.sin(t * 6 + i) } : { bob: 2 * Math.sin(t * 6 + i) }) }));
+  const allKids = performers.map((p, i) => ({ name: p.name, x: p.x, P: (t >= 50) ? { arms: { L: [70 + 12 * Math.sin(t * 8 + i), 30], R: [70 - 12 * Math.sin(t * 8 + i), 30] }, bob: 10 * Math.abs(Math.sin(t * 6 + i)) } : (t >= 25 && t < 38 ? { head: { tilt: 4 }, bob: 2 * Math.sin(t * 6 + i) } : { bob: 2 * Math.sin(t * 6 + i) }) }));
 
   // بنية المشهد
   const showStage = t < 50;
