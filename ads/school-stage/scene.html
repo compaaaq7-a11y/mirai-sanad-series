@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:1080px;height:1920px}</style>
+</head><body>
+<svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs id="defs">
+  <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff9f6b"/><stop offset="1" stop-color="#c85f7a"/></linearGradient>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d6e"/><stop offset="1" stop-color="#4b2550"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b77a"/><stop offset="1" stop-color="#c98f52"/></linearGradient>
+  <linearGradient id="curG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3203e"/><stop offset=".5" stop-color="#e0354f"/><stop offset="1" stop-color="#b3203e"/></linearGradient>
+  <radialGradient id="beam" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="spotG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2a8" stop-opacity="1"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="cam"><g id="stage"></g><g id="dyn"></g></g>
+</svg>
+<script src="../characters/sanad-mirai.parts.js"></script>
+<script src="../characters/sanad-mirai.js"></script>
+<script src="../characters/school-kids.js"></script>
+<script>
+// مسرح الغروب — مشهد 60 ث بلا كلام. setT(t) ترسم الإطار عند الزمن t (ثانية).
+const FLOOR = 1420, NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const R = rng(42);
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+// ترويسة الرسم: تعريفات الشخصيات مرة واحدة
+document.getElementById('defs').insertAdjacentHTML('beforeend', Kids.DEFS + SM.DEFS);
+
+function stageBase(t) {
+  // الخلفية: جدار المسرح بإضاءة الغروب + الستارة الحمراء + الخشبة
+  let s = `<rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgG)"/>`;
+  s += `<circle cx="880" cy="260" r="330" fill="url(#sunG)"/>`;
+  s += `<rect x="90" y="330" width="900" height="1090" fill="url(#wallG)" stroke="#2b1d14" stroke-width="4"/>`;
+  // شرائط نور الغروب من الأعلى
+  for (let i = 0; i < 4; i++) s += `<path d="M${200 + i * 210},330 L${120 + i * 210},1420 L${300 + i * 210},1420 Z" fill="url(#beam)" opacity="${(.35 + .1 * Math.sin(t * 2 + i)).toFixed(2)}"/>`;
+  // خشبة المسرح ثم الأرض الخضراء
+  s += `<path d="M-60,1400 L1140,1400 L1140,1560 L-60,1560 Z" fill="url(#floorG)" stroke="#2b1d14" stroke-width="5"/>`;
+  s += `<path d="M-60,1560 L1140,1560 L1140,1920 L-60,1920 Z" fill="#8fd08a" stroke="#2b1d14" stroke-width="4"/>`;
+  // مقاعد الجمهور في المقدمة (فوق الأرض الخضراء)
+  for (let i = 0; i < 9; i++) {
+    const x = 60 + i * 120 + (R() * 20 - 10), y = 1840 + (R() * 30), c = ['#ff6f91', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#7b2cbf'][i % 6];
+    s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="52" fill="${c}" stroke="#2b1d14" stroke-width="4"/>`;
+  }
+  // ستارة علوية وجانبية
+  s += `<path d="M0,0 H1080 V240 Q 900 300 780 250 Q 540 320 300 250 Q 180 300 0 240 Z" fill="url(#curG)" stroke="#2b1d14" stroke-width="5"/>`;
+  return s;
+}
+
+function curtains(t) {
+  // الستارة الرئيسية تنفتح في 50–53 ث وتنغلق في 58–60
+  const open = ease(seg(t, 50, 53)) - ease(seg(t, 58, 60));
+  const off = clamp(open, 0, 1) * 460;
+  return `<path d="M0,240 L${60 - off},240 L${60 - off},1420 L0,1420 Z" fill="url(#curG)" stroke="#2b1d14" stroke-width="5"/>
+          <path d="M1080,240 L${1020 + off},240 L${1020 + off},1420 L1080,1420 Z" fill="url(#curG)" stroke="#2b1d14" stroke-width="5"/>`;
+}
+
+// بطاقة الإشارة: صورة الشيء المقصود داخل إطار ملصق مرسوم بالأشكال فقط
+function card(x, y, s, what) {
+  const body = {
+    ball: `<circle cx="0" cy="0" r="60" fill="#ff8a3d" stroke="#2b1d14" stroke-width="6"/><path d="M-60,0 H60 M0,-60 V60" stroke="#2b1d14" stroke-width="5"/>`,
+    mic: `<rect x="-22" y="-70" width="44" height="80" rx="22" fill="#9aa5b8" stroke="#2b1d14" stroke-width="6"/><path d="M-44,0 Q-44,50 0,50 Q44,50 44,0 M0,50 V82 M-30,82 H30" fill="none" stroke="#2b1d14" stroke-width="6" stroke-linecap="round"/>`,
+    question: `<path d="M-28,-30 Q-28,-70 0,-70 Q34,-70 34,-38 Q34,-14 0,6 V26" fill="none" stroke="#ff4d6d" stroke-width="16" stroke-linecap="round"/><circle cx="0" cy="58" r="10" fill="#ff4d6d"/>`,
+    clock: `<circle cx="0" cy="0" r="62" fill="#fff" stroke="#2b1d14" stroke-width="7"/><path d="M0,0 V-38 M0,0 L28,16" stroke="#2b1d14" stroke-width="8" stroke-linecap="round"/>`,
+    curtain: `<path d="M-60,-60 H60 V40 Q 40 60 20 40 Q 0 60 -20 40 Q -40 60 -60 40 Z" fill="#e0354f" stroke="#2b1d14" stroke-width="6"/><path d="M-30,-60 V40 M0,-60 V40 M30,-60 V40" stroke="#b3203e" stroke-width="5"/>`,
+    star: `<path d="M0,-62 L18,-20 L62,-18 L26,10 L38,54 L0,28 L-38,54 L-26,10 L-62,-18 L-18,-20 Z" fill="#ffd166" stroke="#2b1d14" stroke-width="6" stroke-linejoin="round"/>`,
+    plane: `<path d="M-60,0 L60,-26 L-18,26 Z" fill="#fff" stroke="#2b1d14" stroke-width="6" stroke-linejoin="round"/>`,
+    can: `<rect x="-36" y="-40" width="72" height="80" rx="8" fill="#5ec8c8" stroke="#2b1d14" stroke-width="6"/><path d="M36,-10 L72,-40" stroke="#2b1d14" stroke-width="12" stroke-linecap="round"/>`,
+  }[what] || '';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <rect x="-150" y="-150" width="300" height="300" rx="34" fill="#fffaf0" stroke="#2b1d14" stroke-width="8"/>
+    <g transform="translate(0,0)">${body}</g></g>`;
+}
+
+function kidsOnStage(t, poses) {
+  // poses: مصفوفة { name, x, P } مرتبة من اليسار
+  return poses.map(p => Kids.draw(p.name, Object.assign({ x: p.x, y: FLOOR, s: .95 }, p.P))).join('');
+}
+
+function setT(t) {
+  let s = '';
+  let camX = 0, camS = 1;
+
+  // 1) الكواليس 0–10: هادئ، همهمة (نوتات صاعدة بلا كلام)
+  let sanadX = 170, miraiX = 930, sanadP = { arms: { L: [20, 20], R: [20, 20] } }, miraiP = { arms: { L: [20, 20], R: [20, 20] } };
+  const hum = t < 10 ? (1 - seg(t, 0, 10) * 0) : 0;
+  let notes = '';
+  if (t < 10) {
+    for (let k = 0; k < 3; k++) {
+      const u = ((t + k * 1.1) % 3.3) / 3.3, nx = 300 + k * 120 + 250 * 0, ny = 900 - u * 320;
+      notes += `<text x="${nx}" y="${ny.toFixed(0)}" font-size="${60 + k * 8}" fill="#fff6c8" opacity="${(1 - u).toFixed(2)}" text-anchor="middle">♪</text>`;
+    }
+  }
+
+  // 2) العروض 10–25: كل صديق يؤدي 3.75 ث، وتظهر بطاقته
+  const performers = [
+    { name: 'ali', x: 350, what: 'ball', a: 10, b: 13.75, P: t => ({ props: { R: 'ball' }, arms: { R: [140, 30] }, bob: 10 * Math.sin(t * 9), head: { smile: 1 } }) },
+    { name: 'omar', x: 500, what: 'mic', a: 13.75, b: 17.5, P: t => ({ props: { R: 'magnifier' }, arms: { R: [60, 40] }, bob: 6 * Math.sin(t * 6), head: { smile: 1 } }) },
+    { name: 'maryam', x: 650, what: 'plane', a: 17.5, b: 21.25, P: t => ({ props: { R: 'plane' }, arms: { R: [120, 10], L: [120, 10] }, bob: 8 * Math.sin(t * 10), head: { smile: 1 } }) },
+    { name: 'noor', x: 800, what: 'can', a: 21.25, b: 25, P: t => ({ props: { R: 'can' }, arms: { R: [90, 30] }, bob: 4 * Math.sin(t * 5), head: { smile: 1 } }) },
+  ];
+  let stageKids = '', spot = '', cards = '';
+  performers.forEach(p => {
+    const on = t >= p.a && t < p.b;
+    const pose = on ? p.P(t) : {};
+    stageKids += Kids.draw(p.name, Object.assign({ x: p.x, y: FLOOR, s: .95 }, pose));
+    if (on) {
+      spot = `<ellipse cx="${p.x}" cy="${FLOOR + 10}" rx="210" ry="90" fill="url(#spotG)"/>`;
+      cards = card(p.x, 620, 1, p.what) ;
+    }
+  });
+  // بطاقة السؤال: تظهر بعد بدء كل عرض
+  let cardStep = '';
+  if (t >= 10 && t < 25) {
+    const idx = Math.floor((t - 10) / 3.75), p = performers[idx];
+    const local = t - p.a;
+    const sc = ease(seg(local, 0, .4)) * (1 - ease(seg(local, 3.2, 3.6)));
+    if (sc > 0.02) cardStep = `<g transform="translate(${p.x},${660})"><g transform="scale(${sc.toFixed(3)})">${card(0, 0, 1, p.what).replace(/^<g transform="translate\([^)]*\) scale\([^)]*\)">/, '<g>')}</g></g>`;
+  }
+
+  // 3) السؤال 25–38: بطاقة «؟» ثم ساعة ثم ستارة. سند يتوتر وميراي تشجعه
+  let qCard = '';
+  if (t >= 25 && t < 38) {
+    const w = t < 31 ? 'question' : t < 34.5 ? 'clock' : 'curtain';
+    const local = t - (t < 31 ? 25 : t < 34.5 ? 31 : 34.5);
+    const sc = ease(seg(local, 0, .35));
+    qCard = `<g transform="translate(540,640) scale(${(sc * .9).toFixed(3)})"><rect x="-150" y="-150" width="300" height="300" rx="34" fill="#fffaf0" stroke="#2b1d14" stroke-width="8"/>${{
+      question: `<path d="M-28,-30 Q-28,-70 0,-70 Q34,-70 34,-38 Q34,-14 0,6 V26" fill="none" stroke="#ff4d6d" stroke-width="16" stroke-linecap="round"/><circle cx="0" cy="58" r="10" fill="#ff4d6d"/>`,
+      clock: `<circle cx="0" cy="0" r="62" fill="#fff" stroke="#2b1d14" stroke-width="7"/><path d="M0,0 V-38 M0,0 L28,16" stroke="#2b1d14" stroke-width="8" stroke-linecap="round"/>`,
+      curtain: `<path d="M-60,-60 H60 V40 Q 40 60 20 40 Q 0 60 -20 40 Q -40 60 -60 40 Z" fill="#e0354f" stroke="#2b1d14" stroke-width="6"/>`,
+    }[w]}</g>`;
+  }
+  const nervous = t >= 25 && t < 38 ? 1 : 0;
+  sanadP = nervous ? { head: { tilt: -6 }, arms: { L: [40, 90], R: [30, 80] }, bob: 3 * Math.sin(t * 20) } : sanadP;
+  miraiP = nervous ? { arms: { L: [120, 20], R: [40, 40] }, bob: 6 * Math.sin(t * 4), head: { smile: 1 } } : miraiP;
+  if (t >= 10 && t < 25) { sanadP = { arms: { L: [130, 30], R: [130, 30] }, bob: 6 * Math.sin(t * 8) }; miraiP = { arms: { L: [130, 30], R: [130, 30] }, bob: 6 * Math.sin(t * 8) }; }
+
+  // 4) الركض 38–50: سند وميراي يركضان إلى الخشبة والكاميرا تتبعهما، وقصاصات ورق
+  let runPos = { sx: sanadX, mx: miraiX };
+  if (t >= 38 && t < 50) {
+    const k = ease(seg(t, 38, 44));
+    runPos.sx = sanadX + (700 - sanadX) * k - 0;
+    runPos.mx = miraiX + (400 - miraiX) * k;
+    sanadP = { arms: { L: [150, 60], R: [150, 60] }, bob: 14 * Math.sin(t * 18) };
+    miraiP = { arms: { L: [150, 60], R: [150, 60] }, bob: 14 * Math.sin(t * 18 + 1) };
+    camX = -(runPos.sx - 540) * .25; camS = 1.05;
+  }
+  // 5) الذروة 50–60: الجميع على الخشبة يرقصون
+  if (t >= 50) {
+    const k = ease(seg(t, 44, 50));
+    runPos.sx = 700 + (330 - 700) * (1 - k) * 0 + (170 - 700) * 0;
+    runPos.sx = 170; runPos.mx = 930;
+    sanadP = { arms: { L: [150 + 20 * Math.sin(t * 8), 40], R: [150 - 20 * Math.sin(t * 8), 40] }, bob: 12 * Math.abs(Math.sin(t * 6)) };
+    miraiP = { arms: { L: [150 - 20 * Math.sin(t * 8), 40], R: [150 + 20 * Math.sin(t * 8), 40] }, bob: 12 * Math.abs(Math.cos(t * 6)) };
+  }
+
+  // الخشبة الكاملة في 50+ تتقدم الشخصيات لتظهر كلها
+  const allKids = performers.map((p, i) => ({ name: p.name, x: p.x, P: (t >= 50) ? { arms: { L: [130 + 15 * Math.sin(t * 8 + i), 30], R: [130 - 15 * Math.sin(t * 8 + i), 30] }, bob: 10 * Math.abs(Math.sin(t * 6 + i)) } : (t >= 25 && t < 38 ? { head: { tilt: 4 }, bob: 2 * Math.sin(t * 6 + i) } : { bob: 2 * Math.sin(t * 6 + i) }) }));
+
+  // بنية المشهد
+  const showStage = t < 50;
+  s += stageBase(t);
+  s += `<g transform="translate(${camX},0) translate(540,960) scale(${camS}) translate(-540,-960)">`;
+  if (t < 10) s += notes;
+  // أضواء الخشبة
+  if (spot) s += spot;
+  // الشخصيات
+  s += Kids.draw('ali', Object.assign({ x: 350, y: FLOOR, s: .95 }, performers[0].P ? (t >= 10 && t < 13.75 ? performers[0].P(t) : allKids[0].P) : allKids[0].P));
+  s += Kids.draw('omar', Object.assign({ x: 500, y: FLOOR, s: .95 }, (t >= 13.75 && t < 17.5) ? performers[1].P(t) : allKids[1].P));
+  s += Kids.draw('maryam', Object.assign({ x: 650, y: FLOOR, s: .95 }, (t >= 17.5 && t < 21.25) ? performers[2].P(t) : allKids[2].P));
+  s += Kids.draw('noor', Object.assign({ x: 800, y: FLOOR, s: .95 }, (t >= 21.25 && t < 25) ? performers[3].P(t) : allKids[3].P));
+  s += SM.draw('S', Object.assign({ x: runPos.sx, y: FLOOR, s: .55, face: 1 }, sanadP));
+  s += SM.draw('M', Object.assign({ x: runPos.mx, y: FLOOR, s: .55, face: -1 }, miraiP));
+  // البطاقات
+  s += cardStep + qCard;
+  // قصاصات الورق
+  if (t >= 38) {
+    for (let i = 0; i < 40; i++) {
+      const x0 = R() * 1080, sp = 120 + R() * 180, x = (x0 + Math.sin((t - 38) * 2 + i) * 40) % 1080, y = ((R() * 1920 + (t - 38) * sp) % 1920);
+      s += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="14" height="22" rx="3" fill="${['#ffd166', '#ff6f91', '#4cc9f0', '#06d6a0'][i % 4]}" transform="rotate(${(t * 90 + i * 37) % 360} ${x.toFixed(0)} ${y.toFixed(0)})"/>`;
+    }
+  }
+  s += `</g>`;
+  s += curtains(t);
+  document.getElementById('dyn').innerHTML = s;
+  document.getElementById('stage').innerHTML = '';
+  document.getElementById('cam').setAttribute('transform', '');
+}
+window.setT = setT;
+setT(0);
+</script>
+</body></html>
