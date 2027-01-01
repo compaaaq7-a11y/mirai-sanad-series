@@ -1,0 +1,28 @@
+name: تحليلات قناة سند وميراي (قراءة فقط)
+
+# قراءة فقط: يفحص صلاحيات المفتاح ويجرّب YouTube Analytics. لا ينشر ولا يعدّل شيئاً.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/scripts/youtube_analytics.py
+      - .github/workflows/youtube-analytics.yml
+      - publish/analytics-request.txt
+
+permissions:
+  contents: read
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: فحص الصلاحيات والتحليلات
+        run: python .github/scripts/youtube_analytics.py youtube-analytics.json
