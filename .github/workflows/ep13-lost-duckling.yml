@@ -1,0 +1,112 @@
+name: حلقة شورتس - سند وميراي وفرخ البطة الضائع
+
+# ترسم الحلقة (عمودية 9:16، 52 ثانية، 1248 إطاراً) في Blender على 40 جهازاً بالتوازي،
+# وتبني صوتها (موسيقى ونغمات أصلية + مؤثرات مرخّصة من Mixkit، بلا كلام)، ثم تضعها في فرع videos للمراجعة فقط.
+# لا نشر على يوتيوب هنا إطلاقاً.
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "عيّنات Cycles لكل بكسل"
+        required: false
+        default: "32"
+      res:
+        description: "دقة الرسم (تُكبَّر إلى 1080x1920)"
+        required: false
+        default: "720x1280"
+  push:
+    branches: [claude/zealous-ride-c9m662]
+    paths:
+      - blender/ep13_lost_duckling.py
+      - blender/ep13_audio.py
+      - .github/workflows/ep13-lost-duckling.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ep13-lost-duckling-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SAMPLES: ${{ github.event.inputs.samples || '32' }}
+  RES: ${{ github.event.inputs.res || '720x1280' }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: تثبيت Blender (bpy)
+        run: pip install "bpy==5.1.2"
+      - name: رسم الإطارات
+        run: |
+          A=$(( ${{ matrix.chunk }} * 32 + 1 ))
+          B=$(( A + 31 ))
+          [ $B -gt 1248 ] && B=1248
+          python blender/ep13_lost_duckling.py --frames $A $B --res "$RES" --samples "$SAMPLES" --out build/ep13/frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: build/ep13/frames/*.png
+          retention-days: 2
+
+  assemble:
+    needs: [render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: أدوات
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "bpy==5.1.2" numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - name: الصوت (أحداث القصة ← موسيقى ومؤثرات، ثم تسوية الجهارة)
+        run: |
+          python blender/ep13_lost_duckling.py --events build/ep13/events.json
+          python blender/ep13_audio.py --events build/ep13/events.json --out build/ep13/audio.wav
+          ffmpeg -y -i build/ep13/audio.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 build/ep13/audio_norm.wav
+      - name: تركيب الفيديو (تدريج لوني، حبيبات خفيفة، تظليل الأطراف)
+        run: |
+          ls frames | wc -l
+          mkdir -p output
+          ffmpeg -y -framerate 24 -pattern_type glob -i 'frames/f_*.png' -i build/ep13/audio_norm.wav \
+            -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,eq=saturation=1.05:contrast=1.04,noise=alls=3:allf=t,vignette=PI/6,format=yuv420p" \
+            -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k \
+            -shortest -movflags +faststart output/ep13-lost-duckling.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep13-lost-duckling
+          path: output/ep13-lost-duckling.mp4
+      - name: إضافة الفيديو إلى فرع videos (للمراجعة فقط)
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git clone -q --depth 1 --branch videos "$URL" vb; then :; else
+            mkdir vb && cd vb && git init -q -b videos && git remote add origin "$URL" && cd ..
+          fi
+          cp output/ep13-lost-duckling.mp4 vb/
+          cd vb
+          git add ep13-lost-duckling.mp4
+          git commit -q -m "ep13 lost duckling from run $RUN_ID"
+          for i in 1 2 3 4 5; do git push -q origin videos && break; git pull -q --rebase origin videos; sleep 5; done
